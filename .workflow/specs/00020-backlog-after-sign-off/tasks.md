@@ -38,7 +38,7 @@ tasks:
     issue: null
   - id: T3
     title: "Write-guard hooks pass proposed content for backlog paths"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T1]
     touches_core: false
@@ -56,7 +56,7 @@ tasks:
     issue: null
   - id: T4
     title: "pr-quality report file and a recommended disposition per finding"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T2]
     touches_core: false

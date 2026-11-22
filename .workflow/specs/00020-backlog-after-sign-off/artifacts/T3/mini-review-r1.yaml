@@ -1,0 +1,72 @@
+verdict: "fail"
+task_id: "T3"
+work_type: "shell-scripts"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.worktrees/s00020_t3@320a3cf128b4f8996f926cbe533be7ff28514268..HEAD"
+tool_output: ".workflow/specs/00020-backlog-after-sign-off/artifacts/T3/toolchain.json"
+items:
+  - n: 1
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:109 uses WF_WORK_BACKLOG, set by .agents/lib/workflow-paths.sh:101 and sourced at codex-write-guard.sh:74; the literal backlog path appears only in header lines 17-20"
+  - n: 2
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:167-168 and 184 (the rule is judged in check-write.sh); the patch applier .agents/hooks/_codex-patch.sh:87-139 sits beside codex_patch_paths, the existing Codex patch parser"
+  - n: 3
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:142-149 return 1 without a message, documented in header lines 18-20 and the backlog_proposed comment at lines 137-138; the denial comes from check-write.sh, covered by the 'no proposed content' cases in tests/hooks/codex-adapters.sh"
+  - n: 4
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:142, 144, 147, 148, 149 each carry their own '|| return 1'; the call at line 167 is on the left of '&&', so set -e is suspended inside backlog_proposed"
+  - n: 5
+    verdict: "fail"
+    location: ".agents/hooks/_codex-patch.sh:90, .agents/hooks/_codex-patch.sh:122, .agents/hooks/_codex-patch.sh:133, .agents/hooks/_codex-patch.sh:135"
+    note: "wording-only: codex_patch_apply adds exit 1 (awk exit at lines 90, 122, 133, 135) but the helper header has no '# Exit:' section (shell-scripts.md:24 says helpers use Exit); insert above the '# Sources:' line 24 the line: '# Exit: 0 ok; 1 the patch does not parse (codex_patch_paths), has no patch text (codex_patch_text), or its hunks do not apply (codex_patch_apply); 2 not used.' The implementer's self-review 'no exit code added' is wrong."
+  - n: 6
+    verdict: "not-applicable"
+    location: "no new sibling path; the existing path resolution at codex-write-guard.sh:68, 74 and 135 is unchanged"
+  - n: 7
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:17-20 (Behaviour bullet, hook header shape kept); .agents/hooks/_codex-patch.sh:11-14 (Usage line for codex_patch_apply, helper shape kept); no new decision ID in any header"
+  - n: 8
+    verdict: "pass"
+    location: "no new files (git diff --diff-filter=A is empty); new test syntax in codex-write-guard.sh:110, 141, 148 is '[ ]' and case, matching the file's existing lines 86-88; no '[[' added"
+  - n: 9
+    verdict: "pass"
+    location: "new function lines at .agents/hooks/_codex-patch.sh:87, .agents/hooks/codex-write-guard.sh:105, 114, 137; no new shellcheck disable= directive in the diff"
+  - n: "R1"
+    verdict: "fail"
+    location: ".agents/hooks/_codex-patch.sh:121"
+    note: "the name text (getline target, sub call and array assignment, all on line 121) says nothing about what it holds, where the line of the current file is available."
+    fixes:
+      - location: ".agents/hooks/_codex-patch.sh:121 (getline target, sub call, array assignment)"
+        fix: "rename text to line"
+  - n: "R2"
+    verdict: "fail"
+    location: ".agents/hooks/_codex-patch.sh:121, .agents/hooks/_codex-patch.sh:130"
+    note: "two workarounds carry no reason: the CR strip on the current file and the empty-line branch; removing either breaks a valid append (probe: CRLF list exit 0 to 1, blank context line exit 0 to 1)."
+    fixes:
+      - location: ".agents/hooks/_codex-patch.sh:121 (own awk comment line above it, inside the awk program)"
+        fix: "insert: # The patch side drops a trailing CR (codex_patch_paths and codex_patch_body), so the file side drops it too; a CRLF list would otherwise never match its hunks."
+      - location: ".agents/hooks/_codex-patch.sh:130 (own awk comment line above it, inside the awk program)"
+        fix: "insert: # An empty hunk line is an empty context line, so it counts as context rather than a bad line."
+  - n: "R3"
+    verdict: "pass"
+    location: ".agents/hooks/codex-write-guard.sh:146 gives the reason a moved list gets no proposed content; no body comment restates the code below it"
+  - n: "R4"
+    verdict: "tool-covered"
+    location: ".agents/hooks/codex-write-guard.sh, .agents/hooks/_codex-patch.sh, .agents/hooks/workflow-write-guard.sh"
+    note: "covered by the lint key (check-comments.sh over the four changed hook files, exit 0 in toolchain.txt); the one changed test-file header line names no document path"
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/hooks/codex-adapters.sh:134 defines the B1 fixture label used in the test name at line 153; header text such as 'hunk', 'End of File' and 'stdout' is defined by the patch grammar at _codex-patch.sh:17-21"
+read_outside_diff:
+  - ".agents/hooks/_codex-patch.sh (full file): needed to judge the awk function, its exit codes and its header"
+  - ".agents/hooks/codex-write-guard.sh (full file): needed to judge the loop, set -e and the call sites"
+  - ".agents/hooks/workflow-write-guard.sh lines 1-30: header change only"
+  - ".agents/lib/workflow-paths.sh lines 13-16 and 98-101 (grep): WF_WORK_BACKLOG definition"
+  - ".workflow/profiles/shell-scripts.md lines 21, 24, 61 (grep): helper header shape and the exit-code rule"
+  - "tests/hooks/codex-adapters.sh lines 1-7 and 129-153 (grep): test header, B1 fixture definition and new test names"
+  - ".agents/skills/feature-workflow/references/readable-code.md: rules R1-R5 and the Checking section"
+not_checked:
+  - "Item 2: whether the 50-line awk hunk applier belongs in a feature-workflow script rather than the hooks helper; passed because the same helper already holds the Codex patch parser. Settled only by the owner of the hooks module."
+out_of_scope_noticed: []
+patched: 56301e0ba7aa6b90f850e0925b420a2521c78a43

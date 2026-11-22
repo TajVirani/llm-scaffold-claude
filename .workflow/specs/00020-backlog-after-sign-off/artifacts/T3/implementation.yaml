@@ -1,0 +1,45 @@
+status: done
+summary: "codex-write-guard.sh now passes --proposed for a work-backlog path: the Add File lines, or the Update File hunks applied to the current file by a new codex_patch_apply in _codex-patch.sh (outside the predicted files, same hooks module). A moved list, a delete or hunks that do not apply exactly pass no proposed content, so check-write.sh denies them for a done spec. workflow-write-guard.sh already passed the Edit result for every path, so its JRN-005 cases were green at base; only its header changed. The diff is about 112 lines against the S estimate of about 20, mostly the hunk applier."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t3"
+branch: "task/00020-backlog-after-sign-off/T03-hooks-pass-proposed"
+base_commit: "320a3cf128b4f8996f926cbe533be7ff28514268"
+head_commit: "56301e0ba7aa6b90f850e0925b420a2521c78a43"
+files_changed:
+  - ".agents/hooks/_codex-patch.sh"
+  - ".agents/hooks/codex-write-guard.sh"
+  - ".agents/hooks/workflow-write-guard.sh"
+  - "tests/hooks/codex-adapters.sh"
+tests_added:
+  - {file: "tests/hooks/codex-adapters.sh", test: "apply_patch appending one line but moving a done spec's list out of the backlog -> deny", kind: negative}
+  - {file: "tests/hooks/codex-adapters.sh", test: "apply_patch whose context line is not in a done spec's list -> deny (no proposed content)", kind: negative}
+  - {file: "tests/hooks/codex-adapters.sh", test: "apply_patch appending after an @@ anchor line at the end of a done spec's list -> allow", kind: edge}
+  - {file: "tests/hooks/codex-adapters.sh", test: "apply_patch adding a done spec's list with one B1 line -> allow", kind: edge}
+evidence:
+  red: "tests/run-all.sh --suite hooks/codex-adapters; FAIL 00020 JRN-005 apply_patch appending one open line to a done spec's list, main session -> allow (98 passed, 1 failed). Move case: FAIL apply_patch appending one line but moving a done spec's list out of the backlog -> deny, before the move check. tests/run-all.sh --suite hooks/write-guards was already 92/92 at base: the Claude guard passed the Edit result for every path."
+  green: "tests/run-all.sh --suite hooks/codex-adapters; PASS passed=103 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00020-backlog-after-sign-off --task-id T3 --cwd <worktree>; test pass, TOTAL passed=618 failed=0 (6 suites, scoped)"
+  toolchain: ".workflow/specs/00020-backlog-after-sign-off/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "Loose whitespace matching in codex_patch_apply as Codex does: exact match is the common case; a patch that needs a looser match only loses its proposed content, which denies a done spec's list (fails closed)."
+  - "A Claude-side code change: workflow-write-guard.sh already builds and passes the proposed content for every Write and Edit path."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: pass, note: "codex-write-guard.sh is_backlog_path builds from WF_WORK_BACKLOG; the path appears only in header text"}
+  - {item: 2, verdict: pass, note: "the rule stays in check-write.sh; the hooks only build the content. The hunk applier sits next to the existing Codex patch parser in _codex-patch.sh, since it reads the host's patch format"}
+  - {item: 3, verdict: pass, note: "backlog_proposed failing passes no --proposed on purpose, as the header says, and check-write.sh then denies a done spec's list; codex_patch_apply exits 1 on an unreadable file or hunks that do not apply"}
+  - {item: 4, verdict: pass, note: "backlog_proposed is called on the left of &&, so every step inside it carries its own || return 1"}
+  - {item: 5, verdict: not-applicable, note: "no exit code added or changed"}
+  - {item: 6, verdict: not-applicable, note: "no new sibling path"}
+  - {item: 7, verdict: pass, note: "codex-write-guard.sh Behaviour gains the work-backlog entry; _codex-patch.sh Usage lists codex_patch_apply; workflow-write-guard.sh --proposed line updated"}
+  - {item: 8, verdict: pass, note: "no new files; codex-write-guard.sh additions use [ ] and case like the rest of that file"}
+  - {item: 9, verdict: pass, note: "codex_patch_apply, is_backlog_path, section_is_moved and backlog_proposed each have a usage line; no new disable= directive"}
+  - {item: R1, verdict: pass, note: "names such as next_unwritten, lines_match_at, at_end_of_file and section_is_moved say what they hold or do"}
+  - {item: R2, verdict: pass, note: "the move check in backlog_proposed says why a moved list gets no proposed content"}
+  - {item: R3, verdict: pass, note: "no comment restates the line below it"}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh, exit 0 on all four changed files; no comment points at another document"}
+  - {item: R5, verdict: pass, note: "comments use plain terms (hunk, moved list, proposed content)"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exit 0"}
