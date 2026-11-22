@@ -205,6 +205,7 @@ done_list_append_problem() {
   proposed_text=$(cat "$proposed") || die "cannot read $proposed"
   appended_line=${proposed_text##*$'\n'}
   kept_text=${proposed_text%$'\n'*}
+  # A proposal with no line break has no list text before its one line, so the kept text is empty; that lets an empty list take its first line.
   [[ "$kept_text" != "$proposed_text" ]] || kept_text=""
   if [[ "$kept_text" != "$current_text" ]]; then
     printf 'the proposed list is not the current list plus one appended line\n'
