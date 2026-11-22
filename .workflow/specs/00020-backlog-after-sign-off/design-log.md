@@ -1,0 +1,226 @@
+# Design log: Record leftovers found after sign-off in the work backlog
+
+Spec: [spec.md](spec.md)
+
+## 2026-11-22 Assumed: "leftover" means discovered work
+
+- Step: 0.2.2
+- Question: the issue says "leftovers found at the end of a spec". Is that a new term, or the glossary's **Discovered work** (work found outside the agreed scope) found at or after sign-off?
+- Answer taken: it is **Discovered work**; no new glossary entry. Its kept items are lines on the spec's **Work backlog** list, as today.
+- Why safe to assume: the glossary entry already covers work found outside the scope at any step, and the issue's own evidence routes the items the way discovered work is routed ("Publish, keep for later", B4 and B5 on the backlog). A veto adds a glossary term; nothing else uses one.
+
+## 2026-11-22 Placement: feature-workflow and pr-quality (split)
+
+- Owning modules: feature-workflow owns the guard (`scripts/check-write.sh` backlog rule), the sign-off steps (`modules/sign-off.md` 5.4–5.9), `modules/discovered-work.md` and the guarded-writes table in `references/conventions.md`, and does all backlog routing. pr-quality (standalone-skills) owns its own report: it names its report file and gives each finding a recommended disposition (fix, keep for later, drop), with no reference to feature-workflow. Tests change to match.
+- Alternatives considered: feature-workflow alone (recommended), with pr-quality changing only to match; the stakeholder chose the split.
+- Conflict with an ADR or rule: `.workflow/rules.md` § Ownership gives `standalone-skills` `may_depend_on: []`, so pr-quality may not reference feature-workflow. Conformed: pr-quality's part stays self-contained and sign-off reads its report. No rule change, no proposal.
+- Offered for veto: Assumed: "leftover" means discovered work; vetoed: none
+- Answer: "Split with pr-quality"; on the conflict: "Conform (Recommended)"
+- Decision: **D1** split ownership as above; pr-quality's change is self-contained. No ADR: the split is cheap to reverse, so it fails the three-part test.
+
+## 2026-11-22 Deeper prompt
+
+**What this changes:** Discovered work found at the end of a spec can always be recorded on its work-backlog list: the findings of the 5.4 `pr-quality` check reach the 5.5 ruling list so the stakeholder can keep them for later, and a leftover found after 5.5, during the merge and close, or once the spec sits in the Done folder, has a guarded way onto the list.
+
+**Why:** Today the write guard admits backlog writes only at 00.26 and 5.9, a `done` spec's step cannot change and the Done folder move deletes `.step`, so kept work ended up in a notes file outside the repo (Commonplace spec 00046, B4 and B5).
+
+**Ask:** Make sure no piece of work the stakeholder chooses to keep for later is ever lost or kept outside the workflow, whatever point of a spec's life it is found at, without weakening the guard for every other write.
+
+**Goals:**
+- A `pr-quality` finding at 5.4 can be ruled "keep for later" at 5.5 and is on the spec's backlog list after 5.9.
+- `pr-quality` gives each finding a recommended disposition in a report file sign-off can read, with no reference to feature-workflow.
+- A leftover found after 5.5 and before the spec leaves the spec branch (writing the merge request, the 5.8 merge and close) can be added to the spec's backlog list.
+- A leftover for a spec already in the Done folder can be added to its backlog list from the main session, as one guarded, logged write.
+- Every other backlog write is still denied as today: sub-agents never, and no step outside the ones above.
+
+**Downstream:** asked in the first questioning ask
+
+**Tools and technologies:** asked in the first questioning ask
+
+**Gotchas:** asked in the first questioning ask
+
+**Not asked for:** re-opening a `done` spec; editing anything under the Done folder; changing how discovered work is assessed or routed before sign-off; the CAP-011 wording that says 5.7 refuses open backlog items (a separate doc fix); `pr-quality`'s base branch (`origin/main`) and the missing 00.27 section.
+
+**Original request:** GitHub issue #6, "Leftovers found at the end of a spec can't be added to the work backlog": "If something is left over and needs recording, the finishing step should be able to record it. That covers the pre-merge `pr-quality` check, writing the MR, and the merge and close in 5.8. It also covers a spec already in the Done folder."
+
+Revisions: first restatement.
+
+Agreement: pending, asked in the first questioning ask
+
+## 2026-11-22 Assumed: where the done-spec case sits in the guard's order
+
+- Step: 0.3.8
+- Question: if the guard gains a case for a `done` spec's backlog list, where in its allow order does it go?
+- Answer taken: last: after the sub-agent deny, the 00.26/5.9 origin-step rule and the 0.1.4 seed rule, and only when the origin spec's status is `done` (top level or Done folder). Every write the guard allows today is still allowed by the same rule.
+- Why safe to assume: placing it last cannot change any existing verdict (`check-write.sh:263-292`); the ordered-chain lesson from retrospective 00010 asks for the position to be settled in the loop, so it is logged here for veto.
+
+## 2026-11-22 Assumed: the pr-quality report shape
+
+- Step: 0.3.8
+- Question: how does pr-quality give sign-off a disposition per finding, given it may not reference feature-workflow (D1)?
+- Answer taken: its consolidated report gains one line per finding, `Recommended: fix | keep for later | drop (<reason>)`, and it writes the report to a path the caller names (`--out <path>`), returning it as today when none is named. Sign-off 5.4 passes `artifacts/sign-off-5.4/pr-quality.md`, which it already names.
+- Why safe to assume: it is pr-quality's own output and names nothing in feature-workflow; the caller already saves the report there (`sign-off.md:57`). A veto changes the line's wording only.
+
+## 2026-11-22 Assumed: numbering and origin node of a late line
+
+- Step: 0.3.8
+- Question: what `B<n>` and origin node does a line added after 5.7 carry?
+- Answer taken: the next number after the highest `B<n>` on the list (1 when the list is new), and the node it was found at: `5.8` during the merge and close, `done` for a spec already in the Done folder.
+- Why safe to assume: it keeps the template's line shape (`assets/work-backlog.md:3-17`) and `move-to-done.sh --check`'s pattern; only the node value is new, and the template's node is free text today.
+
+## 2026-11-22 Assumed: committing a late line
+
+- Step: 0.3.8
+- Question: where is a line added after 5.7 committed?
+- Answer taken: before the 5.8 move, with the spec's other workflow data on the spec branch (`commit-workflow-data.sh`); after the move, on the branch the main checkout is on, as its own commit `chore(workflow): keep <B<n>> for later from <NNN-slug>`.
+- Why safe to assume: the list lives under `.workflow/specs/work-backlog/`, outside the Done folder, so no Done-folder file changes; the commit follows the existing workflow-data pattern.
+
+## 2026-11-22 Questioning round 1
+
+- Offered for veto: Assumed: where the done-spec case sits in the guard's order; Assumed: the pr-quality report shape; Assumed: numbering and origin node of a late line; Assumed: committing a late line; vetoed: none
+
+**Q1. Pass this deeper prompt on as written?**
+
+- Why now: the Deeper prompt entry's agreement was pending (0.3.22).
+- Options: A: yes · B: change it
+- Recommended: A
+- Answer: "Yes to all"
+- Decision: **D2** the deeper prompt is agreed as written.
+
+**Q2. Downstream?** Options: none known · name them. Recommended: none known. Answer: "Yes to all". Decision: **D3** none known.
+
+**Q3. Tools and technologies?** Options: no preference · name them. Recommended: no preference. Answer: "Yes to all". Decision: **D4** no preference.
+
+**Q4. Gotchas?** Options: none known · name them. Recommended: none known. Answer: "Yes to all". Decision: **D5** none known.
+
+**Q5. For a `done` spec, allow one backlog write: the main session appends exactly one well-formed `- [open] B<n>` line with the next number, nothing else changed, before and after the Done folder move?**
+
+- Why now: the guard denies every route once the spec is `done` (`codebase-map.md`, Not found).
+- Options: A: append-only rule judged on the change · B: a "record leftovers" sub-step in 5.8 (misses Done-folder specs) · C: let `status-transition.sh` set one step on a `done` spec (reopens a closed status)
+- Recommended: A, because no step marker exists for a done spec and the guard can judge the content itself (`check-write.sh:263-292`, `--proposed`).
+- Answer: "Yes to all"
+- Decision: **D6** the guard allows, for an origin spec whose status is `done`, a main-session write that appends exactly one well-formed `- [open]` line with the next `B<n>` and changes nothing else; checked last.
+
+**Q6. Each 5.4 pr-quality finding becomes a waiting discovered-work item carried by the 5.5 list question, and 5.9 records "keep for later" rulings?**
+
+- Why now: nothing turns a 5.4 finding into a `to ask` entry (`codebase-map.md`, Not found).
+- Options: A: yes, through the existing ruling list · B: keep PR #2's routing (known gaps, change request) and use only D6 after sign-off
+- Recommended: A, because it reuses the 5.5 list; "fold in" still means a change request.
+- Answer: "Yes to all"
+- Decision: **D7** at 5.4 each pr-quality finding becomes a `to ask` discovered-work entry with pr-quality's recommended disposition; the 5.5 list question carries it; 5.9 applies the ruling.
+
+Facts looked up instead of asked (0.3.10): None.
+
+## 2026-11-22 Deeper prompt
+
+**What this changes:** Discovered work found at the end of a spec can always be recorded on its work-backlog list: the findings of the 5.4 `pr-quality` check reach the 5.5 ruling list so the stakeholder can keep them for later, and a leftover found after 5.5, during the merge and close, or once the spec sits in the Done folder, has a guarded way onto the list.
+
+**Why:** Today the write guard admits backlog writes only at 00.26 and 5.9, a `done` spec's step cannot change and the Done folder move deletes `.step`, so kept work ended up in a notes file outside the repo (Commonplace spec 00046, B4 and B5).
+
+**Ask:** Make sure no piece of work the stakeholder chooses to keep for later is ever lost or kept outside the workflow, whatever point of a spec's life it is found at, without weakening the guard for every other write.
+
+**Goals:**
+- A `pr-quality` finding at 5.4 can be ruled "keep for later" at 5.5 and is on the spec's backlog list after 5.9.
+- `pr-quality` gives each finding a recommended disposition in a report file sign-off can read, with no reference to feature-workflow.
+- A leftover found after 5.5 and before the spec leaves the spec branch (writing the merge request, the 5.8 merge and close) can be added to the spec's backlog list.
+- A leftover for a spec already in the Done folder can be added to its backlog list from the main session, as one guarded, logged write.
+- Every other backlog write is still denied as today: sub-agents never, and no step outside the ones above.
+
+**Downstream:** none known
+
+**Tools and technologies:** no preference
+
+**Gotchas:** none known
+
+**Not asked for:** re-opening a `done` spec; editing anything under the Done folder; changing how discovered work is assessed or routed before sign-off; the CAP-011 wording that says 5.7 refuses open backlog items (a separate doc fix); `pr-quality`'s base branch (`origin/main`) and the missing 00.27 section.
+
+**Original request:** see the first Deeper prompt entry (GitHub issue #6).
+
+Revisions: Downstream, Tools and technologies and Gotchas filled from Questioning round 1.
+
+Agreement: agreed in Questioning round 1
+
+## 2026-11-22 Assumed: how the guard sees a done spec
+
+- Step: 0.3.18
+- Question: the backlog rule reads only `$WF_SPECS/<name>/.step` and no `status`; after 5.7 the step is 5.7, after 5.8 the spec is under `done/` with no `.step` (`codebase-map.md`, Module audit gaps). How does the D6 case find a done spec?
+- Answer taken: it reads `status:` from `spec.md` frontmatter with a sed/awk read (no yq, so the branch keeps running before `require_yq`), at `$WF_SPECS/<name>/spec.md` and then `$WF_SPECS_DONE/<name>/spec.md`, in the checkout that holds the path; the case applies only when that status is `done`. The final deny message stops telling a done spec to set 00.26 or 5.9 and names the append rule instead.
+- Why safe to assume: no new dependency; the two lookup paths are the two places a done spec can be (spec branch before and after the move, main before the merge).
+
+## 2026-11-22 Assumed: the hooks pass the proposed content for a backlog path
+
+- Step: 0.3.18
+- Question: the exactly-one-line check needs old and proposed content, and the hooks decide whether to pass `--proposed`. Change the hooks?
+- Answer taken: yes: `workflow-write-guard.sh` and `codex-write-guard.sh` pass `--proposed` for a work-backlog path as they do for spec.md; with no proposed content the done-spec case denies (fails closed). The hooks module changes only to match, like tests.
+- Why safe to assume: it extends an existing hook behaviour to one more path class, and failing closed keeps every other write as today. A veto drops the content check and narrows D6.
+
+## 2026-11-22 Assumed: a done spec with no list yet
+
+- Step: 0.3.18
+- Question: may the D6 case create a done spec's list when none exists?
+- Answer taken: yes: a new file whose content is exactly the template heading block plus one well-formed `- [open] B1` line.
+- Why safe to assume: the template is fixed text, so the guard can compare against it; otherwise the first leftover of a spec with no list could never be kept.
+
+## 2026-11-22 Assumed: 00.26 for a done spec
+
+- Step: 0.3.18
+- Question: 00.26's step calls exit 2 for a done spec. How does discovered work record a leftover then?
+- Answer taken: 00.26 gains a "done spec" variant: skip both step calls, keep the concept match against the shelf and open lines, and write the line through the D6 rule.
+- Why safe to assume: it reuses 00.26's own checks; only the step calls are skipped, and the guard enforces the rest.
+
+## 2026-11-22 Assumed: how a 5.4 pr-quality finding is classed
+
+- Step: 0.3.18
+- Question: discovered work has no 5.x route for "current work", and 5.4 fixes nothing. What class does a pr-quality finding on this spec's own lines get?
+- Answer taken: every 5.4 pr-quality finding is recorded `to ask`, class from its kind (convoluted, scope-expanding or out of scope), with pr-quality's recommendation mapped: fix → fold in, keep for later → keep, drop → drop. The current-work shortcut does not apply at 5.4.
+- Why safe to assume: it follows D7 and the existing "fold in = change request" route; nothing is fixed without the stakeholder seeing it.
+
+## 2026-11-22 Assumed: committing a line after the merge
+
+- Step: 0.3.18
+- Question: `commit-workflow-data.sh` refuses off the spec branch, which 5.8 deletes. How is a line added after the merge committed?
+- Answer taken: with `git commit -m "chore(workflow): keep B<n> for later from <NNN-slug>" -- .workflow/specs/work-backlog/<NNN-slug>.md` on the main checkout's branch, as discovered-work's done-spec variant says; before the move, `commit-workflow-data.sh` as today. Supersedes the second half of "Assumed: committing a late line" only in naming the command.
+- Why safe to assume: a pathspec commit touches only the one list file; pushing stays the stakeholder's call.
+
+## 2026-11-22 Questioning round 2
+
+- Offered for veto: Assumed: how the guard sees a done spec; Assumed: the hooks pass the proposed content for a backlog path; Assumed: a done spec with no list yet; Assumed: 00.26 for a done spec; Assumed: how a 5.4 pr-quality finding is classed; Assumed: committing a line after the merge; vetoed: none
+
+**Q1. After the 5.8 move, what records the stakeholder's "keep for later" ruling for a leftover?**
+
+- Why now: the module audit found nothing may write into the spec folder after the move, design-log included (`codebase-map.md`, Module audit constraint).
+- Options: A: the line itself, after a ruling in chat; before the move the design log gets its usual entry · B: allow one design-log append in the Done folder
+- Recommended: A, because it keeps the Done folder closed (Not asked for) and the stakeholder still rules first.
+- Answer: "The line itself (Recommended)"
+- Decision: **D8** the stakeholder rules in chat before any late append; after the move the line's Evidence ends `kept by the stakeholder at <node>, <date>` and is the record; before the move the design log gets the usual Discovered work entry and `Ruling:` line.
+
+**Q2. Fix the template's "never reused" B<n> wording here?** (scope gate, module-audit out-of-scope line)
+
+- Options: A: fix it here (one template comment line) · B: shelve it
+- Recommended: A
+- Answer: "Fix it here (Recommended)"
+- Decision: **D9** the template says `B<n>` is the highest number on the list plus one; folded into this spec. The audit's other out-of-scope line (the done-spec deny message) is already in scope ("Assumed: how the guard sees a done spec").
+
+**Q3. Is this the settled design?**
+
+- Options: A: yes · B: change it
+- Recommended: A
+- Answer: "Yes (Recommended)"
+- Decision: **D10** settled design: 5.4 pr-quality findings, each with pr-quality's recommended disposition, become `to ask` items on the 5.5 list and 5.9 keeps the ones ruled keep; for a done spec, before or after the Done folder move, the guard allows one main-session write appending exactly one well-formed open line with the next `B<n>`, after the stakeholder rules keep in chat; every other backlog write is denied as today. One feature; light path fails on footprint.
+
+Facts looked up instead of asked (0.3.10): None.
+
+## 2026-11-22 Impact classification
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| `check-write.sh` backlog rule | extend | done-spec append case, checked last; done-spec status read; deny message; see data-model.md § Backlog write rule |
+| Write-guard hooks (`workflow-write-guard.sh`, `codex-write-guard.sh`) | extend | pass `--proposed` for a work-backlog path |
+| Sign-off 5.4 (`modules/sign-off.md`) | refactor | pr-quality findings become `to ask` entries instead of Known gaps only |
+| Sign-off 5.8 | extend | how a leftover found while merging is recorded (D6, D8) |
+| Discovered work 00.26 (`modules/discovered-work.md`) | extend | done-spec variant: no step calls, line through the D6 rule, commit command |
+| Guarded-writes table (`references/conventions.md`) and the other five places naming backlog steps | extend | name the done-spec case |
+| Work-backlog template (`assets/work-backlog.md`) | refactor | `B<n>` is the highest plus one (D9); names the done-spec case |
+| pr-quality report (`.agents/skills/pr-quality/SKILL.md`) | extend | `--out <path>`; `Recommended:` line per finding |
+| `move-to-done.sh`, `status-transition.sh`, `commit-workflow-data.sh` | unchanged | done stays terminal; the check already accepts open lines |
+| Work-backlog line shape | unchanged | origin node values `5.8` and `done` are new values of the free-text node |
