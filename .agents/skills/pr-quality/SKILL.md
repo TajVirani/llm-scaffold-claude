@@ -7,6 +7,7 @@ description: |
   when .workflow/pr-quality/expert-panel/ exists, a per-concept expert panel that debates
   cross-concept impact. On a workflow spec branch whose spec is done, or in-review after its last
   review pass sent it to sign-off, skips the checks the Phase 4 review already settled and says so.
+  Each finding carries a recommended disposition; `--out <path>` writes the report to a file.
 
   Triggers: pr quality, code review, duplicate code, orphaned code, complexity review, pr cleanup
 
@@ -23,7 +24,7 @@ modules:
   - doc-conformance
 progressive_loading: true
 estimated_tokens: 700
-version: 1.4.0
+version: 1.5.0
 ---
 
 # PR Quality Review
@@ -80,9 +81,21 @@ Each agent returns structured findings. The orchestrator consolidates them into 
 
 Findings without file paths and line numbers are not actionable — always include them.
 
+Every finding in the consolidated report ends with one recommendation line, so whoever reads the report can act on each finding without re-judging it:
+
+```
+Recommended: fix | keep for later | drop (<reason>)
+```
+
+- **fix**: worth changing in this PR; the problem sits in code the diff adds or changes and the fix is small next to the PR.
+- **keep for later**: a real problem, but fixing it reaches past this PR's scope or needs a decision first; track it.
+- **drop**: not worth acting on: a false positive, a pattern the project accepts, or a fix that costs more than the problem.
+
+Pick one value and give the reason in a few words. A skipped section, a "not applicable" line and a "No issues found" line are not findings and carry none. Expert-panel Decision Points carry none either: they are open disagreements for the user to rule on.
+
 ## Instructions
 
-Slash invocation: `/pr-quality`. Follow these steps exactly.
+Slash invocation: `/pr-quality`, or `/pr-quality --out <path>` to write the consolidated report to `<path>` (a caller that saves the report names the file this way). Follow these steps exactly.
 
 ### Step 0: Skip what the review phase settled
 
@@ -192,7 +205,10 @@ Read `PANEL.md` and run it from this session, alongside the Step 2 agents:
 
 ### Step 3: Consolidate Results
 
-After all agents complete, present a unified report. A section Step 0 skipped holds one line instead of findings: `Skipped: spec <slug> is <status>; the Phase 4 review settled this.`
+After all agents complete, build a unified report. A section Step 0 skipped holds one line instead of findings: `Skipped: spec <slug> is <status>; the Phase 4 review settled this.` Every finding ends with its `Recommended:` line (see [Report Format](#report-format)).
+
+- **`--out <path>` given:** write the report to `<path>`, creating its folder when missing and replacing any file already there, then return the report and the path to the caller.
+- **No `--out`:** return the report to the caller; write no file.
 
 ```
 ## PR Quality Review
@@ -201,6 +217,9 @@ After all agents complete, present a unified report. A section Step 0 skipped ho
 
 ### Duplicate Code
 [Agent 1 findings — list each instance with file paths and line numbers]
+[Every finding, in this section and the ones after it, takes this shape:]
+- <file:line> — <the problem> — <suggestion>
+  Recommended: fix | keep for later | drop (<reason>)
 
 ### Orphaned Code
 [Agent 2 findings — list each unreferenced export with file path]
