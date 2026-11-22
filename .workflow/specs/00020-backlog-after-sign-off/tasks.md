@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "check-write.sh --cwd --path --proposed, driven by tests/scripts/check-write-paths.sh (00020 JRN-001 to JRN-003)"
     file: tasks/T01-done-spec-append-rule.md
@@ -24,7 +24,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "step-file text read by tests/lint/done-folder-docs.sh (00020 JRN-006)"
     file: tasks/T02-sign-off-backlog-docs.md
@@ -42,7 +42,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T1]
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "hooks"
     seam: "hooks fed Edit and apply_patch payloads by tests/hooks/write-guards.sh and tests/hooks/codex-adapters.sh (00020 JRN-005)"
     file: tasks/T03-hooks-pass-proposed.md
@@ -60,7 +60,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T2]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "standalone-skills"
     seam: "pr-quality SKILL.md text read by tests/lint/pr-quality-docs.sh (00020 JRN-006)"
     file: tasks/T04-pr-quality-recommended.md
