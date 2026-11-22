@@ -8,7 +8,9 @@
 #   nothing with no spec or with two spec folders in the diff, and the covered project checks listed (a check with no
 #   frontmatter left out). Sign-off 5.4 runs the skill before the PR, saves its report, fixes nothing and routes findings
 #   to Known gaps and Open items; 5.5's summary and the report template carry the result; feature-workflow may depend on
-#   the module that owns pr-quality. Reads the repo; writes only to a scratch dir.
+#   the module that owns pr-quality. 00020 JRN-006: the 5.4 PR quality bullet records each finding `to ask`, runs the skill
+#   with --out and no longer lists findings under Known gaps; SKILL.md documents --out and a
+#   `Recommended: fix | keep for later | drop` line and names no feature-workflow path. Reads the repo; writes only to a scratch dir.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -107,6 +109,16 @@ check "the report template has a PR quality line" \
   'grep -q "^- PR quality (5.4):" "$AGENTS_SRC/skills/feature-workflow/assets/report.md"'
 check "feature-workflow may depend on standalone-skills, which owns pr-quality" \
   'grep -A2 "^  feature-workflow:" "$REPO_ROOT/.workflow/rules.md" | grep -q "standalone-skills"'
+
+echo "== pr-quality findings reach the sign-off ruling list (00020 JRN-006)"
+# The PR quality bullet runs from its own line to the next bullet, heading or unindented line.
+PRQ_BULLET=$(awk '/^- \*\*PR quality\*\*/ { on = 1; print; next } on && (/^- / || /^#/ || /^[^[:space:]]/) { exit } on' <<<"$s54")
+check "00020 JRN-006 sign-off 5.4's PR quality bullet records each finding to ask and runs pr-quality with --out" \
+  '[ -n "$PRQ_BULLET" ] && grep -qi "to ask" <<<"$PRQ_BULLET" && grep -qi -- "--out" <<<"$PRQ_BULLET"' "$PRQ_BULLET"
+check "00020 JRN-006 sign-off 5.4's PR quality bullet no longer lists each finding under Known gaps" \
+  '[ -n "$PRQ_BULLET" ] && ! grep -qi "list each finding under Known gaps" <<<"$PRQ_BULLET"' "$PRQ_BULLET"
+check "00020 JRN-006 pr-quality documents --out and a Recommended line per finding, and names no feature-workflow path" \
+  'grep -qi -- "--out" "$SKILL" && grep -qiF "Recommended: fix | keep for later | drop" "$SKILL" && ! grep -qiF ".agents/skills/feature-workflow" "$SKILL"'
 
 shellcheck_files "shellcheck: pr-quality-docs suite" "$TESTS_DIR/lint/pr-quality-docs.sh"
 finish
