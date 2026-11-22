@@ -125,9 +125,9 @@ Done when every waiting item has a `Ruling:` line and its outcome is carried out
 
 ## 00.26 Add the backlog line
 
-Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings) and for a piece split off in the breakdown quiz (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
+Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings), for a piece split off in the breakdown quiz (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)), and for a leftover of a `done` spec the stakeholder kept in chat (the done spec variant below). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
 
-1. **Set the step.** The work-backlog write guard admits a write only while the origin spec's `.step` is 00.26 or 5.9; while the spec is `blocked`, step mode keeps `blocked_from`. At 5.9 the step is already set.
+1. **Set the step.** The work-backlog write guard admits a write only while the origin spec's `.step` is 00.26 or 5.9, or through its done-spec rule below; while the spec is `blocked`, step mode keeps `blocked_from`. At 5.9 the step is already set.
 
    ```bash
    ST step .workflow/specs/NNN-slug 00.26
@@ -154,6 +154,15 @@ Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 fro
    On Codex, run `.agents/skills/feature-workflow/scripts/check-write.sh --cwd "$PWD" --path .workflow/specs/work-backlog/NNN-slug.md` before the write and write only on exit 0. Then run the line check from the template's comment; it must print nothing.
 4. **Log it:** the item's `Ruling:` line names the line (`kept for later (B<n>)`); a split piece is named in the **Breakdown quiz** entry.
 5. **Leave.** Set the caller's step back (`ST step .workflow/specs/NNN-slug <origin node>`; for a spec that is `blocked`, go to 00.28 instead) and return with what was written or appended.
+
+**A done spec.** Once the spec's status is `done` (at 5.8, or later with the spec in the Done folder), `ST` refuses every step call on it, so the done spec variant skips steps 1 and 5 and adds the line only after the stakeholder has ruled keep in chat. Step 2 runs as written. In step 3 the origin node is `5.8`, and the guard's done-spec rule admits one write that appends exactly one well-formed `- [open]` line with the next `B<n>` and changes nothing else, or creates the list with that line as `B1`; on Codex add `--proposed <file holding the whole new list>` to the `check-write.sh` call, since the rule compares the old list with the new one. Step 4: before the Done folder move, log the entry and its `Ruling:` line as usual; after it nothing writes into the Done folder, so end the line's Evidence with `kept by the stakeholder at 5.8, <date>` instead. Commit the line before the move with `commit-workflow-data.sh`, as 5.8 says; after the move that script can no longer name the spec folder, and after the merge the spec branch is gone, so commit the line on its own, in the spec checkout while the spec branch is not merged yet, otherwise in the main checkout:
+
+```bash
+git add -- .workflow/specs/work-backlog/<NNN-slug>.md
+git commit -m "chore(workflow): keep B<n> for later from <NNN-slug>" -- .workflow/specs/work-backlog/<NNN-slug>.md
+```
+
+Push only when the stakeholder asks.
 
 The line waits on the list. The next spec that picks it up starts from it ([discovery](discovery.md#seeded-from-a-work-item)).
 

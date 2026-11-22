@@ -6,8 +6,8 @@
 #   this repo's commit-hygiene check sets it and payload-bookkeeping does not. Step 0's two bash blocks, run in a fixture
 #   repo: the spec status from a spec/ branch, the last triage Outcome line after it, from the Done folder, from a spec folder the diff touches on another branch,
 #   nothing with no spec or with two spec folders in the diff, and the covered project checks listed (a check with no
-#   frontmatter left out). Sign-off 5.4 runs the skill before the PR, saves its report, fixes nothing and routes findings
-#   to Known gaps and Open items; 5.5's summary and the report template carry the result; feature-workflow may depend on
+#   frontmatter left out). Sign-off 5.4 runs the skill before the PR, saves its report, fixes nothing and records findings
+#   as waiting items under Open items; 5.5's summary and the report template carry the result; feature-workflow may depend on
 #   the module that owns pr-quality. 00020 JRN-006: the 5.4 PR quality bullet records each finding `to ask`, runs the skill
 #   with --out and no longer lists findings under Known gaps; SKILL.md documents --out and a
 #   `Recommended: fix | keep for later | drop` line and names no feature-workflow path. Reads the repo; writes only to a scratch dir.
@@ -101,8 +101,8 @@ s54=$(awk '/^## 5\.4 / { on = 1; next } on && /^## / { exit } on' "$SIGN_OFF")
 eq "sign-off.md has a 5.4 section" "$(grep -c . <<<"$s54" | awk '{ print ($1 > 0) }')" 1
 check "5.4 runs the pr-quality skill on the spec branch" 'grep -q "run the \`pr-quality\` skill from the spec checkout" <<<"$s54"'
 check "5.4 saves its report beside the toolchain output" 'grep -q "artifacts/sign-off-5.4/pr-quality.md" <<<"$s54"'
-check "5.4 fixes nothing and routes findings to Known gaps and Open items" \
-  'grep -q "Fix nothing at this step" <<<"$s54" && grep -q "under Known gaps" <<<"$s54" && grep -q "under Open items" <<<"$s54"'
+check "5.4 fixes nothing and records each finding as a waiting item under Open items" \
+  'grep -q "Fix nothing at this step" <<<"$s54" && grep -q "to ask" <<<"$s54" && grep -q "under Open items" <<<"$s54"'
 check "the one-task report carries the pr-quality counts" 'grep -q "pr-quality: <n> findings" <<<"$s54"'
 check "5.5's summary names the pr-quality result" 'grep -q "the pr-quality result" "$SIGN_OFF"'
 check "the report template has a PR quality line" \
