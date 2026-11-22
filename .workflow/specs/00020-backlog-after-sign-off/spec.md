@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+spec_branch: spec/00020-backlog-after-sign-off
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false

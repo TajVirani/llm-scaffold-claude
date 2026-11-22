@@ -1,0 +1,77 @@
+status: "done"
+summary: "Added 00020 JRN-001/002/003 checks to tests/scripts/check-write-paths.sh, JRN-005 to tests/hooks/write-guards.sh (Claude Edit) and tests/hooks/codex-adapters.sh (Codex apply_patch), and JRN-006 wording checks to tests/lint/pr-quality-docs.sh and tests/lint/done-folder-docs.sh. 13 new checks are red today, every one failing on its own assertion. The 10 checks labelled '(guard)' pass by design, as does one fixture sanity check. Harness command: tests/run-all.sh. CI check: none. For the create-list case, 'template heading block' means the template's first line with <NNN-slug> filled in, then one blank line, which is what 00.26 step 3 writes ('delete its comment and example line'). It does not mean the template with its comment kept. Three can-wait findings are listed below."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_phase_1_test_harness"
+branch: "wf/00020-backlog-after-sign-off/s00020_phase_1_test_harness"
+base_commit: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+head_commit: "1566d2895f18a0fa35ba0ce1c9a955bce75e5c05"
+files_changed:
+  - "tests/scripts/check-write-paths.sh"
+  - "tests/hooks/write-guards.sh"
+  - "tests/hooks/codex-adapters.sh"
+  - "tests/lint/pr-quality-docs.sh"
+  - "tests/lint/done-folder-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/scripts/check-write-paths.sh", test: "fixture: the list lines match the template's line check and the malformed line does not", kind: "edge"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-001 a done spec at 5.7: appending one well-formed open line B3 is allowed", kind: "behaviour"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: the same append from a sub-agent is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: a write without proposed content is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: appending two lines is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: editing an existing line while appending is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: removing a line while appending is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: marking a line promoted while appending is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: appending B5 where B3 is next is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 (guard) a done spec: appending a malformed line is denied", kind: "negative"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-003 the deny for a done spec names the append rule and does not say to set step 00.26 or 5.9", kind: "behaviour"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-002 a done spec in the Done folder, no step marker: appending one well-formed open line B3 is allowed", kind: "behaviour"}
+  - {file: "tests/scripts/check-write-paths.sh", test: "00020 JRN-002 a done spec in the Done folder with no list: creating it as the template heading plus one open B1 line is allowed", kind: "edge"}
+  - {file: "tests/hooks/write-guards.sh", test: "00020 JRN-005 Edit appending one open line to a done spec's list, main session -> allow", kind: "behaviour"}
+  - {file: "tests/hooks/write-guards.sh", test: "00020 JRN-005 (guard) Edit changing a line of a done spec's list -> deny", kind: "negative"}
+  - {file: "tests/hooks/codex-adapters.sh", test: "00020 JRN-005 apply_patch appending one open line to a done spec's list, main session -> allow", kind: "behaviour"}
+  - {file: "tests/hooks/codex-adapters.sh", test: "00020 JRN-005 (guard) apply_patch changing a line of a done spec's list -> deny", kind: "negative"}
+  - {file: "tests/lint/pr-quality-docs.sh", test: "00020 JRN-006 sign-off 5.4's PR quality bullet records each finding to ask and runs pr-quality with --out", kind: "behaviour"}
+  - {file: "tests/lint/pr-quality-docs.sh", test: "00020 JRN-006 sign-off 5.4's PR quality bullet no longer lists each finding under Known gaps", kind: "behaviour"}
+  - {file: "tests/lint/pr-quality-docs.sh", test: "00020 JRN-006 pr-quality documents --out and a Recommended line per finding, and names no feature-workflow path", kind: "behaviour"}
+  - {file: "tests/lint/done-folder-docs.sh", test: "00020 JRN-006 sign-off 5.8 says a leftover kept while merging is one well-formed line, kept by the stakeholder at its node", kind: "behaviour"}
+  - {file: "tests/lint/done-folder-docs.sh", test: "00020 JRN-006 discovered-work 00.26 has a done spec variant that commits the line with git commit", kind: "behaviour"}
+  - {file: "tests/lint/done-folder-docs.sh", test: "00020 JRN-006 the conventions' guarded-writes row for the work-backlog names the done spec case", kind: "behaviour"}
+  - {file: "tests/lint/done-folder-docs.sh", test: "00020 JRN-006 the work-backlog template numbers a line as the highest plus one, not never reused", kind: "behaviour"}
+evidence:
+  red: "bash tests/scripts/check-write-paths.sh -> RESULT passed=189 failed=4 (JRN-001 append rc=2 want=0, with the deny 'origin spec .workflow/specs/008-closed is at step 5.7; ... Set the step with status-transition.sh step ... 00.26 | 5.9.'; the JRN-003 message check fails on that same text, which has no 'append'; both JRN-002 cases rc=2 want=0 with 'at step <none>'). bash tests/hooks/write-guards.sh -> passed=91 failed=1 (JRN-005 Edit append denied by the guard). bash tests/hooks/codex-adapters.sh -> passed=98 failed=1 (JRN-005 apply_patch append denied). bash tests/lint/pr-quality-docs.sh -> passed=31 failed=3 (the three JRN-006 checks). bash tests/lint/done-folder-docs.sh -> passed=16 failed=4 (the four JRN-006 checks). Every failure is on its assertion: the extracted bullet, section and table row are non-empty, and the detail lines print them."
+  green: "Not applicable in Phase 1: the feature is not built. Before my changes the five suites passed 180, 90, 97, 31 and 16 checks with 0 failures. All of those still pass, and the 10 '(guard)' checks and the fixture check pass as well."
+  suite: "bash .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00020-backlog-after-sign-off --task-id phase-1-test-harness --work-type test-harness --skip test --cwd $PWD -> exit 0 (lint passed, test skipped by caller)"
+  toolchain: ".workflow/specs/00020-backlog-after-sign-off/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built:
+  - "Changing the existing pr-quality-docs.sh check at lines 102-103 ('under Known gaps'): it is today's passing coverage. Removing it now would weaken a passing check before the feature exists. It is listed under discovered_work so the sign-off task updates it."
+  - "A Codex Add File case for creating a missing list: the brief asked for an append and an edit per hook only. The create case is covered at the check-write.sh level by JRN-002."
+  - "Using origin node 'done' in the Done-folder fixture lines: the template's line pattern rejects it (see discovered_work), so the fixtures use '5.8', which is valid either way."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work:
+  - kind: "decision"
+    summary: "The design log lets a line added for a spec already in the Done folder carry origin node 'done'. The template's line check needs the node to start with a digit or dot, so '(done)' is malformed. Under data-model rule 5 the guard would then deny the very line the design asks for. Either the line pattern changes or the node value does."
+    evidence: ".agents/skills/feature-workflow/assets/work-backlog.md:15 pattern '\\([0-9.]+[^)]*\\)'; design-log.md 'Assumed: numbering and origin node of a late line' (line 67: '`done` for a spec already in the Done folder'); data-model.md rule 5 ('matching the template's line pattern')."
+    blocker_assessment: "can-wait"
+    reason: "The Phase 1 checks use origin node 5.8, which is valid either way. The guard and template tasks need the answer before they settle the pattern."
+  - kind: "bug"
+    summary: "An existing check asserts that the 5.4 PR quality bullet routes findings 'under Known gaps'. The wording contract for this spec removes that phrase, so the existing check will fail once the sign-off task lands."
+    evidence: "tests/lint/pr-quality-docs.sh:102-103 check '5.4 fixes nothing and routes findings to Known gaps and Open items' greps 'under Known gaps' in sign-off.md 5.4. The new check '00020 JRN-006 ... no longer lists each finding under Known gaps' requires the phrase 'list each finding under Known gaps' to be gone."
+    blocker_assessment: "can-wait"
+    reason: "It only bites when the 5.4 wording changes. The task that rewrites 5.4 must update or drop that existing check in the same change."
+  - kind: "decision"
+    summary: "'Template heading block' for creating a done spec's missing list is ambiguous. The brief says 'the template as shipped with its comment, exactly as 00.26 creates a list'. But 00.26 step 3 creates the list from the template and deletes its comment and example line. I chose the template's first line with <NNN-slug> filled in, then one blank line, then the B1 line, and read the first line from the template at run time."
+    evidence: ".agents/skills/feature-workflow/modules/discovered-work.md:148 ('Create the list from the template when it does not exist yet (delete its comment and example line)'); tests/scripts/check-write-paths.sh JRN-002 create case (LIST_HEADING from line 1 of the template)."
+    blocker_assessment: "can-wait"
+    reason: "The guard task brief should name the same shape. If the orchestrator wants the comment kept, only the backlog_list heading in the JRN-002 create case changes."
+self_review:
+  - {item: 1, verdict: "pass", note: "No network or live external tool: check-write.sh, the hooks and yq run on local temp repos. git commands in the payload text are only fixture strings."}
+  - {item: 2, verdict: "not-applicable", note: "No script changed, only suites. check-write-paths.sh and codex-adapters.sh already end in shellcheck_files over their components."}
+  - {item: 3, verdict: "pass", note: "Every fixture is written under $F/$R (check-write-paths.sh) or $P (write-guards.sh, codex-adapters.sh) inside new_workdir and removed with rm -rf after the block. No committed fixture, absolute path or home path."}
+  - {item: "R1", verdict: "pass", note: "Names say what they hold: LINE_B1..B5, LINE_B1_EDITED, LINE_MALFORMED, backlog_list, lines_break_pattern, CLOSED_LIST, edit_payload, PRQ_BULLET, BACKLOG_ROW, S0026, WORK_BACKLOG_TEMPLATE."}
+  - {item: "R2", verdict: "pass", note: "The why is given where a reader might wonder: why the done spec reaches its list only by an append (check-write-paths.sh), why the hook must pass the post-edit list (write-guards.sh, codex-adapters.sh), why the grep -n prefix is stripped from the pattern."}
+  - {item: "R3", verdict: "pass", note: "No comment restates the next line. The function header lines give signature and purpose, in the suites' existing style."}
+  - {item: "R4", verdict: "pass", note: "Tool-covered by the comment lint (check-comments.sh, run in the lint key, exit 0). No changed comment points at another document."}
+  - {item: "R5", verdict: "pass", note: "Plain words throughout. Journey ids appear only in check names and suite headers, as the brief asked."}
+  - {item: "comment-lint", verdict: "pass", note: "check-comments.sh over the six changed files exited 0."}

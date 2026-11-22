@@ -17,12 +17,12 @@ Spec: [spec.md](spec.md)
 
 | Id | Journey | Proves | Steps | Expected outcome | Check |
 | --- | --- | --- | --- | --- | --- |
-| JRN-001 | Keep a leftover between 5.7 and 5.8 | CAP-NEW-late-backlog-writes | 1. Build a repo with a spec at `status: done`, `.step` 5.7, and a list with B1-B2. 2. Run `check-write.sh` with proposed content appending `- [open] B3 ...`. | exit 0 | MISSING |
-| JRN-002 | Keep a leftover for a Done-folder spec | CAP-NEW-late-backlog-writes | 1. Move the spec to `specs/done/`, no `.step`. 2. Append B3 as above. 3. Repeat with no list and the template heading plus B1. | exit 0 both times | MISSING |
-| JRN-003 | Anything else on a done spec's list is denied | CAP-NEW-late-backlog-writes | Run the guard for a done spec with: a sub-agent id; no `--proposed`; two lines; an edited line; a removed line; `[promoted]`; B5 instead of B3; a malformed line. | exit 2 each time; the message names the append rule | MISSING |
+| JRN-001 | Keep a leftover between 5.7 and 5.8 | CAP-NEW-late-backlog-writes | 1. Build a repo with a spec at `status: done`, `.step` 5.7, and a list with B1-B2. 2. Run `check-write.sh` with proposed content appending `- [open] B3 ...`. | exit 0 | "00020 JRN-001" in `tests/scripts/check-write-paths.sh` |
+| JRN-002 | Keep a leftover for a Done-folder spec | CAP-NEW-late-backlog-writes | 1. Move the spec to `specs/done/`, no `.step`. 2. Append B3 as above. 3. Repeat with no list and the template heading plus B1. | exit 0 both times | "00020 JRN-002" checks in `tests/scripts/check-write-paths.sh` |
+| JRN-003 | Anything else on a done spec's list is denied | CAP-NEW-late-backlog-writes | Run the guard for a done spec with: a sub-agent id; no `--proposed`; two lines; an edited line; a removed line; `[promoted]`; B5 instead of B3; a malformed line. | exit 2 each time; the message names the append rule | "00020 JRN-003" checks in `tests/scripts/check-write-paths.sh` |
 | JRN-004 | Existing verdicts hold | CAP-NEW-late-backlog-writes | Run the existing backlog cases of `tests/scripts/check-write-paths.sh`, `tests/scripts/status-transition-tasks.sh` and `tests/hooks/write-guards.sh`. | all pass unchanged | existing suites |
-| JRN-005 | Hooks pass proposed content for a backlog path | CAP-NEW-late-backlog-writes | Feed `workflow-write-guard.sh` and `codex-write-guard.sh` an Edit/patch that appends one line to a done spec's list, and one that edits a line. | allow, then deny | MISSING |
-| JRN-006 | Sign-off and discovered-work text | CAP-NEW-late-backlog-writes | Read `sign-off.md` 5.4 and 5.8, `discovered-work.md` 00.26, `conventions.md`, the template and `pr-quality/SKILL.md`. | the wording in End state items 6-8 is present; `pr-quality/SKILL.md` names no feature-workflow path | MISSING |
+| JRN-005 | Hooks pass proposed content for a backlog path | CAP-NEW-late-backlog-writes | Feed `workflow-write-guard.sh` and `codex-write-guard.sh` an Edit/patch that appends one line to a done spec's list, and one that edits a line. | allow, then deny | "00020 JRN-005" checks in `tests/hooks/write-guards.sh` and `tests/hooks/codex-adapters.sh` |
+| JRN-006 | Sign-off and discovered-work text | CAP-NEW-late-backlog-writes | Read `sign-off.md` 5.4 and 5.8, `discovered-work.md` 00.26, `conventions.md`, the template and `pr-quality/SKILL.md`. | the wording in End state items 6-8 is present; `pr-quality/SKILL.md` names no feature-workflow path | "00020 JRN-006" checks in `tests/lint/done-folder-docs.sh` and `tests/lint/pr-quality-docs.sh` |
 
 ## Fixtures and oracles
 
@@ -33,3 +33,19 @@ Spec: [spec.md](spec.md)
 | Expected verdicts | exit codes and deny-message phrases | data-model.md § Backlog write rule | JRN-001 to JRN-005 |
 | Line pattern | the well-formed line regex | `assets/work-backlog.md:15` | JRN-001 to JRN-003 |
 | Expected wording | literal phrases the step files must hold | spec.md Capabilities; D6-D9 | JRN-006 |
+
+## Targets
+
+| Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+| --- | --- | --- | --- | --- |
+| Implementation resume load | performance | at most 55,000 bytes (baseline 54,993) | `bash tests/lint/workflow-load-size.sh \| grep '^implementation resume:'` | ADR-0004 (`.workflow/decisions/adr/0004-workflow-load-budget.md`) |
+| New-feature start load | performance | at most 45,000 bytes (baseline 41,392) | `bash tests/lint/workflow-load-size.sh \| grep '^new-feature start:'` | ADR-0004 |
+| Errors | error | the guard fails closed: every done-spec case without proposed content denies | Not measurable as a number: asserted per case by JRN-003 and JRN-005 | spec.md Constraints; assumed (design-log.md) |
+| Coverage | coverage | none set | Not measurable: no bash line-coverage tool is installed ([.workflow/deferred/bash-line-coverage.md](../../deferred/bash-line-coverage.md)) | assumed (design-log.md) |
+
+## Suites
+
+| Suite | Profile key | Command (copied from the profile) | CI check | Known-bad-build evidence (1.4) |
+| --- | --- | --- | --- | --- |
+| Harness | `test` | `tests/run-all.sh` | none | `artifacts/phase-1-known-bad/record.md` |
+| Browser | `e2e` | none: the project has no e2e profile | none | not applicable |

@@ -224,3 +224,37 @@ Facts looked up instead of asked (0.3.10): None.
 | pr-quality report (`.agents/skills/pr-quality/SKILL.md`) | extend | `--out <path>`; `Recommended:` line per finding |
 | `move-to-done.sh`, `status-transition.sh`, `commit-workflow-data.sh` | unchanged | done stays terminal; the check already accepts open lines |
 | Work-backlog line shape | unchanged | origin node values `5.8` and `done` are new values of the free-text node |
+
+## 2026-11-22 Assumed: Phase 1 targets
+
+- Step: 1.1
+- Question: what thresholds for size, errors and coverage, which the spec and rules do not give?
+- Answer taken: both ADR-0004 load budgets as targets; the implementation resume is at 54,993 of 55,000 bytes and `references/conventions.md` counts toward it, so the guarded-writes table change must not grow that file (trim elsewhere in it). Errors: the done-spec case fails closed. No coverage number.
+- Why safe to assume: the budgets come from an ADR; failing closed is the existing hook behaviour (`workflow-write-guard.sh:98`).
+
+## 2026-11-22 Phase 1: tests in tasks?
+
+- Step: 1.1
+- The spec adds a new capability (CAP-NEW-late-backlog-writes), so 1.2 builds the journey checks under `test-harness`. No browser suite: the project has no e2e profile.
+
+## 2026-11-22 Discovered work: Phase 1 build notes (current work)
+
+- Found at: step 1.2 by implementation (phase-1-test-harness, `artifacts/phase-1-test-harness/implementation.yaml`). Kind: decision
+- Problem and evidence: (1) the template's line pattern `\([0-9.]+[^)]*\)` (`assets/work-backlog.md:15`) rejects origin node `(done)`, which "Assumed: numbering and origin node of a late line" allowed; (2) `tests/lint/pr-quality-docs.sh:102-103` asserts "under Known gaps" in 5.4, which D7 removes; (3) the brief's "template as shipped" and 00.26's created list (`discovered-work.md:148`: comment and example deleted) disagree.
+- Assessment and ruling: current work, simple, inside this spec's own decisions; settled here, no stakeholder question. (1) A late line uses origin node `5.8` both before and after the Done folder move; supersedes the `done` value in "Assumed: numbering and origin node of a late line". (2) The task that rewrites 5.4 updates that check in the same change. (3) A created list is what 00.26 creates: the template's first line with `<NNN-slug>` filled in, a blank line, then the `B1` line; the guard task uses the same shape.
+
+## 2026-11-22 Assumed: the seams under test
+
+- Step: 1.2 (2.3 rules)
+- Question: which interface does each slice's tests drive?
+- Answer taken: T1 `check-write.sh --cwd --path --proposed` (JRN-001 to JRN-003 in `tests/scripts/check-write-paths.sh`): catches every verdict of the backlog rule, misses hook payload building. T2 the step-file text read by `tests/lint/done-folder-docs.sh` (JRN-006): catches missing wording, misses an agent following it. T3 the hooks fed Edit and apply_patch payloads (JRN-005 in `tests/hooks/write-guards.sh`, `tests/hooks/codex-adapters.sh`): catches whether `--proposed` reaches the guard. T4 `pr-quality/SKILL.md` text read by `tests/lint/pr-quality-docs.sh` (JRN-006), which also holds the 5.4 checks, so T4 runs after T2.
+- Why safe to assume: all existing seams, the highest that reach each behaviour.
+
+## 2026-11-22 Breakdown quiz
+
+- Asked at: 1.2, beside the harness build
+- Slices: approved as shown. T1 guard rule (feature-workflow, shell-scripts; `check-write.sh`, `status-transition.sh` header; M; JRN-001 to JRN-003). T2 step docs (feature-workflow, agent-docs; `sign-off.md`, `discovered-work.md`, `conventions.md`, `assets/work-backlog.md`, `tests/lint/pr-quality-docs.sh:102-103`; M; JRN-006 in `done-folder-docs`). T3 hooks pass `--proposed` (hooks, shell-scripts; S; JRN-005; after T1). T4 pr-quality report (standalone-skills, agent-docs; S; JRN-006 in `pr-quality-docs`; after T2).
+- Edges, parallel_with and hitl modes: approved; T3 depends on T1, T4 on T2; all afk; two waves.
+- Offered for veto: Assumed: Phase 1 targets; Assumed: the seams under test; vetoed: none
+- Size: within the project defaults: 4 tasks, about 10 predicted files
+- Decision: **D11** four tasks in two waves as shown. Answer: "Approve (Recommended)"
