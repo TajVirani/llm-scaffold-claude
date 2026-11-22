@@ -1,0 +1,96 @@
+---
+tasks:
+  - id: T1
+    title: "Done-spec append rule in the write guard"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "check-write.sh --cwd --path --proposed, driven by tests/scripts/check-write-paths.sh (00020 JRN-001 to JRN-003)"
+    file: tasks/T01-done-spec-append-rule.md
+    branch: task/00020-backlog-after-sign-off/T01-done-spec-append-rule
+    predicted_files: [".agents/skills/feature-workflow/scripts/check-write.sh", ".agents/skills/feature-workflow/scripts/status-transition.sh"]
+    size: {files: 2, est_lines: 80, points: M}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/scripts/check-write-paths.sh"]
+    pr: null
+    issue: null
+  - id: T2
+    title: "Sign-off and discovered-work docs for late backlog lines"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "step-file text read by tests/lint/done-folder-docs.sh (00020 JRN-006)"
+    file: tasks/T02-sign-off-backlog-docs.md
+    branch: task/00020-backlog-after-sign-off/T02-sign-off-backlog-docs
+    predicted_files: [".agents/skills/feature-workflow/modules/sign-off.md", ".agents/skills/feature-workflow/modules/discovered-work.md", ".agents/skills/feature-workflow/references/conventions.md", ".agents/skills/feature-workflow/assets/work-backlog.md", ".agents/skills/feature-workflow/assets/report.md", "tests/lint/pr-quality-docs.sh"]
+    size: {files: 6, est_lines: 90, points: M}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/done-folder-docs.sh"]
+    pr: null
+    issue: null
+  - id: T3
+    title: "Write-guard hooks pass proposed content for backlog paths"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T1]
+    touches_core: false
+    work_type: null
+    module: "hooks"
+    seam: "hooks fed Edit and apply_patch payloads by tests/hooks/write-guards.sh and tests/hooks/codex-adapters.sh (00020 JRN-005)"
+    file: tasks/T03-hooks-pass-proposed.md
+    branch: task/00020-backlog-after-sign-off/T03-hooks-pass-proposed
+    predicted_files: [".agents/hooks/workflow-write-guard.sh", ".agents/hooks/codex-write-guard.sh"]
+    size: {files: 2, est_lines: 20, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/hooks/write-guards.sh", "tests/hooks/codex-adapters.sh"]
+    pr: null
+    issue: null
+  - id: T4
+    title: "pr-quality report file and a recommended disposition per finding"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T2]
+    touches_core: false
+    work_type: null
+    module: "standalone-skills"
+    seam: "pr-quality SKILL.md text read by tests/lint/pr-quality-docs.sh (00020 JRN-006)"
+    file: tasks/T04-pr-quality-recommended.md
+    branch: task/00020-backlog-after-sign-off/T04-pr-quality-recommended
+    predicted_files: [".agents/skills/pr-quality/SKILL.md"]
+    size: {files: 1, est_lines: 15, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/pr-quality-docs.sh"]
+    pr: null
+    issue: null
+---
+
+# Tasks: Record leftovers found after sign-off in the work backlog
+
+Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task files: [tasks/](tasks/)
+
+## Waves
+
+| Wave | Task | Title | Size | Mode | Overlaps |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [T1](tasks/T01-done-spec-append-rule.md) | Done-spec append rule in the write guard | M (2 files, ~80 lines) | afk | none |
+| 1 | [T2](tasks/T02-sign-off-backlog-docs.md) | Sign-off and discovered-work docs for late backlog lines | M (6 files, ~90 lines) | afk | none |
+| 2 | [T3](tasks/T03-hooks-pass-proposed.md) | Write-guard hooks pass proposed content for backlog paths | S (2 files, ~20 lines) | afk | none |
+| 2 | [T4](tasks/T04-pr-quality-recommended.md) | pr-quality report file and a recommended disposition per finding | S (1 file, ~15 lines) | afk | none |
+
+## Dependency graph
+
+```mermaid
+graph LR
+  T1 --> T3
+  T2 --> T4
+```
