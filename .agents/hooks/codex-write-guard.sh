@@ -14,6 +14,10 @@
 #       Add File: the `+` lines are the proposed content, passed as check-write.sh --proposed (a new spec.md must say status: draft).
 #       Update File: the hunks are not applied. Instead the `-` and `+` lines of top-level `status:` / `blocked_condition:` keys are compared;
 #       any difference denies. Conservative: a body line that starts with `status:` and is edited also denies.
+#   - .workflow/specs/work-backlog/** (a done spec's list takes only one appended line, judged on the proposed content):
+#       Add File: the `+` lines; Update File without `*** Move to:`: the hunks applied to the current file (codex_patch_apply). Either is
+#       passed as check-write.sh --proposed. A Delete, a Move, or hunks that do not apply exactly pass no proposed content, which
+#       check-write.sh denies for a done spec's list and does not need for any other.
 #   - Worktree confinement, sub-agents only: the worktree is named by the spawn task_name, read from the session_meta agent_path on the
 #     first line of the payload transcript_path (as post-implementation-audit.sh reads it from agent_transcript_path). When the name is
 #     s<NNN>_... and .workflow/.worktrees/<task_name> exists in the spec checkout, every path is also checked by
@@ -92,11 +96,24 @@ codex_patch_paths "$TMP/patch" >"$TMP/paths" 2>"$TMP/perr" \
 is_spec_md() {
   local l
   l=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
-  local backlog specs_re
-  backlog=$(printf '%s' "$WF_WORK_BACKLOG" | tr '[:upper:]' '[:lower:]')
+  local specs_re
   specs_re=$(printf '%s' "$WF_SPECS" | tr '[:upper:]' '[:lower:]' | sed 's/[.]/\\./g')
-  case "$l" in */"$backlog"/* | "$backlog"/*) return 1 ;; esac
+  is_backlog_path "$1" && return 1
   grep -Eq "(^|/)$specs_re/[^/]+/spec\\.md\$" <<<"$l"
+}
+
+# is_backlog_path PATH : succeed when PATH lies under the work-backlog folder (case-insensitive, relative or absolute).
+is_backlog_path() {
+  local path_lower backlog_lower
+  path_lower=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+  backlog_lower=$(printf '%s' "$WF_WORK_BACKLOG" | tr '[:upper:]' '[:lower:]')
+  case "$path_lower" in */"$backlog_lower"/* | "$backlog_lower"/*) return 0 ;; esac
+  return 1
+}
+
+# section_is_moved INDEX : succeed when file section INDEX of the patch carries a `*** Move to:` line.
+section_is_moved() {
+  awk -F '\t' -v want="$1" '$1 == want && $2 == "move" { found = 1 } END { exit !found }' "$TMP/paths"
 }
 
 # status_keys <sign> : the top-level status/blocked_condition lines of one sign (- or +) in $TMP/body, sorted.
@@ -117,6 +134,22 @@ if [ -n "$agent_id" ]; then
 fi
 scope=$here/../skills/feature-workflow/scripts/check-worktree-scope.sh
 
+# backlog_proposed INDEX OP PATH : write the backlog list as file section INDEX would leave it to $TMP/proposed.<INDEX>; fail when
+#   that content cannot be built, so check-write.sh gets no proposed content and denies the write when the list belongs to a done spec.
+backlog_proposed() {
+  local idx=$1 op=$2 path=$3 abs_path
+  case "$path" in /*) abs_path=$path ;; *) abs_path=$cwd/$path ;; esac
+  codex_patch_body "$TMP/patch" "$idx" >"$TMP/body" || return 1
+  case "$op" in
+    add) sed -n 's/^+//p' "$TMP/body" >"$TMP/proposed.$idx" || return 1 ;;
+    update)
+      # A moved list leaves its old path empty, which no done spec's list may become, whatever the hunks add.
+      ! section_is_moved "$idx" || return 1
+      [ -f "$abs_path" ] && codex_patch_apply "$TMP/body" "$abs_path" >"$TMP/proposed.$idx" || return 1 ;;
+    *) return 1 ;;
+  esac
+}
+
 reasons=()
 while IFS=$'\t' read -r idx op path; do
   [ -n "$path" ] || continue
@@ -130,6 +163,8 @@ while IFS=$'\t' read -r idx op path; do
       reasons+=("$path: the patch changes status or blocked_condition; only status-transition.sh may change them (use status-transition.sh, then patch the rest)")
       continue
     fi
+  elif is_backlog_path "$path"; then
+    backlog_proposed "$idx" "$op" "$path" && proposed=$TMP/proposed.$idx
   fi
   if [ -n "$wt_name" ] && [ -f "$scope" ]; then
     rc=0
