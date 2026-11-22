@@ -5,7 +5,8 @@
 # Covers: Add/Update/Delete/Move parsing, heredoc wrapper, CRLF, every parse error; write guard per path and class (spec, Tier A),
 #   multi-file deny with all reasons, Move targets, sub-agent identity from agent_id, spec.md status protection (Add proposed
 #   content, Update status-line comparison), 00020 JRN-005 (an Update appending one line to a done spec's work-backlog list
-#   allowed, one changing a line denied), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
+#   allowed, one changing a line denied; an `@@` anchor and End of File hunk and an Add of the list allowed; a moved list and
+#   hunks whose context is not in the list denied), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
 #   check-write.sh environment errors, static deny without jq, silence without the workflow; spawn validation of agent_type (both the
 #   definition and the Codex [a-z0-9_] form) and the task_name forms per type, spec-folder and profile resolution, pass-through of
 #   non-workflow agents; rules sync for .workflow/rules.md in Add/Update/Move (not Delete), block on a bad rules.md; template commands run
@@ -139,6 +140,17 @@ expect "00020 JRN-005 apply_patch appending one open line to a done spec's list,
   "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@${NL} $CLOSED_B2${NL}+$CLOSED_B3${NL}*** End Patch${NL}")"
 expect "00020 JRN-005 (guard) apply_patch changing a line of a done spec's list -> deny" deny \
   "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@${NL}-$CLOSED_B1${NL}+$CLOSED_B1_EDITED${NL} $CLOSED_B2${NL}*** End Patch${NL}")"
+expect "apply_patch appending one line but moving a done spec's list out of the backlog -> deny" deny \
+  "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}*** Move to: notes/old-list.md${NL}@@${NL} $CLOSED_B2${NL}+$CLOSED_B3${NL}*** End Patch${NL}")" \
+  "no proposed content"
+expect "apply_patch whose context line is not in a done spec's list -> deny (no proposed content)" deny \
+  "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@${NL} $CLOSED_B3${NL}+$CLOSED_B3${NL}*** End Patch${NL}")" \
+  "no proposed content"
+expect "apply_patch appending after an @@ anchor line at the end of a done spec's list -> allow" allow \
+  "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@ $CLOSED_B1${NL} $CLOSED_B2${NL}+$CLOSED_B3${NL}*** End of File${NL}*** End Patch${NL}")"
+rm -f "${P:?}/$CLOSED_LIST"
+expect "apply_patch adding a done spec's list with one B1 line -> allow" allow \
+  "$(wp "*** Begin Patch${NL}*** Add File: $CLOSED_LIST${NL}+# Work backlog: 002-closed${NL}+${NL}+$CLOSED_B1${NL}*** End Patch${NL}")"
 rm -rf "${P:?}/$CLOSED" "${P:?}/$CLOSED_LIST"
 
 echo "== codex-write-guard.sh: step, worktree cwd and fail closed"

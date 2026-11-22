@@ -14,8 +14,9 @@
 #   - No skills/feature-workflow next to this hooks folder (project has no workflow): allow silently.
 #   - Path = tool_input.file_path or tool_input.notebook_path; none: allow.
 #   - --agent = agent_type (else agent_id) only when the payload carries agent_id.
-#   - --proposed, the post-write content check-write.sh needs to see a spec.md status change: Write = tool_input.content; Edit =
-#     old_string -> new_string applied to the current file (all occurrences with replace_all); NotebookEdit: none.
+#   - --proposed, the post-write content check-write.sh needs to see a spec.md status change or judge a line appended to a done
+#     spec's work-backlog list, passed for every path: Write = tool_input.content; Edit = old_string -> new_string applied to the
+#     current file (all occurrences with replace_all); NotebookEdit: none.
 #   - check-write.sh exit 0: allow (no output); exit 2: deny with its stderr; any other exit (usage/env error): deny, fail closed.
 #   - jq missing, an unparsable payload, or any failure before a decision (a non-zero exit under set -e): a deny JSON and exit 0
 #     (hand-written when jq is missing), so the hook never fails open with a non-blocking error.
