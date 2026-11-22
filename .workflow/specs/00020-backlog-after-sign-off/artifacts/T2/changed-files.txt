@@ -1,0 +1,7 @@
+.agents/skills/feature-workflow/assets/report.md
+.agents/skills/feature-workflow/assets/work-backlog.md
+.agents/skills/feature-workflow/modules/discovered-work.md
+.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/references/conventions.md
+tests/README.md
+tests/lint/pr-quality-docs.sh

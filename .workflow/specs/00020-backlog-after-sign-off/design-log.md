@@ -258,3 +258,7 @@ Facts looked up instead of asked (0.3.10): None.
 - Offered for veto: Assumed: Phase 1 targets; Assumed: the seams under test; vetoed: none
 - Size: within the project defaults: 4 tasks, about 10 predicted files
 - Decision: **D11** four tasks in two waves as shown. Answer: "Approve (Recommended)"
+
+## 2026-11-22 Task PRs skipped
+
+- Step: 3.16. `task_review` is `pr`, but `gh` is not installed, so task PRs are skipped before any push; tasks merge locally with `pr: null`.

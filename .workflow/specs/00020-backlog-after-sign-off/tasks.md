@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Done-spec append rule in the write guard"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false
@@ -20,7 +20,7 @@ tasks:
     issue: null
   - id: T2
     title: "Sign-off and discovered-work docs for late backlog lines"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false

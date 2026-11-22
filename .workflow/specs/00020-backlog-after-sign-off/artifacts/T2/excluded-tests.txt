@@ -1,0 +1,4 @@
+tests/scripts/check-write-paths.sh
+tests/hooks/write-guards.sh
+tests/hooks/codex-adapters.sh
+tests/lint/pr-quality-docs.sh
