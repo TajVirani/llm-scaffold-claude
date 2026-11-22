@@ -21,6 +21,7 @@
 #   `*** End Patch`, then only blank lines or a bare heredoc terminator word.
 #   Errors: no Begin/End, unknown `*** ` line, empty path, a path with a tab, `*** Move to:` not right after an Update header, no file section.
 #   Paths are trimmed of surrounding whitespace, as Codex does; a trailing CR is dropped from every line.
+# Exit: 0 ok; 1 the patch does not parse (codex_patch_paths), has no patch text (codex_patch_text), or its hunks do not apply (codex_patch_apply); 2 not used.
 # Sources: first-party; patch format from the Codex apply_patch tool description (codex-cli 0.155.1) and a payload observed live.
 # Requires: bash 3.2+, awk, jq.
 
@@ -118,7 +119,8 @@ codex_patch_apply() {
       in_hunk = 1; anchor = header_anchor; old_count = 0; new_count = 0; at_end_of_file = 0
     }
     BEGIN {
-      while ((status = (getline text < current_file)) > 0) { sub(/\r$/, "", text); current[++current_count] = text }
+      # The patch side drops a trailing CR (codex_patch_paths and codex_patch_body), so the file side drops it too; a CRLF list would otherwise never match its hunks.
+      while ((status = (getline line < current_file)) > 0) { sub(/\r$/, "", line); current[++current_count] = line }
       if (status < 0) fail()
       next_unwritten = 1
     }
@@ -127,6 +129,7 @@ codex_patch_apply() {
     /^\*\*\* End of File[ \t]*$/ { at_end_of_file = 1; next }
     /^-/ { old_lines[++old_count] = substr($0, 2); next }
     /^\+/ { new_lines[++new_count] = substr($0, 2); next }
+    # An empty hunk line is an empty context line, so it counts as context rather than a bad line.
     /^ / || /^$/ { old_lines[++old_count] = substr($0, 2); new_lines[++new_count] = substr($0, 2); next }
     { fail() }
     END {
