@@ -111,7 +111,6 @@ check "feature-workflow may depend on standalone-skills, which owns pr-quality" 
   'grep -A2 "^  feature-workflow:" "$REPO_ROOT/.workflow/rules.md" | grep -q "standalone-skills"'
 
 echo "== pr-quality findings reach the sign-off ruling list (00020 JRN-006)"
-# The PR quality bullet runs from its own line to the next bullet, heading or unindented line.
 PRQ_BULLET=$(awk '/^- \*\*PR quality\*\*/ { on = 1; print; next } on && (/^- / || /^#/ || /^[^[:space:]]/) { exit } on' <<<"$s54")
 check "00020 JRN-006 sign-off 5.4's PR quality bullet records each finding to ask and runs pr-quality with --out" \
   '[ -n "$PRQ_BULLET" ] && grep -qi "to ask" <<<"$PRQ_BULLET" && grep -qi -- "--out" <<<"$PRQ_BULLET"' "$PRQ_BULLET"
