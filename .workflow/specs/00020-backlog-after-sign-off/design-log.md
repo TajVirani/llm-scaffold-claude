@@ -277,3 +277,5 @@ review-targets: 0 findings; Implementation resume load 54991 bytes (pass), New-f
 Failed lenses: none
 Gaps: live Codex apply_patch against `codex_patch_apply` (review-end-state, review-standards; a real Codex run appending a backlog line would settle it; mismatches fail closed); a post-merge commit of a late line in a target project with its own host guards or branch rules (review-end-state; a dry run in such a project); live Claude Edit/Write payloads to a work-backlog path, exercised only by fixtures (review-end-state); a done spec's list with CRLF endings or a trailing blank line may be denied by the exact comparison (review-end-state; fails closed; a probe with such a list); PROVENANCE.md's pr-quality row still says 1.4.0 (review-standards; no rule requires it to track the version).
 Outcome: rework 1 of 5
+
+- 2026-11-22 Rework 1 merged (F1, F2 fixed in T2, mini-review pass). The 3.9 gate reused the wave-2 record although the rework changed tracked files, so the whole harness was run by hand on the spec branch: `TOTAL passed=4961 failed=0` (81 suites). No verified high patch, so no review pass 2 (review-triage step 1); on to sign-off.

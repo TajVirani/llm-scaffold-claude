@@ -6,9 +6,11 @@ tool_output: .workflow/specs/00020-backlog-after-sign-off/artifacts/T2/toolchain
 items:
   - n: 1
     verdict: not-applicable
+    location: none
     note: no skill description is added or changed; the diff touches only the body of modules/discovered-work.md and a deleted comment in tests/lint/pr-quality-docs.sh
   - n: 2
     verdict: not-applicable
+    location: none
     note: no agent is added or changed by the diff
   - n: R1
     verdict: not-applicable
