@@ -262,3 +262,5 @@ Facts looked up instead of asked (0.3.10): None.
 ## 2026-11-22 Task PRs skipped
 
 - Step: 3.16. `task_review` is `pr`, but `gh` is not installed, so task PRs are skipped before any push; tasks merge locally with `pr: null`.
+
+- 2026-11-22 3.14: browser gate skipped; no e2e-browser profile. Added a Later requests line to [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md).

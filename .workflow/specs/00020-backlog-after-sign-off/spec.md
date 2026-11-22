@@ -1,11 +1,11 @@
 ---
-status: in-progress
+status: in-review
 baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
 spec_branch: spec/00020-backlog-after-sign-off
 impl_base_revision: "e7791e9c66a7106625465b81b6d724d0928e995c"
 light_path: false
 followup_review_recommended: false
-deferred: []
+deferred: [.workflow/deferred/browser-suite.md]
 tracker_issue: ""
 budget: {max_tasks: 10, max_changed_files: 30}
 ---
@@ -57,3 +57,7 @@ A pr-quality finding at 5.4 that the stakeholder rules "keep for later" at 5.5 i
 - Tasks: [tasks.md](tasks.md)
 - Proposals: [proposals.md](proposals.md)
 - Report: [report.md](report.md)
+
+## Known gaps
+
+- Gate skipped (3.10 browser suite): this repo has no browser suite; every journey is a harness check. Handoff: [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md)
