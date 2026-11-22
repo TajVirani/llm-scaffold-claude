@@ -4,7 +4,8 @@
 #   their wiring in hooks/codex-hooks.template.json.
 # Covers: Add/Update/Delete/Move parsing, heredoc wrapper, CRLF, every parse error; write guard per path and class (spec, Tier A),
 #   multi-file deny with all reasons, Move targets, sub-agent identity from agent_id, spec.md status protection (Add proposed
-#   content, Update status-line comparison), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
+#   content, Update status-line comparison), 00020 JRN-005 (an Update appending one line to a done spec's work-backlog list
+#   allowed, one changing a line denied), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
 #   check-write.sh environment errors, static deny without jq, silence without the workflow; spawn validation of agent_type (both the
 #   definition and the Codex [a-z0-9_] form) and the task_name forms per type, spec-folder and profile resolution, pass-through of
 #   non-workflow agents; rules sync for .workflow/rules.md in Add/Update/Move (not Delete), block on a bad rules.md; template commands run
@@ -121,6 +122,26 @@ done_spec=$(sed -e 's/^status: draft/status: done/' -e 's/^/+/' "$P/.workflow/sp
 same_spec=$(sed -e 's/^/+/' "$P/.workflow/specs/001-demo/spec.md")
 expect "spec.md Add with a changed status -> deny (--proposed)" deny "$(wp "*** Begin Patch${NL}*** Add File: .workflow/specs/001-demo/spec.md${NL}${done_spec}${NL}*** End Patch${NL}")" "status"
 expect "spec.md Add with the same content -> allow" allow "$(wp "*** Begin Patch${NL}*** Add File: .workflow/specs/001-demo/spec.md${NL}${same_spec}${NL}*** End Patch${NL}")"
+
+echo "== codex-write-guard.sh: work-backlog list of a done spec (00020 JRN-005)"
+# The adapter must hand check-write.sh the list as the patch would leave it, since a done spec's list may only gain one line.
+CLOSED=.workflow/specs/002-closed
+CLOSED_LIST=.workflow/specs/work-backlog/002-closed.md
+mkdir -p "$P/$CLOSED" "$P/.workflow/specs/work-backlog"; cp "$TPL/spec.md" "$P/$CLOSED/spec.md"
+yq --front-matter=process -i '.status="done"' "$P/$CLOSED/spec.md"
+printf 'step: "5.7"\nupdated_at: "2026-11-20T10:00:00Z"\n' >"$P/$CLOSED/.step"
+CLOSED_B1='- [open] B1 bug (4.4): The retry loop never stops. Evidence: tests/x.sh:12 hangs.'
+CLOSED_B2='- [open] B2 refactor (5.5): Two helpers repeat the path split. Evidence: scripts/a.sh:40 and scripts/b.sh:18.'
+CLOSED_B3='- [open] B3 bug (5.8): The merge leaves a stale branch. Evidence: git branch -a lists spec/002-closed.'
+CLOSED_B1_EDITED='- [open] B1 bug (4.4): The retry loop stops too late. Evidence: tests/x.sh:12 hangs.'
+printf '# Work backlog: 002-closed\n\n%s\n%s\n' "$CLOSED_B1" "$CLOSED_B2" >"$P/$CLOSED_LIST"
+expect "00020 JRN-005 apply_patch appending one open line to a done spec's list, main session -> allow" allow \
+  "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@${NL} $CLOSED_B2${NL}+$CLOSED_B3${NL}*** End Patch${NL}")"
+expect "00020 JRN-005 (guard) apply_patch changing a line of a done spec's list -> deny" deny \
+  "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@${NL}-$CLOSED_B1${NL}+$CLOSED_B1_EDITED${NL} $CLOSED_B2${NL}*** End Patch${NL}")"
+rm -rf "${P:?}/$CLOSED" "${P:?}/$CLOSED_LIST"
+
+echo "== codex-write-guard.sh: step, worktree cwd and fail closed"
 at 0.3.7
 expect "spec.md at 0.3.7 -> deny (step)" deny "$(wp "$(upd .workflow/specs/001-demo/spec.md)")" "spec"
 expect "worktree cwd, relative step marker -> deny" deny "$(wp "$(add .workflow/specs/001-demo/.step)" "$WT")" ".workflow/specs/001-demo/.step"
