@@ -8,14 +8,21 @@
 #     --agent     pass it when the payload carries agent_id (only sub-agent calls do; verified on Claude Code 2.1.300). Its value is used in the message only.
 #     --proposed  file holding the full content the write would produce: for spec.md, denied if it changes `status`
 #                 or `blocked_condition`, which only status-transition.sh may change; for a profile edited at 3.3-3.5, denied
-#                 if it changes anything outside the `## Toolchain` section.
+#                 if it changes anything outside the `## Toolchain` section; for the backlog list of a done spec, allowed
+#                 only if it appends one well-formed open line (see the rules below).
 # Rules, in order (path classes compared case-insensitively, repo-relative to the worktree that holds the path):
 #   spec     .workflow/specs/done/** (the Done folder)  deny always, any writer, any file. A finished spec is a closed record; this rule
 #                                                   comes before the spec-file and glossary rules, so done/spec.md, done/.step and a
 #                                                   glossary inside a moved spec are not read as a spec named `done` or as Tier A.
 #   spec     .workflow/specs/work-backlog/**                  deny sub-agents. Main session: allow only when the origin spec's .step names 00.26
 #                                                   (add a line) or 5.9 (the sign-off rulings), or when the newest .step of
-#                                                   any spec names 0.1.4 (a new spec seeded from the item marks it promoted). The origin
+#                                                   any spec names 0.1.4 (a new spec seeded from the item marks it promoted), or, checked
+#                                                   last, when the origin spec's spec.md status is done (read with awk from
+#                                                   .workflow/specs/<name>/spec.md, then .workflow/specs/done/<name>/spec.md) and
+#                                                   --proposed is the current list plus one appended line that matches the line check
+#                                                   in assets/work-backlog.md, is open and is numbered one above the highest B<n> on the
+#                                                   list (no list yet: the template's first line with <NNN-slug> filled in, a blank
+#                                                   line, then the B1 line). A done spec's write without --proposed is denied. The origin
 #                                                   spec comes from the file name, the spec's backlog list <NNN-slug>.md; any other
 #                                                   name is denied. A name old_<NNN-slug> names the Done folder spec renamed so at
 #                                                   tracker adoption.
@@ -74,6 +81,8 @@ SPEC_STEPS="0.1.4 0.1.6 0.3.17 0.3.19 0.3.20 0.5.1 1.1 2.5 3.1 3.14 4.6 5.1 5.3 
 TASKS_STEPS="2.5 0.3.20"
 BACKLOG_STEPS="00.26 5.9"                         # work-backlog items (origin spec's .step)
 BACKLOG_SEED_STEP="0.1.4"                         # newest .step of any spec (new spec seeded from an item)
+# A done spec's step can no longer change, so its list takes no step: it takes one appended open line, checked against this template.
+BACKLOG_TEMPLATE="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../assets/work-backlog.md"
 INITIATIVE_STEPS="6.1 6.7 6.9"                    # initiative.md: entry, slice planning, slice emission (the initiative's own .step)
 GLOSSARY_STEPS="0.2.3 0.3.15 0.4.3 5.3 6.6"       # the term gates (6.6 is the initiative one) and sign-off
 TIER_A_STEPS="0.3.7 5.3 5.7"                     # every other Tier A path (rules.md, capabilities.md, decisions/**)
@@ -162,6 +171,56 @@ marker_get() {
   local file=$1 key=$2
   [[ -f "$file" ]] || return 0
   head -1 <<<"$(sed -n "s/^${key}:[[:space:]]*\"\{0,1\}\([^\"]*\)\"\{0,1\}[[:space:]]*$/\1/p" "$file")"
+}
+
+# frontmatter_status SPEC_MD : print the `status:` value of SPEC_MD's frontmatter, without quotes or a trailing comment;
+# empty when the key is missing. awk, not yq, because the backlog rule runs before yq is required.
+frontmatter_status() {
+  awk '
+    NR == 1 { if ($0 !~ /^---[[:space:]]*$/) exit; next }
+    /^---[[:space:]]*$/ { exit }
+    /^status:/ { sub(/^status:[[:space:]]*/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]#].*$/, ""); print; exit }' "$1"
+}
+
+# backlog_line_pattern : print the template's well-formed backlog line check as an ERE for one bare line. The template's own
+# check runs on grep -n output, so its leading line-number match is dropped.
+backlog_line_pattern() {
+  sed -n "s/.*grep -vE '\(.*\)'\$/\1/p" "$BACKLOG_TEMPLATE" | sed 's/^\^\[0-9\]+:/^/'
+}
+
+# done_list_append_problem LIST PROPOSED HEADING LINE_PATTERN : print why PROPOSED is not LIST plus one appended open line that
+# matches LINE_PATTERN and is numbered one above the highest B<n> on LIST; print nothing when it is. With LIST absent the
+# expected start is HEADING and a blank line, and the line is B1.
+done_list_append_problem() {
+  local list=$1 proposed=$2 heading=$3 line_pattern=$4
+  local current_text highest_number proposed_text kept_text appended_line next_number grep_status
+  if [[ -f "$list" ]]; then
+    current_text=$(cat "$list") || die "cannot read $list"
+    highest_number=$(sed -n 's/^- \[[a-z]*\] B\([0-9][0-9]*\) .*/\1/p' "$list" | sort -n | tail -1) || die "cannot read the B<n> numbers of $list"
+  else
+    current_text=$heading$'\n'
+  fi
+  # 10# keeps a number written with a leading zero, such as B08, from being read as octal.
+  next_number=$((10#${highest_number:-0} + 1))
+  proposed_text=$(cat "$proposed") || die "cannot read $proposed"
+  appended_line=${proposed_text##*$'\n'}
+  kept_text=${proposed_text%$'\n'*}
+  [[ "$kept_text" != "$proposed_text" ]] || kept_text=""
+  if [[ "$kept_text" != "$current_text" ]]; then
+    printf 'the proposed list is not the current list plus one appended line\n'
+    return 0
+  fi
+  if [[ "$appended_line" != "- [open] B$next_number "* ]]; then
+    printf 'the appended line is not an open line numbered B%s, one above the highest on the list\n' "$next_number"
+    return 0
+  fi
+  if grep -qE -- "$line_pattern" <<<"$appended_line"; then
+    return 0
+  else
+    grep_status=$?
+  fi
+  [[ $grep_status -eq 1 ]] || die "cannot apply the line check from $BACKLOG_TEMPLATE"
+  printf 'the appended line does not match the line check in the template\n'
 }
 
 # ---------------------------------------------------------------- arguments
@@ -287,6 +346,26 @@ if [[ "$KIND" == "backlog" ]]; then
   done
   if [[ "$NEW_STEP" == "$BACKLOG_SEED_STEP" ]]; then
     allow "$REL: work-backlog item, main session seeding $NEW_SPEC at step 0.1.4"
+  fi
+  # A done spec sits at the top level until the merge and close moves it into the Done folder.
+  ORIGIN_STATUS=""
+  for origin_spec_md in "$ROOT/$WF_SPECS/$ORIGIN/spec.md" "$ROOT/$WF_SPECS_DONE/$ORIGIN/spec.md"; do
+    if [[ -f "$origin_spec_md" ]]; then
+      ORIGIN_STATUS=$(frontmatter_status "$origin_spec_md") || die "cannot read the status of $origin_spec_md"
+      break
+    fi
+  done
+  if [[ "$ORIGIN_STATUS" == "done" ]]; then
+    APPEND_RULE="the list of a done spec takes only a main-session write that appends one well-formed open line numbered one above the highest B<n> on the list, or creates the list as the template's first line with the spec name, a blank line and one B1 line"
+    [[ -n "$PROPOSED" ]] || deny "$REL: origin spec $ORIGIN is done and the write carries no proposed content to check; $APPEND_RULE."
+    [[ -f "$BACKLOG_TEMPLATE" ]] || die "backlog template not found: $BACKLOG_TEMPLATE"
+    LINE_PATTERN=$(backlog_line_pattern) || die "cannot read the line check in $BACKLOG_TEMPLATE"
+    [[ -n "$LINE_PATTERN" ]] || die "no line check found in $BACKLOG_TEMPLATE"
+    LIST_HEADING=$(head -1 "$BACKLOG_TEMPLATE") || die "cannot read the first line of $BACKLOG_TEMPLATE"
+    LIST_HEADING=${LIST_HEADING/<NNN-slug>/$ORIGIN}
+    APPEND_PROBLEM=$(done_list_append_problem "$ABS" "$PROPOSED" "$LIST_HEADING" "$LINE_PATTERN") || die "cannot check the proposed list for $REL"
+    [[ -n "$APPEND_PROBLEM" ]] || allow "$REL: one open line appended to the list of done spec $ORIGIN, main session"
+    deny "$REL: origin spec $ORIGIN is done and $APPEND_PROBLEM; $APPEND_RULE."
   fi
   deny "$REL: origin spec $ORIGIN_DIR is at step ${STEP:-<none>}; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step $ORIGIN_DIR 00.26 | 5.9."
 fi
