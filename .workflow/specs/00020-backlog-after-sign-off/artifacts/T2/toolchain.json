@@ -5,7 +5,7 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t2/.workflow/profiles/agent-docs.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t2",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/T2",
-  "tree": "0fc67246b728cacee2332640eade473f65917d72",
+  "tree": "195968c6f0190be737850dfd2f08da0f4357f61e",
   "ran": 2,
   "results": [
     {
@@ -42,8 +42,8 @@
       "exit_code": 0,
       "scoped": true,
       "own": 1,
-      "excluded": 4,
-      "changed": 7
+      "excluded": 0,
+      "changed": 2
     }
   ],
   "digest": "",

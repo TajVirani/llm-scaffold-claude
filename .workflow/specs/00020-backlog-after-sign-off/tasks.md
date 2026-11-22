@@ -20,7 +20,7 @@ tasks:
     issue: null
   - id: T2
     title: "Sign-off and discovered-work docs for late backlog lines"
-    status: in-progress
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false

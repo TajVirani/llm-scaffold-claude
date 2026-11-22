@@ -7,31 +7,21 @@ TOTAL passed=39 failed=0 skipped=0 xfail=0 (1 suites)
 == lint/step-list
 
 == summary
-PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   8s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   7s
 TOTAL passed=36 failed=0 skipped=0 xfail=0 (1 suites)
 == lint/symlinks
 
 == summary
-PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   0s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
 TOTAL passed=41 failed=0 skipped=0 xfail=0 (1 suites)
 == lint/upstream-lineage
 
 == summary
-PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   2s
 TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
 == lint exit 0
 
 == test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
-== scripts/check-task-result
-== scripts/handoff-skill
-== scripts/install-payload
-== scripts/install-upgrade
-== scripts/lib-workflow-paths
-== scripts/move-to-done
-== scripts/run-toolchain
-== scripts/sign-off-pr
-== scripts/spec-worktree
-== hooks/audit-sync-resume
 == lint/affected-area
 == lint/agent-worktree-docs
 == lint/comments
@@ -41,6 +31,7 @@ TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
 == lint/issue-tracking-docs
 == lint/light-path-defaults
 == lint/md-links
+== lint/pr-quality-docs
 == lint/review-escalation-docs
 == lint/review-lessons
 == lint/shared-rule-homes
@@ -56,38 +47,29 @@ TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
 == lint/worktree-setup-docs
 
 == summary
-PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   27s
-PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   3s
-PASS scripts/install-payload                passed=63   failed=0   skipped=0   xfail=0   90s
-PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   212s
-PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   24s
-PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   76s
-PASS scripts/run-toolchain                  passed=132  failed=0   skipped=0   xfail=0   136s
-PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   7s
-PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   43s
-PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   117s
-PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   4s
-PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   3s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   3s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   2s
 PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
-PASS lint/done-folder-docs                  passed=20   failed=0   skipped=0   xfail=0   1s
-PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   7s
-PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
-PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   11s
-PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s
-PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   8s
-PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   7s
-PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   10s
-PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   6s
-PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   7s
-PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   2s
-PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   4s
+PASS lint/done-folder-docs                  passed=20   failed=0   skipped=0   xfail=0   0s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   4s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   6s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   1s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   5s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   2s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   5s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   6s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   5s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   5s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   1s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   3s
 PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
-PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   25s
-PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   13s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   10s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   7s
 PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
-PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   4s
-PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   5s
-PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
-TOTAL passed=1669 failed=0 skipped=0 xfail=0 (32 suites)
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   5s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   3s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s
+TOTAL passed=721 failed=0 skipped=0 xfail=0 (23 suites)
 == test exit 0
 

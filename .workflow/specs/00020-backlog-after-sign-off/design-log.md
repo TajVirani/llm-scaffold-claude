@@ -264,3 +264,16 @@ Facts looked up instead of asked (0.3.10): None.
 - Step: 3.16. `task_review` is `pr`, but `gh` is not installed, so task PRs are skipped before any push; tasks merge locally with `pr: null`.
 
 - 2026-11-22 3.14: browser gate skipped; no e2e-browser profile. Added a Later requests line to [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md).
+
+## 2026-11-22 Triage, review pass 1
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 (RS-1) | review-standards | A comment says what the `PRQ_BULLET` awk does and gives no reason (readable-code R3) | `tests/lint/pr-quality-docs.sh:114` | low | Line 114 reads "The PR quality bullet runs from its own line to the next bullet, heading or unindented line." above the awk that does exactly that | patch (T2, readable-code: delete the comment) |
+| F2 (review-standards, not_checked) | review-standards | The 00.26 done-spec variant says "Step 2 runs as written", but step 2's duplicate branch appends a record to `design-log.md`, which after the Done folder move is denied (every write under `specs/done/**`) | `.agents/skills/feature-workflow/modules/discovered-work.md:158` (and :143-146) | medium | `discovered-work.md:146` "Then append the one-line duplicate record to `design-log.md`"; `check-write.sh:241-244` denies any Write/Edit under the Done folder; `discovered-work.md:158` keeps step 2 unchanged for a done spec | patch (T2: the done-spec variant says that after the move a duplicate match writes nothing to `design-log.md` and the agent tells the stakeholder which shelf file or open line already holds it) |
+
+review-targets: 0 findings; Implementation resume load 54991 bytes (pass), New-feature start load 41390 bytes (pass), Errors and Coverage not measurable. review-end-state: 0 findings.
+
+Failed lenses: none
+Gaps: live Codex apply_patch against `codex_patch_apply` (review-end-state, review-standards; a real Codex run appending a backlog line would settle it; mismatches fail closed); a post-merge commit of a late line in a target project with its own host guards or branch rules (review-end-state; a dry run in such a project); live Claude Edit/Write payloads to a work-backlog path, exercised only by fixtures (review-end-state); a done spec's list with CRLF endings or a trailing blank line may be denied by the exact comparison (review-end-state; fails closed; a probe with such a list); PROVENANCE.md's pr-quality row still says 1.4.0 (review-standards; no rule requires it to track the version).
+Outcome: rework 1 of 5
