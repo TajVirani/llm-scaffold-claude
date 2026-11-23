@@ -279,3 +279,51 @@ Gaps: live Codex apply_patch against `codex_patch_apply` (review-end-state, revi
 Outcome: rework 1 of 5
 
 - 2026-11-22 Rework 1 merged (F1, F2 fixed in T2, mini-review pass). The 3.9 gate reused the wave-2 record although the rework changed tracked files, so the whole harness was run by hand on the spec branch: `TOTAL passed=4961 failed=0` (81 suites). No verified high patch, so no review pass 2 (review-triage step 1); on to sign-off.
+
+## 2026-11-23 Discovered work: pr-quality findings at sign-off (5.4)
+
+Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality.md). Each line is one entry: found at step 5.4 by pr-quality; kind; problem and evidence; assessment `to ask (<class>)` with the recommendation mapped from its `Recommended:` line (fix → fold in, keep for later → keep for later, drop → drop).
+
+- `check-write-size` (refactor): `check-write.sh` grew from 291 to 350 code lines, over the 300 threshold, with the new helpers at :176-225 and the done-spec branch at :351-371. to ask (convoluted), recommended fold in.
+- `codex-add-helper` (refactor): `codex-write-guard.sh:144` repeats the spec.md Add branch at :157-161, only one checking errors. to ask (convoluted), recommended fold in.
+- `late-line-commit-route` (bug): `discovered-work.md:158-163` (cited at `sign-off.md:289`) bypasses `commit-workflow-data.sh` with a wrong claim; the script accepts `specs/done/NNN-slug` until the merge. to ask (convoluted), recommended fold in.
+- `data-model-origin-node` (bug): `data-model.md:11,52` still allows origin node `done`; shipped docs use `5.8` only. to ask (convoluted), recommended fold in.
+- `commit-route-assumption` (bug): `design-log.md:74` "Assumed: committing a late line" names the main checkout before the merge; the module (spec checkout until the merge) is right. to ask (convoluted), recommended fold in.
+- `asks-nothing-drift` (bug): `sign-off.md:92` and `PLAN/decision-flow-reference.md:489` say every step after 5.5 asks nothing, and `PLAN/decision-flow-reference.md:42,117` list backlog writes at 00.26, 5.9 and 0.1.4 only. to ask (convoluted), recommended fold in.
+- `tests-readme-drift` (bug): `tests/README.md:58`, `tests/scripts/check-write-paths.sh:5` say "00.26 or 5.9 only"; `tests/README.md:98` calls `_codex-patch.sh` only a parser. to ask (convoluted), recommended fold in.
+- `late-line-subject` (bug): `sign-off.md:288` prescribes `Workflow data for NNN-slug: keep B<n> for later`, `discovered-work.md:162` `chore(workflow): keep B<n> for later from <NNN-slug>`. to ask (convoluted), recommended fold in.
+- `shared-status-reader` (refactor): `check-write.sh:176-183` `frontmatter_status` duplicates `session-start-resume.sh:130-136` `raw_status`, differing on `status: done#x`; a shared `wf_frontmatter_status` in `.agents/lib/workflow-paths.sh` would serve both. to ask (out of scope), recommended keep for later.
+- `backlog-regex-copies` (refactor): the line regex is still hand-typed in `move-to-done.sh:65` and `tests/scripts/install-workflow-data.sh:38`. to ask (out of scope), recommended keep for later.
+- `codex-profile-proposed` (bug): `codex-write-guard.sh` classifies paths itself, so `check-write.sh:484` never checks the "only `## Toolchain` may change" profile rule on Codex (no `--proposed`); building proposed content for every path would fix it. to ask (scope-expanding), recommended keep for later.
+- `sign-off-blocking-wording` (refactor): `sign-off.md:108` "the pr-quality result (its blocking findings ...)" matches no pr-quality field. to ask (out of scope), recommended keep for later.
+- `pr-quality-drops` (refactor): unused `BC()` (`check-write-paths.sh:30`), `abs_path` and leftover locals in `codex-write-guard.sh:97-100,140-141`, `status-transition.sh` size, the `_codex-patch.sh` awk size, T3's unlisted `_codex-patch.sh`, `assetlist.md:162`, `checklist.md:236`, `GLOSSARY.md:202`, `check-write.sh:333` wording, test-side mirrors, and the `73ec8c7` "Claude guard" body. to ask (out of scope), recommended drop.
+- Duplicate discovered work: workflow-prescribed commit subjects are not Conventional Commits (pr-quality commit hygiene, MEDIUM) matches `00014-tracker-issue-spec-ids.md` B2; existing line stands.
+
+## 2026-11-23 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: no assumptions
+- Approval: yes: "Approve both (Recommended)"
+- PR description: approved as shown
+- Proposals: all approved: "Approve all (Recommended)"
+- Ruling: check-write-size: fold in. Asked at 5.5.
+- Ruling: codex-add-helper: fold in. Asked at 5.5.
+- Ruling: late-line-commit-route: fold in. Asked at 5.5.
+- Ruling: data-model-origin-node: fold in. Asked at 5.5.
+- Ruling: commit-route-assumption: fold in. Asked at 5.5.
+- Ruling: asks-nothing-drift: fold in. Asked at 5.5.
+- Ruling: tests-readme-drift: fold in. Asked at 5.5.
+- Ruling: late-line-subject: fold in. Asked at 5.5.
+- Ruling: shared-status-reader: keep for later. Asked at 5.5.
+- Ruling: backlog-regex-copies: keep for later. Asked at 5.5.
+- Ruling: codex-profile-proposed: keep for later. Asked at 5.5.
+- Ruling: sign-off-blocking-wording: keep for later. Asked at 5.5.
+- Ruling: pr-quality-drops: dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted: "Record as drafted (Recommended)"
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-11-23 Change request (5.6)
+
+- Request: the eight items ruled fold in at 5.5, as one change request: "As recommended (Recommended)" — check-write-size, codex-add-helper, late-line-commit-route, data-model-origin-node, commit-route-assumption, asks-nothing-drift, tests-readme-drift, late-line-subject (problems and evidence in "Discovered work: pr-quality findings at sign-off (5.4)").
+- Nothing else from 5.5 is applied yet: P1 stays `proposed`, the four keep-for-later rulings and the lessons wait for the next 5.5, where these answers are the recommended ones.
+Outcome: loop back (5.6 change request)

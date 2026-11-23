@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: draft
 baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
 spec_branch: spec/00020-backlog-after-sign-off
 impl_base_revision: "e7791e9c66a7106625465b81b6d724d0928e995c"
@@ -14,7 +14,7 @@ budget: {max_tasks: 10, max_changed_files: 30}
 
 ## Why
 
-No piece of work the stakeholder chooses to keep for later should be lost or kept outside the workflow, whatever point of a spec's life it is found at. Today the write guard (`check-write.sh`) admits work-backlog writes only at 00.26 and 5.9, plus 0.1.4 of a spec seeded from an item; once 5.7 sets the spec `done` its step cannot change, and once 5.8 moves it to the Done folder its `.step` is gone. In Commonplace spec 00046 the pre-merge `pr-quality` check found a medium bug and two cleanups after 5.7; the stakeholder chose to keep them for later, every route to the backlog was denied, and the items went into a notes file outside the repo. `pr-quality` has since moved to 5.4, but its findings still reach the stakeholder only as known gaps, so they cannot be kept for later, and a leftover found during the merge and close or for a finished spec still has nowhere to go. This change routes 5.4 findings through the 5.5 ruling list and gives a `done` spec one narrow, guarded way to gain a backlog line, without weakening the guard for any other write.
+No piece of work the stakeholder chooses to keep for later should be lost or kept outside the workflow, whatever point of a spec's life it is found at. Today the write guard (`check-write.sh`) admits work-backlog writes only at 00.26 and 5.9, plus 0.1.4 of a spec seeded from an item; once 5.7 sets the spec `done` its step cannot change, and once 5.8 moves it to the Done folder its `.step` is gone. In Commonplace spec 00046 the pre-merge `pr-quality` check found a medium bug and two cleanups after 5.7; the stakeholder chose to keep them for later, every route to the backlog was denied, and the items went into a notes file outside the repo. `pr-quality` had since moved to 5.4, but its findings reached the stakeholder only as known gaps, so they could not be kept for later, and a leftover found during the merge and close or for a finished spec still had nowhere to go. This change routes 5.4 findings through the 5.5 ruling list and gives a `done` spec one narrow, guarded way to gain a backlog line, without weakening the guard for any other write.
 
 ## Capabilities
 
@@ -45,7 +45,7 @@ A pr-quality finding at 5.4 that the stakeholder rules "keep for later" at 5.5 i
 
 ## Assumptions
 
-- The Assumed entries in [design-log.md](design-log.md): "leftover" means discovered work; the done-spec case sits last in the guard; the pr-quality report shape; numbering, origin node and commit of a late line; how the guard sees a done spec; the hooks pass proposed content for backlog paths; a done spec with no list; 00.26 for a done spec; how a 5.4 finding is classed; committing after the merge. Each offered for veto and kept.
+- The Assumed entries in [design-log.md](design-log.md): "leftover" means discovered work; the done-spec case sits last in the guard; the pr-quality report shape; numbering, origin node and commit of a late line; how the guard sees a done spec; the hooks pass proposed content for backlog paths; a done spec with no list; 00.26 for a done spec; how a 5.4 finding is classed; committing after the merge; Phase 1 targets; the seams under test. Each offered for veto and kept. A late line's origin node is `5.8` both before and after the Done folder move (design-log "Discovered work: Phase 1 build notes", superseding `done`).
 
 ## Links
 
