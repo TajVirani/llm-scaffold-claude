@@ -24,7 +24,9 @@
 #   empty, interrupted and fail exiting 1, and `tests` lists ran, expected, baseline and failed ids (classname.name);
 #   JRN-005 without `test_report` a failing test exits 1 as fail even with unfinished tasks excluded, and `unscoped` is in
 #   neither the record, stderr nor the header; JRN-006 `--task-id baseline` writes the failing ids to
-#   artifacts/baseline/test-failures.txt and a later gate failing only those passes as baseline, naming them in the digest.
+#   artifacts/baseline/test-failures.txt, leaving out ids a task's tests selector names, and a later gate failing only those
+#   passes as baseline, naming them in the digest. A task's own red Phase 1 test and a done task's red Phase 1 test fail
+#   the run even when the baseline list names them.
 #   A run stopped by TERM exits non-zero and leaves no passing toolchain.json beside its partial toolchain.txt.
 #   Edge cases: sign-off's --reuse-check hits when every task is done; an exit of 0 with no report, a report of skipped tests
 #   only and a nonzero exit with no failing test fail the run; a baseline run without test_report writes one `#` line; a
@@ -655,6 +657,26 @@ eq "JRN-006 the baseline capture lists the test failing at the base" "$(cat "$BA
 run_junit_case --spec-dir .workflow/specs/014-base --task-id gate-3.9-w1 --exclude-unfinished
 eq "JRN-006 a gate where only that test fails passes with the baseline outcome" "$OUTCOME" 0:baseline
 check "JRN-006 the gate's digest names the baseline failure" 'jq -e ".digest | contains(\"suite.base_test\")" <<<"$OUT_JSON" >/dev/null' "$OUT_JSON"
+
+PHASE1_SPEC_DIR=.workflow/specs/016-phase1
+PHASE1_LIST=$JUNIT_REPO/$PHASE1_SPEC_DIR/artifacts/baseline/test-failures.txt
+setup_step "create the task records of spec 016-phase1" bash -c 'mkdir -p "$1" && printf -- "---\ntasks:\n  - {id: T1, status: done, work_type: junit, tests: [suite.done_test]}\n  - {id: T2, status: pending, work_type: junit, tests: [suite.own_test]}\n  - {id: T3, status: pending, work_type: junit, tests: [suite.other_test]}\n---\n" > "$1/tasks.md"' \
+  _ "$JUNIT_REPO/$PHASE1_SPEC_DIR"
+junit_stub 1 "$(junit_report done_test:fail own_test:fail other_test:fail base_test:fail)"
+"$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir "$PHASE1_SPEC_DIR" --task-id baseline >/dev/null 2>&1
+eq "JRN-006 the baseline capture leaves out failing tests that a task's tests selector names" "$(cat "$PHASE1_LIST" 2>/dev/null)" suite.base_test
+setup_step "list the Phase 1 tests of spec 016-phase1 in its baseline list" \
+  bash -c 'printf "suite.done_test\nsuite.own_test\nsuite.other_test\nsuite.base_test\n" > "$1"' _ "$PHASE1_LIST"
+junit_stub 1 "$(junit_report own_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id T2
+eq "JRN-004 a task's own still-red Phase 1 test fails its run even when the baseline list names it" "$OUTCOME" 1:fail
+junit_stub 1 "$(junit_report done_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id gate-3.9-w2 --exclude-unfinished
+eq "JRN-004 a done task's red Phase 1 test fails the gate even when the baseline list names it" "$OUTCOME" 1:fail
+junit_stub 1 "$(junit_report other_test:fail base_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id T2
+eq "JRN-004 an unfinished task's red test is expected and an untasked listed test is baseline in another task's run" \
+  "$OUTCOME:$(test_detail '[.tests.expected, .tests.baseline]')" '0:baseline:[["suite.other_test"],["suite.base_test"]]'
 
 echo "== edge cases: a report the run cannot trust, a baseline run without a report, and placeholders in the descriptive keys"
 junit_stub 0
