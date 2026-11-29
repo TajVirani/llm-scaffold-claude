@@ -1,0 +1,26 @@
+---
+status: exploring
+origin: 00021-workflow-audit-fixes
+created: 2026-11-29
+branch: initiative/001-workflow-audit-fixes
+merge_pr: null
+slices: []
+---
+
+# Initiative: Workflow audit fixes
+
+## Why
+
+The stakeholder audited the workflow against scaffold revision `a584f86`, three Athena retrospectives and 85 Athena session transcripts (`audit.md`). The workflow stays, but it asks the stakeholder to ratify routine choices, it can report test results that do not describe what ran, it finds unusable target commands only at review, it can skip PR checks and file browser evidence without proof they belong to the current code and run, and an interrupted sign-off can leave approved work unpublished. A test fixture also writes to the calling checkout and passes after setup fails. This initiative makes the workflow's evidence trustworthy and buys back stakeholder time, one spec per independent fix (audit items 1–10; item 11 runs on the `chore/trim-tests` branch; item 12 is shelved).
+
+## Specs
+
+| Slice | Spec |
+| --- | --- |
+
+## Links
+
+- Questions: [questions.md](questions.md)
+- Design log: [design-log.md](design-log.md)
+- Codebase map: [codebase-map.md](codebase-map.md)
+- Source audit: `audit.md` at revision `a584f86`
