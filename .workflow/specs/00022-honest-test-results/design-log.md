@@ -1,0 +1,164 @@
+# Design log: Honest test results
+
+Spec: [spec.md](spec.md)
+
+## 2026-11-29 Origin: initiative 001-workflow-audit-fixes, slice S1
+
+- Initiative: .workflow/initiatives/001-workflow-audit-fixes
+- Slice: S1 Honest test results
+- Binding decisions:
+  - IQ1: Yes, these 6 (Recommended). (Question: "Split the audit into six slices, one spec each, built in order in one session: S1 honest test results (items 2, 3, 9), S2 test purpose and surface (items 4, 10), S3 fewer stakeholder asks (item 1), S4 runnable targets at verification setup (item 5), S5 evidence tied to its run (items 6, 7), S6 resumable close through publication (item 8)?")
+  - IQ2: Shelve it (Recommended). (Audit item 12 is shelved as .workflow/deferred/agent-behaviour-evals.md.)
+
+## 2026-11-29 Deeper prompt
+
+**Ask:** Make every gate's test result describe exactly what ran: reuse only a result produced with the same selection and settings, never downgrade an unexplained failure, and keep test fixtures inside themselves.
+
+**Goals:**
+- A reused result names the run that produced it and is reused only when the tree, command, test selection and execution settings all match.
+- Reuse across changed files happens only for paths a profile declares unable to affect that check.
+- A gate records which tests ran and gives an empty selection, an interrupted suite, a known baseline failure, a failure owned by an unfinished task, a new failure and a pass distinct outcomes; only the first passes silently.
+- The evidence-capture test fixture writes only inside its own repository and the suite stops when setup fails.
+
+**Downstream:** none known (initiative 001, D2)
+
+**Tools and technologies:** no preference beyond the shell-scripts profile (initiative 001, D2)
+
+**Gotchas:** none known beyond audit.md (initiative 001, D2)
+
+**Not asked for:** Running Athena's workspace suites through completion (an Athena change). Speeding up slow suites (chore/trim-tests).
+
+**Original request:** "Use this as the basis for a journey, write out all the specs and run our implementation."
+
+Revisions: first restatement.
+
+Agreement: pending, asked in the first questioning ask
+
+## 2026-11-29 Assumed: placement
+
+- Step: 0.3.4
+- Question: Which module owns the change: feature-workflow (run-toolchain.sh and its step files) with test fixture fixes in tests?
+- Answer taken: feature-workflow owns it; the fixture fix stays in tests; no placement ADR (no new module or boundary).
+- Why safe to assume: Every changed file stays inside the module that already owns it; undone by moving files, nothing else depends on the choice.
+
+## 2026-11-29 Assumed: reuse identity contents
+
+- Step: 0.3.8
+- Question: What must match for a reused result: tree and command only, or also the selection and settings?
+- Answer taken: Tree, each key's command, the sorted own, excluded and changed selectors, whether test_scoped ran, the e2e flag and the services_up command.
+- Why safe to assume: The audit names exactly these inputs; adding a field only makes reuse rarer, never wrong.
+
+## 2026-11-29 Assumed: evidence source reporting
+
+- Step: 0.3.8
+- Question: How does a reused result say where it came from?
+- Answer taken: Keep reused_from (task id) and add reused_tree and reused_at; fix implementation-gates.md, which calls reused_from an evidence dir.
+- Why safe to assume: Additive fields; existing readers ignore them.
+
+## 2026-11-29 Assumed: harness report in this repo
+
+- Step: 0.3.8
+- Question: Does this repo's tests/run-all.sh write the machine-readable report so its own gates use the new outcomes?
+- Answer taken: Yes: run-all.sh gains a --junit option writing one testcase per suite, and the three profiles name it.
+- Why safe to assume: Same capability, dogfooded here; a profile without the key behaves as today minus the unscoped downgrade.
+
+## 2026-11-29 Assumed: fixture fix
+
+- Step: 0.3.8
+- Question: How is the evidence-capture fixture fixed?
+- Answer taken: Resolve the common dir inside the fixture repo (git -C), stop the suite on any setup failure, and assert the fixture's exclude got the line; same for the unchecked setup in the run-toolchain suite.
+- Why safe to assume: Test-only change; the audit names the exact fix.
+
+## 2026-11-29 Questioning round 1
+
+Asked in one combined chat round with the five other specs of initiative 001. Stakeholder's whole answer: "yes to all".
+
+**Q0. Keep these assumptions?**
+
+- Options: Keep them all · name a veto
+- Recommended: Keep them all
+- Answer: "yes to all"
+- Offered for veto: placement; reuse identity contents; evidence source reporting; harness report in this repo; fixture fix; vetoed: none
+
+**Q1. Pass this deeper prompt on as written?**
+
+- Options: Yes · Change it
+- Recommended: Yes
+- Answer: "yes to all"
+- Decision: D1. The 2026-11-29 Deeper prompt is agreed.
+
+**Q2. How does the runner learn which tests ran and failed?**
+
+- Options: A: optional profile key `test_report` naming a JUnit XML report; outcomes classified from it; without it any nonzero test exit fails · B: exit code only · deep dive
+- Recommended: A, because vitest, pytest, Playwright and jest all write JUnit and yq reads XML (codebase-map.md, Library options)
+- Answer: "yes to all"
+- Decision: D2. A.
+
+**Q3. Tests already failing at the base revision?**
+
+- Options: A: recorded once at 3.1; not a task-gate failure; listed as known gaps in report.md, pr-body.md and the 5.5 ask · B: fail every gate
+- Recommended: A
+- Answer: "yes to all"
+- Decision: D3. A.
+
+**Q4. Wording-only reuse?**
+
+- Options: A: drop the built-in docs-and-comments rule; profile `reuse_inert` globs; this repo lists README.md, PLAN/** and *.html · B: keep the rule
+- Recommended: A, because Markdown under .agents/ is what this repo's tests check
+- Answer: "yes to all"
+- Decision: D4. A.
+
+**Last round. If you take every recommendation, this is the settled design. Right?**
+
+- Answer: "yes to all"
+- Decision: D5. Settled design confirmed as one feature; written to spec.md at 0.3.19.
+
+## 2026-11-29 Impact classification
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| toolchain.json record | extend | adds selection, reused_tree, reused_at, per-key outcome detail; see data-model.md § ToolchainRecord |
+| test result status values | extend | adds empty, interrupted, expected, baseline; removes unscoped; see data-model.md § TestOutcome |
+| reuse_match / reused_key / no-code reuse | refactor | identity includes selection and settings; cross-tree reuse only via reuse_inert |
+| profile Toolchain keys test_report, reuse_inert | create | descriptive keys read by run-toolchain.sh |
+| baseline failure list | create | artifacts/baseline/test-failures.txt written at 3.1 |
+| tests/run-all.sh --junit | create | JUnit report, one testcase per suite |
+| evidence-capture and run-toolchain test fixtures | refactor | setup stays inside the fixture and stops on failure |
+| step files calling run-toolchain (3.1, 3.5, 3.9, 5.4) | extend | baseline capture at 3.1; outcomes named at gates and in report.md |
+
+## 2026-11-29 Assumed: interrupted runs leave no reusable record
+
+- Step: 0.4.6
+- Question: Module audit: an interrupted run leaves an old passing toolchain.json beside a truncated toolchain.txt that --reuse can copy. Fix here?
+- Answer taken: Yes: remove the previous toolchain.json before the first key runs and write it last, and trap INT/TERM to write an interrupted record.
+- Why safe to assume: Part of the interrupted outcome this spec builds.
+
+## 2026-11-29 Assumed: which run supplies reused evidence
+
+- Step: 0.4.6
+- Question: Candidates are ordered own record first, then by folder name, not time. Order by time?
+- Answer taken: Own record first, then newest first by the record's ran_at; reused_at names the supplying run's time.
+- Why safe to assume: Only changes which equal record is named; the outcome is the same.
+
+## 2026-11-29 Assumed: baseline capture
+
+- Step: 0.4.6
+- Question: Where and when is the baseline captured?
+- Answer taken: At 3.1, in the spec checkout while HEAD is impl_base_revision, with run-toolchain --task-id baseline (whole suite, other keys skipped); skipped when artifacts/baseline/test-failures.txt exists; with no test_report the file records 'no report' and baseline classification is off.
+- Why safe to assume: Idempotent on resume; a scratch worktree would run test_scoped instead of the whole suite.
+
+## 2026-11-29 Assumed: test counts in the report
+
+- Step: 0.4.6
+- Question: report.md asks for passed/failed/total but nothing counts tests. Fill them?
+- Answer taken: Yes, from results[].tests when test_report is declared; otherwise the summary line as today.
+- Why safe to assume: Additive report detail.
+
+## 2026-11-29 Scope decision: 1.4 known-bad run outcome
+
+- Module audit noted 1.4 judges its run by report, overlapping the new `expected` status. 1.4 is rewritten by spec 00023 (test purpose and surface), which will name the outcome; not deferred, not in this spec.
+
+## 2026-11-29 Exit gate (0.6)
+
+- 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
+- Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
