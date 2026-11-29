@@ -83,6 +83,12 @@ eq "JRN-009 no file of the feature-workflow skill mentions unscoped" "$unscoped_
 setup_unscoped_files=$(grep -rl "unscoped" "$SETUP_SKILL" "$STANDARDS_SKILL" 2>/dev/null | sed "s|^$REPO_ROOT/||")
 eq "no file of the project-setup or project-standards skill mentions unscoped" "$setup_unscoped_files" ""
 
+echo "== no feature-workflow module says --reuse skips test when only comments and docs changed"
+# run-toolchain.sh now reruns test after any change outside the profile's reuse_inert globs, so a step file that still
+# promises the old comments-and-docs skip sends the orchestrator to trust a reuse that no longer happens.
+stale_skip_lines=$(grep -rn "only comments and docs changed" "$MODULES_DIR" 2>/dev/null | grep "not run" | sed "s|^$REPO_ROOT/||")
+eq "no feature-workflow module says test is not run when only comments and docs changed" "$stale_skip_lines" ""
+
 echo "== the profile template documents the descriptive keys test_report and reuse_inert"
 check "the profile template documents test_report as the JUnit report path" \
   'grep -q "^# test_report: .*JUnit" "$PROFILE_TEMPLATE"' "${PROFILE_TEMPLATE#"$REPO_ROOT"/}"
