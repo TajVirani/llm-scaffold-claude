@@ -22,11 +22,11 @@ slices:
     spec: 00023-test-purpose-and-surface
   - id: S3
     title: Fewer stakeholder asks
-    status: planned
+    status: emitted
     questions:
       - IQ1
     depends_on: []
-    spec: null
+    spec: 00024-fewer-stakeholder-asks
   - id: S4
     title: Runnable targets at verification setup
     status: planned
@@ -62,6 +62,7 @@ The stakeholder audited the workflow against scaffold revision `a584f86`, three 
 | --- | --- |
 | S1 Honest test results | [00022-honest-test-results](../../specs/00022-honest-test-results/spec.md) |
 | S2 Test purpose and surface | [00023-test-purpose-and-surface](../../specs/00023-test-purpose-and-surface/spec.md) |
+| S3 Fewer stakeholder asks | [00024-fewer-stakeholder-asks](../../specs/00024-fewer-stakeholder-asks/spec.md) |
 
 ## Links
 

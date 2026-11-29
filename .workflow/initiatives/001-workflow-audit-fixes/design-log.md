@@ -89,3 +89,7 @@ Questions carried: IQ1, IQ2.
 ## 2026-11-29 Emission: S2 as 00023-test-purpose-and-surface
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Emission: S3 as 00024-fewer-stakeholder-asks
+
+Questions carried: IQ1, IQ2.
