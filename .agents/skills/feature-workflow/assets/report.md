@@ -29,7 +29,7 @@ Spec: [spec.md](spec.md) · Verification plan: [verification-plan.md](verificati
 
 | Suite | Command | Result | Evidence |
 | --- | --- | --- | --- |
-| Unit and integration (3.9) | `<command>` | <passed / failed / total; exit code> | [E<n>] |
+| Unit and integration (3.9) | `<command>` | <passed / failed / total, from the `tests` detail of toolchain.json when present, plus any expected and baseline counts; exit code> | [E<n>] |
 | CI | <pipeline name> | <green / red> | [E<n>] <run URL> |
 
 Tool audit (3.5) per task:
@@ -66,6 +66,7 @@ Behaviour verification: <what was exercised end to end against the running build
 ## Known gaps
 
 - <Gate skipped or check not run>: <reason>. Handoff: [.workflow/deferred/<slug>.md](../../deferred/<slug>.md)
+- Tests already failing at the implementation base (`baseline` status): <test ids from toolchain.json `tests.baseline`>
 
 ## Deferred
 
