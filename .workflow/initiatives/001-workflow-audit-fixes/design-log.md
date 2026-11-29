@@ -81,3 +81,7 @@ Frontier: IQ1, IQ2 (asked in the same dialog as spec Questioning round 1)
 
 Slices planned or changed: S1 Honest test results: IQ1 · S2 Test purpose and surface: IQ1, depends on S1 · S3 Fewer stakeholder asks: IQ1 · S4 Runnable targets at verification setup: IQ1 · S5 Evidence tied to its run: IQ1 · S6 Resumable close through publication: IQ1.
 Still researching: none.
+
+## 2026-11-29 Emission: S1 as 00022-honest-test-results
+
+Questions carried: IQ1, IQ2.

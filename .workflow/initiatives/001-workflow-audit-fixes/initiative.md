@@ -7,11 +7,11 @@ merge_pr: null
 slices:
   - id: S1
     title: Honest test results
-    status: planned
+    status: emitted
     questions:
       - IQ1
     depends_on: []
-    spec: null
+    spec: 00022-honest-test-results
   - id: S2
     title: Test purpose and surface
     status: planned
@@ -60,6 +60,7 @@ The stakeholder audited the workflow against scaffold revision `a584f86`, three 
 
 | Slice | Spec |
 | --- | --- |
+| S1 Honest test results | [00022-honest-test-results](../../specs/00022-honest-test-results/spec.md) |
 
 ## Links
 
