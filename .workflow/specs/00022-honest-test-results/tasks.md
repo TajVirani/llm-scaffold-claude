@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-honest-test-results
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "run-toolchain.sh CLI and the toolchain.json it writes"
     file: tasks/T01-run-toolchain-honest-results.md
@@ -23,7 +23,7 @@ tasks:
     capability: CAP-NEW-honest-test-results
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: test-harness
     module: "tests"
     seam: "tests/run-all.sh CLI and the JUnit file it writes"
     file: tasks/T02-run-all-junit.md
@@ -40,7 +40,7 @@ tasks:
     capability: CAP-NEW-honest-test-results
     depends_on: [T1]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "step-file text checked by tests/lint/honest-results-docs.sh"
     file: tasks/T03-step-file-outcomes.md
@@ -57,7 +57,7 @@ tasks:
     capability: CAP-NEW-honest-test-results
     depends_on: [T1, T3]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "project-setup"
     seam: "template and module text checked by tests/lint/honest-results-docs.sh"
     file: tasks/T04-profile-key-docs.md
