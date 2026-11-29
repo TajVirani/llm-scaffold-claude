@@ -4,7 +4,50 @@ origin: 00021-workflow-audit-fixes
 created: 2026-11-29
 branch: initiative/001-workflow-audit-fixes
 merge_pr: null
-slices: []
+slices:
+  - id: S1
+    title: Honest test results
+    status: planned
+    questions:
+      - IQ1
+    depends_on: []
+    spec: null
+  - id: S2
+    title: Test purpose and surface
+    status: planned
+    questions:
+      - IQ1
+    depends_on:
+      - S1
+    spec: null
+  - id: S3
+    title: Fewer stakeholder asks
+    status: planned
+    questions:
+      - IQ1
+    depends_on: []
+    spec: null
+  - id: S4
+    title: Runnable targets at verification setup
+    status: planned
+    questions:
+      - IQ1
+    depends_on: []
+    spec: null
+  - id: S5
+    title: Evidence tied to its run
+    status: planned
+    questions:
+      - IQ1
+    depends_on: []
+    spec: null
+  - id: S6
+    title: Resumable close through publication
+    status: planned
+    questions:
+      - IQ1
+    depends_on: []
+    spec: null
 ---
 
 # Initiative: Workflow audit fixes

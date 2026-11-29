@@ -60,3 +60,24 @@ Agreement: pending, asked in the first questioning ask
 - Number consumed: 00021, kept as the initiative's `origin`
 - Reason: the audit holds independent fixes with their own success signals and owning modules (Questioning round 1, D3); the stakeholder asked to "write out all the specs".
 - Re-pointed: none
+
+## 2026-11-29 Initiative round 1
+
+Frontier: IQ1, IQ2 (asked in the same dialog as spec Questioning round 1)
+
+**IQ1. Split the audit into six slices, one spec each, built in order in one session?** (decision)
+
+- Options: A: six slices grouped by the files and rule they change · B: one spec per audit item (11 specs, more overlap in run-toolchain.sh and verification-setup.md) · Talk it through
+- Recommended: A, because each group has one success signal and the groups do not edit the same files (codebase-map.md, Relevant code)
+- Answer: "Yes, these 6 (Recommended)"
+- Settled: Yes, these 6 (Recommended). Decision: **D4** S1 honest test results (items 2, 3, 9); S2 test purpose and surface (items 4, 10); S3 fewer stakeholder asks (item 1); S4 runnable targets at verification setup (item 5); S5 evidence tied to its run (items 6, 7); S6 resumable close through publication (item 8). Built in that order, one after another in this session.
+
+**IQ2. Shelve audit item 12 (agent behaviour evals)?** (decision)
+
+- Options: A: shelve in .workflow/deferred/ · B: build an eval harness as S7 · Talk it through
+- Recommended: A, because it needs Athena transcripts and live model runs this repo cannot hold; no other slice depends on it
+- Answer: "Shelve it (Recommended)"
+- Settled: Shelve it (Recommended). Decision: **D5** Shelved as [.workflow/deferred/agent-behaviour-evals.md](../../deferred/agent-behaviour-evals.md).
+
+Slices planned or changed: S1 Honest test results: IQ1 · S2 Test purpose and surface: IQ1, depends on S1 · S3 Fewer stakeholder asks: IQ1 · S4 Runnable targets at verification setup: IQ1 · S5 Evidence tied to its run: IQ1 · S6 Resumable close through publication: IQ1.
+Still researching: none.
