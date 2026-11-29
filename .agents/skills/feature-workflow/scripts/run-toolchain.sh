@@ -702,13 +702,13 @@ for i in "${!keys[@]}"; do
   fi
   case "$st" in fail|empty|interrupted) add_failure "$key" "$cmd" "$result_reason" ;; esac
   rm -f "$key_log"
-  chg=""
-  [ "$key" != test ] || [ "$scope_changed" -eq 0 ] || chg=$n_changed
-  results=$(jq -c --arg k "$key" --arg c "$cmd" --arg s "$st" --argjson r "$rc" --arg sc "$scoped" --argjson ne "$n_excl" --argjson no "$n_own" --arg chg "$chg" \
+  changed_count=""
+  [ "$key" != test ] || [ "$scope_changed" -eq 0 ] || changed_count=$n_changed
+  results=$(jq -c --arg k "$key" --arg c "$cmd" --arg s "$st" --argjson r "$rc" --arg sc "$scoped" --argjson ne "$n_excl" --argjson no "$n_own" --arg changed_count "$changed_count" \
     --arg why "$result_reason" --arg tests "$tests_detail" \
     '. + [{key:$k, command:$c, status:$s, exit_code:$r} + (if $why == "" then {} else {reason: $why} end)
           + (if $sc == "" then {} else {scoped: ($sc == "true"), own: $no, excluded: $ne} end)
-          + (if $chg == "" then {} else {changed: ($chg | tonumber)} end)
+          + (if $changed_count == "" then {} else {changed: ($changed_count | tonumber)} end)
           + (if $tests == "" then {} else {tests: ($tests | fromjson)} end)]' <<<"$results") || die "cannot record the $key result"
 done
 
