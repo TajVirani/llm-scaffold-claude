@@ -3,7 +3,7 @@
 #   cycles, waves, JSON), rules-setting.sh (## Workflow settings, task_review, main_branch, read from the checkout an agent worktree sits
 #   in; task_review read as local with its reason when origin is on no PR host), open-task-pr.sh (gh / glab stubs on PATH, skip paths,
 #   --record; never the network) and run-toolchain.sh test scoping (other unfinished tasks' Phase 1 tests excluded, test_scoped,
-#   --exclude-unfinished, unscoped warning). JRN-006: each spec folder form for task-waves.sh and open-task-pr.sh task mode,
+#   --exclude-unfinished, and without test_scoped a failing test failing the run with no unscoped warning). JRN-006: each spec folder form for task-waves.sh and open-task-pr.sh task mode,
 #   and each initiative folder form for open-task-pr.sh --record, gives the exit code and message it gave before the shared
 #   normaliser, except that open-task-pr now refuses an absolute path outside the specs or initiatives root.
 #   JRN-004 (spec 008): rules-setting.sh pr_template, against a fixture git repo holding .github/pull_request_template.md,
@@ -379,9 +379,10 @@ eq "nothing unfinished, own tests listed: test_scoped runs, rc 0" "$rc" 0
 eq "nothing unfinished, own tests listed: scoped flags" "$(jq -c '.results[] | select(.key=="test") | [.scoped, .own, .excluded]' <<<"$out")" '[true,1,0]'
 yq --front-matter=process -i '.tasks[2].status = "pending"' "$Q/.workflow/specs/002-q/tasks.md"
 out=$(RT --spec-dir .workflow/specs/002-q --task-id T5 --cwd "$Q" 2>"$WORK/err"); rc=$?
-eq "no test_scoped + red unfinished tests: rc 0" "$rc" 0
-eq "unscoped status" "$(jq -r '.results[] | select(.key=="test") | .status' <<<"$out")" unscoped
-check "unscoped warning in json and stderr" 'jq -e ".warnings | length == 1" <<<"$out" >/dev/null && grep -q "test_scoped" "$WORK/err"' "$out"
+eq "no test_scoped + red unfinished tests: the failing test fails the run" "$rc" 1
+eq "no test_scoped + red unfinished tests: the test status is fail" "$(jq -r '.results[] | select(.key=="test") | .status' <<<"$out")" fail
+check "no test_scoped + red unfinished tests: no unscoped warning in the json or on stderr" \
+  '! grep -q unscoped <<<"$out" && ! grep -q unscoped "$WORK/err"' "$out"
 out=$(RT --spec-dir .workflow/specs/002-q --task-id T3 --cwd "$Q" --skip test 2>/dev/null)
 eq "--skip test still wins" "$(jq -r '.results[] | select(.key=="test") | .status' <<<"$out")" skipped
 
