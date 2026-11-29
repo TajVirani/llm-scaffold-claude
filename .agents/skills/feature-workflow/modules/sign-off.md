@@ -46,11 +46,11 @@ Write `.workflow/specs/NNN-slug/report.md` from `assets/report.md`. The Write to
   .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/NNN-slug --task-id sign-off-5.4 --work-type test-harness --cwd "$PWD" --reuse
   ```
 
-  Paste the harness's summary line from `artifacts/sign-off-5.4/toolchain.txt` and that path, not the whole output; `reused_from` in its `toolchain.json` names the run it reused. Tool audit rows from `artifacts/<task-id>/toolchain.json`.
+  Paste the harness's summary line from `artifacts/sign-off-5.4/toolchain.txt` and that path, not the whole output; `reused_from` in its `toolchain.json` names the task id whose run it reused. When the `test` result there carries `tests`, take the counts from it instead: total is `ran`, failed is the number of `failed` ids, `expected` and `baseline` ids are counted apart, and passed is the rest. Tool audit rows from `artifacts/<task-id>/toolchain.json`.
 - **Targets vs measured**: one row per target in `verification-plan.md`, copied from the `measurements:` table of the newest `artifacts/review/pass-<n>/review-targets.yaml` (target, threshold, measured, result, raw output link). A `not_measurable` row keeps its reason and is a known gap. If the lens failed (its pass file failed the check), each row says `not measured: review-targets failed` and is a known gap. On the light path, with no `verification-plan.md`, the section reads `no targets (light path)`.
 - **Journeys**: one row per `JRN-###`, linked to its evidence under `artifacts/`. A journey with no evidence is `not exercised`.
 - **Review outcome**: passes, rework used, and patched, discovered-work, proposal and dismissed counts from the design-log triage entries; failed lenses; `followup_review_recommended`.
-- **Known gaps**: everything under `## Known gaps` in spec.md (light-path suite gaps from 3.14; open findings from 5.1), the `Gaps:` line of each triage pass, the lenses' `not_checked` items, and unmeasured targets. A skipped gate is a gap, never a pass.
+- **Known gaps**: everything under `## Known gaps` in spec.md (light-path suite gaps from 3.14; open findings from 5.1), the `Gaps:` line of each triage pass, the lenses' `not_checked` items, unmeasured targets, and a `baseline` test status in `artifacts/sign-off-5.4/toolchain.json` (its `tests.baseline` ids: tests already failing at `impl_base_revision`). A skipped gate is a gap, never a pass.
 - **Deferred**: every file in spec.md `deferred`, with its severity when it has one.
 - **Open items**: the discovered-work items waiting for the stakeholder's ruling (`modules/discovered-work.md`, 00.25), one line each with its class and recommendation.
 - **Size budget**: the figures of `.agents/skills/feature-workflow/scripts/budget-check.sh --spec-dir .workflow/specs/NNN-slug` (its `files` list is the one this step cites): tasks and changed files against their limits, and whether either is over. Exit 2 here is the expected "over" result to report, not an error; exit 1 is an error to fix.
@@ -65,7 +65,7 @@ For a one-task spec (every light-path spec): write `report.md` as these five lin
   - **Changed:** <what is different, in one sentence>; files: <the `files` list of budget-check.sh>; size budget: <within | over: <n> of <max> changed files>; `<baseline_revision>`..`<head sha>`.
   - **Tests:** <the harness summary line> ([toolchain.txt](artifacts/sign-off-5.4/toolchain.txt)); <the 3.13–3.14 suite gap, or "both suites ran">.
   - **Findings:** <n> patched, <n> left open as known gaps, <n> dismissed over <n> review passes; failed review: <none | the review>; pr-quality: <n> findings, <n> decision points ([pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)). Detail in design-log.md.
-  - **Known gaps:** <spec.md Known gaps, and the review's not_checked and not_verifiable lines, one phrase each | None.>
+  - **Known gaps:** <spec.md Known gaps, the baseline test ids, and the review's not_checked and not_verifiable lines, one phrase each | None.>
   - **Merge:** `<spec_branch>` into `<main_branch>` at 5.8, by <PR | local merge>.
   ```
 

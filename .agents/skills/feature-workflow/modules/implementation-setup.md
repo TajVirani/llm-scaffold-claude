@@ -18,4 +18,12 @@ Phase 3 starts here, once per spec: the router loads this step file at `ready-fo
 
 3. **Record the implementation base.** Check you are in the spec checkout on the spec branch (`git branch --show-current` prints the `spec_branch` from `spec.md`). If `impl_base_revision` is `""`, Edit it to `git rev-parse HEAD` now (the step is 3.1): the spec-branch tip, which holds the Phase 1 commit and the committed breakdown. On the light path, also set `baseline_revision` to the same sha if it is `""` (the spec branch's first commit, from 0.3.20). Both are never overwritten on resume or rework. The 3.15 size budget counts only files changed since `impl_base_revision`, so the Phase 1 harness and suite count only when a task changes them again.
 
-**Done when:** every task has a `work_type`, the spec is `in-progress`, and `impl_base_revision` is a full SHA. Then load `modules/implementation-waves.md` and run the wave loop; a resume the wave loop sent here goes back to its On resume.
+4. **Capture the baseline.** Skip this when `.workflow/specs/NNN-slug/artifacts/baseline/test-failures.txt` exists, when the repo has no test harness, or when HEAD is no longer `impl_base_revision`. Otherwise run the whole harness once, so the gates can tell a test that was already failing from a new failure:
+
+   ```bash
+   .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/NNN-slug --task-id baseline --work-type test-harness --cwd "$PWD" --skip lint --skip typecheck --skip format --skip boundary
+   ```
+
+   It writes the ids of the failing tests to `artifacts/baseline/test-failures.txt`, one per line. When the profile declares no `test_report`, the file holds a single `#` line instead and no failure counts as `baseline`. Its exit status gates nothing.
+
+**Done when:** every task has a `work_type`, the spec is `in-progress`, `impl_base_revision` is a full SHA, and the baseline list exists when the repo has a harness. Then load `modules/implementation-waves.md` and run the wave loop; a resume the wave loop sent here goes back to its On resume.
