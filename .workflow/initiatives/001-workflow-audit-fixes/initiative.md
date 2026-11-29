@@ -43,11 +43,11 @@ slices:
     spec: 00026-evidence-tied-to-its-run
   - id: S6
     title: Resumable close through publication
-    status: planned
+    status: emitted
     questions:
       - IQ1
     depends_on: []
-    spec: null
+    spec: 00027-resumable-close
 ---
 
 # Initiative: Workflow audit fixes
@@ -65,6 +65,7 @@ The stakeholder audited the workflow against scaffold revision `a584f86`, three 
 | S3 Fewer stakeholder asks | [00024-fewer-stakeholder-asks](../../specs/00024-fewer-stakeholder-asks/spec.md) |
 | S4 Runnable targets at verification setup | [00025-runnable-targets-at-setup](../../specs/00025-runnable-targets-at-setup/spec.md) |
 | S5 Evidence tied to its run | [00026-evidence-tied-to-its-run](../../specs/00026-evidence-tied-to-its-run/spec.md) |
+| S6 Resumable close through publication | [00027-resumable-close](../../specs/00027-resumable-close/spec.md) |
 
 ## Links
 

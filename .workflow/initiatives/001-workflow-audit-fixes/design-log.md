@@ -101,3 +101,7 @@ Questions carried: IQ1, IQ2.
 ## 2026-11-29 Emission: S5 as 00026-evidence-tied-to-its-run
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Emission: S6 as 00027-resumable-close
+
+Questions carried: IQ1, IQ2.
