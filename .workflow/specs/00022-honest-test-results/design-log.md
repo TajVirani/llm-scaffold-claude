@@ -214,3 +214,5 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 ## 2026-11-29 Merge route
 
 task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T1 and T2; task PRs are skipped and tasks merge locally into the spec branch.
+
+3.14: browser gate skipped (no e2e-browser profile); Later requests line added to .workflow/deferred/browser-suite.md.

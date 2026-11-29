@@ -1,11 +1,11 @@
 ---
-status: in-progress
+status: in-review
 baseline_revision: c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9
 spec_branch: spec/00022-honest-test-results
 impl_base_revision: 3ce6480a1e676b264cb8e8b198da59ceb3faa915
 light_path: false
 followup_review_recommended: false
-deferred: []
+deferred: [.workflow/deferred/browser-suite.md]
 tracker_issue: ""
 budget: {max_tasks: 10, max_changed_files: 30}
 initiative: 001-workflow-audit-fixes
@@ -51,3 +51,7 @@ A gate passes only when the tests it needs actually ran on this tree with this s
 - Data model: [data-model.md](data-model.md)
 - Verification plan: [verification-plan.md](verification-plan.md)
 - Initiative: [001-workflow-audit-fixes](../../initiatives/001-workflow-audit-fixes/initiative.md)
+
+## Known gaps
+
+- Gate skipped (3.10 browser suite): this repo has no e2e-browser profile. Handoff: [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md)
