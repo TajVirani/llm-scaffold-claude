@@ -24,6 +24,6 @@ Phase 3 starts here, once per spec: the router loads this step file at `ready-fo
    .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/NNN-slug --task-id baseline --work-type test-harness --cwd "$PWD" --skip lint --skip typecheck --skip format --skip boundary
    ```
 
-   It writes the ids of the failing tests to `artifacts/baseline/test-failures.txt`, one per line. When the profile declares no `test_report`, the file holds a single `#` line instead and no failure counts as `baseline`. Its exit status gates nothing.
+   It writes the ids of the failing tests to `artifacts/baseline/test-failures.txt`, one per line. The list never counts a Phase 1 test: a failing test a task record's `tests` names is judged as that task's test, never as `baseline`. When the profile declares no `test_report`, the file holds a single `#` line instead and no failure counts as `baseline`. Its exit status gates nothing.
 
 **Done when:** every task has a `work_type`, the spec is `in-progress`, `impl_base_revision` is a full SHA, and the baseline list exists when the repo has a harness. Then load `modules/implementation-waves.md` and run the wave loop; a resume the wave loop sent here goes back to its On resume.
