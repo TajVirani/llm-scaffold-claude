@@ -36,7 +36,7 @@ tasks:
     pr: null
   - id: T3
     title: "step-file outcomes"
-    status: pending
+    status: done
     capability: CAP-NEW-honest-test-results
     depends_on: [T1]
     touches_core: false

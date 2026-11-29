@@ -1,0 +1,35 @@
+status: "done"
+summary: "The step files now describe the new test outcomes. 3.1 captures the baseline list with run-toolchain.sh --task-id baseline (skipped when the list exists, there is no harness, or HEAD has moved). The 3.5 gate text and the 3.9 gate report expected and baseline outcomes and fail empty and interrupted ones. reused_from is described as the task id, alongside reused_tree and reused_at. 5.4 lists baseline ids as known gaps and takes report counts from the tests detail. No feature-workflow file mentions unscoped."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t3"
+branch: "task/00022-honest-test-results/T03-step-file-outcomes"
+base_commit: "70370b777a2a7b26db5e5edee5102ee3a3cabc33"
+head_commit: "f8533b761be410b9415428d8f5b6897a172a4602"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/implementation-setup.md"
+  - ".agents/skills/feature-workflow/modules/implementation-gates.md"
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/modules/sign-off.md"
+  - ".agents/skills/feature-workflow/assets/report.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/honest-results-docs; FAIL lint/honest-results-docs passed=4 failed=8 (3.1 baseline, 3.5 and 3.9 outcomes, 5.4 Known gaps, unscoped still in implementation-gates.md)"
+  green: "tests/run-all.sh --suite lint/honest-results-docs; PASS passed=12 failed=0. Also PASS lint/step-list 36/36, lint/step-routing 26/26, lint/md-links 6/6, lint/workflow-load-size 14/14 (implementation resume 54996 of 55000 bytes)"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00022-honest-test-results --task-id T3 --cwd <worktree>; test scoped (own 1, changed 5): TOTAL passed=1544 failed=0 (30 suites), exit 0"
+  toolchain: ".workflow/specs/00022-honest-test-results/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "Spelling out reuse by test selection in the 3.9 paragraph of implementation-waves.md: the implementation resume load point has only 4 bytes left under its 55000-byte limit, so the 3.9 outcome sentence is terse and points at no extra detail. The full outcome text lives in the 3.5 gate text of implementation-gates.md."
+  - "Rewording the 3.9 last-wave bar ('the whole harness must pass'): a baseline status is a passing status, so the bar still reads true."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "the diff changes no skill description frontmatter"}
+  - {item: 2, verdict: not-applicable, note: "no agent definition added or changed"}
+  - {item: R1, verdict: not-applicable, note: "markdown step text only; no code names added"}
+  - {item: R2, verdict: not-applicable, note: "no code or code comments in the diff"}
+  - {item: R3, verdict: not-applicable, note: "no code comments in the diff"}
+  - {item: R4, verdict: not-applicable, note: "no code comments in the diff; the step text names workflow paths as instructions, which is its job"}
+  - {item: R5, verdict: pass, note: "new step text uses plain sentences and explains each outcome name where it is introduced (implementation-gates.md 3.5 paragraph, implementation-setup.md step 4)"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the five changed files exited 0 (no shell files among them)"}
