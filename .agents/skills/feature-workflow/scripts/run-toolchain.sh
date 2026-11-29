@@ -598,7 +598,7 @@ read_baseline_ids() {
 }
 
 # A task's tests selector names a failing test by its id or by its classname, which covers a whole suite file.
-# shellcheck disable=SC2016 # a jq program: its $names are jq variables, not shell ones
+# shellcheck disable=SC2016 # $selectors is a jq variable in this program, not a shell one
 named_by_def='
   def named_by($selectors): .id as $id | .classname as $class | any($selectors[]; . == $id or . == $class);
 '
