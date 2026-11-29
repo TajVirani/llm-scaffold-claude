@@ -29,11 +29,11 @@ slices:
     spec: 00024-fewer-stakeholder-asks
   - id: S4
     title: Runnable targets at verification setup
-    status: planned
+    status: emitted
     questions:
       - IQ1
     depends_on: []
-    spec: null
+    spec: 00025-runnable-targets-at-setup
   - id: S5
     title: Evidence tied to its run
     status: planned
@@ -63,6 +63,7 @@ The stakeholder audited the workflow against scaffold revision `a584f86`, three 
 | S1 Honest test results | [00022-honest-test-results](../../specs/00022-honest-test-results/spec.md) |
 | S2 Test purpose and surface | [00023-test-purpose-and-surface](../../specs/00023-test-purpose-and-surface/spec.md) |
 | S3 Fewer stakeholder asks | [00024-fewer-stakeholder-asks](../../specs/00024-fewer-stakeholder-asks/spec.md) |
+| S4 Runnable targets at verification setup | [00025-runnable-targets-at-setup](../../specs/00025-runnable-targets-at-setup/spec.md) |
 
 ## Links
 

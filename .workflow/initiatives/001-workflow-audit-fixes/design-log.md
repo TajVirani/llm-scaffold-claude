@@ -93,3 +93,7 @@ Questions carried: IQ1, IQ2.
 ## 2026-11-29 Emission: S3 as 00024-fewer-stakeholder-asks
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Emission: S4 as 00025-runnable-targets-at-setup
+
+Questions carried: IQ1, IQ2.
