@@ -105,3 +105,7 @@ Questions carried: IQ1, IQ2.
 ## 2026-11-29 Emission: S6 as 00027-resumable-close
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Merge route: planned
+
+open-task-pr.sh printed `skipped: gh not installed`; merged locally into main with no push, as task_review local does.
