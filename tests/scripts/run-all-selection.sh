@@ -14,7 +14,9 @@
 #   skipped when this suite itself started with SIGINT ignored).
 #   JRN-007 (spec 00022): --junit FILE writes a JUnit report yq parses, one testcase per suite run named by the suite's
 #   repo-relative path (tests/hooks/NAME.sh), a failure element on each failing suite's testcase and none on a passing run;
-#   --junit without a path exits 2 and the usage header documents it.
+#   --junit without a path exits 2 and the usage header documents it. Also: an empty --junit path exits 2, a suite with no
+#   RESULT line gets a failure element, failure text with markup and control characters still parses, and a report that
+#   cannot be written makes the run exit 2 and is named on stderr after the summary.
 # The runner is copied into a fixture tree with stub suites, so this suite never runs the real harness.
 # shellcheck disable=SC2016  # check expressions are single-quoted so check evaluates them
 # shellcheck source=../lib/common.sh
@@ -426,6 +428,33 @@ eq "JRN-007 a passing --junit run exits 0 and its report holds no failure" \
   "$RC:$(junit_ids true "$JUNIT"):$(junit_ids 'has("failure")' "$JUNIT")" "0:tests/lint/delta.sh:"
 run_all --junit
 eq "JRN-007 --junit without a path exits 2" "$RC" 2
+run_all --junit ""
+eq "--junit with an empty path exits 2" "$RC" 2
+
+rm -f "$JUNIT"
+run_all --suite lint/broken --junit "$JUNIT"
+eq "a suite with no RESULT line gets a failure element in the report" "$(junit_ids 'has("failure")' "$JUNIT")" \
+  "tests/lint/broken.sh"
+
+# A failure line holding XML markup and a terminal colour code, which XML 1.0 cannot hold raw.
+cat >"$FIXTURE_TESTS/lint/markup.sh" <<'STUB'
+#!/usr/bin/env bash
+printf 'FAIL markup <b & "c"> \033[31mcoloured\033[0m\n'
+printf '\nRESULT passed=0 failed=1 skipped=0 xfail=0\n'
+exit 1
+STUB
+rm -f "$JUNIT"
+run_all --suite lint/markup --junit "$JUNIT"
+check "a report whose failure text holds markup and control characters parses with yq" \
+  'yq -p xml -o json . "$JUNIT" >/dev/null 2>&1' "$(cat "$JUNIT" 2>/dev/null)"
+failure_text=$(junit_cases "$JUNIT" | jq -r '.[0].failure["+content"] // empty' 2>/dev/null)
+check "the failure element holds the suite's FAIL line with its markup intact" \
+  '[[ "$failure_text" == *"FAIL markup <b & \"c\">"* ]]' "$failure_text"
+
+run_all --suite lint/delta --junit "$WORK/no-such-dir/f.xml"
+eq "a --junit file that cannot be written makes the run exit 2" "$RC" 2
+check "the unwritable report is named on stderr after the summary" \
+  '[[ "$OUT" == *"TOTAL passed=4"*"run-all: cannot write the JUnit report to $WORK/no-such-dir/f.xml"* ]]' "$OUT"
 
 # Help
 run_all --help
