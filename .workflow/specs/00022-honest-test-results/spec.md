@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: ready-for-dev
 baseline_revision: c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9
 spec_branch: spec/00022-honest-test-results
 impl_base_revision: 3ce6480a1e676b264cb8e8b198da59ceb3faa915
@@ -18,9 +18,9 @@ Origin: initiative 001-workflow-audit-fixes, slice S1 (Honest test results). A g
 
 ## Capabilities
 
-- **CAP-NEW-honest-test-results** Honest toolchain results
+- **CAP-018** Honest toolchain results
   - **intent:** A gate's test result describes exactly what ran: a reused result carries the selection and settings that produced it, and an unexplained failure is never recorded as expected.
-  - **success:** run-toolchain.sh refuses to reuse a pass whose selectors, scoped flag, e2e flag or services_up differ, reuses across trees only for a profile's `reuse_inert` paths, classifies a `test_report` JUnit file into pass, empty, interrupted, expected (unfinished task), baseline and fail, and fails any nonzero test exit when no report is declared; the harness suites prove each case.
+  - **success:** run-toolchain.sh refuses to reuse a pass whose selectors, scoped flag, e2e flag or services_up differ, reuses across trees only for a profile's `reuse_inert` paths, classifies a `test_report` JUnit file into pass, empty, interrupted, expected (unfinished task), baseline and fail, and fails any nonzero test exit when no report is declared; `tests/run-all.sh --junit` creates the report's folder; the harness suites prove each case.
 
 ## Constraints
 
@@ -42,7 +42,8 @@ A gate passes only when the tests it needs actually ran on this tree with this s
 
 - feature-workflow owns the change; the fixture fix stays in tests (design-log Assumed: placement).
 - Reuse identity covers tree, command, own/excluded/changed selectors, scoped flag, e2e flag and services_up (Assumed: reuse identity contents).
-- `tests/run-all.sh --junit` writes one testcase per suite and the three profiles name it (Assumed: harness report in this repo).
+- `tests/run-all.sh --junit` writes one testcase per suite (built, T2); the three profiles name it only once the 5.3 profile proposals are applied (Assumed: harness report in this repo).
+- A failing test that any task's `tests` selector names is never `baseline` (review pass 1, F1).
 
 ## Links
 

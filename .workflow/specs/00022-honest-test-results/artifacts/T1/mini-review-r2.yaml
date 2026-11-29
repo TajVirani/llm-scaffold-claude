@@ -46,6 +46,7 @@ items:
     location: "run-toolchain.sh:280 and 600 explain reasons; the restating comment above reuse_inert was deleted (diff hunk at old line 340)"
   - n: R4
     verdict: tool-covered
+    location: "toolchain.json lint key: check-comments.sh over the changed shell files (exit 0)"
     note: "Covered by the lint key's comment lint, .agents/skills/feature-workflow/scripts/check-comments.sh (toolchain.json lint, exit 0). No changed comment names a docs/ path or an internal URL."
   - n: R5
     verdict: pass

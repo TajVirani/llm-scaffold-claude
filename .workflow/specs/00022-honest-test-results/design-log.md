@@ -242,3 +242,55 @@ Gaps: this repo's profiles name no test_report or reuse_inert until the 5.3 prop
 Outcome: clean, to sign-off
 Patched directly: F4, F5, F6 (d5a1f07)
 Note: the shell-scripts toolchain run on d5a1f07 failed two fixture checks in scripts/next-spec-number ("the branch's initiative.md is a loose object"), an object-packing race under load; the agent-docs run on the same tree straight after ran the whole harness green (artifacts/wording-p2-docs/).
+
+## 2026-11-29 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: T1 and T2 merged into one task; vetoed: none
+- Approval: yes ("Approve both (Recommended)"); publication route shown: local merge into main, no push (gh not installed)
+- PR description: approved as shown
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: load-sensitive-suites (hooks/codex-adapters, scripts/next-spec-number fail gates under load): keep for later, to fold into a second test-trim pass ("As recommended (Recommended)")
+- Ruling: run-toolchain-split (run-toolchain.sh at 511 code lines, over the 300-line threshold): keep for later ("As recommended (Recommended)")
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-11-29 Change request (5.6): run-all creates the report folder
+
+- At 5.3, after P2 was applied, the harness rerun (artifacts/sign-off-5.3/) passed all 5,015 tests but the test key was `interrupted`: `run-all: cannot write the JUnit report to test-results/harness.xml` (exit 2), because the folder does not exist.
+- Stakeholder: "Change request: run-all creates the folder (Recommended)". T2's `--junit` creates the report's parent folder, with a test; sign-off resumes after.
+- Already applied at 5.3 and kept: P1 (CAP-018), P2 (profiles and the ignore line), P3 (template, shelf note); the 5.9 backlog lines are written.
+
+Outcome: loop back (5.6 change request)
+
+## 2026-11-29 Questioning round 2
+
+**Q1. How is the missing report folder fixed?** (the change request)
+
+- Options: A: `tests/run-all.sh --junit` creates the report's parent folder · B: profiles create it before running
+- Recommended: A
+- Answer: "Change request: run-all creates the folder (Recommended)"
+- Decision: D7. A. One task (T5) in module tests, tests written in the task (CAP-018 now exists, so tests in tasks applies); JRN-007 gains a step for a report path in a folder that does not exist.
+
+**Last round.** No other question opened: the settled design is the 0.3.19 design plus D7, confirmed by the stakeholder's answer.
+
+## 2026-11-29 Impact classification (change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| tests/run-all.sh --junit | extend | creates the report's parent folder before writing (D7) |
+
+Module audit: no new launch; the change sits in the tests module's run-all.sh, which the 0.4.6 audit did not need to cover beyond T2's writer.
+
+## 2026-11-29 Exit gate (0.6, change request)
+
+- Scope, impact, data and objectives clear: D7 adds one step to JRN-007; no new capability.
+
+Phase 1: tests in tasks (no new capability or suite): CAP-018 now exists, so the JRN-007 step 2 test is written in task T5; 1.4 runs after its wave.
+
+## 2026-11-29 Assumed: change request breakdown
+
+- Step: 2.1
+- Question: How is D7 cut?
+- Answer taken: one task T5 (tests module, test-harness work type, after T2 by its file overlap), its test written in the task.
+- Why safe to assume: the stakeholder named the fix; one file and its suite.
