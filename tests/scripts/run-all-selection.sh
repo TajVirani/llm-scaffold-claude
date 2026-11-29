@@ -12,6 +12,9 @@
 #   a suite reading stdin getting end of file rather than the caller's input, and INT, TERM or HUP sent mid-run
 #   (exit 130, 143 or 129, the suite and its child sleep stopped, the results directory removed; the INT case is
 #   skipped when this suite itself started with SIGINT ignored).
+#   JRN-007 (spec 00022): --junit FILE writes a JUnit report yq parses, one testcase per suite run named by the suite's
+#   repo-relative path (tests/hooks/NAME.sh), a failure element on each failing suite's testcase and none on a passing run;
+#   --junit without a path exits 2 and the usage header documents it.
 # The runner is copied into a fixture tree with stub suites, so this suite never runs the real harness.
 # shellcheck disable=SC2016  # check expressions are single-quoted so check evaluates them
 # shellcheck source=../lib/common.sh
@@ -395,10 +398,40 @@ fi
 check_interrupt TERM 143
 check_interrupt HUP 129
 
+echo "== JRN-007 --junit writes a JUnit report with one testcase per suite run"
+# junit_cases FILE : every testcase element of the JUnit report FILE as a JSON array, wherever it is nested; nothing when
+# FILE is missing or does not parse.
+junit_cases() {
+  yq -p xml -o json '.' "$1" 2>/dev/null |
+    jq -c '[.. | objects | select(has("testcase")) | .testcase | if type == "array" then .[] else . end]' 2>/dev/null
+}
+# junit_ids JQ_FILTER FILE : the id (classname.name, or name alone) of each testcase JQ_FILTER selects, sorted, space-separated.
+junit_ids() {
+  junit_cases "$2" |
+    jq -r "[.[] | select($1) | ((if .\"+@classname\" then .\"+@classname\" + \".\" else \"\" end) + .\"+@name\")] | sort | join(\" \")" 2>/dev/null
+}
+JUNIT=$WORK/junit/f.xml
+mkdir -p "$WORK/junit"
+run_all --suite hooks/gamma --suite lint/delta --junit "$JUNIT"
+eq "JRN-007 a --junit run with a failing suite exits 1" "$RC" 1
+check "JRN-007 the --junit file parses with yq" 'yq -p xml -o json . "$JUNIT" >/dev/null 2>&1' "$OUT"
+eq "JRN-007 the report has one testcase per suite run" "$(junit_cases "$JUNIT" | jq length 2>/dev/null)" 2
+eq "JRN-007 each testcase is named by its suite's repo-relative path, the form tasks.md selectors use" \
+  "$(junit_ids true "$JUNIT")" "tests/hooks/gamma.sh tests/lint/delta.sh"
+eq "JRN-007 only the failing suite's testcase holds a failure element" \
+  "$(junit_ids 'has("failure")' "$JUNIT")" "tests/hooks/gamma.sh"
+rm -f "$JUNIT"
+run_all --suite lint/delta --junit "$JUNIT"
+eq "JRN-007 a passing --junit run exits 0 and its report holds no failure" \
+  "$RC:$(junit_ids true "$JUNIT"):$(junit_ids 'has("failure")' "$JUNIT")" "0:tests/lint/delta.sh:"
+run_all --junit
+eq "JRN-007 --junit without a path exits 2" "$RC" 2
+
 # Help
 run_all --help
 check "the usage header documents --only-file, --exclude-file and -j" \
   '[[ "$OUT" == *--only-file* && "$OUT" == *--exclude-file* && "$OUT" == *"-j N"* ]]' "$OUT"
+check "JRN-007 the usage header documents --junit" '[[ "$OUT" == *"--junit"* ]]' "$OUT"
 check "the usage text documents the interrupt exit codes" \
   '[[ "$OUT" == *"130, 143 or 129 interrupted by INT, TERM or HUP"* ]]' "$OUT"
 
