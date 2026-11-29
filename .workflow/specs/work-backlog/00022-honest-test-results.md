@@ -1,0 +1,4 @@
+# Work backlog: 00022-honest-test-results
+
+- [open] B1 bug (4.4): load-sensitive suites fail full parallel runs and now fail gates instead of warning; hooks/codex-adapters died once with no RESULT line and scripts/next-spec-number failed "the branch's initiative.md is a loose object", both green on rerun of the same tree; to fold into a second test-trim pass. Evidence: artifacts/phase-1-known-bad/record.md and artifacts/wording-p2/toolchain.txt line 35 in .workflow/specs/done/00022-honest-test-results.
+- [open] B2 refactor (5.4): `.agents/skills/feature-workflow/scripts/run-toolchain.sh` is 511 code lines against the pr-quality complexity threshold of 300; split the tree and reuse helpers, the test-report and baseline helpers and the run-recording helpers into sourced files. Evidence: artifacts/sign-off-5.4/pr-quality.md § Complexity Issues in .workflow/specs/done/00022-honest-test-results.
