@@ -5,7 +5,9 @@
 #   implementation-gates.md and the 3.9 section of implementation-waves.md each name the `expected` and `baseline` outcomes
 #   as reported, not failed, and the `empty` and `interrupted` outcomes as failures, each pair in one paragraph; the 5.4
 #   section of sign-off.md lists a `baseline` outcome on its Known gaps line; no file of the feature-workflow skill
-#   (step files, references, SKILL.md, assets, scripts) mentions `unscoped`. Reads the repo; writes nothing.
+#   (step files, references, SKILL.md, assets, scripts) mentions `unscoped`; no file of the project-setup or project-standards
+#   skill mentions `unscoped`, and the project-setup profile template documents the descriptive keys `test_report` and
+#   `reuse_inert`. Reads the repo; writes nothing.
 # shellcheck disable=SC2016,SC2034,SC2329  # check expressions are single-quoted and eval'd on purpose, so shellcheck cannot see what they call or read
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -16,6 +18,9 @@ SETUP=$MODULES_DIR/implementation-setup.md
 GATES=$MODULES_DIR/implementation-gates.md
 WAVES=$MODULES_DIR/implementation-waves.md
 SIGN_OFF=$MODULES_DIR/sign-off.md
+SETUP_SKILL=$AGENTS_SRC/skills/project-setup
+STANDARDS_SKILL=$AGENTS_SRC/skills/project-standards
+PROFILE_TEMPLATE=$SETUP_SKILL/assets/profiles/TEMPLATE.md
 
 # section FILE TITLE_PREFIX : the lines of FILE from the heading whose title starts with TITLE_PREFIX up to the next
 # heading of the same or a higher level.
@@ -75,6 +80,14 @@ check "JRN-009 the 5.4 Known gaps line lists a baseline outcome" \
 echo "== no feature-workflow file mentions the retired unscoped status"
 unscoped_files=$(grep -rl "unscoped" "$FW_SKILL" 2>/dev/null | sed "s|^$REPO_ROOT/||")
 eq "JRN-009 no file of the feature-workflow skill mentions unscoped" "$unscoped_files" ""
+setup_unscoped_files=$(grep -rl "unscoped" "$SETUP_SKILL" "$STANDARDS_SKILL" 2>/dev/null | sed "s|^$REPO_ROOT/||")
+eq "no file of the project-setup or project-standards skill mentions unscoped" "$setup_unscoped_files" ""
+
+echo "== the profile template documents the descriptive keys test_report and reuse_inert"
+check "the profile template documents test_report as the JUnit report path" \
+  'grep -q "^# test_report: .*JUnit" "$PROFILE_TEMPLATE"' "${PROFILE_TEMPLATE#"$REPO_ROOT"/}"
+check "the profile template documents reuse_inert as the globs whose changes cannot affect test or e2e" \
+  'grep -q "^# reuse_inert: .*test or e2e" "$PROFILE_TEMPLATE"' "${PROFILE_TEMPLATE#"$REPO_ROOT"/}"
 
 shellcheck_files "shellcheck: this suite" "${BASH_SOURCE[0]}"
 finish
