@@ -14,7 +14,10 @@
 #   origin_spec rule names the Done folder. 00020 JRN-006: 5.8 describes a leftover kept while merging as one well-formed line
 #   kept by the stakeholder at its node, discovered-work 00.26 has a done spec variant committed with git commit, the
 #   conventions' work-backlog row names the done case, and the work-backlog template numbers by the highest plus one.
-#   The checks match the design's intent, not exact prose. Reads the repo; writes nothing.
+#   00020 JRN-009: 00.26's done spec variant and 5.8 commit a late line with `commit-workflow-data.sh ... --cwd` under the
+#   subject `Workflow data for NNN-slug: keep B<n> for later`, never `chore(workflow): keep B<n> for later`; 00.26 no longer
+#   says the script cannot name the moved folder; sign-off's opening paragraph and the 5.5 lead name the late line ruled in
+#   chat. The checks match the design's intent, not exact prose. Reads the repo; writes nothing.
 # shellcheck disable=SC2016,SC2034,SC2329  # check expressions are single-quoted and eval'd on purpose, and read variables and call helpers shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -131,5 +134,35 @@ check "00020 JRN-006 the conventions' guarded-writes row for the work-backlog na
   '[[ -n $BACKLOG_ROW ]] && grep -qi "done" <<<"$BACKLOG_ROW"' "$BACKLOG_ROW"
 check "00020 JRN-006 the work-backlog template numbers a line as the highest plus one, not never reused" \
   'grep -qi "highest" "$WORK_BACKLOG_TEMPLATE" && ! grep -qi "never reused" "$WORK_BACKLOG_TEMPLATE"'
+
+echo "== a late line is committed through commit-workflow-data.sh until the merge (00020 JRN-009)"
+DISCOVERED_WORK=$FW_SKILL/modules/discovered-work.md
+DONE_SPEC_VARIANT=$(awk '/^\*\*A done spec/ { found = 1 } found' <<<"$S0026")
+LATE_LINE_SUBJECT='Workflow data for <?NNN-slug>?: keep B<n> for later'
+OLD_LATE_LINE_SUBJECT='chore(workflow): keep B<n> for later'
+
+# late_line_commit_lines TEXT : print each line of TEXT that runs commit-workflow-data.sh with --cwd for a kept line.
+late_line_commit_lines() { grep -F 'commit-workflow-data.sh' <<<"$1" | grep -F -- '--cwd' | grep -F 'keep B<n> for later'; }
+
+check "00020 JRN-009 discovered-work 00.26's done spec variant commits the line with commit-workflow-data.sh --cwd" \
+  '[[ -n $DONE_SPEC_VARIANT && -n $(late_line_commit_lines "$DONE_SPEC_VARIANT") ]]' "$DONE_SPEC_VARIANT"
+check "00020 JRN-009 discovered-work 00.26 no longer says commit-workflow-data.sh cannot name the moved spec folder" \
+  '[[ -n $S0026 ]] && ! grep -qi "can no longer name the spec folder" <<<"$S0026"'
+check "00020 JRN-009 sign-off 5.8 commits a late line with commit-workflow-data.sh --cwd" \
+  '[[ -n $(late_line_commit_lines "$S58") ]]' "$(grep -F 'commit-workflow-data.sh' <<<"$S58")"
+check "00020 JRN-009 sign-off 5.8 and discovered-work 00.26 both use the subject Workflow data for NNN-slug: keep B<n> for later" \
+  'grep -Eq "$LATE_LINE_SUBJECT" <<<"$S58" && grep -Eq "$LATE_LINE_SUBJECT" <<<"$S0026"'
+check "00020 JRN-009 neither sign-off.md nor discovered-work.md uses the old chore(workflow) late-line subject" \
+  '! grep -qF "$OLD_LATE_LINE_SUBJECT" "$SIGN_OFF" "$DISCOVERED_WORK"' \
+  "$(grep -nF "$OLD_LATE_LINE_SUBJECT" "$SIGN_OFF" "$DISCOVERED_WORK")"
+
+# The sign-off ask is no longer the only question after 5.5: a late line is ruled on in chat, so the opening paragraph and
+#   the 5.5 lead paragraph must say so instead of promising that nothing is asked again.
+SIGN_OFF_OPENING=$(awk 'NR > 1 && NF { print; exit }' "$SIGN_OFF")
+S55_LEAD=$(step_section "$SIGN_OFF" 5.5 | awk 'NF { print; exit }')
+check "00020 JRN-009 sign-off's opening paragraph names the late line ruled in chat after 5.5" \
+  'grep -qi "late line" <<<"$SIGN_OFF_OPENING" && grep -qi "chat" <<<"$SIGN_OFF_OPENING"' "$SIGN_OFF_OPENING"
+check "00020 JRN-009 sign-off 5.5's lead paragraph names the late line ruled in chat" \
+  'grep -qi "late line" <<<"$S55_LEAD" && grep -qi "chat" <<<"$S55_LEAD"' "$S55_LEAD"
 
 finish
