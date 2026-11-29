@@ -140,6 +140,7 @@ eq "the upgraded tree equals the fresh install plus the project's data" "$(snap 
 diff <(snap "$O") <(printf '%s\n' "$want") >&2 || true
 check "the summary has a removed and a converted line" \
   'grep -q "^  removed: 2 payload file(s)" <<<"$out" && grep -q "^  converted: " <<<"$out"' "$out"
+check "the summary names the retired .gitignore line" 'grep -qF "the .gitignore line(s) .workflow/.cache-staging/" <<<"$out"' "$out"
 check "the finished spec at the top level is reported" 'grep -qF "move-to-done.sh .workflow/specs/004-finished" <<<"$out"' "$out"
 check "the task with no branch is reported" 'grep -qF "task T1 (pending) has no task branch" <<<"$out"' "$out"
 

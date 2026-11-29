@@ -3,10 +3,11 @@
 # Covers: settings merge over user settings (user keys, hooks and deny entries kept, deny unioned without duplicates,
 #   outputStyle and statusLine kept with a warning, --force replaces them); refusals that write nothing (real
 #   .claude/skills dir, symlink pointing elsewhere, wrong-type settings key, invalid JSON) and their --force paths.
-#   JRN-006: a fresh install has one SubagentStop entry, running the stop audit for implementation and integration agents.
 #   JRN-007: the settings template and this repo's .claude/settings.json deny yq --front-matter=extract with -i or --inplace
-#   (four rules, at the top of the template's deny list, its other deny entries as on main), and an install into an empty
-#   target or over a user deny entry, and its re-run, leave each rule and the user entry in the target once. An upgrade
+#   (four rules, at the top of the template's deny list, its other deny entries as on main); a fresh install writes the
+#   template as is and a merge over a user deny entry keeps both without duplicates, which install-payload and the merge
+#   case here check. The fresh install's one SubagentStop entry follows from the template, checked in
+#   audit-agent-worktrees. An upgrade
 #   removes the allow and deny entries an earlier template wrote for retired scripts and paths, keeps the user's own, says
 #   so in its summary, and a re-run changes and prints nothing more. The template and this repo's settings allow
 #   worktree-setup.sh, keep git worktree list and no longer allow git worktree add.
@@ -15,8 +16,6 @@
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
-# shellcheck source=../fixtures/claude-settings.sh
-source "$TESTS_DIR/fixtures/claude-settings.sh"
 preflight
 TEST_BASH=${TEST_BASH:-bash}
 
@@ -118,18 +117,6 @@ echo '{not json' >"$R3/.claude/settings.json"
 t "invalid settings JSON: exit 1" 1 INST "$R3" --host claude
 t "invalid settings JSON: exit 1 even with --force" 1 INST "$R3" --host claude --force
 
-echo "== SubagentStop stop audit after a fresh install (JRN-006)"
-F=$WORK/fresh
-new_target "$F"
-t "JRN-006 fresh Claude install exits 0" 0 INST "$F" --host claude
-FS=$F/.claude/settings.json
-eq "JRN-006 fresh install: one SubagentStop entry in all" "$(jq '.hooks.SubagentStop | length' "$FS")" 1
-eq "JRN-006 fresh install: one SubagentStop group runs the stop audit" "$(stop_audit_matchers "$FS" | grep -c '')" 1
-for agent in implementation integration; do
-  check "JRN-006 fresh install: the stop audit matcher matches $agent" 'matcher_matches "$(stop_audit_matchers "$FS")" "$agent"' \
-    "$(jq -c .hooks.SubagentStop "$FS")"
-done
-
 echo "== yq frontmatter extract in place denied (JRN-007)"
 EXTRACT_IN_PLACE_RULES=(
   'Bash(yq *--front-matter=extract* -i*)'
@@ -158,22 +145,6 @@ eq "JRN-007 the template's deny list starts with the four rules" "$(jq -c '.perm
 eq "JRN-007 the template's other deny entries are the two step-marker rules, in order" \
   "$(jq -c --argjson r "$EXTRACT_IN_PLACE_SORTED" '.permissions.deny - $r' "$TEMPLATE")" \
   '["Edit(.workflow/specs/*/.step)","Edit(.workflow/initiatives/*/.step)"]'
-
-XF=$WORK/extract-fresh
-new_target "$XF"
-t "JRN-007 install into an empty target exits 0" 0 INST "$XF" --host claude
-holds_extract_rules_once "empty target" "$XF/.claude/settings.json"
-t "JRN-007 re-run over that install exits 0" 0 INST "$XF" --host claude
-holds_extract_rules_once "empty target after a re-run" "$XF/.claude/settings.json"
-XU=$WORK/extract-user-deny
-new_target "$XU"
-mkdir -p "$XU/.claude"
-echo '{"permissions": {"deny": ["Read(.env)"]}}' >"$XU/.claude/settings.json"
-for run in "install over a user deny entry" "re-run over a user deny entry"; do
-  t "JRN-007 $run exits 0" 0 INST "$XU" --host claude
-  holds_extract_rules_once "$run" "$XU/.claude/settings.json"
-  eq "JRN-007 $run: the user deny entry is kept once" "$(deny_count "$XU/.claude/settings.json" 'Read(.env)')" 1
-done
 
 echo "== permissions an earlier template wrote for retired scripts and paths"
 RP=$WORK/retired-permissions

@@ -135,9 +135,9 @@ eq "no scaffold-only file in the target" "$bad" ""
 
 echo "== idempotent re-run"
 before=$(snap "$A")
-t "re-run --host all" 0 INST "$A" --host all
+out=$(INST "$A" --host all 2>&1)
+eq "re-run --host all" "$?" 0
 eq "re-run changes nothing (VERSION included)" "$(snap "$A")" "$before"
-out=$(INST "$A" 2>&1)
 check "re-run reports up to date" 'printf "%s" "$out" | grep -q "up to date"'
 
 echo "== an upgrade adds the slot file line to an older gitignore block"
