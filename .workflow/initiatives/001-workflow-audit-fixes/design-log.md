@@ -97,3 +97,7 @@ Questions carried: IQ1, IQ2.
 ## 2026-11-29 Emission: S4 as 00025-runnable-targets-at-setup
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Emission: S5 as 00026-evidence-tied-to-its-run
+
+Questions carried: IQ1, IQ2.
