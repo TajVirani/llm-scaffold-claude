@@ -14,9 +14,10 @@
 #   skipped when this suite itself started with SIGINT ignored).
 #   JRN-007 (spec 00022): --junit FILE writes a JUnit report yq parses, one testcase per suite run named by the suite's
 #   repo-relative path (tests/hooks/NAME.sh), a failure element on each failing suite's testcase and none on a passing run;
-#   --junit without a path exits 2 and the usage header documents it. Also: an empty --junit path exits 2, a suite with no
-#   RESULT line gets a failure element, failure text with markup and control characters still parses, and a report that
-#   cannot be written makes the run exit 2 and is named on stderr after the summary.
+#   a report path in a missing folder creates the folder and writes the same testcases; --junit without a path exits 2
+#   and the usage header documents it. Also: an empty --junit path exits 2, a suite with no RESULT line gets a failure
+#   element, failure text with markup and control characters still parses, and a report that cannot be written (its
+#   folder would sit under a regular file) makes the run exit 2 and is named on stderr after the summary.
 # The runner is copied into a fixture tree with stub suites, so this suite never runs the real harness.
 # shellcheck disable=SC2016  # check expressions are single-quoted so check evaluates them
 # shellcheck source=../lib/common.sh
@@ -422,6 +423,14 @@ eq "JRN-007 each testcase is named by its suite's repo-relative path, the form t
   "$(junit_ids true "$JUNIT")" "tests/hooks/gamma.sh tests/lint/delta.sh"
 eq "JRN-007 only the failing suite's testcase holds a failure element" \
   "$(junit_ids 'has("failure")' "$JUNIT")" "tests/hooks/gamma.sh"
+# A fresh checkout has no folder for the report, so the runner makes it.
+JUNIT_IN_NEW_DIR=$WORK/missing-dir/f.xml
+run_all --suite hooks/gamma --suite lint/delta --junit "$JUNIT_IN_NEW_DIR"
+eq "JRN-007 --junit into a missing folder creates it and writes the same testcases" \
+  "$RC:$(junit_ids true "$JUNIT_IN_NEW_DIR"):$(junit_ids 'has("failure")' "$JUNIT_IN_NEW_DIR")" \
+  "1:tests/hooks/gamma.sh tests/lint/delta.sh:tests/hooks/gamma.sh"
+check "JRN-007 the report written into the new folder parses with yq" \
+  'yq -p xml -o json . "$JUNIT_IN_NEW_DIR" >/dev/null 2>&1' "$OUT"
 rm -f "$JUNIT"
 run_all --suite lint/delta --junit "$JUNIT"
 eq "JRN-007 a passing --junit run exits 0 and its report holds no failure" \
@@ -451,10 +460,12 @@ failure_text=$(junit_cases "$JUNIT" | jq -r '.[0].failure["+content"] // empty' 
 check "the failure element holds the suite's FAIL line with its markup intact" \
   '[[ "$failure_text" == *"FAIL markup <b & \"c\">"* ]]' "$failure_text"
 
-run_all --suite lint/delta --junit "$WORK/no-such-dir/f.xml"
+# A folder cannot be made under a regular file, so this report path can never be written.
+touch "$WORK/plain-file"
+run_all --suite lint/delta --junit "$WORK/plain-file/sub/f.xml"
 eq "a --junit file that cannot be written makes the run exit 2" "$RC" 2
 check "the unwritable report is named on stderr after the summary" \
-  '[[ "$OUT" == *"TOTAL passed=4"*"run-all: cannot write the JUnit report to $WORK/no-such-dir/f.xml"* ]]' "$OUT"
+  '[[ "$OUT" == *"TOTAL passed=4"*"run-all: cannot write the JUnit report to $WORK/plain-file/sub/f.xml"* ]]' "$OUT"
 
 # Help
 run_all --help
