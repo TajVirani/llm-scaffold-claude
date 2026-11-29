@@ -26,6 +26,9 @@
 #   neither the record, stderr nor the header; JRN-006 `--task-id baseline` writes the failing ids to
 #   artifacts/baseline/test-failures.txt and a later gate failing only those passes as baseline, naming them in the digest.
 #   A run stopped by TERM exits non-zero and leaves no passing toolchain.json beside its partial toolchain.txt.
+#   Edge cases: sign-off's --reuse-check hits when every task is done; an exit of 0 with no report, a report of skipped tests
+#   only and a nonzero exit with no failing test fail the run; a baseline run without test_report writes one `#` line; a
+#   TODO: placeholder in test_report or reuse_inert is refused with exit 2, but not when the test key is skipped.
 #   Every fixture setup step stops the suite with "setup failed: <step>" when it fails.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
@@ -507,6 +510,11 @@ SEL --task-id E1 --e2e >/dev/null 2>&1
 out=$(SEL --task-id E1 --reuse 2>/dev/null)
 eq "JRN-001 a run without --e2e does not take over the record of a run with --e2e" \
   "$(jq -c '[.selection.e2e, ([.results[].key] | index("e2e"))]' <<<"$out")" '[false,null]'
+full_runs=$(runs_of full)
+SEL --task-id sign-off-5.4 --reuse >/dev/null 2>&1
+out=$(SEL --task-id post-merge --reuse-check 2>/dev/null); rc=$?
+check "with every task done, sign-off's run and its --reuse-check after an unchanged merge select the same tests, so neither runs them" \
+  '[ $rc -eq 0 ] && [ -n "$out" ] && [ "$(runs_of full)" = "$full_runs" ]' "rc=$rc out=$out full=$(runs_of full) before=$full_runs"
 
 REC() { "$RT" --spec-dir .workflow/specs/011-rec --cwd "$REUSE_REPO" --work-type sel "$@"; }
 REC --task-id R1 >/dev/null 2>&1
@@ -647,6 +655,32 @@ eq "JRN-006 the baseline capture lists the test failing at the base" "$(cat "$BA
 run_junit_case --spec-dir .workflow/specs/014-base --task-id gate-3.9-w1 --exclude-unfinished
 eq "JRN-006 a gate where only that test fails passes with the baseline outcome" "$OUTCOME" 0:baseline
 check "JRN-006 the gate's digest names the baseline failure" 'jq -e ".digest | contains(\"suite.base_test\")" <<<"$OUT_JSON" >/dev/null' "$OUT_JSON"
+
+echo "== edge cases: a report the run cannot trust, a baseline run without a report, and placeholders in the descriptive keys"
+junit_stub 0
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J7
+eq "an exit of 0 that leaves no report at the test_report path is interrupted, so a wrong path fails visibly" "$OUTCOME" 1:interrupted
+junit_stub 0 '<testsuites><testsuite name="suite"><testcase classname="suite" name="skipped_test"><skipped/></testcase></testsuite></testsuites>'
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J8
+eq "a report whose only test was skipped is the empty outcome" "$OUTCOME" 1:empty
+junit_stub 1 "$(junit_report a_test)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J9
+eq "a nonzero exit with no failing test in the report is the fail outcome" "$OUTCOME" 1:fail
+NOREPORT_BASELINE=$JUNIT_REPO/.workflow/specs/015-noreport/artifacts/baseline/test-failures.txt
+junit_stub 1
+"$RT" --cwd "$JUNIT_REPO" --work-type noreport --spec-dir .workflow/specs/015-noreport --task-id baseline >/dev/null 2>&1
+check "a baseline run without test_report writes a single # line naming the missing key instead of test ids" \
+  '[ "$(grep -c . "$NOREPORT_BASELINE")" = 1 ] && grep -q "^# .*test_report" "$NOREPORT_BASELINE"' "$(cat "$NOREPORT_BASELINE" 2>/dev/null)"
+printf '## Toolchain\n```yaml\ntest: "true"\ntest_report: "TODO: the JUnit report path"\n```\n' > "$JUNIT_REPO/.workflow/profiles/todo-report.md"
+printf '## Toolchain\n```yaml\ntest: "true"\nreuse_inert: ["docs/**", "TODO: the paths no test reads"]\n```\n' > "$JUNIT_REPO/.workflow/profiles/todo-inert.md"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-report --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD3 2>&1); rc=$?
+check "a test_report still set to a TODO: placeholder is refused with exit 2, naming the key, before anything runs" \
+  '[ $rc -eq 2 ] && grep -qF "key '"'"'test_report'"'"'" <<<"$out" && [ ! -e "$JUNIT_REPO/$OUTCOME_SPEC_DIR/artifacts/TD3" ]' "rc=$rc $out"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-inert --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD4 2>&1); rc=$?
+check "a reuse_inert list holding a TODO: placeholder is refused with exit 2, naming the key" \
+  '[ $rc -eq 2 ] && grep -qF "key '"'"'reuse_inert'"'"'" <<<"$out"' "rc=$rc $out"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-report --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD5 --skip test 2>&1); rc=$?
+eq "a test_report placeholder is not refused when the test key is skipped" "$rc" 0
 
 echo "== a run stopped by a signal leaves no passing record behind"
 SIG_JSON=$JUNIT_REPO/$OUTCOME_SPEC_DIR/artifacts/SIG/toolchain.json
