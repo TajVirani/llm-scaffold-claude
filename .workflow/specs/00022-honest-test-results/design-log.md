@@ -228,3 +228,17 @@ task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T
 Failed lenses: none
 Gaps: this repo's profiles name no test_report or reuse_inert until the 5.3 proposals land (end-state lens; settled by the 5.3 profile proposals); agents following the new 3.1, 3.5, 3.9 and 5.4 wording is not observed in a live run (end-state lens; settled by the next spec's 3.1 baseline capture); --reuse-check across differing services_up values cannot occur here (both empty) (end-state lens; settled only in a project that declares services_up).
 Outcome: rework 1 of 5
+
+## 2026-11-29 Triage, review pass 2
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F4 | RE-1 | A `test_report` path that is not ignored changes the tree hash on every run, so reuse never hits; the template and profiles module do not say the path must be ignored. | medium | tree_hash adds untracked, non-ignored files (`run-toolchain.sh` tree_hash); the two doc lines named no ignore rule. | patch (wording, applied directly) |
+| F5 | RS-1 | implementation-waves.md:169 (3.9) says a record of the same merged tree with the same commands is reused; reuse now also needs an equal test selection. | medium | Quoted line vs the selection rule in run-toolchain.sh; repeats RL-003. Graded medium: wording only, the script refuses the reuse either way. | patch (wording, applied directly) |
+| F6 | RS-2 | `test_scoped_ran` is set while planning, before anything runs (R1). | low | Quoted lines 316, 326, 375. | patch (rename, applied directly) |
+
+Failed lenses: none
+Gaps: this repo's profiles name no test_report or reuse_inert until the 5.3 proposals land, and .workflow/profiles/TEMPLATE.md and .workflow/deferred/per-task-scoped-runs.md still describe `unscoped` (end-state lens; settled by the 5.3 proposals); agents following the new step wording is not observed in a live run (end-state lens; settled by the next spec's 3.1 capture).
+Outcome: clean, to sign-off
+Patched directly: F4, F5, F6 (d5a1f07)
+Note: the shell-scripts toolchain run on d5a1f07 failed two fixture checks in scripts/next-spec-number ("the branch's initiative.md is a loose object"), an object-packing race under load; the agent-docs run on the same tree straight after ran the whole harness green (artifacts/wording-p2-docs/).
