@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "run-toolchain honest results"
-    status: done
+    status: in-progress
     capability: CAP-NEW-honest-test-results
     depends_on: []
     touches_core: false
@@ -36,7 +36,7 @@ tasks:
     pr: null
   - id: T3
     title: "step-file outcomes"
-    status: done
+    status: in-progress
     capability: CAP-NEW-honest-test-results
     depends_on: [T1]
     touches_core: false

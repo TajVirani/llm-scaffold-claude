@@ -216,3 +216,15 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T1 and T2; task PRs are skipped and tasks merge locally into the spec branch.
 
 3.14: browser gate skipped (no e2e-browser profile); Later requests line added to .workflow/deferred/browser-suite.md.
+
+## 2026-11-29 Triage, review pass 1
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F1 | RE-1 | The 3.1 baseline is captured at impl_base_revision, which already holds the red Phase 1 tests, and classification never removes Phase 1 tests from it, so a task's still-red Phase 1 tests pass its 3.5 and 3.9 gates as `baseline`. | high | Lens reproduction in a scratch worktree; confirmed by reading classify_test_run: baseline ids are matched without removing any task's `tests` selectors. Defeats the spec's goal (a gate passes only on tests that ran green). | patch T1: a failing test id matching any task record's `tests` selector is never `baseline` (it is `expected` when the task is unfinished, else `fail`), and the baseline capture drops such ids; add a test; T3 states the rule in 3.1 |
+| F2 | RS-1 | implementation-gates.md:31 (3.8 patch), review-triage.md:152 (6.3 patch) and the post-implementation-audit.sh:37 header still say `--reuse` skips `test` when only comments and docs changed. | high | grep shows the three lines; run-toolchain.sh no longer has no-code reuse (reuse_inert only). Repeats RL-003 (stale docs after a behaviour change). | patch T3 (the two step files) and T1 (the hook header line) |
+| F3 | RS-2 | run-toolchain.sh:335 comment says what the next line does. | low | Quoted line; readable-code R3. | patch T1: delete the comment |
+
+Failed lenses: none
+Gaps: this repo's profiles name no test_report or reuse_inert until the 5.3 proposals land (end-state lens; settled by the 5.3 profile proposals); agents following the new 3.1, 3.5, 3.9 and 5.4 wording is not observed in a live run (end-state lens; settled by the next spec's 3.1 baseline capture); --reuse-check across differing services_up values cannot occur here (both empty) (end-state lens; settled only in a project that declares services_up).
+Outcome: rework 1 of 5

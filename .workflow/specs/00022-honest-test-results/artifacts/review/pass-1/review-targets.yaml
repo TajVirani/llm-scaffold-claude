@@ -1,0 +1,52 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9"
+head: "89682aae3f514005d24f6720598d12da30a0cdd9"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 findings; exit 0"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: ""
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 findings; exit 0"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: ""
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "129 passed, 0 failed, 0 skipped across 4 suites; exit 0"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Report classification adds little time"
+    kind: performance
+    threshold: "not measured"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "no command in ## Targets: the row says it cannot be measured as a stable number (one yq read of a small XML file per run; JRN-004 proves the behaviour)"
+findings: []
+checked:
+  - "Script lint clean"
+  - "Test lint clean"
+  - "Doc lints clean"
+  - "Script lint and test lint ran without isolation.env sourced: their commands (git ls-files, shellcheck, check-comments.sh) read no WF_ variable, and a plain git command in a bash -c or sourced form is refused by the worktree guard"
+  - "No serve pair in .workflow/profiles/shell-scripts.md, test-harness.md or agent-docs.md (serve and serve_ready are empty), so no build was started and no PID was recorded"
+not_checked:
+  - "Report classification adds little time: not measurable: no command in ## Targets (row states it cannot be measured as a stable number)"
+  - "No build started: all three profiles set serve to empty, so the serve and serve_ready steps did not run"
