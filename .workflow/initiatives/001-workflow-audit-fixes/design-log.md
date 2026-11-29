@@ -85,3 +85,7 @@ Still researching: none.
 ## 2026-11-29 Emission: S1 as 00022-honest-test-results
 
 Questions carried: IQ1, IQ2.
+
+## 2026-11-29 Emission: S2 as 00023-test-purpose-and-surface
+
+Questions carried: IQ1, IQ2.
