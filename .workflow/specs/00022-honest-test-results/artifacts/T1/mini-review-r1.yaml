@@ -1,0 +1,64 @@
+verdict: fail
+task_id: T1
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t1@d8e9ef2de78eea20a5980eebb7c359d3b7643303..HEAD
+tool_output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/T1/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/run-toolchain.sh:491 (baseline_list built from spec_abs, as the evidence dir is at 303); the only .workflow/ spellings in the script are in its header comments
+  - n: 2
+    verdict: not-applicable
+    location: none (no hook file is in the diff)
+  - n: 3
+    verdict: pass
+    location: run-toolchain.sh:505,519,526,533,534 (new writes end in die); run-toolchain.sh:618-626 (an unreadable or missing report becomes interrupted with a reason, not silence); run-toolchain.sh:593 (grep || true is documented at 592)
+  - n: 4
+    verdict: pass
+    location: run-toolchain.sh:606 (write_baseline_list redirect group carries || die), run-toolchain.sh:629-654 (classify_test_run substitutions each carry || die), run-toolchain.sh:697 (caller adds no die, the function carries its own)
+  - n: 5
+    verdict: pass
+    location: header Exit lines 129-134 document 0, 1 and 2; exits at run-toolchain.sh:230, 453, 529, 730 (1) and 455, 471 (0) match; die (2) at 142
+  - n: 6
+    verdict: pass
+    location: run-toolchain.sh:140 and :222 (cd -P from BASH_SOURCE), :365 (rules-setting.sh resolved from the cd -P path in setup_script)
+  - n: 7
+    verdict: pass
+    location: run-toolchain.sh:1-135 (file, purpose, inputs, outputs and sections in the script header, ending at Requires); no decision id in it, and the lint is clean
+  - n: 8
+    verdict: pass
+    location: run-toolchain.sh:137 (set -euo pipefail); no new file; [ ] syntax kept throughout the edited script and tests/scripts/run-toolchain.sh
+  - n: 9
+    verdict: pass
+    location: usage lines at run-toolchain.sh:338, 388, 398, 410, 423, 509, 538, 571, 577, 589, 596, 609; shellcheck directives at 379 and 511 carry reasons
+  - n: R1
+    verdict: fail
+    location: .agents/skills/feature-workflow/scripts/run-toolchain.sh:705,706,707,711
+    note: chg is a new opaque abbreviation for the changed-file count, and n_changed already holds that count; a reader of the result loop must trace chg back to learn what it holds
+    fixes:
+      - location: .agents/skills/feature-workflow/scripts/run-toolchain.sh:705,706,707,711
+        fix: rename chg to changed_count
+  - n: R2
+    verdict: pass
+    location: run-toolchain.sh:158-159 (why the index is copied), :592 (why grep || true), :690-691 (why the old report is removed), :362-363 (why --reuse-check reads services from the checkout)
+  - n: R3
+    verdict: pass
+    location: run-toolchain.sh:335 (describes the shape of the reuse_inert value, which the yq expression alone does not show), :309-310 (what the two arrays hold), :673 (why one services_up call serves every key); no added body comment restates its line
+  - n: R4
+    verdict: tool-covered
+    location: run-toolchain.sh:609-610 points to the Test outcomes section of this file's own header, not to a document
+    note: covered by the lint key (check-comments.sh, passed in toolchain.json); the only pointer in the new body comments names a section of this same file, so it is not a breach
+  - n: R5
+    verdict: pass
+    location: run-toolchain.sh:362 (isolation values, defined in the header at line 106), :378 (test_scoped, defined in the header at lines 49-51), :577 (JUnit is a standard report format)
+read_outside_diff:
+  - artifacts/T1/implementation.yaml: the implementer's self-review, checked against the diff
+  - artifacts/T1/toolchain.json: the tool results, lint pass and test pass
+  - .agents/skills/feature-workflow/references/readable-code.md: the R1 to R5 rules and the breach table
+  - d8e9ef2 run-toolchain.sh (git show): to confirm which names and exits were already in the base, so only new names were judged
+not_checked:
+  - read_baseline_ids at run-toolchain.sh:593 uses grep || true, which would also hide a read error on an unreadable baseline list; a probe with a chmod 000 list would settle whether a baseline failure then counts as a new failure
+  - run_key at run-toolchain.sh:552-554 writes the WF selection files inside a set +e subshell with no die, so a failed write would let the test run without its selection; the evidence dir was just created with mkdir -p or die, so this is unlikely, and I did not probe it
+  - test_detail (run-toolchain.sh:629) and tests_detail (run-toolchain.sh:693) are near-identical names; I judged them distinct enough because test_detail is local to classify_test_run
+out_of_scope_noticed: []
+patched: 2f06ac8a477034eeb03f8890b185c635b9ed0594

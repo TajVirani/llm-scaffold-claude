@@ -1,0 +1,53 @@
+status: "done"
+summary: "run-toolchain.sh now reports honest test results. It records a selection that is part of the reuse identity, adds reused_tree and reused_at, tries reuse candidates own record first and then newest first, reuses across trees only through the profile's reuse_inert globs, gives JUnit-based outcomes (pass, empty, interrupted, expected, baseline, fail), writes the baseline list for --task-id baseline, and writes an interrupted record on INT or TERM. Following the coordinator's ruling, the four older assertions that pinned folder-name order now expect R3. The scoped toolchain passes: 1079 passed, 0 failed."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t1"
+branch: "task/00022-honest-test-results/T01-run-toolchain-honest-results"
+base_commit: "d8e9ef2de78eea20a5980eebb7c359d3b7643303"
+head_commit: "2f06ac8a477034eeb03f8890b185c635b9ed0594"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+  - "tests/scripts/run-toolchain.sh"
+tests_added:
+  - {file: "tests/scripts/run-toolchain.sh", test: "with every task done, sign-off's run and its --reuse-check after an unchanged merge select the same tests, so neither runs them", kind: "edge"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "an exit of 0 that leaves no report at the test_report path is interrupted, so a wrong path fails visibly", kind: "negative"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a report whose only test was skipped is the empty outcome", kind: "edge"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a nonzero exit with no failing test in the report is the fail outcome", kind: "negative"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a baseline run without test_report writes a single # line naming the missing key instead of test ids", kind: "edge"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a test_report still set to a TODO: placeholder is refused with exit 2, naming the key, before anything runs", kind: "negative"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a reuse_inert list holding a TODO: placeholder is refused with exit 2, naming the key", kind: "negative"}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a test_report placeholder is not refused when the test key is skipped", kind: "edge"}
+evidence:
+  red: "tests/run-all.sh --suite scripts/run-toolchain --suite scripts/task-breakdown at base d8e9ef2: 40 failed (37 in run-toolchain, 3 in task-breakdown), e.g. 'FAIL JRN-004 a report with zero tests is the empty outcome and fails the run  got=0:pass want=1:empty', 'FAIL JRN-002 the reused record carries the selection it was produced with  got=[null,...] want=[[],[],[],false,false,\"\"]', 'FAIL no test_scoped + red unfinished tests: the failing test fails the run  got=0 want=1'. I wrote my edge tests after the code, so I have no red run for them. At base they would fail: base has no test_report support, so the no-report case there is 0:pass."
+  green: "Before the ruling, tests/run-all.sh --suite scripts/run-toolchain gave passed=169 failed=4 (only the four folder-order stamps) and --suite scripts/task-breakdown gave passed=163 failed=0. After the four stamps changed to R3, the scoped toolchain run below passes run-toolchain in full."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00022-honest-test-results --task-id T1 --cwd <worktree>: status pass; lint pass; test (scoped, 10 suites: run-toolchain, task-breakdown, check-review-findings, check-task-result, check-write-tier-a, spec-worktree, audit-agent-worktrees, audit-sync-resume, evidence-capture, stakeholder-asks-docs) TOTAL passed=1079 failed=0"
+  toolchain: ".workflow/specs/00022-honest-test-results/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "Killing the test command's child processes on TERM: the command keeps running in the foreground, so the trap writes the interrupted record once it returns. Running it in the background would stop Ctrl-C from reaching its children, because a background job in a non-interactive shell ignores SIGINT."
+  - "Writing the baseline list when the test key is reused instead of run: the baseline capture at 3.1 does not use --reuse, so the list is written only when the test key really runs."
+  - "Reading services_up only when a test key really runs: it is now read whenever a test or e2e key is planned, because it is part of the selection. So an unreadable setting exits 2 even when the key would have been reused."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work:
+  - kind: "bug"
+    summary: "RESOLVED in this task (commit cc37026) on the coordinator's ruling: the four stamps now expect R3. Four assertions in tests/scripts/run-toolchain.sh were written on 2026-11-01, before this spec. They expect reuse candidates in folder-name order (stamp R1). The task file and the design-log decision 'which run supplies reused evidence' say own record first, then newest first by ran_at. In that fixture R3 runs after R1 with the same commands and selection, so newest-first names R3. The outcome is the same and only the named run differs. These assertions keep the scoped test run red."
+    evidence: "tests/run-all.sh --suite scripts/run-toolchain: 'FAIL reuse-hit-other-profile-stamp got=R3:markcopy want=R1:markcopy' (tests/scripts/run-toolchain.sh:219), 'FAIL reuse-key-test-stamp got=pass:R3 want=pass:R1' (:224), 'FAIL reuse-key-txt-names-source rc=1 want=0' (:227, greps for R1/toolchain.txt), 'FAIL reuse-check-hit got=0:R3 want=0:R1' (:230). Fix to match the task: expect R3 in all four (R3:markcopy, pass:R3, R3/toolchain.txt, 0:R3)."
+    blocker_assessment: "blocks-this-task"
+    reason: "It blocked T1 until the coordinator ruled that the four expected values change from R1 to R3. That change is now made and the scoped run is green."
+self_review:
+  - {item: 1, verdict: "pass", note: "The only new workflow-data path is the baseline list. It is built from spec_abs (baseline_list=$spec_abs/artifacts/baseline/test-failures.txt), the same way as the evidence dir, and nothing spells .workflow/."}
+  - {item: 2, verdict: "not-applicable", note: "No hook changed."}
+  - {item: 3, verdict: "pass", note: "New writes end in die: write_record, stop_on_signal, write_baseline_list, the report removal and the copy of selection files. An unreadable report becomes the interrupted status with a reason, never silence."}
+  - {item: 4, verdict: "pass", note: "read_test_report and the reuse lookups called under || or in $( ) do no writes. classify_test_run and write_baseline_list run in the main shell and carry their own || die."}
+  - {item: 5, verdict: "pass", note: "A run stopped by INT or TERM exits 1, and the empty, interrupted and fail statuses exit 1. Both are documented in the # Exit: header lines; 0 and 2 keep their meaning."}
+  - {item: 6, verdict: "pass", note: "Sibling paths are unchanged: rules-setting.sh still resolves through setup_script from BASH_SOURCE with cd -P."}
+  - {item: 7, verdict: "pass", note: "The header keeps its shape and ends at Requires. New sections: Test outcomes, Baseline, Reuse across trees, Signals. The comment lint is clean."}
+  - {item: 8, verdict: "pass", note: "No new file. Both edited files keep their [ ] test syntax."}
+  - {item: 9, verdict: "pass", note: "Each new function has its usage line (refuse_placeholder, only_inert_paths_differ, reused_across_inert_change, write_record, stop_on_signal, read_test_report, read_baseline_ids, write_baseline_list, classify_test_run). The SC2016 and SC2329 directives each carry a reason."}
+  - {item: "R1", verdict: "fixed", note: "The result reason variable in the key loop was renamed from why to result_reason, so it is not confused with the reuse note text."}
+  - {item: "R2", verdict: "pass", note: "The workarounds say why: grep || true (an empty list is not an error), removing the report before the test key (a stale report would be read), the ran_at sort, and services_root falling back under --reuse-check."}
+  - {item: "R3", verdict: "pass", note: "No added comment restates its line. The comments on the selection, the reuse rule and the candidate order give reasons."}
+  - {item: "R4", verdict: "pass", note: "Covered by the comment lint (check-comments.sh), which is clean on both files. No changed comment points at a document."}
+  - {item: "R5", verdict: "fixed", note: "The stop_on_signal usage comment was reworded from a double negative to 'leaves a failing record that says why it ended, never a passing one'."}
+  - {item: "comment-lint", verdict: "pass", note: "bash .agents/skills/feature-workflow/scripts/check-comments.sh on run-toolchain.sh and tests/scripts/run-toolchain.sh: exit 0."}

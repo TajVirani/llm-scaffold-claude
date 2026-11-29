@@ -1,0 +1,2 @@
+tests/scripts/run-all-selection.sh
+tests/lint/honest-results-docs.sh

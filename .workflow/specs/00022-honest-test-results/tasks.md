@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "run-toolchain honest results"
-    status: pending
+    status: done
     capability: CAP-NEW-honest-test-results
     depends_on: []
     touches_core: false
@@ -19,7 +19,7 @@ tasks:
     pr: null
   - id: T2
     title: "run-all --junit"
-    status: pending
+    status: done
     capability: CAP-NEW-honest-test-results
     depends_on: []
     touches_core: false

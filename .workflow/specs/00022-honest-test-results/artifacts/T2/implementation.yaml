@@ -1,0 +1,38 @@
+status: done
+summary: "tests/run-all.sh --junit FILE now writes a JUnit XML report: one testcase per suite run, named by the suite's repo-relative path (tests/hooks/NAME.sh), with a failure element (holding the suite's FAIL lines) on each failing suite, a suite with no RESULT line included. Without --junit, output and exit code are unchanged; an empty --junit path exits 2, and a report that cannot be written is named on stderr after the summary and makes the run exit 2. The usage header documents the option and the new exit-2 case."
+task_id: "T2"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t2"
+branch: "task/00022-honest-test-results/T02-run-all-junit"
+base_commit: "d8e9ef2de78eea20a5980eebb7c359d3b7643303"
+head_commit: "ff9a4c3298fecfc594ca1750bb842d5b734bf39a"
+files_changed: ["tests/run-all.sh", "tests/scripts/run-all-selection.sh"]
+tests_added:
+  - {file: "tests/scripts/run-all-selection.sh", test: "--junit with an empty path exits 2", kind: negative}
+  - {file: "tests/scripts/run-all-selection.sh", test: "a suite with no RESULT line gets a failure element in the report", kind: edge}
+  - {file: "tests/scripts/run-all-selection.sh", test: "a report whose failure text holds markup and control characters parses with yq", kind: edge}
+  - {file: "tests/scripts/run-all-selection.sh", test: "the failure element holds the suite's FAIL line with its markup intact", kind: edge}
+  - {file: "tests/scripts/run-all-selection.sh", test: "a --junit file that cannot be written makes the run exit 2", kind: negative}
+  - {file: "tests/scripts/run-all-selection.sh", test: "the unwritable report is named on stderr after the summary", kind: negative}
+evidence:
+  red: "tests/run-all.sh --suite scripts/run-all-selection; 7 JRN-007 cases failed with 'run-all: unknown argument: --junit' (passed=81 failed=7). Edge tests checked by breaking xml_escape (made it a plain cat) and the write-failure exit: 'FAIL a report whose failure text holds markup and control characters parses with yq', 'FAIL the failure element holds the suite's FAIL line with its markup intact', 'FAIL a --junit file that cannot be written makes the run exit 2 (got=0 want=2)'; runner restored afterwards"
+  green: "tests/run-all.sh --suite scripts/run-all-selection; PASS passed=94 failed=0 (88 after the Phase 1 cases, 94 with the added edge and negative tests); suites run under /bin/bash 3.2.57"
+  suite: "bash <spec>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00022-honest-test-results --task-id T2 --cwd <worktree>; exit 0, scoped test TOTAL passed=608 failed=0 (6 suites)"
+  toolchain: ".workflow/specs/00022-honest-test-results/artifacts/T2/toolchain.txt (pass)"
+considered_not_built:
+  - "Checking up front that the --junit file's folder exists: the failed write at the end is already reported and exits 2, so a second guard was left out"
+  - "Per-check testcases parsed from suite logs: the task asks for one testcase per suite"
+  - "A classname attribute on testcase: the name alone is the selector form tasks.md uses, and the Phase 1 test accepts either"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: pass, note: "no network or external tools in the new tests; yq and jq are harness prerequisites already used by the Phase 1 cases; tests/scripts/run-all-selection.sh"}
+  - {item: 2, verdict: pass, note: "run-all-selection.sh still ends in shellcheck_files over tests/run-all.sh and itself"}
+  - {item: 3, verdict: pass, note: "new fixtures (lint/markup.sh stub, $WORK/junit/f.xml, $WORK/no-such-dir) all sit under the new_workdir temp dir"}
+  - {item: R1, verdict: pass, note: "names say what they hold: junit_file, junit_testcases, xml_escape, junit_testcase, write_junit, exit_code, run_exit, failure_text"}
+  - {item: R2, verdict: pass, note: "reasons given for dropping control characters (XML 1.0 cannot hold them) and for letting a failed write override the exit code; tests/run-all.sh xml_escape and end of file"}
+  - {item: R3, verdict: pass, note: "function header comments give the interface and the reason for path naming; no comment restates its line"}
+  - {item: R4, verdict: pass, note: "tool-covered by the check-comments.sh lint, which exits 0 on both changed files; no changed comment points at a doc or URL"}
+  - {item: R5, verdict: pass, note: "plain English; JUnit, XML and RESULT line are plain technical terms in this harness"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh on tests/run-all.sh and tests/scripts/run-all-selection.sh exits 0 with no lines listed"}

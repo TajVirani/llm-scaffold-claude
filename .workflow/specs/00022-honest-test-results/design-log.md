@@ -206,3 +206,11 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Question: Phase 1 put the reuse and the outcome tests in one suite, tests/scripts/run-toolchain.sh, and this repo's selectors are whole suites, so the suite cannot belong to two tasks. Keep T1 and T2 apart or merge them?
 - Answer taken: Merge them into one task (run-toolchain.sh reuse identity and outcomes, M, about 350 lines); the tasks renumber to T1 run-toolchain, T2 run-all --junit, T3 step-file text, T4 profile and standards docs.
 - Why safe to assume: Same file, same seam, same module; it only removes an edge, and a suite-level selector can name one owner only.
+
+## 2026-11-29 Discovered work: T1 (3.4)
+
+- Four assertions in tests/scripts/run-toolchain.sh (lines ~219-230, written before this spec) expect folder-name reuse order (R1); the agreed order is own record first, then newest first (Assumed: which run supplies reused evidence), so the fixture now names R3. Ruling: current work, simple and on this task's suite: T1 updates the four expected values to R3. No question to the stakeholder.
+
+## 2026-11-29 Merge route
+
+task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T1 and T2; task PRs are skipped and tasks merge locally into the spec branch.

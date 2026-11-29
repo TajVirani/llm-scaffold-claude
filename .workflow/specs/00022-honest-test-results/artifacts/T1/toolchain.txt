@@ -1,0 +1,29 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-tier-a
+== scripts/run-toolchain
+== scripts/spec-worktree
+== scripts/task-breakdown
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/evidence-capture
+== lint/stakeholder-asks-docs
+
+== summary
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   13s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   30s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   73s
+PASS scripts/run-toolchain                  passed=173  failed=0   skipped=0   xfail=0   120s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   39s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   44s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   8s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   81s
+PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   26s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   3s
+TOTAL passed=1079 failed=0 skipped=0 xfail=0 (10 suites)
+== test exit 0
+
