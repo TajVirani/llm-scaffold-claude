@@ -1,5 +1,5 @@
 ---
-status: exploring
+status: planned
 origin: 00021-workflow-audit-fixes
 created: 2026-11-29
 branch: initiative/001-workflow-audit-fixes
