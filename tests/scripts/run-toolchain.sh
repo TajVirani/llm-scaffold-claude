@@ -219,18 +219,18 @@ rm -f changed.txt
 # another profile file with the same commands is a whole-record hit
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id R6 --work-type markcopy --reuse 2>/dev/null)
 eq reuse-hit-other-profile-file "$(lines)" 3
-eq reuse-hit-other-profile-stamp "$(jq -r '.reused_from + ":" + .work_type' <<<"$out")" R1:markcopy
+eq reuse-hit-other-profile-stamp "$(jq -r '.reused_from + ":" + .work_type' <<<"$out")" R3:markcopy
 # another profile whose test command matches and lint differs: test is not run again, lint runs
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id R5 --work-type mark2 --reuse 2>/dev/null); rc=$?
 eq reuse-key-rc "$rc" 0
 eq reuse-key-test-not-run "$(lines)" 3
-eq reuse-key-test-stamp "$(jq -r '.results[] | select(.key=="test") | .status + ":" + .reused_from' <<<"$out")" pass:R1
+eq reuse-key-test-stamp "$(jq -r '.results[] | select(.key=="test") | .status + ":" + .reused_from' <<<"$out")" pass:R3
 eq reuse-key-lint-ran "$(jq -r '[.ran, (.results[] | select(.key=="lint") | .reused_from // "none")] | map(tostring) | join(":")' <<<"$out")" 1:none
 check reuse-key-no-record-stamp '[ "$(jq -r ".reused_from // \"none\"" <<<"$out")" = none ] && grep -q "^other" $EVR/R5/toolchain.txt' "$out"
-t reuse-key-txt-names-source 0 grep -q "not run: passed on this tree in .*R1/toolchain.txt" $EVR/R5/toolchain.txt
+t reuse-key-txt-names-source 0 grep -q "not run: passed on this tree in .*R3/toolchain.txt" $EVR/R5/toolchain.txt
 # --reuse-check reports a whole-record hit and writes nothing
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id post-merge --work-type mark --reuse-check 2>/dev/null); rc=$?
-eq reuse-check-hit "$rc:$out" 0:R1
+eq reuse-check-hit "$rc:$out" 0:R3
 t reuse-check-hit-no-evidence 0 test ! -e $EVR/post-merge
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id post-merge --work-type mark3 --reuse-check 2>/dev/null); rc=$?
 eq reuse-check-key-hit-is-a-miss "$rc:$out:$(lines)" 1::3
