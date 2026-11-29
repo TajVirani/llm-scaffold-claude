@@ -14,6 +14,9 @@
 #                                     nothing runs no suite. An empty or missing C adds no constraint
 #   tests/run-all.sh --exclude-file G leave out the suites G names (same format); with --only-file or --covering-file,
 #                                     runs the selection minus G
+#   tests/run-all.sh --junit FILE     also write a JUnit XML report of the run to FILE: one testcase per suite run, named by
+#                                     the suite's repo-relative path (tests/scripts/NAME.sh), with a failure element on each
+#                                     failing suite (a suite with no RESULT line fails); console output is unchanged
 #   tests/run-all.sh -j N             run N suites at once (default: the number of CPUs, else 4; -j 1 runs serially)
 #   tests/run-all.sh --list           list suite names
 #   tests/run-all.sh -v               print each suite's full output (default: only failures and xfail lines); when a suite
@@ -21,7 +24,8 @@
 # Output is printed suite by suite in --list order whatever -j is, so a parallel run reads like a serial one.
 # Interrupted by INT, TERM or HUP, the runner stops every running suite and its child processes, removes its results
 # directory and prints no summary.
-# Exit: 0 all suites passed; 1 any suite failed; 2 missing prerequisite, unknown suite or selector, or bad argument;
+# Exit: 0 all suites passed; 1 any suite failed; 2 missing prerequisite, unknown suite or selector, bad argument, or a
+#   --junit FILE that cannot be written (named on stderr after the summary);
 #   130, 143 or 129 interrupted by INT, TERM or HUP.
 # Requires: bash 3.2+, git, jq, mikefarah yq v4, shellcheck (a missing shellcheck fails the run here;
 #   a suite run directly skips its shellcheck assertion instead).
@@ -47,6 +51,7 @@ suite_names=$'\n'
 only_file=""
 covering_file=""
 exclude_file=""
+junit_file=""
 jobs=$(default_jobs)
 verbose=0
 list=0
@@ -70,6 +75,11 @@ while [ $# -gt 0 ]; do
     --exclude-file)
       [ $# -ge 2 ] || usage_error "--exclude-file needs a path"
       exclude_file=$2
+      shift
+      ;;
+    --junit)
+      [ $# -ge 2 ] && [ -n "$2" ] || usage_error "--junit needs a path"
+      junit_file=$2
       shift
       ;;
     -j)
@@ -226,6 +236,8 @@ failed_suites=()
 # The index of each failed suite, in step with failed_suites, so its log can be read again after the summary.
 failed_indexes=()
 rows=()
+# One <testcase> element per reported suite, in report order, for the --junit file.
+junit_testcases=()
 
 # The pid of each started suite's process group leader, by suite index, so an interrupted run can stop it.
 suite_pids=()
@@ -303,11 +315,12 @@ finished_count() {
 
 # report_suite INDEX : print one finished suite's output and add its counts to the totals.
 report_suite() {
-  local index=$1 f label log rc secs res p fl sk xf status
+  local index=$1 f label log exit_code rc secs res p fl sk xf status
   f=${selected[$index]}
   label=$(suite_label "$f")
   log=$results/$index.log
-  read -r rc secs <"$results/$index.done"
+  read -r exit_code secs <"$results/$index.done"
+  rc=$exit_code
   printf '== %s\n' "$label"
   if [ "$verbose" -eq 1 ]; then
     cat "$log"
@@ -339,6 +352,41 @@ report_suite() {
   status=PASS
   [ "$rc" -eq 0 ] || status=FAIL
   rows+=("$(printf '%-4s %-38s passed=%-4s failed=%-3s skipped=%-3s xfail=%-3s %ss' "$status" "$label" "$p" "$fl" "$sk" "$xf" "$secs")")
+  [ -z "$junit_file" ] || junit_testcases+=("$(junit_testcase "$label" "$status" "$secs" "$log" "$exit_code")")
+}
+
+# xml_escape : stdin made safe as XML text or an attribute value. Control characters other than tab, newline and
+# carriage return are dropped because XML 1.0 cannot hold them at all, and a suite log may carry terminal colour codes.
+xml_escape() {
+  LC_ALL=C tr -d '\000-\010\013\014\016-\037' | LC_ALL=C sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'
+}
+
+# junit_testcase LABEL STATUS SECONDS LOG EXIT_CODE : the <testcase> element of one suite. It is named by the suite's
+# repo-relative path so a failing name can be copied into a task's list of suites as it is. A failed suite's failure
+# element holds the lines the -v failures block prints for it.
+junit_testcase() {
+  local label=$1 status=$2 secs=$3 log=$4 exit_code=$5 path
+  path=$(printf '%s/%s.sh' "$(basename "$HERE")" "$label" | xml_escape)
+  if [ "$status" = PASS ]; then
+    printf '    <testcase name="%s" time="%s"/>' "$path" "$secs"
+    return
+  fi
+  printf '    <testcase name="%s" time="%s">\n' "$path" "$secs"
+  printf '      <failure message="suite exited %s">' "$exit_code"
+  print_failures "$log" "$exit_code" | xml_escape
+  printf '</failure>\n    </testcase>'
+}
+
+# write_junit FILE : the JUnit report of every reported suite.
+write_junit() {
+  local file=$1 testcase
+  {
+    printf '<?xml version="1.0" encoding="UTF-8"?>\n'
+    printf '<testsuites name="run-all" tests="%s" failures="%s">\n' "$suite_count" "${#failed_suites[@]}"
+    printf '  <testsuite name="run-all" tests="%s" failures="%s">\n' "$suite_count" "${#failed_suites[@]}"
+    for testcase in ${junit_testcases[@]+"${junit_testcases[@]}"}; do printf '%s\n' "$testcase"; done
+    printf '  </testsuite>\n</testsuites>\n'
+  } >"$file"
 }
 
 # print_failures LOG RC : print each FAIL line of a suite log with the indented detail lines under it. A log without a
@@ -391,6 +439,7 @@ printf '\n== summary\n'
 # The guard keeps `set -u` from failing on an empty array in bash 3.2, which happens when no suite is selected.
 for r in ${rows[@]+"${rows[@]}"}; do printf '%s\n' "$r"; done
 printf 'TOTAL passed=%s failed=%s skipped=%s xfail=%s (%s suites)\n' "$total_pass" "$total_fail" "$total_skip" "$total_xfail" "$suite_count"
+run_exit=0
 if [ "${#failed_suites[@]}" -gt 0 ]; then
   printf 'FAILED suites: %s\n' "${failed_suites[*]}"
   # A verbose log is long, so it ends with every failure gathered in one place.
@@ -402,6 +451,11 @@ if [ "${#failed_suites[@]}" -gt 0 ]; then
       print_failures "$results/${failed_indexes[$i]}.log" "$rc"
     done
   fi
-  exit 1
+  run_exit=1
 fi
-exit 0
+# A report that was asked for but is missing must not pass unnoticed, so it overrides the suites' exit code.
+if [ -n "$junit_file" ] && ! write_junit "$junit_file" 2>/dev/null; then
+  echo "run-all: cannot write the JUnit report to $junit_file" >&2
+  run_exit=2
+fi
+exit "$run_exit"
