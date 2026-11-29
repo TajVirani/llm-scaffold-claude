@@ -313,7 +313,7 @@ keys=(lint typecheck format boundary test)   # serve, serve_ready, config, rule_
 # Decide each key's command before running anything, so a reuse lookup can compare against the exact commands this run would execute.
 # plan_skip[i] is the skip reason ("" when the key runs); plan_scoped[i] is "" (no scoping), true or false.
 plan_cmd=() plan_skip=() plan_scoped=()
-planned='[]' test_planned=0 e2e_planned=0 test_scoped_ran=false
+planned='[]' test_planned=0 e2e_planned=0 test_scoped_planned=false
 for i in "${!keys[@]}"; do
   key=${keys[$i]}
   cmd="" skip="" scoped=""
@@ -323,7 +323,7 @@ for i in "${!keys[@]}"; do
       cmd=$(printf '%s\n' "$block" | K=$key yq '.[strenv(K)] // "" | select(tag == "!!str")' 2>/dev/null || true)
       if [ "$key" = test ] && [ -n "$cmd" ] && { [ "$n_own" -gt 0 ] || [ "$n_excl" -gt 0 ] || [ "$scope_changed" -eq 1 ]; }; then
         scmd=$(printf '%s\n' "$block" | yq '.test_scoped // "" | select(tag == "!!str")' 2>/dev/null || true)
-        if [ -n "$scmd" ]; then cmd=$scmd scoped=true test_scoped_ran=true
+        if [ -n "$scmd" ]; then cmd=$scmd scoped=true test_scoped_planned=true
         elif [ "$n_excl" -gt 0 ]; then scoped=false
         fi
       fi
@@ -372,7 +372,7 @@ if [ "$test_planned" -eq 1 ] || [ "$e2e_planned" -eq 1 ]; then
   e2e_selected=false
   [ "$e2e_planned" -eq 0 ] || e2e_selected=true
   selection=$(jq -cn --arg own "$own_list" --arg excluded "$excl_list" --arg changed "$changed_list" \
-    --argjson scoped "$test_scoped_ran" --argjson e2e "$e2e_selected" --arg services_up "$services_cmd" '
+    --argjson scoped "$test_scoped_planned" --argjson e2e "$e2e_selected" --arg services_up "$services_cmd" '
     def sorted_lines: split("\n") | map(select(. != "")) | sort;
     {own: ($own | sorted_lines), excluded: ($excluded | sorted_lines), changed: ($changed | sorted_lines),
      scoped: $scoped, e2e: $e2e, services_up: $services_up}') || die "cannot build the test selection"
