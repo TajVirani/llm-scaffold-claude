@@ -66,12 +66,15 @@
 #     baseline     every failing test is expected or listed in the baseline list, and at least one is in the baseline list  passes
 #     expected     every failing test belongs to an unfinished task: its id or its classname equals an excluded selector     passes
 #     pass         exit 0 and no failing test                                                                                 passes
+#   A failing test that any task record's `tests` names (by id or classname; this task's own, a done task's or an unfinished one's)
+#   is never baseline, even when the baseline list holds it: it is expected when its task is unfinished and excluded, otherwise fail.
 #   A test id is classname.name, or name alone when the testcase has no classname. The result then carries `tests`: {ran, failed,
 #   expected, baseline}, the count of tests that ran and the failing ids in each group; `failed` holds only the ones that count. A result
 #   that fails the run without a readable report carries a `reason`. The tests that fail but are not counted are named in `digest`.
 # Baseline: the tests already failing at the spec's base revision. `--task-id baseline` (run in the spec checkout, so the whole suite runs)
 #   writes artifacts/baseline/test-failures.txt in the spec dir when the test key runs: one failing test id per line, an empty file when
-#   none fails, or a single `#` line saying why no ids were recorded (no test_report, or no readable report). Every run reads that file
+#   none fails, or a single `#` line saying why no ids were recorded (no test_report, or no readable report). A failing test that a task
+#   record's `tests` names is left out: it is a Phase 1 test, red because its task is not built yet, not an old failure. Every run reads that file
 #   (blank and `#` lines skipped) to tell baseline failures apart; the baseline run itself classifies against the list it just wrote.
 # Tree hash: a git tree object id for the checkout's content at --cwd's repository top level, tracked and untracked files alike (ignored files
 #   stay out), minus the workflow data folders (specs, initiatives, deferred, decisions, .handoff, .worktrees, .standards-staging
@@ -271,9 +274,11 @@ block=$(awk '
 printf '%s\n' "$block" | yq '.' >/dev/null 2>&1 || die "Toolchain yaml block does not parse in $profile"
 
 # Test scoping: selectors of Phase 1 tests owned by unfinished tasks are excluded from `test`.
-excl_list="" own_list="" impl_base=""
+excl_list="" own_list="" phase1_list="" impl_base=""
 scope_tasks=$spec_abs/tasks.md
 if [ -f "$scope_tasks" ]; then
+  # The baseline is captured after the Phase 1 tests are committed, so their red state must never pass for an old failure.
+  phase1_list=$(yq --front-matter=extract '.tasks[] | (.tests // [])[] | select(tag == "!!str")' "$scope_tasks" 2>/dev/null || true)
   has_rec=$(TID=$task_id yq --front-matter=extract '[.tasks[] | select(.id == strenv(TID))] | length' "$scope_tasks" 2>/dev/null || echo 0)
   if [ "$has_rec" = 1 ] || [ "$excl_unfinished" -eq 1 ]; then
     excl_list=$(TID=$task_id yq --front-matter=extract '.tasks[] | select(.id != strenv(TID) and .status != "done") | (.tests // [])[] | select(tag == "!!str")' "$scope_tasks" 2>/dev/null || true)
@@ -332,7 +337,6 @@ for i in "${!keys[@]}"; do
 done
 
 test_report=$(printf '%s\n' "$block" | yq '.test_report // "" | select(tag == "!!str")' 2>/dev/null || true)
-# One glob per line, from a list of strings or a lone string.
 reuse_inert=$(printf '%s\n' "$block" | yq '.reuse_inert // [] | (select(tag == "!!str"), (select(tag == "!!seq") | .[] | select(tag == "!!str")))' 2>/dev/null || true)
 
 # refuse_placeholder KEY VALUE : stop with exit 2 when VALUE, the profile's KEY, still starts with `TODO:`.
@@ -593,6 +597,12 @@ read_baseline_ids() {
   grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$baseline_list" || true
 }
 
+# A task's tests selector names a failing test by its id or by its classname, which covers a whole suite file.
+# shellcheck disable=SC2016 # $selectors is a jq variable in this program, not a shell one
+named_by_def='
+  def named_by($selectors): .id as $id | .classname as $class | any($selectors[]; . == $id or . == $class);
+'
+
 # write_baseline_list RC REPORT_JSON : write the failing test ids of the baseline run to the baseline list, or one `#` line saying
 #   why none could be recorded.
 write_baseline_list() {
@@ -602,7 +612,9 @@ write_baseline_list() {
   elif [ "$1" -ge 128 ] || [ -z "$2" ]; then
     echo "# no failing test ids recorded: the test command was stopped (exit $1) or left no readable report at $report_path"
   else
-    jq -r '.failing[].id' <<<"$2"
+    jq -r --arg phase1 "$phase1_list" "$named_by_def"'
+      ($phase1 | split("\n") | map(select(. != ""))) as $phase1_selectors
+      | .failing[] | select(named_by($phase1_selectors) | not) | .id' <<<"$2"
   fi > "$baseline_list" || die "cannot write $baseline_list"
 }
 
@@ -626,11 +638,11 @@ classify_test_run() {
     fi
     return 0
   fi
-  test_detail=$(jq -c --arg excluded "$excl_list" --arg baseline "$(read_baseline_ids)" '
+  test_detail=$(jq -c --arg excluded "$excl_list" --arg phase1 "$phase1_list" --arg baseline "$(read_baseline_ids)" "$named_by_def"'
     def listed: split("\n") | map(select(. != ""));
-    ($excluded | listed) as $owned | ($baseline | listed) as $known
-    | def owned_by_unfinished_task: .id as $id | .classname as $class | any($owned[]; . == $id or . == $class);
-      def failing_at_base: .id as $id | any($known[]; . == $id);
+    ($excluded | listed) as $owned | ($phase1 | listed) as $phase1_selectors | ($baseline | listed) as $known
+    | def owned_by_unfinished_task: named_by($owned);
+      def failing_at_base: .id as $id | (named_by($phase1_selectors) | not) and any($known[]; . == $id);
       {ran,
        failed: [.failing[] | select((owned_by_unfinished_task | not) and (failing_at_base | not)) | .id],
        expected: [.failing[] | select(owned_by_unfinished_task) | .id],
