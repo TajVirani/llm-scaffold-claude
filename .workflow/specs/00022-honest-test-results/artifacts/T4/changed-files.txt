@@ -1,0 +1,4 @@
+.agents/skills/project-setup/assets/profiles/TEMPLATE.md
+.agents/skills/project-setup/modules/profiles.md
+.agents/skills/project-standards/assets/coverage.md
+tests/lint/honest-results-docs.sh

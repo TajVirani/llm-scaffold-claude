@@ -53,7 +53,7 @@ tasks:
     pr: null
   - id: T4
     title: "profile key docs"
-    status: pending
+    status: done
     capability: CAP-NEW-honest-test-results
     depends_on: [T1, T3]
     touches_core: false

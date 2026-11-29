@@ -1,0 +1,35 @@
+verdict: pass
+task_id: T4
+work_type: agent-docs
+diff: worktree s00022_t4 at 02a73bd053df9866d3be9d6b3abe696a1be45d10..HEAD
+tool_output: .workflow/specs/00022-honest-test-results/artifacts/T4/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: no code in the diff the item applies to; the diff changes no SKILL.md frontmatter, the four changed files are TEMPLATE.md, profiles.md, coverage.md and tests/lint/honest-results-docs.sh
+  - n: 2
+    verdict: not-applicable
+    location: no code in the diff the item applies to; no agent definition is added or changed
+  - n: R1
+    verdict: pass
+    location: tests/lint/honest-results-docs.sh:21-23 (SETUP_SKILL, STANDARDS_SKILL, PROFILE_TEMPLATE), tests/lint/honest-results-docs.sh:83 (setup_unscoped_files)
+  - n: R2
+    verdict: pass
+    location: no code in the diff the item applies to; the diff adds no workaround or trade-off, the new checks at tests/lint/honest-results-docs.sh:82-89 are plain greps
+  - n: R3
+    verdict: pass
+    location: .agents/skills/project-setup/assets/profiles/TEMPLATE.md:31,37,38; each comment says what an empty key means in the run, which a reader cannot infer from the key name and empty value
+  - n: R4
+    verdict: pass
+    location: .agents/skills/project-setup/assets/profiles/TEMPLATE.md:37-38 (names run-toolchain.sh, a script name and not a doc or workflow path, as the e2e line at :32 already does); tests/lint/honest-results-docs.sh:2-9 is the Suite header block, which R4 does not govern, and the spec ID there predates this diff
+  - n: R5
+    verdict: pass
+    location: .agents/skills/project-setup/assets/profiles/TEMPLATE.md:37; the sentence is long but each outcome word (expected, baseline, interrupted, empty) is defined in the same sentence, so no undefined shorthand
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: read in full for the R1-R5 rules and the Checking section"
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh:51-62 and :96-103: confirmed the test_report and reuse_inert descriptions in the template and the honest-results-docs check match what the script does"
+  - "tests/lint/honest-results-docs.sh:1-30: read the Suite header block to judge R4 for the Covers lines"
+  - ".workflow/specs/00022-honest-test-results/artifacts/T4/implementation.yaml: read the implementer self-review as a starting point"
+not_checked:
+  - "R1-R5 not applied to the markdown prose added in .agents/skills/project-setup/modules/profiles.md and .agents/skills/project-standards/assets/coverage.md: they are doc text, not code comments; the agent-docs profile governs them at 4.1"
+out_of_scope_noticed: []

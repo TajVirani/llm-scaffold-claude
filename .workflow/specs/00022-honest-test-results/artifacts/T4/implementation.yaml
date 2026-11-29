@@ -1,0 +1,37 @@
+status: "done"
+summary: "The project-setup profile template and profiles module now document the descriptive keys test_report (JUnit report path, relative to the run directory) and reuse_inert (globs whose changes cannot affect test or e2e). The three stale unscoped lines are reworded to the new rule: without test_scoped a failing test fails the run unless test_report tells red tests of unfinished tasks apart. tests/lint/honest-results-docs.sh gains the negative check (no unscoped under project-setup or project-standards) plus two template checks. The task also edits one line in another module, project-standards/assets/coverage.md, as the task file allows."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t4"
+branch: "task/00022-honest-test-results/T04-profile-key-docs"
+base_commit: "02a73bd053df9866d3be9d6b3abe696a1be45d10"
+head_commit: "a69d67a82036c7cbe46fdd60c36b7b725943efee"
+files_changed:
+  - ".agents/skills/project-setup/assets/profiles/TEMPLATE.md"
+  - ".agents/skills/project-setup/modules/profiles.md"
+  - ".agents/skills/project-standards/assets/coverage.md"
+  - "tests/lint/honest-results-docs.sh"
+tests_added:
+  - {file: "tests/lint/honest-results-docs.sh", test: "no file of the project-setup or project-standards skill mentions unscoped", kind: "negative"}
+  - {file: "tests/lint/honest-results-docs.sh", test: "the profile template documents test_report as the JUnit report path", kind: "behaviour"}
+  - {file: "tests/lint/honest-results-docs.sh", test: "the profile template documents reuse_inert as the globs whose changes cannot affect test or e2e", kind: "behaviour"}
+evidence:
+  red: "tests/run-all.sh --suite lint/honest-results-docs; FAIL no file of the project-setup or project-standards skill mentions unscoped (got=.agents/skills/project-setup/modules/profiles.md ...), FAIL test_report check, FAIL reuse_inert check; passed=12 failed=3"
+  green: "tests/run-all.sh --suite lint/honest-results-docs: passed=15 failed=0; lint/standards-coverage-docs: passed=7 failed=0; lint/frontmatter: passed=39 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00022-honest-test-results --task-id T4 --cwd <worktree>; test (scoped, 4 changed files) TOTAL passed=834 failed=0 (26 suites), exit 0"
+  toolchain: ".workflow/specs/00022-honest-test-results/artifacts/T4/toolchain.txt (pass)"
+considered_not_built:
+  - "Adding test_report and reuse_inert to the project-standards coverage interview questions: the task asks only to reword the one coverage line that named unscoped, so the line now mentions test_report but does not add a new question."
+  - "Updating the example profiles under project-setup/assets/profiles/examples/: not in the task, and they did not mention unscoped."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff adds or changes no skill description frontmatter."}
+  - {item: 2, verdict: "not-applicable", note: "The diff adds no agent."}
+  - {item: R1, verdict: "pass", note: "New suite variables SETUP_SKILL, STANDARDS_SKILL, PROFILE_TEMPLATE and setup_unscoped_files say what each holds (tests/lint/honest-results-docs.sh)."}
+  - {item: R2, verdict: "not-applicable", note: "The diff adds no workaround or trade-off."}
+  - {item: R3, verdict: "pass", note: "The only comments added are the Suite header Covers lines and the template key comments, which document what the keys mean."}
+  - {item: R4, verdict: "pass", note: "No body comment names a decision, task or workflow path. The Suite header names a spec, which the header block allows."}
+  - {item: R5, verdict: "pass", note: "The template and module text use plain terms; JUnit, glob and pathspec are standard technical words."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over the four changed files exits 0."}
