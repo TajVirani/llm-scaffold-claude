@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9
+spec_branch: spec/00022-honest-test-results
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false

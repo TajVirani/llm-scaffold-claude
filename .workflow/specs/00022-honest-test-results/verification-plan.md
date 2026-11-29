@@ -16,15 +16,15 @@ Spec: [spec.md](spec.md)
 
 | Id | Journey | Proves | Steps | Expected outcome | Check |
 | --- | --- | --- | --- | --- | --- |
-| JRN-001 | Reuse refused when the selection changed | CAP-NEW-honest-test-results | 1. Fixture spec with T1 done, T2 pending owning a selector. 2. Gate run with `--exclude-unfinished --reuse` passes. 3. Mark T2 done. 4. Same gate again. | Step 4 runs the test key (no reuse); the record's selection lists no excluded selector. | MISSING |
-| JRN-002 | Reuse taken when everything matches | CAP-NEW-honest-test-results | 1. Passing run. 2. Same run, same tree and selection, with `--reuse`. | Nothing runs; record carries reused_from, reused_tree, reused_at. | MISSING |
-| JRN-003 | Cross-tree reuse only for inert paths | CAP-NEW-honest-test-results | 1. Passing run. 2. Change a .md file not in `reuse_inert`; rerun with `--reuse`. 3. Change README.md listed in `reuse_inert`; rerun. | Step 2 runs the tests; step 3 reuses them with the inert reason. | MISSING |
-| JRN-004 | Outcomes from a JUnit report | CAP-NEW-honest-test-results | 1. Profile with `test_report`. 2. Stub test commands writing reports for: all pass; zero tests; exit 137 with no report; failures only in an unfinished task's tests; failures only in baseline ids; a new failure. | Statuses pass, empty, interrupted, expected, baseline, fail; run exit 0 only for pass, expected, baseline. | MISSING |
-| JRN-005 | No report means a failure is a failure | CAP-NEW-honest-test-results | 1. Profile without `test_report`, excluded set non-empty, no test_scoped. 2. Test command exits 1. | Status fail, run exits 1, no `unscoped`. | MISSING |
-| JRN-006 | Baseline captured and surfaced | CAP-NEW-honest-test-results | 1. At 3.1 run the baseline capture on a fixture whose base has one failing suite. 2. Gate where that suite fails. | test-failures.txt holds the id; the gate's status is baseline and the digest names it. | MISSING |
-| JRN-007 | Harness writes JUnit | CAP-NEW-honest-test-results | 1. `tests/run-all.sh --suite <two fixture suites, one failing> --junit f.xml`. | f.xml parses with yq, has two testcases, one failure. | MISSING |
-| JRN-008 | Fixture stays inside itself | CAP-NEW-honest-test-results | 1. Run the evidence-capture suite from a checkout whose .git/info/exclude is watched. 2. Force a fixture setup failure. | The watched exclude file is unchanged; step 2 makes the suite exit non-zero with a setup message. | MISSING |
-| JRN-009 | Step files name the outcomes | CAP-NEW-honest-test-results | 1. Search implementation-setup 3.1, implementation-gates, implementation-waves 3.9, sign-off 5.4. | 3.1 captures the baseline; gates treat expected and baseline as reported, not failed; 5.4 lists baseline as a known gap; no step mentions `unscoped`. | MISSING |
+| JRN-001 | Reuse refused when the selection changed | CAP-NEW-honest-test-results | 1. Fixture spec with T1 done, T2 pending owning a selector. 2. Gate run with `--exclude-unfinished --reuse` passes. 3. Mark T2 done. 4. Same gate again. | Step 4 runs the test key (no reuse); the record's selection lists no excluded selector. | `tests/scripts/run-toolchain.sh`, cases titled JRN-001 |
+| JRN-002 | Reuse taken when everything matches | CAP-NEW-honest-test-results | 1. Passing run. 2. Same run, same tree and selection, with `--reuse`. | Nothing runs; record carries reused_from, reused_tree, reused_at. | `tests/scripts/run-toolchain.sh`, cases titled JRN-002 |
+| JRN-003 | Cross-tree reuse only for inert paths | CAP-NEW-honest-test-results | 1. Passing run. 2. Change a .md file not in `reuse_inert`; rerun with `--reuse`. 3. Change README.md listed in `reuse_inert`; rerun. | Step 2 runs the tests; step 3 reuses them with the inert reason. | `tests/scripts/run-toolchain.sh`, cases titled JRN-003 and the no-code reuse section |
+| JRN-004 | Outcomes from a JUnit report | CAP-NEW-honest-test-results | 1. Profile with `test_report`. 2. Stub test commands writing reports for: all pass; zero tests; exit 137 with no report; failures only in an unfinished task's tests; failures only in baseline ids; a new failure. | Statuses pass, empty, interrupted, expected, baseline, fail; run exit 0 only for pass, expected, baseline. | `tests/scripts/run-toolchain.sh`, cases titled JRN-004 |
+| JRN-005 | No report means a failure is a failure | CAP-NEW-honest-test-results | 1. Profile without `test_report`, excluded set non-empty, no test_scoped. 2. Test command exits 1. | Status fail, run exits 1, no `unscoped`. | `tests/scripts/run-toolchain.sh` JRN-005 cases and `tests/scripts/task-breakdown.sh` no-test_scoped cases |
+| JRN-006 | Baseline captured and surfaced | CAP-NEW-honest-test-results | 1. At 3.1 run the baseline capture on a fixture whose base has one failing suite. 2. Gate where that suite fails. | test-failures.txt holds the id; the gate's status is baseline and the digest names it. | `tests/scripts/run-toolchain.sh`, cases titled JRN-006 and the TERM case |
+| JRN-007 | Harness writes JUnit | CAP-NEW-honest-test-results | 1. `tests/run-all.sh --suite <two fixture suites, one failing> --junit f.xml`. | f.xml parses with yq, has two testcases, one failure. | `tests/scripts/run-all-selection.sh`, cases titled JRN-007 |
+| JRN-008 | Fixture stays inside itself | CAP-NEW-honest-test-results | 1. Run the evidence-capture suite from a checkout whose .git/info/exclude is watched. 2. Force a fixture setup failure. | The watched exclude file is unchanged; step 2 makes the suite exit non-zero with a setup message. | `tests/hooks/evidence-capture-fixture.sh` |
+| JRN-009 | Step files name the outcomes | CAP-NEW-honest-test-results | 1. Search implementation-setup 3.1, implementation-gates, implementation-waves 3.9, sign-off 5.4. | 3.1 captures the baseline; gates treat expected and baseline as reported, not failed; 5.4 lists baseline as a known gap; no step mentions `unscoped`. | `tests/lint/honest-results-docs.sh` |
 
 ## Fixtures and oracles
 
@@ -38,8 +38,18 @@ Spec: [spec.md](spec.md)
 
 ## Targets
 
-<Filled at 1.1.>
+Run every command in bash from the spec checkout root.
+
+| Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+| --- | --- | --- | --- | --- |
+| Script lint clean | errors | exit 0; 0 shellcheck and comment findings | the `lint` key of `.workflow/profiles/shell-scripts.md`, run as written there | `.workflow/profiles/shell-scripts.md` § Toolchain |
+| Test lint clean | errors | exit 0 | the `lint` key of `.workflow/profiles/test-harness.md`, run as written there | `.workflow/profiles/test-harness.md` § Toolchain |
+| Doc lints clean | errors | exit 0 | `tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage` | `.workflow/profiles/agent-docs.md` § Toolchain |
+| Report classification adds little time | performance | not measured | Cannot be measured as a stable number: one yq read of a small XML file per run; JRN-004 proves the behaviour. | assumed (design-log.md) |
 
 ## Suites
 
-<Filled at 1.5.>
+| Suite | Profile key | Command (copied from the profile) | CI check | Known-bad-build evidence (1.4) |
+| --- | --- | --- | --- | --- |
+| Harness | `test` | `tests/run-all.sh` | none | `artifacts/phase-1-known-bad/harness.txt`, `record.md` |
+| Browser | `e2e` | none: no e2e-browser profile in this repo | none | none (1.3 skipped) |

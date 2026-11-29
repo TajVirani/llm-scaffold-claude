@@ -162,3 +162,47 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 
 - 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
 - Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
+
+## 2026-11-29 Assumed: no performance target
+
+- Step: 1.1
+- Question: Set a time threshold for JUnit classification?
+- Answer taken: Not measured; one yq read of a small file per run, behaviour proven by JRN-004.
+- Why safe to assume: A threshold would not change what is built; a number can be added later.
+
+## 2026-11-29 Assumed: task seams
+
+- Step: 2.3
+- Question: Which interface does each task's tests drive?
+- Answer taken: T1, T2: the run-toolchain.sh CLI and its toolchain.json (catches reuse and outcome behaviour; misses agent wording). T3: the tests/run-all.sh CLI and its JUnit file. T4: step-file text through a doc lint (catches missing rules; misses whether agents follow them). T5: the project-setup profile template text through the same lint.
+- Why safe to assume: Existing, highest seams; Phase 1 tests already drive them.
+
+## 2026-11-29 Breakdown quiz
+
+- Asked at: 1.2, while the Phase 1 harness build ran.
+- Slices: T1 reuse identity (run-toolchain.sh; JRN-001-003; M); T2 outcomes, baseline, interrupted (run-toolchain.sh; JRN-004-006; M); T3 run-all --junit (tests; JRN-007; S); T4 step-file text (feature-workflow modules and report asset; JRN-009; S); T5 profile template keys (project-setup; S).
+- Edges: T2 after T1 (same file); T4 and T5 after T2. parallel_with: none. hitl: none.
+- Offered for veto: interrupted runs leave no reusable record; which run supplies reused evidence; baseline capture; test counts in the report; no performance target; task seams; vetoed: none
+- Size: within budget (5 tasks, about 9 non-test files against 10/30).
+- Decision: D6. Breakdown approved: "Approve (Recommended)". This repo's profile values (test_report, reuse_inert) go to 5.3 as proposals.
+
+## 2026-11-29 Phase 1: no browser suite
+
+1.3 skipped: this repo has no e2e-browser profile and no journey crosses a browser (.workflow/deferred/browser-suite.md).
+
+## 2026-11-29 Discovered work: Phase 1 build (1.2)
+
+- Item 1 (requirement, can-wait): docs outside feature-workflow still describe the `unscoped` status this spec removes: `.agents/skills/project-setup/modules/profiles.md:24`, `.agents/skills/project-setup/assets/profiles/TEMPLATE.md:31`, `.agents/skills/project-standards/assets/coverage.md:20`, `.workflow/profiles/TEMPLATE.md`. Ruling: current work. T5 (project-setup) takes the two project-setup files and the one-line project-standards wording (same concept, the profile key docs); `.workflow/profiles/TEMPLATE.md` is Tier A and goes to 5.3 as a proposal with the profile values.
+- Item 2 (decision, can-wait): the run-toolchain suite already holds JRN-003 and JRN-005 checks from spec 00015, so a grep by JRN id alone mixes specs. Ruling: unproven as a problem; evidence is filed per spec folder and the new checks sit under their own section headers. One line, nothing else.
+
+## 2026-11-29 Known-bad run (1.4)
+
+- Every new harness test failed on an assertion at the Phase 1 merge; record in artifacts/phase-1-known-bad/record.md.
+- hooks/codex-adapters died once under the parallel full run and passed alone (97/97); load-sensitive, matching .workflow/deferred/concurrency-check-timing.md.
+
+## 2026-11-29 Assumed: T1 and T2 merged into one task
+
+- Step: 2.1 (re-checked after Phase 1)
+- Question: Phase 1 put the reuse and the outcome tests in one suite, tests/scripts/run-toolchain.sh, and this repo's selectors are whole suites, so the suite cannot belong to two tasks. Keep T1 and T2 apart or merge them?
+- Answer taken: Merge them into one task (run-toolchain.sh reuse identity and outcomes, M, about 350 lines); the tasks renumber to T1 run-toolchain, T2 run-all --junit, T3 step-file text, T4 profile and standards docs.
+- Why safe to assume: Same file, same seam, same module; it only removes an edge, and a suite-level selector can name one owner only.

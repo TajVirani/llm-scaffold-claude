@@ -1,0 +1,82 @@
+status: done
+summary: "Phase 1 harness tests for spec 00022 are written and red by design: JRN-001 to JRN-006 in tests/scripts/run-toolchain.sh, JRN-007 in tests/scripts/run-all-selection.sh, JRN-008 in the new tests/hooks/evidence-capture-fixture.sh and JRN-009 in the new tests/lint/honest-results-docs.sh. Each new test fails on an assertion against today's code, never on setup. The evidence-capture and run-toolchain fixture defects are fixed with two new common.sh helpers (setup_step, exclude_from_git), so JRN-008 already passes. The harness command is tests/run-all.sh; this repo has no CI check."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_phase_1_test_harness"
+branch: "wf/00022-honest-test-results/s00022_phase_1_test_harness"
+base_commit: "c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9"
+head_commit: "7c3c2cbfef049f38e93eeb5a0121dc57c2d2b2df"
+files_changed:
+  - "tests/lib/common.sh"
+  - "tests/scripts/run-toolchain.sh"
+  - "tests/scripts/run-all-selection.sh"
+  - "tests/scripts/task-breakdown.sh"
+  - "tests/hooks/evidence-capture.sh"
+  - "tests/hooks/evidence-capture-fixture.sh"
+  - "tests/lint/honest-results-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-001 the gate record's selection lists the unfinished tasks' selectors as excluded, sorted", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-001 with every task done the gate record's selection lists no excluded selector", kind: edge}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-001 a task whose own selectors changed runs its tests again on the same tree", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-001 a run without --e2e does not take over the record of a run with --e2e", kind: edge}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-002 the reused record names the run that produced it and that run's tree", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-002 the reused record says when the supplying run ran", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-002 the reused record carries the selection it was produced with", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-003 a Markdown change outside reuse_inert runs the tests again", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-003 the reused test result names its source run and gives the reuse_inert reason", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 every test passing is the pass outcome and exit 0 (and tests.ran counts them)", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a report with zero tests is the empty outcome and fails the run", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 exit 137 with no report is the interrupted outcome and fails the run", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 an exit of 128 or more is interrupted even with a passing report", kind: edge}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a report cut off mid-write is the interrupted outcome", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 failures only in an unfinished task's tests are the expected outcome and exit 0", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a new failure beside an unfinished task's failure is the fail outcome", kind: edge}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 failures only in baseline ids are the baseline outcome and exit 0", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 failures split between an unfinished task and the baseline are the baseline outcome", kind: edge}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a failure that is neither expected nor baseline is the fail outcome and exit 1", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-005 with no test_report and unfinished tasks excluded, a failing test exits 1 with the fail outcome", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-005 neither the record nor stderr mentions unscoped; the header drops unscoped and documents test_report and reuse_inert", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-006 the baseline capture lists the test failing at the base", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-006 a gate where only that test fails passes with the baseline outcome, naming it in the digest", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a run stopped by TERM leaves no passing toolchain.json beside its partial toolchain.txt", kind: negative}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a comment-only and doc-only change runs lint and test again when the profile declares no reuse_inert (rewritten no-code section)", kind: behaviour}
+  - {file: "tests/scripts/run-all-selection.sh", test: "JRN-007 --junit report: parses with yq, one testcase per suite named by repo-relative path, failure only on the failing suite, none on a passing run, usage documents --junit", kind: behaviour}
+  - {file: "tests/hooks/evidence-capture-fixture.sh", test: "JRN-008 the caller checkout's .git/info/exclude is unchanged; a failing worktree setup step exits non-zero with a setup failed line and no result footer", kind: negative}
+  - {file: "tests/lint/honest-results-docs.sh", test: "JRN-009 3.1 baseline capture, 3.5 and 3.9 report expected and baseline and fail empty and interrupted, 5.4 Known gaps lists baseline, no feature-workflow file mentions unscoped", kind: behaviour}
+  - {file: "tests/scripts/task-breakdown.sh", test: "no test_scoped + red unfinished tests: the failing test fails the run, status fail, no unscoped warning (rewritten)", kind: negative}
+evidence:
+  red: "bash tests/scripts/run-toolchain.sh; 37 FAIL lines, all assertions on today's run-toolchain.sh, none a setup failure, e.g. 'FAIL JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing got=1:gate-3.9-w1 want=2:none', 'FAIL JRN-004 failures only in an unfinished task's tests are the expected outcome and exit 0 got=0:unscoped want=0:expected', 'FAIL JRN-005 ... got=0:unscoped want=1:fail' (RESULT passed=128 failed=37). bash tests/scripts/run-all-selection.sh: 7 JRN-007 FAILs, e.g. 'got=2 want=1' (run-all: unknown argument: --junit) (RESULT passed=81 failed=7). bash tests/lint/honest-results-docs.sh: 8 JRN-009 FAILs (RESULT passed=4 failed=8). bash tests/scripts/task-breakdown.sh: 3 FAILs on the rewritten unscoped assertions, 'got=unscoped want=fail' (RESULT passed=160 failed=3). JRN-008 against the base-commit evidence-capture suite in a scratch copy: 'FAIL JRN-008 the caller checkout's .git/info/exclude is unchanged ... got=1962145389 284 want=531238953 262', 'FAIL ... exits non-zero rc=0' (the old suite reported RESULT passed=50 failed=0 after its worktree add failed)."
+  green: "bash tests/hooks/evidence-capture-fixture.sh: the 5 JRN-008 checks pass against the fixed evidence-capture suite (shellcheck check fixed afterwards); bash tests/hooks/evidence-capture.sh: RESULT passed=51 failed=0. The rest stays red by design until Phase 3."
+  suite: "bash .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00022-honest-test-results --task-id phase-1-test-harness --work-type test-harness --skip test --cwd $PWD; status pass (lint pass, test skipped for Phase 1)"
+  toolchain: ".workflow/specs/00022-honest-test-results/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built:
+  - "A check that this repo's three profiles name test_report and pass --junit: profiles are Tier A and may change only at 5.3, after the last-wave 3.9 gate, so such a check could block that gate and 5.4; left to the orchestrator to place."
+  - "A changed-selector (agent worktree) case for JRN-001: the excluded, own and e2e cases already show selection is part of reuse, and a worktree case would need another spec branch fixture."
+  - "A scoped-flag and services_up case for JRN-001: services_up lives in rules.md, which is part of the tree hash, so changing it already misses reuse today and the case could not tell the old code from the new."
+  - "Tests for the 3.1 capture being skipped when test-failures.txt already exists, and for test counts in report.md: these are step-file behaviour with no agreed seam beyond the JRN-009 doc lint."
+  - "The removed no-code reuse cases (shebang, trailing comment, mode change, other file kind): D4 drops the built-in docs-and-comments rule, so those cases now just run the tests like any other change."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work:
+  - kind: requirement
+    summary: "Three docs outside feature-workflow still say a failing test without test_scoped is recorded `unscoped`, which this spec removes: project-setup's profiles module, the profile TEMPLATE and project-standards' coverage list. JRN-009 checks only the feature-workflow skill, so these would go stale without failing anything."
+    evidence: ".agents/skills/project-setup/modules/profiles.md:24, .agents/skills/project-setup/assets/profiles/TEMPLATE.md:31, .agents/skills/project-standards/assets/coverage.md:20, .workflow/profiles/TEMPLATE.md (grep -rln unscoped .agents .workflow/profiles)"
+    blocker_assessment: can-wait
+    reason: "Doc text only; the Phase 3 task that changes run-toolchain.sh, or the 5.3 Tier A proposals, can update them, and nothing in this build depends on it."
+  - kind: decision
+    summary: "The run-toolchain suite already holds JRN-003 and JRN-005 checks from spec 00015 (link check, services_up). The new spec-00022 JRN-001 to JRN-006 checks sit in the same suite, so filing evidence by grepping a JRN id alone will mix the two specs."
+    evidence: "tests/scripts/run-toolchain.sh: 'JRN-005 services_up runs once ...' (spec 00015) and 'JRN-005 with no test_report ...' (spec 00022)"
+    blocker_assessment: can-wait
+    reason: "Spec 00015 is done and its evidence is filed; the new checks sit under their own '== JRN-001 to JRN-003' and '== JRN-004 to JRN-006' section headers, so a collector can scope by section."
+self_review:
+  - {item: 1, verdict: pass, note: "The JUnit runners are inline stub scripts under the suite temp dir (run-toolchain.sh junit_stub); JRN-008 uses a git wrapper on PATH (evidence-capture-fixture.sh); nothing calls the network."}
+  - {item: 2, verdict: pass, note: "Each changed or new suite ends with shellcheck_files: evidence-capture-fixture.sh over itself and evidence-capture.sh, honest-results-docs.sh over itself; run-toolchain.sh, run-all-selection.sh and evidence-capture.sh keep theirs; common.sh is linted through the suites that source it."}
+  - {item: 3, verdict: fixed, note: "evidence-capture.sh used to append to a relative .git/info/exclude in the caller's checkout; it now calls exclude_from_git, which resolves the fixture repository's own common dir as an absolute path. Every new fixture lives under new_workdir's WORK."}
+  - {item: R1, verdict: fixed, note: "run-toolchain.sh: renamed J to run_junit_case, HR and HJ to REUSE_REPO and JUNIT_REPO, OUTCOMES to OUTCOME_SPEC_DIR."}
+  - {item: R2, verdict: pass, note: "The reasons are written where a reader would otherwise undo something: edit_tasks says tasks.md is outside the tree hash; the TERM watchdog says why it kills after 20 s; the git wrapper says why only worktree add fails."}
+  - {item: R3, verdict: pass, note: "Helper comments give each helper's contract and reason, not a restatement of its lines."}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key: exit 0 on every changed file; no body comment points at a document."}
+  - {item: R5, verdict: pass, note: "Comments are plain English; JUnit, selection and reuse_inert are named terms of the spec and of the script interface."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the 8 changed files exits 0."}

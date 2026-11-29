@@ -1,0 +1,374 @@
+tests/run-all.sh: line 239: 37211 Terminated: 15          bash "$file" > "$results/$index.log" 2>&1
+== scripts/budget-check
+== scripts/check-comments
+== scripts/check-merge-artifacts
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-paths
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+== scripts/generate-boundary-config
+== scripts/generate-codex-agents
+== scripts/handoff-skill
+== scripts/initiative-conversion
+== scripts/initiative-emission
+== scripts/initiative-merge
+== scripts/initiative-transition
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/issue-tracking-setup
+== scripts/issue-tracking
+== scripts/lib-test-paths
+== scripts/lib-workflow-paths
+== scripts/move-to-done
+== scripts/next-spec-number
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/retrospective-evidence
+== scripts/review-lessons
+== scripts/run-all-selection
+FAIL JRN-007 a --junit run with a failing suite exits 1
+       got=2 want=1
+FAIL JRN-007 the --junit file parses with yq
+       run-all: unknown argument: --junit
+FAIL JRN-007 the report has one testcase per suite run
+       got= want=2
+FAIL JRN-007 each testcase is named by its suite's repo-relative path, the form tasks.md selectors use
+       got= want=tests/hooks/gamma.sh tests/lint/delta.sh
+FAIL JRN-007 only the failing suite's testcase holds a failure element
+       got= want=tests/hooks/gamma.sh
+FAIL JRN-007 a passing --junit run exits 0 and its report holds no failure
+       got=2:: want=0:tests/lint/delta.sh:
+FAIL JRN-007 the usage header documents --junit
+       Usage:
+                                    repeat it to run several suites, in --list order
+                                    an empty or missing F selects every suite
+== scripts/run-toolchain
+FAIL a comment-only and doc-only change runs lint and test again when the profile declares no reuse_inert
+       got=0:2:1 want=0:2:2
+FAIL the test result after a comment and doc change is not stamped as reused
+       got=N1 want=none
+FAIL nocode-without-reuse-runs
+       got=2 want=3
+FAIL JRN-001 the gate record's selection lists the unfinished tasks' selectors as excluded, sorted
+       got=null want=["sel/b","sel/c"]
+FAIL JRN-001 the gate record's selection says test_scoped ran
+       got=null want=true
+FAIL JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing
+       got=1:gate-3.9-w1 want=2:none
+FAIL JRN-001 the new gate record excludes only the selector of the task still unfinished
+       got=null want=["sel/c"]
+FAIL JRN-001 with every task done the gate record's selection lists no excluded selector
+       got=null want=[]
+FAIL JRN-001 a task whose own selectors changed runs its tests again on the same tree
+       got=2 want=3
+FAIL JRN-001 the task record's selection lists its own selectors, sorted
+       got=null want=["sel/a","sel/x"]
+FAIL JRN-001 a run without --e2e does not take over the record of a run with --e2e
+       got=[null,5] want=[false,null]
+FAIL JRN-002 the reused record names the run that produced it and that run's tree
+       got=R1 missing want=R1 89d75057e7aa37aa98d9d5c4f36d98443be57e5a
+FAIL JRN-002 the reused record says when the supplying run ran
+       {
+FAIL JRN-002 the reused record carries the selection it was produced with
+       got=[null,null,null,null,null,null] want=[[],[],[],false,false,""]
+FAIL JRN-003 a Markdown change outside reuse_inert runs the tests again
+       got=1 want=2
+FAIL JRN-003 a change only to a reuse_inert path runs no tests
+       got=1 want=2
+FAIL JRN-003 the reused test result names its source run and gives the reuse_inert reason
+       {
+FAIL JRN-004 the test result counts the tests the report holds
+       got=null want=2
+FAIL JRN-004 a report with zero tests is the empty outcome and fails the run
+       got=0:pass want=1:empty
+FAIL JRN-004 exit 137 with no report is the interrupted outcome and fails the run
+       got=1:fail want=1:interrupted
+FAIL JRN-004 an exit of 128 or more is interrupted even with a passing report
+       got=1:fail want=1:interrupted
+FAIL JRN-004 a report cut off mid-write is the interrupted outcome
+       got=1:fail want=1:interrupted
+FAIL JRN-004 failures only in an unfinished task's tests are the expected outcome and exit 0
+       got=0:unscoped want=0:expected
+FAIL JRN-004 the expected outcome lists the unfinished task's failing test ids
+       got=null want=["suite.b_test"]
+FAIL JRN-004 a new failure beside an unfinished task's failure is the fail outcome
+       got=0:unscoped want=1:fail
+FAIL JRN-004 failures only in baseline ids are the baseline outcome and exit 0
+       got=1:fail want=0:baseline
+FAIL JRN-004 the baseline outcome lists the baseline failures
+       got=null want=["suite.c_test"]
+FAIL JRN-004 failures split between an unfinished task and the baseline are the baseline outcome
+       got=0:unscoped want=0:baseline
+FAIL JRN-004 the fail outcome lists the new failure
+       got=false want=true
+FAIL JRN-005 with no test_report and unfinished tasks excluded, a failing test exits 1 with the fail outcome
+       got=0:unscoped want=1:fail
+FAIL JRN-005 neither the record nor stderr mentions unscoped
+       {
+FAIL JRN-005 the run-toolchain.sh header no longer mentions unscoped
+FAIL JRN-005 the run-toolchain.sh header documents the test_report and reuse_inert profile keys
+FAIL JRN-006 the baseline capture lists the test failing at the base
+       got= want=suite.base_test
+FAIL JRN-006 a gate where only that test fails passes with the baseline outcome
+       got=0:unscoped want=0:baseline
+FAIL JRN-006 the gate's digest names the baseline failure
+       {
+FAIL a run stopped by TERM leaves no passing toolchain.json beside its partial toolchain.txt
+       {
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/step-progress
+== scripts/task-breakdown
+FAIL no test_scoped + red unfinished tests: the failing test fails the run
+       got=0 want=1
+FAIL no test_scoped + red unfinished tests: the test status is fail
+       got=unscoped want=fail
+FAIL no test_scoped + red unfinished tests: no unscoped warning in the json or on stderr
+       {
+== scripts/term-list
+== scripts/tracker-adoption
+== scripts/upstream-diff
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/block-destructive-git
+== hooks/codex-adapters
+   == _codex-patch.sh
+   ok   Add / Update+Move / Delete, in order, trimmed
+   ok   body of section 2 (Move line excluded)
+   ok   body of section 1
+   ok   heredoc wrapper accepted
+   ok   CRLF and *** End of File
+   ok   parse error: no Begin
+   ok   parse error: no End
+   ok   parse error: unknown header
+   ok   parse error: empty path
+   ok   parse error: Move to without Update
+   ok   parse error: no file section
+   ok   parse error: text after End
+   ok   parse error: hunk line before a header
+   ok   parse error: tab in path
+   ok   patch text from a string command
+   ok   patch text from an argv command (last element)
+   ok   no command -> error
+   == codex-write-guard.sh
+   ok   other tool (Bash) ignored
+   ok   src file -> allow
+   ok   step marker -> deny
+   ok   multi-file: one bad path denies the patch, all reasons listed
+   ok   allowed path not named in the reason
+   ok   Move to the step marker -> deny
+   ok   Move between plain paths -> allow
+   ok   Delete .workflow/specs/*/.step -> deny
+   ok   .workflow/GLOSSARY.md at 0.3.19 -> deny (Tier A)
+   ok   .workflow/GLOSSARY.md at 0.2.3, main -> allow
+   ok   .workflow/GLOSSARY.md at 0.2.3, sub-agent (agent_id) -> deny
+   ok   src file from a sub-agent -> allow
+   ok   spec.md body edit at 0.3.19 -> allow
+   ok   spec.md status edit -> deny
+   ok   spec.md status line as unchanged -/+ pair -> allow
+   ok   spec.md blocked_condition added -> deny
+   ok   spec.md sub-agent -> deny
+   ok   status edit on look-alike specs/001-demo/spec.md -> allow (not a spec.md)
+   ok   status edit on look-alike .workflow/specs-x/001-demo/spec.md -> allow (not a spec.md)
+   ok   status edit on look-alike xworkflow/specs/001-demo/spec.md -> allow (not a spec.md)
+   ok   spec.md Add with a changed status -> deny (--proposed)
+   ok   spec.md Add with the same content -> allow
+   ok   spec.md at 0.3.7 -> deny (step)
+   ok   worktree cwd, relative step marker -> deny
+   ok   worktree cwd, src -> allow
+   ok   parse error -> deny (fail closed)
+   ok   no patch text -> deny
+   ok   unparsable payload -> deny
+   ok   write guard, no jq -> static deny JSON
+   ok   Tier A without yq -> deny, fail closed
+   ok   write guard, workflow not installed -> silent allow
+   == codex-pre-spawn.sh
+   ok   other tool ignored
+   ok   non-workflow agent passes
+   ok   no agent_type passes
+   ok   implementation s007_t3 -> allow
+   ok   implementation from a worktree cwd -> allow (main checkout specs)
+   ok   implementation phase 1 s007_phase_1_test_harness -> allow
+   ok   implementation without task_name -> deny
+   ok   implementation probe_agent -> deny
+   ok   uppercase task_name -> deny
+   ok   slash form (old format) -> deny
+   ok   no spec folder s009 -> deny
+   ok   two spec folders s008 -> deny
+   ok   phase_1 matching two profiles (web-ui, web_ui) -> deny
+   ok   phase_1 unknown profile -> deny
+   ok   integration name on an implementation -> deny
+   ok   integration s007_integration_web -> allow
+   ok   integration s007_t3 -> deny
+   ok   integration without task_name -> deny
+   ok   profile_mini_review bare s007_t3 (the implementer's name) -> deny
+   ok   profile_mini_review (Codex form) s007_t3_r1 -> allow
+   ok   profile_mini_review free suffix s007_t3_x -> deny
+   ok   profile-mini-review (definition form) s007_t3_r2 -> allow
+   ok   profile_mini_review phase-1 form -> deny
+   ok   fact_lookup without task_name -> allow
+   ok   retrieval s007_retrieval -> allow
+   ok   review_standards s007_review_standards -> allow
+   ok   review_standards s009_review_standards (no spec folder) -> deny
+   ok   fact_lookup free name -> allow
+   ok   fact_lookup s007_q1 -> allow
+   ok   fact_lookup repeated launch s007_fact_lookup_r2 -> allow
+   ok   review_end_state repeated launch s007_review_end_state_r3 -> allow
+   ok   fact_lookup s009_q1 (no spec) -> deny
+   ok   pre-spawn, no jq -> static deny JSON
+   ok   unparsable payload -> deny
+   ok   pre-spawn, workflow not installed -> silent allow
+   == codex-rules-sync.sh
+   ok   patch without rules.md -> silent, nothing generated
+   ok   other tool ignored
+   ok   Delete of rules.md ignored
+   ok   Update of .workflow/rules.md (second file) -> config generated
+   ok   Move to .workflow/rules.md -> config generated
+== hooks/codex-pre-spawn-initiative
+== hooks/codex-shim
+== hooks/evidence-capture-fixture
+== hooks/evidence-capture
+== hooks/initiative-write-guards
+== hooks/pre-launch
+== hooks/session-start-initiatives
+== hooks/worktree-guard
+== hooks/write-guards
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+FAIL JRN-009 3.1 runs run-toolchain.sh with --task-id baseline
+       .agents/skills/feature-workflow/modules/implementation-setup.md
+FAIL JRN-009 3.1 names the baseline list artifacts/baseline/test-failures.txt
+       .agents/skills/feature-workflow/modules/implementation-setup.md
+FAIL JRN-009 the 3.5 gate text reports the expected and baseline outcomes, not as failures
+       .agents/skills/feature-workflow/modules/implementation-gates.md
+FAIL JRN-009 the 3.5 gate text fails the empty and interrupted outcomes
+       .agents/skills/feature-workflow/modules/implementation-gates.md
+FAIL JRN-009 the 3.9 gate reports the expected and baseline outcomes, not as failures
+       .agents/skills/feature-workflow/modules/implementation-waves.md
+FAIL JRN-009 the 3.9 gate fails the empty and interrupted outcomes
+       .agents/skills/feature-workflow/modules/implementation-waves.md
+FAIL JRN-009 the 5.4 Known gaps line lists a baseline outcome
+       .agents/skills/feature-workflow/modules/sign-off.md
+FAIL JRN-009 no file of the feature-workflow skill mentions unscoped
+       got=.agents/skills/feature-workflow/scripts/run-toolchain.sh
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   92s
+PASS scripts/check-comments                 passed=30   failed=0   skipped=0   xfail=0   4s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   19s
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   27s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   22s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   81s
+PASS scripts/check-write-paths              passed=180  failed=0   skipped=0   xfail=0   279s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   247s
+PASS scripts/commit-workflow-data           passed=34   failed=0   skipped=0   xfail=0   18s
+PASS scripts/generate-boundary-config       passed=72   failed=0   skipped=0   xfail=0   21s
+PASS scripts/generate-codex-agents          passed=44   failed=0   skipped=0   xfail=0   51s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   4s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   17s
+PASS scripts/initiative-emission            passed=22   failed=0   skipped=0   xfail=0   14s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   43s
+PASS scripts/initiative-transition          passed=80   failed=0   skipped=0   xfail=0   41s
+PASS scripts/install-claude-settings        passed=88   failed=0   skipped=0   xfail=0   274s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   92s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   42s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   95s
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   137s
+PASS scripts/install-payload                passed=63   failed=0   skipped=0   xfail=0   208s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   496s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   234s
+PASS scripts/issue-tracking-setup           passed=27   failed=0   skipped=0   xfail=0   35s
+PASS scripts/issue-tracking                 passed=67   failed=0   skipped=0   xfail=0   77s
+PASS scripts/lib-test-paths                 passed=39   failed=0   skipped=0   xfail=0   15s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   39s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   124s
+PASS scripts/next-spec-number               passed=29   failed=0   skipped=0   xfail=0   31s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   8s
+PASS scripts/resolve-launch                 passed=96   failed=0   skipped=0   xfail=0   69s
+PASS scripts/retrospective-evidence         passed=2    failed=0   skipped=0   xfail=0   1s
+PASS scripts/review-lessons                 passed=48   failed=0   skipped=0   xfail=0   27s
+FAIL scripts/run-all-selection              passed=81   failed=7   skipped=0   xfail=0   155s
+FAIL scripts/run-toolchain                  passed=128  failed=37  skipped=0   xfail=0   397s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   8s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   98s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   162s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   140s
+PASS scripts/step-progress                  passed=73   failed=0   skipped=0   xfail=0   27s
+FAIL scripts/task-breakdown                 passed=160  failed=3   skipped=0   xfail=0   111s
+PASS scripts/term-list                      passed=53   failed=0   skipped=0   xfail=0   18s
+PASS scripts/tracker-adoption               passed=58   failed=0   skipped=0   xfail=0   147s
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   12s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   91s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   14s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   382s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   38s
+FAIL hooks/codex-adapters                   passed=0    failed=1   skipped=0   xfail=0   102s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   12s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   70s
+PASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   15s
+PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   52s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   20s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   40s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   43s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   402s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   164s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   4s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   4s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   12s
+FAIL lint/honest-results-docs               passed=4    failed=8   skipped=0   xfail=0   1s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   19s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   3s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   16s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   5s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   10s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   23s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   13s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   8s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   4s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   7s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   55s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   21s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   7s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   7s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s
+TOTAL passed=4841 failed=56 skipped=0 xfail=0 (83 suites)
+FAILED suites: scripts/run-all-selection scripts/run-toolchain scripts/task-breakdown hooks/codex-adapters lint/honest-results-docs
+exit 1
