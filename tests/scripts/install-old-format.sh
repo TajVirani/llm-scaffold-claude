@@ -29,15 +29,17 @@ git_commit_all "$SC" scaffold
 INST() { "$TEST_BASH" "$SC/install.sh" "$@" </dev/null; }
 MODEL_TPL=$SC/.agents/skills/project-setup/assets/model-map.yaml
 
-# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted; .agents/VERSION without its install
+# snap DIR : one line per file (cksum, one call for all) and symlink (target) outside .git, sorted; .agents/VERSION without its install
 #   date and model-map.yaml as sorted JSON, the two files whose bytes an upgrade and a fresh install may write differently.
 snap() {
-  (cd "$1" && find . -path ./.git -prune -o \( -type f -o -type l \) -print | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then printf '%s -> %s\n' "$f" "$(readlink "$f")"
-    elif [ "$f" = ./.agents/VERSION ]; then printf '%s %s\n' "$f" "$(grep -v '^installed: ' "$f" | cksum)"
-    elif [ "$f" = ./.workflow/model-map.yaml ]; then printf '%s %s\n' "$f" "$(yq -o=json -I=0 'sort_keys(..)' "$f")"
-    else cksum "$f"; fi
-  done)
+  (cd "$1" && {
+    find . -path ./.git -prune -o -type f ! -path ./.agents/VERSION ! -path ./.workflow/model-map.yaml -exec cksum {} +
+    find . -path ./.git -prune -o -type l -print | while IFS= read -r f; do printf '%s -> %s\n' "$f" "$(readlink "$f")"; done
+    f=./.agents/VERSION
+    [ ! -f "$f" ] || printf '%s %s\n' "$f" "$(grep -v '^installed: ' "$f" | cksum)"
+    f=./.workflow/model-map.yaml
+    [ ! -f "$f" ] || printf '%s %s\n' "$f" "$(yq -o=json -I=0 'sort_keys(..)' "$f")"
+  } | LC_ALL=C sort)
 }
 
 # user_entries DIR : the user's own settings entries, hook group, Codex text and .gitignore line, added after an install.

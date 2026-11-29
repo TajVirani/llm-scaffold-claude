@@ -41,11 +41,12 @@ INST_FROM() {
 }
 INST() { INST_FROM "$SC" "$@"; }
 
-# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted.
+# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted. One cksum call covers every file.
 snap() {
-  (cd "$1" && find . -path ./.git -prune -o \( -type f -o -type l \) -print | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then printf '%s -> %s\n' "$f" "$(readlink "$f")"; else cksum "$f"; fi
-  done)
+  (cd "$1" && {
+    find . -path ./.git -prune -o -type f -exec cksum {} +
+    find . -path ./.git -prune -o -type l -print | while IFS= read -r f; do printf '%s -> %s\n' "$f" "$(readlink "$f")"; done
+  } | LC_ALL=C sort)
 }
 new_target() { rm -rf "$1"; git_init_repo "$1"; }
 # clone_target SOURCE DEST : DEST becomes a copy of the target SOURCE (its .claude symlinks stay links).
