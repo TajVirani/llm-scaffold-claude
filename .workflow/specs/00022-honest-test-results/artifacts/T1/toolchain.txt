@@ -5,25 +5,31 @@
 == scripts/check-review-findings
 == scripts/check-task-result
 == scripts/check-write-tier-a
+== scripts/install-upgrade
+== scripts/lib-workflow-paths
 == scripts/run-toolchain
 == scripts/spec-worktree
 == scripts/task-breakdown
 == hooks/audit-agent-worktrees
 == hooks/audit-sync-resume
+== hooks/codex-shim
 == hooks/evidence-capture
 == lint/stakeholder-asks-docs
 
 == summary
-PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   13s
-PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   30s
-PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   73s
-PASS scripts/run-toolchain                  passed=173  failed=0   skipped=0   xfail=0   120s
-PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   39s
-PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   44s
-PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   8s
-PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   81s
-PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   26s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   10s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   22s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   46s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   134s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   20s
+PASS scripts/run-toolchain                  passed=177  failed=0   skipped=0   xfail=0   97s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   29s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   32s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   7s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   54s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   24s
+PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   20s
 PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   3s
-TOTAL passed=1079 failed=0 skipped=0 xfail=0 (10 suites)
+TOTAL passed=1455 failed=0 skipped=0 xfail=0 (13 suites)
 == test exit 0
 

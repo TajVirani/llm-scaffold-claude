@@ -1,5 +1,4 @@
-.agents/skills/feature-workflow/assets/report.md
 .agents/skills/feature-workflow/modules/implementation-gates.md
 .agents/skills/feature-workflow/modules/implementation-setup.md
-.agents/skills/feature-workflow/modules/implementation-waves.md
-.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/modules/review-triage.md
+tests/lint/honest-results-docs.sh

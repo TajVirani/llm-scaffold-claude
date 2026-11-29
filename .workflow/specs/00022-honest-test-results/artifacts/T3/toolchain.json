@@ -5,20 +5,22 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t3/.workflow/profiles/agent-docs.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t3",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/T3",
-  "tree": "e655caa88608b629a40ead235fe257b0c3cb38ac",
-  "ran_at": "2026-11-29T19:45:16Z",
+  "tree": "8853318bf874bb682359d121790caab84926f888",
+  "ran_at": "2026-11-29T20:25:54Z",
   "ran": 2,
   "selection": {
     "own": [
       "tests/lint/honest-results-docs.sh"
     ],
-    "excluded": [],
+    "excluded": [
+      "tests/scripts/run-toolchain.sh",
+      "tests/scripts/task-breakdown.sh"
+    ],
     "changed": [
-      ".agents/skills/feature-workflow/assets/report.md",
       ".agents/skills/feature-workflow/modules/implementation-gates.md",
       ".agents/skills/feature-workflow/modules/implementation-setup.md",
-      ".agents/skills/feature-workflow/modules/implementation-waves.md",
-      ".agents/skills/feature-workflow/modules/sign-off.md"
+      ".agents/skills/feature-workflow/modules/review-triage.md",
+      "tests/lint/honest-results-docs.sh"
     ],
     "scoped": true,
     "e2e": false,
@@ -59,12 +61,12 @@
       "exit_code": 0,
       "scoped": true,
       "own": 1,
-      "excluded": 0,
-      "changed": 5
+      "excluded": 2,
+      "changed": 4
     }
   ],
   "digest": "",
   "reused_from": "T3",
-  "reused_tree": "e655caa88608b629a40ead235fe257b0c3cb38ac",
-  "reused_at": "2026-11-29T19:45:16Z"
+  "reused_tree": "8853318bf874bb682359d121790caab84926f888",
+  "reused_at": "2026-11-29T20:25:54Z"
 }

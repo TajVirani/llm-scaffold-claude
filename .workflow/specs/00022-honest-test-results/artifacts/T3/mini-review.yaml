@@ -1,0 +1,33 @@
+verdict: "pass"
+task_id: "T3"
+work_type: "agent-docs"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t3@c8da1b5395ec2c0acd8669841422547b35995608...HEAD"
+tool_output: ".workflow/specs/00022-honest-test-results/artifacts/T3/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: "no SKILL.md in the diff; git diff --stat base...HEAD -- '*SKILL.md' is empty; the diff touches only modules/implementation-gates.md, modules/implementation-setup.md, modules/review-triage.md and tests/lint/honest-results-docs.sh"
+  - n: 2
+    verdict: "not-applicable"
+    location: "no agent definition under .agents/agents/ in the diff"
+  - n: "R1"
+    verdict: "pass"
+    location: "tests/lint/honest-results-docs.sh:90 stale_skip_lines names the grep result of stale skip lines; the echo title at :87 names what the check asserts"
+  - n: "R2"
+    verdict: "pass"
+    location: "tests/lint/honest-results-docs.sh:88-89 give the reason the check exists: a step file promising the old skip makes the orchestrator trust a reuse that no longer happens"
+  - n: "R3"
+    verdict: "pass"
+    location: "tests/lint/honest-results-docs.sh:88-89 say why, not what the next line does; no comment restates the grep or eq line"
+  - n: "R4"
+    verdict: "pass"
+    location: "tests/lint/honest-results-docs.sh:88-89 cite no ADR or decision id, no doc or workflow file path, no spec or task id, no URL; run-toolchain.sh and reuse_inert are a script name and a profile key, not paths"
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/lint/honest-results-docs.sh:88-89 are plain sentences; reuse_inert is defined in the same file by the profile template check after the new block, and the header comment at :3-9 is unchanged"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh lines 82-100 and 377-380: confirmed that reuse_inert gates test reuse across trees, matching the new 3.8 and 6.3 wording"
+  - "tests/lint/honest-results-docs.sh lines 1-30 and 80-100: the file header and the surrounding checks, to judge the new comment in place"
+not_checked:
+  - "The comment at tests/lint/honest-results-docs.sh:88 uses 'now reruns' and 'the old comments-and-docs skip', which name a past change; a later reader may find 'now' stale. No readable-code line covers change-history words, so no fail is raised; settling it would need a house rule on 'now' in comments."
+out_of_scope_noticed: []
