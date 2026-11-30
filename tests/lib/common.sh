@@ -227,10 +227,13 @@ bg_collect() {
 # sections_run FN... : run each section function at once, each in its own background subshell, then print each one's output
 #   in the order given and add its counts to the suite's. Each section must build or copy its own fixture, since they run
 #   side by side. A section stopped by setup_step stops the suite with exit 2 once the outputs are printed; a section that
-#   ends any other way before its last check counts as one failure.
+#   ends any other way before its last check, or runs no check at all, counts as one failure.
 sections_run() {
   local dir=${WORK:?sections_run needs new_workdir}/sections fn index=0 line counts rc setup_failed=0 p f s x
   mkdir -p "$dir"
+  for fn in "$@"; do
+    declare -F "$fn" >/dev/null || { printf 'sections_run: %s is not a function\n' "$fn" >&2; exit 2; }
+  done
   for fn in "$@"; do
     # shellcheck disable=SC2030  # each section counts from zero in its subshell; the totals come back through its log
     (
@@ -258,6 +261,7 @@ sections_run() {
       read -r p f s x <<<"$counts"
       # shellcheck disable=SC2031  # these are the suite's own counts, not the subshell's
       PASS=$((PASS + p)) FAIL=$((FAIL + f)) SKIP=$((SKIP + s)) XFAIL=$((XFAIL + x))
+      [ $((p + f + s + x)) -gt 0 ] || ko "section $fn ran no check"
     elif [ "$rc" = 2 ]; then
       setup_failed=1
     else
