@@ -17,6 +17,7 @@ run-toolchain.sh now reuses a pass only when the tree, the commands and the test
 | Suite | Command | Result | Evidence |
 | --- | --- | --- | --- |
 | Unit and integration (3.9, 5.4) | `tests/run-all.sh --junit test-results/harness.xml` | 5,017 passed / 0 failed / 5,017 total, 83 suites; exit 0; test key read from the JUnit report (83 ran, 0 failed, 0 expected, 0 baseline) | [E1] |
+| After P4 (5.3) | `tests/run-all.sh --junit test-results/harness.xml` | 5,017 passed / 0 failed, 83 suites; exit 0; test key `pass` from the JUnit report | artifacts/sign-off-5.3/toolchain.txt |
 | CI | none | no CI in this repo (ADR-0001) | — |
 
 Tool audit (3.5) per task:
@@ -64,7 +65,6 @@ Behaviour verification: the journeys run run-toolchain.sh and run-all.sh against
 ## Known gaps
 
 - Gate skipped (3.10 browser suite): this repo has no e2e-browser profile. Handoff: [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md)
-- F8 (medium) until P4 is applied: this repo's `reuse_inert` names README.md and PLAN/**, which lint/install-matcher-docs, lint/review-escalation-docs, lint/review-lessons and lint/step-list read, so a README-only or PLAN-only edit reuses an earlier test pass.
 - With `test_report` declared, a task whose changed files no suite covers and which owns no tests gets `empty` and fails its gate, as the spec intends (end-state lens, not_verifiable).
 - Agents following the new 3.1, 3.5, 3.9 and 5.4 wording is not observed in a live run (end-state lens, not_verifiable).
 - JRN-007's yq reads use yq's default XML attribute prefix; an early yq v4 release with another default is untested (standards lens, not_checked).

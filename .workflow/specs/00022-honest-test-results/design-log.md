@@ -310,3 +310,21 @@ Failed lenses: none
 Gaps: with `test_report` declared, a task whose changed files no suite covers and which owns no tests gets `empty` and fails its gate, which the spec intends (end-state lens; the stakeholder may confirm at 5.5); agents following the new 3.1, 3.5, 3.9 and 5.4 wording is not observed in a live run (end-state lens; settled by the next spec's 3.1 baseline capture); JRN-007's yq reads use yq's default XML attribute prefix, so an early v4 release with another default is untested (standards lens; settled by running the suite under that release); report classification time is not measurable as a stable number (targets lens; JRN-004 proves the behaviour).
 Outcome: open items, to sign-off
 Patched directly: F7, F9, F10 (74646be)
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: change request breakdown (one task T5, its test written in the task); vetoed: none ("Keep it (Recommended)")
+- Approval: yes ("Approve both (Recommended)"); publication route shown: local merge into main, no push (gh not installed)
+- PR description: approved as shown
+- Proposals: all approved ("Approve all (Recommended)"); P1-P3 were applied at the first 5.3, P4 is new
+- Ruling: load-sensitive-suites (B1): keep for later ("As recommended (Recommended)")
+- Ruling: run-toolchain-split (B2, now also its four-level key loop): keep for later ("As recommended (Recommended)")
+- Ruling: run-all-size (tests/run-all.sh at 355 code lines, pr-quality 5.4): kept for later (B3) ("As recommended (Recommended)")
+- Ruling: lint-section-helper (seventh copy of the lint section() helper, pr-quality 5.4): kept for later (B4) ("As recommended (Recommended)")
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-11-30 Retrospective notes
+
+- The run-toolchain suite went from 132 checks taking 96 to 156 s (full runs in specs 00015 to 00019) to 177 checks taking 216 to 397 s in this spec's full runs, now the second slowest suite after scripts/install-upgrade; a second test-trim pass (`chore/trim-tests`) should count it, see .workflow/decisions/retrospectives/00022-honest-test-results.md
