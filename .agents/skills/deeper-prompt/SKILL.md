@@ -46,7 +46,7 @@ One message: open with the **What this changes** and **Why** lines from step 1, 
 Restate the whole ask back as the block below, with your change summary, elevation and goals from step 1 presented as proposals, and the question "Is this ready to pass on, or what should change?".
 
 - **Inside the workflow** the question is not a round of its own: it rides on the questioning loop's first ask, so go to [Hand off](#4-hand-off) with the block as restated. The loop shows the block, asks the question first and handles a change (its Entry step).
-- **One unambiguous goal inside the workflow** (the loop's first round would hold no decision question): the agreement rides in the one question the loop asks, merged with its settled-design summary, so the stakeholder agrees to the block and the goal in a single answer.
+- **One unambiguous goal inside the workflow:** the questioning loop's step 0.3.19 (Settle the goal) decides when the agreement rides in its single question; hand off as above and leave that to the loop.
 - **Standalone** ask it now, and revise as below.
 
 ```markdown
