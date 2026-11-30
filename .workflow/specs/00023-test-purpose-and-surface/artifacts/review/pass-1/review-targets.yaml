@@ -1,0 +1,52 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "0fb8032c7b45c602076274e22c61faaacbc9f9ca"
+head: "9c4d8751f71fa2f6f7399fde28088fae425511e2"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "exit 0; no findings printed"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00023-test-purpose-and-surface/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: ""
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "exit 0; no findings printed"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00023-test-purpose-and-surface/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: ""
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "exit 0; 4 suites PASS, 129 passed, 0 failed"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00023-test-purpose-and-surface/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Load budget kept"
+    kind: performance
+    threshold: "exit 0: new-feature start at most 45,000 bytes, implementation resume at most 55,000"
+    command: "tests/run-all.sh --suite lint/workflow-load-size"
+    measured: "new-feature start 41392 bytes (limit 45000); implementation resume 54977 bytes (limit 55000)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00023-test-purpose-and-surface/artifacts/review/pass-1/targets/load-budget-kept-verbose.txt"
+    reason: "The byte totals are printed only in the suite's full output, so the byte figures come from a second run of the same command with -v (raw output load-budget-kept-verbose.txt). The default run (load-budget-kept.txt) gave the same exit 0 and the same pass."
+findings: []
+checked:
+  - "Script lint clean"
+  - "Test lint clean"
+  - "Doc lints clean"
+  - "Load budget kept"
+  - "profile serve keys (shell-scripts, agent-docs, test-harness): all empty, so no build started"
+not_checked:
+  - "no serve/serve_ready pair in the profiles for agent-docs, shell-scripts: no build started; no target needed a running build"
+  - "no PID files written; build stop (step 5) had nothing to stop"

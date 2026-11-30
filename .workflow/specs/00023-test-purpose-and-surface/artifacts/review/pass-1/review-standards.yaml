@@ -1,0 +1,52 @@
+lens: review-standards
+status: done
+blocked_reason: ""
+baseline_revision: "0fb8032c7b45c602076274e22c61faaacbc9f9ca"
+head: "9c4d8751f71fa2f6f7399fde28088fae425511e2"
+findings:
+  - id: RS-1
+    category: lesson
+    severity: high
+    lesson: "RL-003"
+    confidence: 80
+    location: .agents/skills/feature-workflow/modules/implementation-waves.md:41-42
+    claim: "check-task-result.sh now exits 2 when the spec's verification-plan.md cannot be read, but the step files that tell the orchestrator how to route its exit codes still list only the old exit-2 cases."
+    consequence: "When the checker prints 'cannot read: SPEC/verification-plan.md' and exits 2, the orchestrator finds no route for it. implementation-waves.md:41 sends 'exit 2 for a missing file' to a resume of the implementer, and verification-setup.md:81 does the same for Phase 1 builds. The checker prints the same 'cannot read:' message it uses for an unreadable result file, so the orchestrator is likely to read it that way. The implementer cannot fix a plan it does not own, so the resume is wasted and the task ends in a stop instead of the 'fix the cause' route."
+    evidence:
+      basis: ".workflow/review-lessons.md RL-003: \"A change alters what a script accepts, prints or exits with, but the module or SKILL.md prose that tells agents how to call it or read its result still describes the old behaviour.\" Paths include .agents/skills/*/scripts/** and .agents/skills/*/modules/**. The script's own header was updated (check-task-result.sh:67-68, '2 usage error, missing or unreadable file or verification plan'). The routing prose at implementation-waves.md:41-42 and verification-setup.md:81 was not: 'exit 2 for a missing file or YAML that does not parse ... resume the same agent once' and 'Exit 2 for a usage error or a missing jq or yq: fix the cause'. The suite proves the new exit: tests/scripts/check-task-result.sh 'a verification plan that cannot be read exits 2'."
+      diff: "+  [[ -r PLAN ]] || die \"cannot read: PLAN\" | +#   2 usage error, missing or unreadable file or verification plan, YAML that does not parse, unknown kind, or missing jq"
+    suggested_fix: "Add the unreadable verification plan to the 'fix the cause and run it again' exit-2 bullet at implementation-waves.md:42 and to the matching sentence at verification-setup.md:81, so it is not routed as a missing result file."
+  - id: RS-2
+    category: standard
+    severity: medium
+    confidence: 80
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:64,116,120
+    claim: "The shipped e2e-browser example profile still describes the browser-suite rules this change removed. It still says to build the 1.4 fault switch ('with E2E_INJECT_FAULT=1 ... every journey must fail'), to give every journey row exactly one browser test, and to check in mini-review that every journey would fail under E2E_INJECT_FAULT=1."
+    consequence: "project-standards offers these lines as candidate answers for a target project's .workflow/profiles/e2e-browser.md. That profile is the work profile for the 1.3 build and its mini-review. A project that adopts them gets a 1.3 builder told to wire a blanket 500 switch that 1.4 no longer runs. It also gets a mini-review that fails fault and preserved browser journeys against the removed 'every journey must fail' rule, and that asks for browser tests for harness, cli and api journeys. This is the opposite of D2 and of the new 1.3 text ('a browser suite is built for those journeys alone')."
+    evidence:
+      basis: ".agents/skills/writing-for-agents/SKILL.md section Pruning, the agent-docs profile's approved style guide: \"Single source of truth: each meaning lives in one place.\" and \"Relevance: every line must still bear on what the document does. Without pruning, stale layers settle as sediment.\" This change removed the fault-switch rule from verification-setup.md 1.3 and 1.4 (the diff deletes 'It also asks for the fault switch 1.4 uses: the e2e fixture honours E2E_INJECT_FAULT=1' and '2. Injected fault for the browser suite (always).'). The second home of that rule, the example profile, was left unchanged: e2e-browser.md:64 'honours the 1.4 fault switch: with E2E_INJECT_FAULT=1, every app API request is answered with a 500, so every journey must fail.', :116 'Every journey row in verification-plan.md has exactly one test', and :120 'The journey would fail under E2E_INJECT_FAULT=1'."
+      diff: "-2. **Injected fault for the browser suite (always).** The e2e fixture honours E2E_INJECT_FAULT=1 by routing the app's API to an error ... **Pass:** every journey test fails."
+    suggested_fix: "In the example profile, scope the one-test rule to journeys whose Surface is browser. Replace the blanket E2E_INJECT_FAULT fixture paragraph and its checklist line with the per-fault-journey switch (off by default) that 3.11 uses. Update the evidence-capture.sh header's '1.4' fault-injected note to match."
+checked:
+  - "Diff pinned: three-dot diff 0fb8032c7b45c602076274e22c61faaacbc9f9ca...HEAD excluding the spec folder (16 files, +465/-53), its stat and the 17-commit log"
+  - ".workflow/specs/00023-test-purpose-and-surface/spec.md: baseline_revision, Non-goals and Assumptions (no Known gaps section). No repeated lesson is an accepted gap"
+  - ".workflow/specs/00023-test-purpose-and-surface/tasks.md: T1 shell-scripts, T2 agent-docs, T3 agent-docs, T4 agent-docs"
+  - "AGENTS.md (CLAUDE.md is a one-line @AGENTS.md import). No CODING_STANDARDS.md or CONTRIBUTING.md in the repo"
+  - ".workflow/rules.md, all sections: ownership (all changes are in feature-workflow, agents and tests, and tests may depend on both), shared core untouched, cross-cutting comment rule, PROVENANCE (no file added under .agents/), Conventional Commits (feat:/test: subjects; the workflow-data subjects are prescribed by the step files), required versions (no bash 4 constructs in the new code)"
+  - ".workflow/profiles/shell-scripts.md: check-task-result.sh keeps [[ ]], plan_has_purposes has its usage comment, die() on unreadable plan, exit codes documented in the Exit header"
+  - ".workflow/profiles/agent-docs.md: no frontmatter change; review-end-state keeps the Receives/Method/Scoring/Return shape"
+  - ".workflow/profiles/test-harness.md: the three new suites open with Suite/Covers headers, source common.sh, call preflight, end with shellcheck_files and finish; tests/README.md rows added; the check-task-result fixtures stay in the WORK temp dir"
+  - ".agents/skills/writing-for-agents/SKILL.md (approved style guide under agent-docs)"
+  - "Placement: design-log.md '2026-11-29 Assumed: placement' (feature-workflow plus matching agent text; no ADR). The change stays inside it"
+  - ".workflow/GLOSSARY.md (no GLOSSARY-MAP.md in the repo): no _Avoid_ alias used for a canonical term in the added lines. 'result block' in the test-purpose-agents-docs.sh header names the block's content, which the glossary allows"
+  - ".agents/skills/feature-workflow/references/readable-code.md: every added comment and name in check-task-result.sh and the four test files checked. Each comment is a usage line or gives a reason; no R1 or R3 breach found"
+  - "Tool output read: artifacts/T1, T2, T3, T4 toolchain.json (lint pass, test pass for each)"
+  - ".workflow/review-lessons.md: RL-001 to RL-009 parsed. RL-007 is retired and skipped. RL-003 repeated (RS-1). RL-001 (no agent or task type added), RL-002 and RL-005 (no matching paths changed), RL-004 (added asset and module lines name only generic .workflow/specs/NNN-slug and profile paths), RL-006 (no doc-command extraction test), RL-008 (no rule moved into a reference) and RL-009 (no new spec or task frontmatter key) were not repeated"
+  - ".workflow/decisions/pitfalls.md, every entry. 'Lint a task's tests with the test-harness profile too' was checked against T1, which changed tests/scripts/check-task-result.sh: the suite shellchecks itself (line 528) and T1 ran check-comments over both files. Not repeated. The other pitfalls either have a review-lesson twin or do not touch this diff"
+  - ".workflow/decisions/retrospectives/*.md Process lessons tables (002 to 00022). 00022 L1 is the RL-003 lesson, reported once as RS-1. 00022 L2 (a size limit left a description wrong) was checked against the byte-neutral 3.13 edit: the edited text is correct"
+not_checked:
+  - "T1 to T4 toolchain keys typecheck, format and boundary are 'skipped' (no command) in every task's toolchain.json, so nothing covers those concerns for this change"
+  - "Possible Duplicated Code: has_paragraph is copied into all three new test-purpose-*.sh suites, lowercase into all three and section into two (has_paragraph also exists in honest-results-docs.sh). Kept below 80 because six existing lint suites already define section locally, so the project accepts per-suite helpers. Moving them into tests/lib/common.sh would settle it, if the project wants that"
+  - "For the end-state lens: spec Non-goals say 'Scripts that parse test purposes; the rules stay agent instructions', yet check-task-result.sh now parses verification-plan.md and validates purpose. The design-log Impact classification lists this as intended, so whether it breaches the non-goal is for end-state and triage to decide"
+  - "For the end-state lens: sign-off.md:66 still offers only 'the 3.13-3.14 suite gap, or both suites ran'. That wording does not cover a full-path spec where no journey needs a browser suite, which 3.14 now says is no gap. A grep of sign-off.md against the new 3.13 rule would settle it"
+  - "Possible duplication of the three purpose rules: they are restated in implementation.md, review-end-state.md, verification-setup.md 1.4, implementation-finish.md 3.11 and the verification-plan asset, which writing-for-agents 'Single source of truth' cautions against. Not kept: each copy sits in a different agent's or step's context, and the design log chose 'text the agents already read'. A later edit to one copy that misses the others would prove the harm"

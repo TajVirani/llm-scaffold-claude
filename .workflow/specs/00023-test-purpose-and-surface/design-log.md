@@ -131,3 +131,19 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Answer: "Approve (Recommended)"
 - 2.2: every slice specifiable from spec.md, design-log.md and verification-plan.md.
 - Size: 4 of 10 tasks, about 11 of 30 non-test files predicted; within.
+
+## 2026-11-30 Triage, review pass 1
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F1 | RS-1 | check-task-result.sh now exits 2 when verification-plan.md cannot be read, but the exit-2 routing in implementation-waves.md:41-42 and verification-setup.md:81 lists only the old cases; repeats RL-003. | low | Quoted lines vs the script's `# Exit:` header. Graded low: an unreadable plan is rare and the orchestrator still stops on exit 2; wording only. | patch (rework, T3) |
+| F2 | RS-2, RE-1 | The shipped example profile `project-setup/assets/profiles/examples/e2e-browser.md` (lines 64, 71-72, 116, 120) still has the 1.4 `E2E_INJECT_FAULT` fault switch, a test for every journey row and "every journey must fail". | medium | Quoted lines vs verification-setup 1.3-1.4 after T3. A project that adopts e2e-browser copies the example, so its mini-review would push agents back to the removed rule. Caused by this change. | patch (rework, T3) |
+| F3 | RE-2 | 1.4 sends every fault test to 3.11, but 3.11 runs only Journeys rows whose Purpose is fault, so a fault test that is not a journey row is never checked. | medium | Quoted 1.4 lines ("leave them for 3.11", "a fault test waits for 3.11") vs implementation-finish 3.10-3.11. Smallest fix in the D2 reading: a fault test that sets up its own perturbation is a harness test checked at its task's gates (it must pass on the built code); the control and perturbed runs at 3.11 are for fault journeys, which need the running build. No new surface. | patch (rework, T3) |
+| F4 | RS not_checked, RE not_checked | sign-off.md:66 still offers only "the 3.13-3.14 suite gap, or both suites ran", which does not cover a full-path spec whose journeys need no browser suite (no gap under the new 3.14). | low | Quoted line vs implementation-finish 3.14 after T3. Wording only. | patch (rework, T3) |
+| F5 | T3 discovered work, RE not_checked | `.agents/hooks/evidence-capture.sh:13` header comment still ties `E2E_INJECT_FAULT` to 1.4, which no longer runs that fault. | low | Quoted comment vs verification-setup 1.4. A stale comment (readable-code). The flagging at :84 and :306 does no harm: no step sets the variable. | patch (comment, applied directly) |
+| F6 | RS not_checked | check-task-result.sh parsing verification-plan.md breaches the non-goal "Scripts that parse test purposes". | false | The check only requires the field and its three values (data-model tests_added entry, design-log Impact classification); no script applies the purpose rules, which stay agent instructions. 5.1 makes the non-goal say so. | none |
+| F7 | RE not_checked | T1 labels one of its new tests `changed` though it passed at the task's start, so it is `preserved`. | low | T1 red evidence. This spec's plan has no Purpose column, so the label is not enforced; no reader is misled. | none (noise) |
+
+Failed lenses: none
+Gaps: duplicated `has_paragraph`/`section` helpers across the new lint suites (standards lens; backlog 00022 B4, the second test-trim pass); target projects that already copied the old e2e-browser example keep its blanket fault line (end-state lens; outside this repo); typecheck, format and boundary have no command in any profile (standards lens).
+Outcome: rework 1 of 5
