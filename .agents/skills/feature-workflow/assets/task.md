@@ -19,6 +19,7 @@ Tracker issue: [#<n>](<the record's `issue` URL>)
 **Acceptance criteria:**
 
 - [ ] <specific, independently verifiable criterion>
+- [ ] <JRN-###> (<purpose: changed / preserved / fault>, <surface: harness / cli / api / browser / existing>): <the journey's expected outcome, from verification-plan.md; for existing, the check that proves it>.
 
 **Predicted files:** <the paths or globs this task will create or change, tests included; the same list as the record's `predicted_files`. Phase 1 harness and suite files that already exist are listed only when this task edits them.>
 
