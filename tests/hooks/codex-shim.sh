@@ -184,11 +184,11 @@ eq "every referenced script exists and is executable" "$missing" ""
 check "timeouts set on every hook" '[ "$(jq "[.hooks[][].hooks[] | select((.timeout // 0) <= 0)] | length" "$T")" = 0 ]'
 cmd=$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$T")
 payload=$(jq -cn --arg c "$P/sub/dir" '{session_id:"s",transcript_path:null,cwd:$c,hook_event_name:"SessionStart",model:"m",source:"startup"}')
-out=$(cd "$P/sub/dir" && printf '%s' "$payload" | sh -c "$cmd")
+out=$(cd "$P/sub/dir" && printf '%s' "$payload" | SECONDS=$SESSION_START_CLOCK sh -c "$cmd")
 check "SessionStart command via sh -c from a sub-directory finds the project hooks" \
   'jq -r .hookSpecificOutput.additionalContext <<<"$out" | grep -q 007-checkout' "$out"
 if command -v python3 >/dev/null 2>&1; then
-  out=$(cd "$P/sub/dir" && printf '%s' "$payload" | python3 -c 'import shlex, subprocess, sys; sys.exit(subprocess.call(shlex.split(sys.argv[1])))' "$cmd")
+  out=$(cd "$P/sub/dir" && printf '%s' "$payload" | SECONDS=$SESSION_START_CLOCK python3 -c 'import shlex, subprocess, sys; sys.exit(subprocess.call(shlex.split(sys.argv[1])))' "$cmd")
   check "same command without a shell (argv split)" 'jq -r .hookSpecificOutput.additionalContext <<<"$out" | grep -q 007-checkout' "$out"
 else
   skip "same command without a shell (argv split)" "python3 not installed"

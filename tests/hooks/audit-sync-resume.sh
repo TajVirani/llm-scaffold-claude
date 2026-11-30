@@ -27,7 +27,7 @@ stop_payload() { # transcript active [agent_type] [cwd]
   jq -cn --arg t "$1" --argjson a "$2" --arg at "${3:-implementation}" --arg c "${4:-$WT}" \
     '{session_id:"s",transcript_path:"/x",cwd:$c,prompt_id:"p",agent_id:"a1",agent_type:$at,agent_transcript_path:$t,last_assistant_message:"done",stop_hook_active:$a,hook_event_name:"SubagentStop"}'
 }
-ss() { jq -cn --arg c "$1" --arg s "${2:-startup}" '{session_id:"s",transcript_path:"/x",cwd:$c,hook_event_name:"SessionStart",source:$s}' | bash "$H/session-start-resume.sh"; }
+ss() { jq -cn --arg c "$1" --arg s "${2:-startup}" '{session_id:"s",transcript_path:"/x",cwd:$c,hook_event_name:"SessionStart",source:$s}' | SECONDS=$SESSION_START_CLOCK bash "$H/session-start-resume.sh"; }
 HDR_T1=$'```yaml launch-header\ntask_type: implementation\nspec_dir: .workflow/specs/001-demo\ntask_id: T1\n```\n\nImplement T1.'
 
 # build_fixture NAME : the fixture project in $WORK/NAME/proj, entered, with an isolation worktree and the T1 transcript;
@@ -281,6 +281,8 @@ resume_listing() {
 resume_output_cap() {
   build_fixture resume-cap
   echo "== session-start-resume: output cap"
+  # The cap checks keep the hook's time budget: the omitted count shows for the time limit and the character limit alike.
+  SESSION_START_CLOCK=0
   # 161 blocked specs, built with one mkdir and shell builtins: a process per spec would make this the suite's slowest step.
   long_condition=$(printf 'x%.0s' $(seq 1 150))
   cap_dirs=()

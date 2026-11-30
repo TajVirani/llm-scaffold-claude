@@ -163,7 +163,7 @@ check "commit-workflow-data from 002's task worktree commits on spec/002-beta" \
 
 echo "== the resume offer finds both specs"
 offer() { jq -cn --arg c "$1" '{cwd:$c,hook_event_name:"SessionStart",source:"startup"}' |
-  bash "$P/.agents/hooks/session-start-resume.sh" | jq -r '.hookSpecificOutput.additionalContext'; }
+  SECONDS=$SESSION_START_CLOCK bash "$P/.agents/hooks/session-start-resume.sh" | jq -r '.hookSpecificOutput.additionalContext'; }
 out=$(offer "$P")
 check "from the main checkout: 001 listed as running in its spec worktree, with its step" \
   'grep -q "^- .workflow/specs/001-alpha (runs in $WA; continue the session there): status draft; current step 3.1" <<<"$out"' "$out"

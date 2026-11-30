@@ -185,6 +185,12 @@ md_section() {
     start_level { print }' "$1"
 }
 
+# SESSION_START_CLOCK : the SECONDS value suites start session-start-resume.sh with (SECONDS=$SESSION_START_CLOCK bash ...).
+#   bash takes SECONDS from the environment, so the hook's time budget, which stops it reading specs after a few seconds,
+#   is never reached, and what a check sees listed does not depend on how loaded the machine is.
+SESSION_START_CLOCK=-1000000
+export SESSION_START_CLOCK
+
 # Background runs. A suite that judges many runs of a command against a fixture none of them changes waits mostly on
 #   process starts, so running several at once shortens it without changing a verdict. bg_collect judges in start order,
 #   so the output reads as a serial run's would.
