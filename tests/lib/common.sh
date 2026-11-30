@@ -11,6 +11,7 @@
 #   eq "name" "$got" "$want"       # assert equality
 #   check "name" 'shell expr'      # assert an eval'd expression is true
 #   setup_step "what" cmd args...  # run one fixture setup command; on failure print "setup failed: what" and exit 2
+#   md_section FILE "Title"        # the lines of a markdown section, up to the next heading of the same or a higher level
 #   finish                         # prints "RESULT passed=N failed=M skipped=K xfail=X", exits non-zero on failure
 
 set -uo pipefail
@@ -162,6 +163,22 @@ exclude_from_git() {
   common_dir=$(git -C "$1" rev-parse --path-format=absolute --git-common-dir) &&
     mkdir -p "$common_dir/info" &&
     printf '%s\n' "$2" >>"$common_dir/info/exclude"
+}
+
+# md_section FILE TITLE_PREFIX : the lines of markdown FILE ("-" for stdin) under the first heading whose title starts with
+#   TITLE_PREFIX, up to the next heading of the same or a higher level; the heading line itself is left out. Lines inside
+#   fenced code blocks are never headings, so a `# comment` in a shell block does not end the section. Prints nothing when
+#   FILE does not exist or holds no such heading.
+md_section() {
+  [ "$1" = - ] || [ -f "$1" ] || return 0
+  awk -v prefix="$2" '
+    /^(```|~~~)/ { fenced = !fenced }
+    !fenced && /^#+ / {
+      match($0, /^#+/); level = RLENGTH; title = substr($0, level + 2)
+      if (start_level && level <= start_level) exit
+      if (!start_level && index(title, prefix) == 1) { start_level = level; next }
+    }
+    start_level { print }' "$1"
 }
 
 # install_gitignore_lines : print the lines install.sh writes into a target project's .gitignore, read from install.sh itself,
