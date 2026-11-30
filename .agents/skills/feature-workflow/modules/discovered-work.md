@@ -40,7 +40,7 @@ Take each discovered-work report through these questions in order. The agent's a
 | Unproven | one design-log line; back to the caller |
 | Current work | back to the caller as a fix for the owning worker |
 | Blocker | [00.21](#0021-block) block → [00.22](#0022-present) present every blocker in one call → [00.23–00.24](#0023-0024-blocker), or [00.25](#0025-batched-ask) when the stakeholder overrules → [00.28](#0028-resume) |
-| For the stakeholder | a `to ask` entry in `design-log.md`; back to the caller; asked at the next blocking ask, or at the sign-off ask (5.5) at the latest |
+| For the stakeholder | a `to ask` entry in `design-log.md`; back to the caller; asked at the next blocking ask, or at the sign-off ask (5.5) at the latest; found after 5.5, a late line ruled in chat at 5.8 |
 
 Done when every report has a route and its reason.
 
@@ -104,7 +104,7 @@ Tasks still running in Phase 3 finish their gates first; record their results th
 
 ## 00.25 Batched ask
 
-Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it.
+Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
 
 1. **List the waiting items:** every **Discovered work** entry in `design-log.md` whose ruling reads `to ask` and that no later `Ruling:` line names.
 
