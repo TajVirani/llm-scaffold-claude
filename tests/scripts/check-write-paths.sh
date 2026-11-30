@@ -295,5 +295,5 @@ t "00020 JRN-002 a done spec in the Done folder with no list: creating it as the
   0 CW --cwd "$R" --path $CB --proposed "$F/late-new-list.md"
 rm -rf "${R:?}/$DN/008-closed"
 
-shellcheck_files "shellcheck: scripts under test" "$SRC/scripts/check-write.sh"
+shellcheck_files "shellcheck: scripts under test" "$SRC/scripts/check-write.sh" "$SRC/scripts/_done-backlog.sh"
 finish
