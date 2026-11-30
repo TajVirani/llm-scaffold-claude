@@ -84,5 +84,5 @@ Behaviour verification: the journeys run run-toolchain.sh and run-all.sh against
 
 - [E1] artifacts/wording-p2-docs/toolchain.txt (whole harness on the final tree) and artifacts/sign-off-5.4/toolchain.json (reused_from wording-p2-docs)
 - [E2] artifacts/phase-1-known-bad/record.md (every new test red before the build)
-- [E3] artifacts/review/pass-2/ (lens files)
-- [E4] artifacts/review/pass-2/review-targets.yaml and targets/
+- [E3] artifacts/review/cycle-1/pass-2/ (lens files)
+- [E4] artifacts/review/cycle-1/pass-2/review-targets.yaml and targets/

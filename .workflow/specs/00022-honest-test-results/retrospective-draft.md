@@ -39,7 +39,7 @@ How to fill it in:
 | Spec item (end state, acceptance, target) | Met | Evidence |
 | --- | --- | --- |
 | CAP-018 success line: refuse reuse when selection or settings differ, cross-tree reuse only for `reuse_inert`, six JUnit outcomes, any nonzero exit fails with no report, harness proves each case | yes | report.md § Capabilities and § Journeys; `artifacts/wording-p2-docs/toolchain.txt` (5,015 passed, 0 failed, 83 suites); review-end-state pass 2 raised only F4 |
-| Constraint: bash 3.2, jq and yq v4 only; yq reads the JUnit XML | yes | `artifacts/T2/implementation.yaml` evidence.green (suites run under /bin/bash 3.2.57); script and test lint targets pass (`artifacts/review/pass-2/review-targets.yaml`) |
+| Constraint: bash 3.2, jq and yq v4 only; yq reads the JUnit XML | yes | `artifacts/T2/implementation.yaml` evidence.green (suites run under /bin/bash 3.2.57); script and test lint targets pass (`artifacts/review/cycle-1/pass-2/review-targets.yaml`) |
 | Constraint: `.agents/` never depends on `tests/` | yes | `run-toolchain.sh` names no `tests/` path (grep); review-standards raised nothing on it in either pass |
 | Constraint: toolchain.json stays backward-readable, additive fields, top-level `status` keeps pass and fail | yes | data-model.md lines 25 and 28; `artifacts/sign-off-5.4/toolchain.json` carries `selection`, `reused_tree`, `reused_at` beside the old keys, `status: pass` |
 | Constraint: known baseline failures never fail a task gate and surface as known gaps at 5.4 and 5.5 | yes | JRN-004 and JRN-006 (baseline exits 0, digest names it); JRN-009 (sign-off 5.4 text); report.md § Known gaps, baseline line |
@@ -52,7 +52,7 @@ How to fill it in:
 | End state 6: `tests/run-all.sh --junit` writes one testcase per suite, and the three profiles name it as `test_report` | partly | `--junit` built (JRN-007); the profiles name it only once P2 is applied (proposals.md P2 `proposed`; spec.md Assumptions line amended at 5.4) |
 | End state 7: evidence-capture fixture writes only inside itself and exits non-zero on setup failure | yes | JRN-008 (`tests/hooks/evidence-capture-fixture.sh`, 6 passed) |
 | JRN-001 to JRN-009 | yes | report.md § Journeys; red at the Phase 1 merge except JRN-008, which passed there by design because the fixture fix is Phase 1 test code (`artifacts/phase-1-known-bad/record.md`) |
-| Target: script lint clean | yes | exit 0, 0 findings (`artifacts/review/pass-2/review-targets.yaml`) |
+| Target: script lint clean | yes | exit 0, 0 findings (`artifacts/review/cycle-1/pass-2/review-targets.yaml`) |
 | Target: test lint clean | yes | exit 0 (same file) |
 | Target: doc lints clean | yes | 129 passed, 0 failed (same file) |
 | Target: report classification adds little time | no number | not measurable by design (verification-plan.md § Targets; design-log Assumed: no performance target) |
