@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # File: Sourced helper (not a hook) shared by codex-write-guard.sh and codex-rules-sync.sh.
-# Purpose: Parse the patch text Codex sends as `tool_input.command` for its `apply_patch` tool (verified on
-#   Codex 0.155.1) into the list of file paths it touches.
+# Purpose: Read the patch text Codex sends as `tool_input.command` for its `apply_patch` tool (verified on
+#   Codex 0.155.1). Parse it into the list of file paths it touches, return the hunk lines of one file section,
+#   and apply a section's Update File hunks to a file to show what the file would hold after the patch.
 # Usage: source it, then
 #   codex_patch_paths <patch-file>          stdout: one `<index>\t<op>\t<path>` line per path, in patch order; exit 1 on a parse error
 #                                           (reason on stderr). op = add | update | delete | move (the `*** Move to:` target of the
