@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: 7b39f4e7983c4807877bd1d2cad3884cc2d39974
+spec_branch: spec/00018-ignore-e2e-output
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false

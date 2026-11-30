@@ -138,3 +138,29 @@ Agreement: agreed in Questioning round 1
 | retrospective evidence source | refactor | browser-suite evidence is read on disk in the spec checkout, not from git |
 | commit-workflow-data.sh, check-merge-artifacts.sh, run-toolchain.sh | unchanged | `git add -A` and `git diff` skip ignored files |
 | evidence-capture and install-payload suites | extend | assert ignore state and the two block lines |
+
+## 2026-11-30 Assumed: interfaces under test (2.3 seams)
+
+- Step: 1.2 (breakdown drafted beside the harness build)
+- Question: which public interface each slice's tests drive.
+- Answer taken:
+  - T1 hooks: the evidence-capture hook's stdin payload against a fixture git repo, read back with `git status --porcelain` and `git check-ignore`. Catches ignore state and file order; misses real Playwright output (a fixture report stands in).
+  - T2 installer: `install.sh` run against fresh and upgrade fixture targets, plus this repo's `.gitignore` compared with `GI_ENTRIES`. Catches the managed block; misses projects that keep their own run-output lines.
+  - T3 feature-workflow, T4 project-setup, T5 retrospective: the doc lint over the named files. Catches the required wording and the forbidden hand copy or link; misses whether an orchestrator follows the wording.
+- Why safe to assume: each is the existing highest seam its suite already drives (codebase-map.md, Seams and interfaces); a veto names another seam before any test is written at it.
+
+## 2026-11-30 Breakdown quiz
+
+- Asked at: 1.2, beside the harness build
+- Slices: approved as shown: T1 hooks (evidence-capture writes the evidence folder `.gitignore`, header comment), T2 installer (`GI_ENTRIES` and this repo's `.gitignore`), T3 feature-workflow (1.4, 3.10 hand copy, 5.4 report template), T4 project-setup (example e2e profile), T5 retrospective (evidence source)
+- Edges, parallel_with and hitl modes: approved: no edges, no overlaps, all afk, all wave 1
+- Offered for veto: Assumed: interfaces under test (2.3 seams); vetoed: none
+- Size: within the project defaults: 5 tasks, about 8 predicted non-test files
+- Decision: **D6** five S tasks in one wave, one per module, as approved ("Approve (Recommended)").
+
+## 2026-11-30 Assumed: the evidence folder's .gitignore ignores itself
+
+- Step: 1.4
+- Question: D4 says the hook's `.gitignore` names its four outputs; `data-model.md` adds "and itself". Should the file also list `.gitignore`, so the folder adds nothing to git?
+- Answer taken: yes: it lists `.gitignore` too, so a direct run's folder shows nothing in `git status` and the workflow-data commit gains no new file. It never holds `*`, so toolchain and audit records beside it stay tracked (D4 unchanged).
+- Why safe to assume: it follows the stakeholder's goal that no run output is committed, and the Phase 1 checks accept both forms; a veto drops the self line.
