@@ -1,2 +1,0 @@
-Toolchain run for task sign-off-5.4 was stopped by SIGTERM while test ran; the keys after it did not run.
-Full output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/sign-off-5.4/toolchain.txt

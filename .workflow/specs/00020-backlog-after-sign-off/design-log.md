@@ -558,3 +558,9 @@ Patched directly: F6 (d9f6bb2)
 - Commit f8bba0b Merge chore/trim-tests: trim duplicate tests and split install-upgrade
 - File tests/README.md +7 -7 (conflict), tests/hooks/write-guards.sh +3 -38 (conflict), tests/scripts/install-upgrade.sh, two new install-upgrade suites and a fixture; no contract this spec relies on changed
 - Merged into the spec branch at f02d16d: both conflicts were header and README text; kept main's text and added the 00020 JRN-005 clause. `hooks/write-guards` passed 66/0 on the merge.
+
+## 2026-11-30 Discovered work: pr-quality findings at sign-off (5.4, second change request cycle)
+
+Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality.md). Items earlier sign-offs ruled are not repeated.
+
+- `done-backlog-helper-usage` (refactor): `_done-backlog.sh:15-18` lists `frontmatter_status`, `backlog_line_pattern` and `done_list_append_problem` as entry points in its Usage header, though only `done_spec_list_verdict` calls them. to ask (out of scope), recommended drop.
