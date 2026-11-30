@@ -1,0 +1,36 @@
+verdict: pass
+task_id: T5
+work_type: test-harness
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t5@d4fed748074aa14868738142d3c63ba27dc4d387..HEAD
+tool_output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/T5/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: tests/scripts/run-all-selection.sh:427-433 (the new cases write only under $WORK/missing-dir; the runner is a copy with stub suites, and no network or new external tool is called)
+  - n: 2
+    verdict: pass
+    location: tests/scripts/run-all-selection.sh:478 (shellcheck_files over $TESTS_DIR/run-all.sh and ${BASH_SOURCE[0]}, the last assertion before finish)
+  - n: 3
+    verdict: pass
+    location: tests/scripts/run-all-selection.sh:27 (new_workdir makes WORK under TMPDIR), tests/scripts/run-all-selection.sh:427 and 464 (fixtures $WORK/missing-dir and $WORK/plain-file); no absolute or home path added
+  - n: R1
+    verdict: pass
+    location: tests/run-all.sh:384-386, tests/scripts/run-all-selection.sh:427 (JUNIT_IN_NEW_DIR, plain-file and the write_junit parameter file all say what they hold)
+  - n: R2
+    verdict: pass
+    location: tests/run-all.sh:382-383 (the write_junit comment gives the reason, a gitignored folder missing from a fresh checkout); tests/scripts/run-all-selection.sh:463 (reason the regular-file path cannot be written)
+  - n: R3
+    verdict: pass
+    location: tests/scripts/run-all-selection.sh:426 (gives the reason the case exists, a fresh checkout has no report folder), tests/run-all.sh:382-383 (reason, not a restatement), tests/scripts/run-all-selection.sh:463 (reason the path is chosen)
+  - n: R4
+    verdict: tool-covered
+    note: covered by the lint key (check-comments.sh over tests/*.sh), which passed in toolchain.json; no changed comment points at a docs/ path or internal URL
+    location: artifacts/T5/toolchain.json (lint key)
+  - n: R5
+    verdict: pass
+    location: "tests/run-all.sh:382-383, tests/scripts/run-all-selection.sh:426 (plain words: fresh checkout, gitignored folder, regular file; ids left to the lint)"
+read_outside_diff:
+  - tests/lib/common.sh - checked new_workdir (line 111) for the temp location and shellcheck_files (line 103) for how the suite's final assertion runs
+  - tests/run-all.sh - checked the write_junit call site (line 461) to confirm the mkdir failure is silenced and reported as the one cannot-write message
+not_checked: []
+out_of_scope_noticed: []

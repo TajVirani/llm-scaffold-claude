@@ -1,0 +1,15 @@
+== scripts/run-all-selection
+FAIL JRN-007 --junit into a missing folder creates it and writes the same testcases
+       got=2:: want=1:tests/hooks/gamma.sh tests/lint/delta.sh:tests/hooks/gamma.sh
+FAIL JRN-007 the report written into the new folder parses with yq
+       == hooks/gamma
+FAIL gamma check
+       gamma detail
+xfail gamma known (reason)
+xfail delta known (reason)
+FAIL hooks/gamma                            passed=1    failed=1   skipped=0   xfail=1   0s
+
+== summary
+FAIL scripts/run-all-selection              passed=94   failed=2   skipped=0   xfail=0   42s
+TOTAL passed=94 failed=2 skipped=0 xfail=0 (1 suites)
+FAILED suites: scripts/run-all-selection

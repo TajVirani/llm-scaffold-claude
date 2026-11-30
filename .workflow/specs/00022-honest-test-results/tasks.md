@@ -69,7 +69,7 @@ tasks:
     pr: null
   - id: T5
     title: "JUnit report folder"
-    status: pending
+    status: done
     capability: CAP-018
     depends_on: [T2]
     touches_core: false
