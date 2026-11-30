@@ -5,7 +5,8 @@
 #   uncommitted; a file name with spaces and non-ASCII committed; local state that is not gitignored refused;
 #   a deleted workflow file committed as a deletion; nothing to commit; a run from a task worktree committing in the
 #   main checkout; refusals off the spec branch and during a merge; usage errors. JRN-006: each spec folder form gives the
-#   exit code and message it gave before the shared normaliser.
+#   exit code and message it gave before the shared normaliser. 00020 JRN-007: a late backlog line for a spec in the Done
+#   folder committed on the spec branch under the given subject, and refused off it.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -113,6 +114,32 @@ t "a bad spec dir is a usage error" 2 bash "$CW" .workflow/specs/alpha -m x --cw
 t "a missing spec.md is an error" 2 bash "$CW" .workflow/specs/009-none -m x --cwd "$P"
 t "outside a git repository is an error" 2 bash "$CW" "$SPECD" -m x --cwd "$WORK"
 t "--help exits 0" 0 bash "$CW" --help
+
+echo "== 00020 JRN-007 a late backlog line for a spec in the Done folder"
+LATE=$WORK/late-line
+folder_fixture_repo "$LATE"
+DONE_SPECD=.workflow/specs/done/001-alpha
+LATE_LIST=.workflow/specs/work-backlog/001-alpha.md
+LATE_SUBJECT="Workflow data for 001-alpha: keep B2 for later"
+LATE_B2='- [open] B2 bug (5.8): The merge leaves a stale branch. Evidence: kept by the stakeholder at 5.8, 2026-11-29'
+mkdir -p "$LATE/.workflow/specs/done" "$LATE/.workflow/specs/work-backlog"
+git -C "$LATE" mv "$FOLDER_SPEC" "$DONE_SPECD"
+yq --front-matter=process -i '.status = "done" | .spec_branch = "spec/001-alpha"' "$LATE/$DONE_SPECD/spec.md"
+printf '# Work backlog: 001-alpha\n\n- [open] B1 bug (4.4): The retry loop never stops. Evidence: tests/x.sh:12 hangs.\n' \
+  >"$LATE/$LATE_LIST"
+git_commit_all "$LATE" "Spec 001-alpha moved to the Done folder"
+printf '%s\n' "$LATE_B2" >>"$LATE/$LATE_LIST"
+out=$(CWD "$DONE_SPECD" -m "$LATE_SUBJECT" --cwd "$LATE"); rc=$?
+eq "00020 JRN-007 a Done folder spec dir on the spec branch: exit 0 and committed <sha>" \
+  "$rc|$out" "0|committed $(git -C "$LATE" rev-parse HEAD)"
+eq "00020 JRN-007 the late-line commit's subject is the message given" "$(git -C "$LATE" log -1 --format=%s)" "$LATE_SUBJECT"
+check "00020 JRN-007 the late-line commit adds the B2 line to the backlog list" \
+  'git -C "$LATE" show --format= HEAD -- "$LATE_LIST" | grep -qxF "+$LATE_B2"' "$(git -C "$LATE" show --stat --format= HEAD)"
+git -C "$LATE" switch -q -c not-the-spec-branch
+printf '%s\n' '- [open] B3 bug (5.8): Another leftover. Evidence: kept by the stakeholder at 5.8, 2026-11-29' >>"$LATE/$LATE_LIST"
+out=$(CWD "$DONE_SPECD" -m "Workflow data for 001-alpha: keep B3 for later" --cwd "$LATE"); rc=$?
+check "00020 JRN-007 a Done folder spec dir off the spec branch: refused, exit 1" \
+  '[ $rc -eq 1 ] && [[ "$out" == *"not the spec branch spec/001-alpha"* ]]' "rc=$rc $out"
 
 echo "== JRN-006 spec folder forms"
 folder_fixture_repo "$WORK/folders"

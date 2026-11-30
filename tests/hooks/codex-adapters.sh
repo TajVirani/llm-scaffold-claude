@@ -6,7 +6,8 @@
 #   multi-file deny with all reasons, Move targets, sub-agent identity from agent_id, spec.md status protection (Add proposed
 #   content, Update status-line comparison), 00020 JRN-005 (an Update appending one line to a done spec's work-backlog list
 #   allowed, one changing a line denied; an `@@` anchor and End of File hunk and an Add of the list allowed; a moved list and
-#   hunks whose context is not in the list denied), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
+#   hunks whose context is not in the list denied), 00020 JRN-008 (a spec.md Add whose content cannot be built denied, fail
+#   closed; a spec.md Add and an Add rewriting a done spec's list keep their verdicts), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
 #   check-write.sh environment errors, static deny without jq, silence without the workflow; spawn validation of agent_type (both the
 #   definition and the Codex [a-z0-9_] form) and the task_name forms per type, spec-folder and profile resolution, pass-through of
 #   non-workflow agents; rules sync for .workflow/rules.md in Add/Update/Move (not Delete), block on a bad rules.md; template commands run
@@ -148,6 +149,31 @@ expect "apply_patch whose context line is not in a done spec's list -> deny (no 
   "no proposed content"
 expect "apply_patch appending after an @@ anchor line at the end of a done spec's list -> allow" allow \
   "$(wp "*** Begin Patch${NL}*** Update File: $CLOSED_LIST${NL}@@ $CLOSED_B1${NL} $CLOSED_B2${NL}+$CLOSED_B3${NL}*** End of File${NL}*** End Patch${NL}")"
+
+echo "== codex-write-guard.sh: spec.md and backlog Adds through one content build (00020 JRN-008)"
+# The spec.md Add verdict rests on the content the patch proposes, so a guard that cannot build that content must deny
+#   rather than ask check-write.sh without it. This awk fails only when it reads one file section's body out of the patch,
+#   so the patch still parses and only the content build fails.
+BODY_READ_FAILS=$WORK/bin-body-read-fails
+mkdir -p "$BODY_READ_FAILS"
+printf '#!/usr/bin/env bash\ncase " $* " in *" want="*) case "$*" in *"Begin Patch"*) exit 2 ;; esac ;; esac\nexec %q "$@"\n' \
+  "$(command -v awk)" >"$BODY_READ_FAILS/awk"
+chmod +x "$BODY_READ_FAILS/awk"
+SAME_SPEC_ADD="*** Begin Patch${NL}*** Add File: .workflow/specs/001-demo/spec.md${NL}${same_spec}${NL}*** End Patch${NL}"
+printf '%s' "$SAME_SPEC_ADD" >"$PF"
+check "00020 JRN-008 (fixture) the failing awk still parses the patch but cannot read a section body" \
+  'PATH="$BODY_READ_FAILS:$PATH" codex_patch_paths "$PF" >/dev/null && ! PATH="$BODY_READ_FAILS:$PATH" codex_patch_body "$PF" 1 >/dev/null'
+PATH="$BODY_READ_FAILS:$PATH" expect "00020 JRN-008 spec.md Add whose content cannot be built -> deny (fail closed)" deny \
+  "$(wp "$SAME_SPEC_ADD")" "fail closed"
+check "00020 JRN-008 the spec.md Add deny comes from the content build, not the patch parse" \
+  '[[ -n $(reason) ]] && ! reason | grep -q "parse error"' "reason: $(reason)"
+expect "00020 JRN-008 spec.md Add with the same content -> allow" allow "$(wp "$SAME_SPEC_ADD")"
+expect "00020 JRN-008 spec.md Add with a changed status -> deny" deny \
+  "$(wp "*** Begin Patch${NL}*** Add File: .workflow/specs/001-demo/spec.md${NL}${done_spec}${NL}*** End Patch${NL}")" "status"
+expect "00020 JRN-008 apply_patch Add rewriting a done spec's list with one open line appended -> allow" allow \
+  "$(wp "*** Begin Patch${NL}*** Add File: $CLOSED_LIST${NL}+# Work backlog: 002-closed${NL}+${NL}+$CLOSED_B1${NL}+$CLOSED_B2${NL}+$CLOSED_B3${NL}*** End Patch${NL}")"
+expect "00020 JRN-008 apply_patch Add rewriting a done spec's list with a line changed -> deny" deny \
+  "$(wp "*** Begin Patch${NL}*** Add File: $CLOSED_LIST${NL}+# Work backlog: 002-closed${NL}+${NL}+$CLOSED_B1_EDITED${NL}+$CLOSED_B2${NL}+$CLOSED_B3${NL}*** End Patch${NL}")"
 rm -f "${P:?}/$CLOSED_LIST"
 expect "apply_patch adding a done spec's list with one B1 line -> allow" allow \
   "$(wp "*** Begin Patch${NL}*** Add File: $CLOSED_LIST${NL}+# Work backlog: 002-closed${NL}+${NL}+$CLOSED_B1${NL}*** End Patch${NL}")"
