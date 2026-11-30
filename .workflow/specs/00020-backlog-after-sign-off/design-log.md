@@ -423,3 +423,26 @@ review-targets: 0 findings; Implementation resume load 54991 bytes (pass), New-f
 Failed lenses: none
 Gaps: the success signal's first half (a 5.4 finding kept at 5.5 becomes an open line after 5.9; settled by this spec's next 5.9, check `.workflow/specs/work-backlog/00020-backlog-after-sign-off.md`) (review-end-state); live Codex `apply_patch` against `codex_patch_apply` (review-end-state, review-standards; a real Codex run appending a backlog line; mismatches fail closed); live Claude Edit/Write payloads to a work-backlog path, fixtures only (review-end-state); a post-merge late-line commit in a target project with its own branch protections or host guards (review-end-state; a dry run in such a project); Errors and Coverage targets not measurable (review-targets); `done_spec_list_verdict` reads eight `check-write.sh` globals, the split cut lines not coupling (review-standards, below 80; passing them as arguments would settle it); the done-spec test fixture copied into two hook suites and the line-check sed mirrored in `check-write-paths.sh` (review-standards, below 80; a loosened-sed probe); `commit-workflow-data.sh` Usage header names only `.workflow/specs/NNN-slug` (review-standards, below 80); PROVENANCE.md pr-quality row still 1.4.0 (review-standards; no rule requires it); the main-checkout late-line subject is not a Conventional Commit (review-standards; D13 item 8, the class is open backlog line `00014-tracker-issue-spec-ids` B2).
 Outcome: rework 2 of 5
+
+- 2026-11-30 Rework 2 merged (F3 in T7, F4 and F5 in T5; mini-reviews pass, R4 patched in T7 at 0c98c97). Whole harness by hand on the spec branch: `TOTAL passed=4981 failed=0` (81 suites, `artifacts/gate-3.9-r2/toolchain.txt`). No verified high patch, so no review pass 2 (review-triage step 1); on to sign-off.
+
+## 2026-11-30 Main moved since handoff
+
+- Main: a584f86..7f8e3f8 (main, local; origin/main still a584f86)
+- Commit 7f8e3f8 feat(feature-workflow): honest test results (spec 00022, with its task and workflow-data commits)
+- File .agents/skills/feature-workflow/modules/sign-off.md +4 -4 (5.4 Tests and CI, Known gaps and the one-task report line)
+- File tests/README.md +4 -4 (run-toolchain, run-all-selection and evidence-capture rows, two new suite rows)
+- Dry merge (`git merge-tree`) of main into the spec branch: conflicts in `tests/README.md` and `.workflow/deferred/browser-suite.md` (both sides append rows and Later requests lines). Merged into the spec branch before the 5.4 report, so the report follows main's 5.4 text.
+
+## 2026-11-30 Discovered work: pr-quality findings at sign-off (5.4, change request cycle)
+
+Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality.md). Each line is one entry: found at step 5.4 by pr-quality; kind; problem and evidence; assessment `to ask (<class>)` with the recommendation mapped from its `Recommended:` line (fix → fold in, keep for later → keep for later, drop → drop). Items the first sign-off ruled are not repeated.
+
+- `done-spec-check-args` (refactor): `_done-backlog.sh:73` `done_spec_list_verdict` takes no arguments and reads eight `check-write.sh` globals; `check-write.sh:87-88` defines `BACKLOG_TEMPLATE` only for it. to ask (convoluted), recommended fold in.
+- `late-line-ask-wording` (bug): `discovered-work.md:43,107` and `PLAN/decision-flow-reference.md:278,293` still say a `to ask` item is asked at 5.5 at the latest / sign-off asks once; a late line is ruled in chat at 5.8. to ask (convoluted), recommended fold in.
+- `codex-patch-purpose` (bug): `.agents/hooks/_codex-patch.sh:3-4` Purpose says it only lists paths; it also reads bodies and applies hunks. to ask (convoluted), recommended fold in.
+- `done-backlog-source-order` (bug): `_done-backlog.sh:7` says to source it after `die`, `allow` and `deny` exist; `check-write.sh:73-75` sources it before them. to ask (convoluted), recommended fold in.
+- `tests-readme-journeys` (bug): `tests/README.md:66,107,117` rows leave out 00020 JRN-007, JRN-008 and JRN-009. to ask (convoluted), recommended fold in.
+- `next-backlog-number-copies` (refactor): the highest-`B<n>` lookup in `_done-backlog.sh:42` repeats `install.sh:798-799`, which lacks the `10#` guard and errors on `B08`/`B09`. to ask (out of scope), recommended keep for later.
+- `codex-spec-md-nesting` (refactor): `codex-write-guard.sh:171-211` spec.md branch now nests 4 levels. to ask (out of scope), recommended keep for later.
+- `pr-quality-drops-2` (refactor): the test copy of the line pattern, the `PLAN` 5.8 route sentence, two frontmatter/template readers in `_done-backlog.sh`, stale T02/T07 task text, the verification-plan deny wording, the `done-folder-docs.sh` header, the `decision-flow.mermaid` edge, `CHANGELOG.md`, and two commit types. to ask (out of scope), recommended drop.

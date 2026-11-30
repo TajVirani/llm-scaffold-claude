@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/sign-off-5.4",
-  "tree": "195968c6f0190be737850dfd2f08da0f4357f61e",
-  "ran": 1,
+  "tree": "414980f6f305eb46f8f7ad73e703265e0aee47bc",
+  "ran": 2,
   "results": [
     {
       "key": "lint",
@@ -39,11 +39,9 @@
       "key": "test",
       "command": "tests/run-all.sh",
       "status": "pass",
-      "exit_code": 0,
-      "reused_from": "gate-3.9-w2",
-      "reason": "no code changed since that run: only comments and docs differ"
+      "exit_code": 0
     }
   ],
   "digest": "",
-  "reused_from": "gate-3.9-r1"
+  "reused_from": "gate-3.9-r2"
 }

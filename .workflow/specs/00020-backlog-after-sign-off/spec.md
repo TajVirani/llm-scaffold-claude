@@ -46,7 +46,7 @@ A pr-quality finding at 5.4 that the stakeholder rules "keep for later" at 5.5 i
 
 ## Assumptions
 
-- The Assumed entries in [design-log.md](design-log.md): "leftover" means discovered work; the done-spec case sits last in the guard; the pr-quality report shape; numbering, origin node and commit of a late line; how the guard sees a done spec; the hooks pass proposed content for backlog paths; a done spec with no list; 00.26 for a done spec; how a 5.4 finding is classed; committing after the merge; Phase 1 targets; the seams under test. Each offered for veto and kept. A late line's origin node is `5.8` both before and after the Done folder move (design-log "Discovered work: Phase 1 build notes", superseding `done`).
+- The Assumed entries in [design-log.md](design-log.md): "leftover" means discovered work; the done-spec case sits last in the guard; the pr-quality report shape; numbering, origin node and commit of a late line; how the guard sees a done spec; the hooks pass proposed content for backlog paths; a done spec with no list; 00.26 for a done spec; how a 5.4 finding is classed; committing after the merge; Phase 1 targets; the seams under test. Each offered for veto and kept. A late line's origin node is `5.8` both before and after the Done folder move (design-log "Discovered work: Phase 1 build notes", superseding `done`). From the 5.6 change request: the audit's out-of-scope lines; the change-request seams; edges from the change-request tasks to done tasks. A late line is committed in the spec checkout through `commit-workflow-data.sh` until the spec branch is merged, then in the main checkout ("Supersedes: Assumed: committing a late line"); the rule lives once, in 00.26's done spec variant.
 
 ## Links
 

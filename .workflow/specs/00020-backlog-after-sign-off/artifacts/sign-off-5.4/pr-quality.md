@@ -1,71 +1,69 @@
 ## PR Quality Review
 
-Spec 00020-backlog-after-sign-off is `in-review` with last outcome "rework 1 of 5", so Step 0 skipped nothing. Branch `spec/00020-backlog-after-sign-off` against `origin/main`.
+Branch `spec/00020-backlog-after-sign-off` against `origin/main` (a584f86), sign-off 5.4 after the 5.6 change request. Step 0 skipped nothing: the spec is `in-review` and its last triage outcome is `rework 2 of 5`, not `to sign-off`. The first sign-off's report is [pr-quality-r1.md](pr-quality-r1.md); items it ruled are reported here only as "still present (ruled earlier)".
 
 ### Duplicate Code
 
-- [MEDIUM] `.agents/skills/feature-workflow/scripts/check-write.sh:176-183` `frontmatter_status` duplicates `.agents/hooks/session-start-resume.sh:130-136` `raw_status`; they differ on `status: done#x`. Move one `wf_frontmatter_status` into `.agents/lib/workflow-paths.sh`.
-  Recommended: keep for later (touches the shared lib and a hook this diff does not change)
-- [LOW] `.agents/hooks/codex-write-guard.sh:144` (backlog Add branch) repeats the spec.md Add branch at :157-161; only the new one checks errors. Add an `added_content IDX` helper used by both.
-  Recommended: fix (small; one copy is code this diff adds)
-- [LOW] The work-backlog line regex is still hand-typed in `.agents/skills/feature-workflow/scripts/move-to-done.sh:65` and `tests/scripts/install-workflow-data.sh:38` while `check-write.sh` now reads it from the template.
-  Recommended: keep for later (pre-existing copies in files this diff does not touch)
-- Test-side mirror at `tests/scripts/check-write-paths.sh:252`; `is_backlog_path` overlap with `check-write.sh:270`; shared done-spec test fixtures. Recommended: drop (intentional or test setup)
+- **[MEDIUM] next-backlog-number-copies** `.agents/skills/feature-workflow/scripts/_done-backlog.sh:42` (`done_list_append_problem`, the highest `B<n>` lookup) repeats `install.sh:798-799` (`convert_backlog_items`): the same `sed ... | sort -n | tail -1` then +1. The copies have drifted: the status class is `[a-z]*` here and `[a-z-]*` there, only the new copy has the `10#` octal guard (so `install.sh:799` errors on a list whose highest line is `B08` or `B09`), and `install.sh:796` hand-types the heading the new code reads from `assets/work-backlog.md`. Suggestion: one `next_backlog_number LIST` helper with the `10#` guard used by both, the heading taken from the template. Recommended: keep for later (the fix reaches into `install.sh`, outside this change; it sits with the kept `backlog-regex-copies` item).
+- **[LOW]** `tests/scripts/check-write-paths.sh:236,253` copies `backlog_line_pattern` and the heading lookup from `_done-backlog.sh`. Recommended: drop (test-side copy; the fixture check already proves the pattern).
+- **[LOW]** `PLAN/decision-flow-reference.md:516` repeats the late-line commit route that now lives once in 00.26's done spec variant. Recommended: drop (the reference summarises every node by design; no check reads it).
 
 ### Orphaned Code
 
-- [LOW] `tests/scripts/check-write-paths.sh:30-31` `BC()` defined and exported, never called (pre-existing). Recommended: drop (shared preamble, harmless)
-- [LOW] `.agents/hooks/codex-write-guard.sh:140-141` `abs_path` computed for every op, read only in the update branch. Recommended: drop (cheap, behaviour correct)
-- [LOW] `.agents/hooks/codex-write-guard.sh:97-100` `is_spec_md` keeps two `local` lines and builds `specs_re` before the backlog early return. Recommended: drop (cosmetic)
+No new issues found. Still present (ruled earlier, dropped): unused `BC()` in `tests/scripts/check-write-paths.sh:31-32`; `abs_path` computed for every op in `backlog_proposed` (`.agents/hooks/codex-write-guard.sh:156-157`); two `local` lines in `is_spec_md` (`codex-write-guard.sh:98-102`).
 
 ### Complexity Issues
 
-- [File Size] `.agents/skills/feature-workflow/scripts/check-write.sh` grew from 291 to 350 code lines (threshold 300): helpers at :176-225 and the done-spec branch at :351-371. Move the helpers to `.agents/lib/backlog-list.sh` and wrap the branch in one function.
-  Recommended: fix (only moves code this diff adds; the file was under the threshold before)
-- `status-transition.sh` at 359 code lines (the diff adds one comment). Recommended: drop (already over before this diff)
-- `_codex-patch.sh:89-141` 50-line awk program, nesting under threshold. Recommended: drop
+Code lines (blank and whole-line comments excluded): `check-write.sh` 294 (was 350; 6 below the 300 threshold), `_done-backlog.sh` 59, `codex-write-guard.sh` 144, `_codex-patch.sh` 109, `commit-workflow-data.sh` 54, `workflow-write-guard.sh` 59, `status-transition.sh` 359 (still over, ruled earlier, dropped; this branch adds one comment line).
+
+- **[LOW] codex-spec-md-nesting** `.agents/hooks/codex-write-guard.sh:171-211`: the spec.md branch of the main loop now nests 4 levels (was 3). Suggestion: a `spec_md_check IDX OP PATH` helper like `backlog_proposed`, keeping `deny_json` outside any `>file` redirect. Recommended: keep for later (one level over, readable, no correctness impact).
 
 ### Seam Conformance
 
-- [SEAM] `check-write.sh:178` `frontmatter_status` repeats `session-start-resume.sh:132` `raw_status` (same as the duplicate finding). Recommended: keep for later
-- [SEAM] `.agents/hooks/codex-write-guard.sh:105-119, 139-151, 166-167` classifies paths itself to decide which get `--proposed`; `check-write.sh:484` then allows any profile edit at 3.3-3.5 on Codex because no `--proposed` arrives, so the "only `## Toolchain` may change" rule is never checked on Codex (pre-existing gap). Build proposed content for every Add and unmoved Update with `codex_patch_apply` and let `check-write.sh` judge all paths.
-  Recommended: keep for later (changes how spec.md and profile edits are judged on Codex; needs its own decision and tests)
-- [SEAM] `.agents/skills/feature-workflow/modules/discovered-work.md:158-163` (cited at `sign-off.md:289`) commits the late line with plain `git add`/`git commit`, saying `commit-workflow-data.sh` "can no longer name the spec folder"; it accepts `.workflow/specs/done/NNN-slug` and works while the spec branch is unmerged. Use the script until the merge.
-  Recommended: fix (doc text this diff adds; removes a seam bypass and a wrong claim)
-- Template comment as hidden interface (`check-write.sh:186-189` reads the line check from `assets/work-backlog.md`'s comment): noted, not flagged (inside one module).
+- **[MEDIUM] done-spec-check-args** `.agents/skills/feature-workflow/scripts/_done-backlog.sh:73` (`done_spec_list_verdict`): a shallow split, not a seam. It takes no arguments and reads eight `check-write.sh` globals (`ROOT`, `WF_SPECS`, `WF_SPECS_DONE`, `ORIGIN`, `PROPOSED`, `ABS`, `REL`, `BACKLOG_TEMPLATE`), and `check-write.sh:87-88` defines `BACKLOG_TEMPLATE` only for it. Suggestion: pass the values in (`done_spec_list_verdict "$ROOT" "$ORIGIN" "$ABS" "$REL" "$PROPOSED"`) and resolve the template path inside `_done-backlog.sh` from its own `BASH_SOURCE`, removing `check-write.sh:87-88`; the line count stays under 300. Recommended: fix.
+- **[LOW]** `_done-backlog.sh:21` `frontmatter_status` is a third status reader beside the yq reads in `check-write.sh`. Recommended: drop (documented: the backlog rule runs before `require_yq`).
+- **[LOW]** `_done-backlog.sh:30-31` `backlog_line_pattern` reads its regex from the template's comment line. Recommended: drop (one source of truth; fails closed).
+- `codex-write-guard.sh:107,187` `is_backlog_path`: the Codex guard classifies a second path class itself. Same cause as `codex-profile-proposed`, kept for later at the first sign-off; not new.
+- Checked clean: no hook reaches past the `check-write.sh` CLI; `pr-quality/SKILL.md` names nothing in feature-workflow; `codex_patch_apply` passes the deletion test; `_done-backlog.sh` sits under feature-workflow's owns glob.
 
 ### Documentation Conformance
 
+Spec and code agree on the guard order (D6), the yq-free backlog branch, D12, D13 items 1-8, D7 and D1; ADR-0004 targets pass.
+
 Tier 1:
-- [DOC-MISMATCH] `.workflow/specs/00020-backlog-after-sign-off/data-model.md:52` (and :11) still allows origin node `done`; the shipped docs use `5.8` only (design-log "Phase 1 build notes"). Recommended: fix
-- [DOC-MISMATCH] `design-log.md:74` "Assumed: committing a late line" says after the move the line is committed on the main checkout's branch; the module commits in the spec checkout until the merge, which is right. Recommended: fix (one superseding design-log line)
-- [DOC-MISMATCH] T3's `predicted_files` and `data-model.md:10` omit `.agents/hooks/_codex-patch.sh` (`codex_patch_apply`). Recommended: drop (internal helper; recorded in artifacts and the review Gaps line)
+
+- **[LOW]** `tasks/T07-late-line-docs.md:7,16` and `tasks/T02-sign-off-backlog-docs.md:7,13` still describe 5.8 holding the commit command and the old `chore(workflow)` subject; F3 and D13 item 8 superseded both, and the design log records it. Recommended: drop.
+- **[LOW]** `verification-plan.md:9,26` says every done-spec deny names the append rule; a sub-agent gets the generic sub-agent deny, as data-model row 1 intends. Recommended: drop.
 
 Doc Drift:
-- `sign-off.md:92` "Every step after this one applies the answers and asks nothing" (5.8 now asks about a late leftover). Recommended: fix
-- `PLAN/decision-flow-reference.md:489` same claim; `:42` and `:117` list backlog writes at 00.26, 5.9 and 0.1.4 only. Recommended: fix
-- `tests/README.md:58` and `tests/scripts/check-write-paths.sh:5` say "00.26 or 5.9 only"; `tests/README.md:98` calls `_codex-patch.sh` only a parser. Recommended: fix
-- `sign-off.md:108` "the pr-quality result (its blocking findings ...)" matches no pr-quality field. Recommended: keep for later
-- `assetlist.md:162`, `checklist.md:236`, `.workflow/GLOSSARY.md:202`, `check-write.sh:333` deny message. Recommended: drop (historical records, or still true in substance)
 
-Open-task inventory: 0 open (T1-T4 done).
+- **[MEDIUM] late-line-ask-wording** `.agents/skills/feature-workflow/modules/discovered-work.md:43,107` and `PLAN/decision-flow-reference.md:278,293` still say a `to ask` item is asked "at the sign-off ask (5.5) at the latest" / sign-off "asks once, at 5.5"; a late line is now ruled in chat at 5.8 (`sign-off.md:3,92,286`, `discovered-work.md:158`). Recommended: fix (add "or, found after 5.5, in chat at 5.8").
+- **[LOW] codex-patch-purpose** `.agents/hooks/_codex-patch.sh:3-4` Purpose says it only lists the paths a patch touches; it also reads section bodies and applies Update hunks (its Usage block and `tests/README.md` already say so). Recommended: fix.
+- **[LOW] done-backlog-source-order** `_done-backlog.sh:7` says to source it "after die, allow and deny exist"; `check-write.sh:73-75` sources it before them and says so. Recommended: fix (say they must exist before `done_spec_list_verdict` runs).
+- **[LOW] tests-readme-journeys** `tests/README.md:66,107,117`: the `scripts/commit-workflow-data`, `hooks/codex-adapters` and `lint/done-folder-docs` rows leave out 00020 JRN-007, JRN-008 and JRN-009, which each suite's header lists. Recommended: fix.
+- **[LOW]** `tests/lint/done-folder-docs.sh:15,130` says 00.26's done spec variant is "committed with git commit"; still true after the merge. Recommended: drop.
+- **[LOW]** `PLAN/decision-flow.mermaid:171,425` has no 5.8 → backlog edge for a late line; the reference prose is right. Recommended: drop.
+- **[LOW]** `CHANGELOG.md:49` has no entry for late backlog lines or `--out`. Recommended: drop (no rule requires one).
+
+Open-task inventory: 0 open; T1-T7 all `done`.
 
 ### Commit Hygiene
 
-- [MEDIUM] Eleven workflow-prescribed subjects ("Spec …", "Phase 1 for …", "Tasks for …", "Workflow data for …") are not Conventional Commits; the templates live in `spec-worktree.sh:132`, `verification-setup.md:176`, `task-breakdown.md:127`, `implementation-waves.md:72,130`, `implementation-finish.md:30`. Recommended: keep for later (already on the work backlog as `00014-tracker-issue-spec-ids.md` B2)
-- [LOW] `73ec8c7` body says "The Claude guard …" (names the Claude Code hook, not authorship). Recommended: drop
-- `sign-off.md:288` prescribes `Workflow data for NNN-slug: keep B<n> for later` while `discovered-work.md:162` prescribes `chore(workflow): keep B<n> for later from <NNN-slug>`. Recommended: fix
+- **[MEDIUM]** 19 workflow-prescribed subjects (`Spec ...`, `Phase 1 for ...`, `Tasks for ...`, `Workflow data for ...`) are not Conventional Commits. Existing line `00014-tracker-issue-spec-ids` B2 stands.
+- **[LOW]** `d88b3c9` "fix: record and shellcheck the done-backlog helper" changes no behaviour (`chore`); `a81d59c` "refactor: ..." only edits comments (`docs`). Recommended: drop (rewording means rewriting a reviewed branch).
+- "Claude" and "Codex" in `73ec8c7`, `c09507a`, `f23c3c3`, `56301e0` name the host adapters being changed, not authorship. Recommended: drop. No `Co-Authored-By` trailers.
 
 ### Payload Bookkeeping
 
-No issues found (PROVENANCE and Manifest skipped: nothing added, vendored or removed under `.agents/`; Lineage: no new `Sources:` lines; `lint/upstream-lineage` 13/13).
+No new issues found: `_done-backlog.sh` is in PROVENANCE.md, covered by the manifest's `skills/feature-workflow` line, and cites `Sources: first-party`. Still present (ruled earlier, dropped): PROVENANCE pr-quality row 1.4.0; `assetlist.md:162`; `checklist.md:236`; T3's unlisted `_codex-patch.sh`.
 
 ### Summary
 
-- 3 duplicate patterns found (1 fix, 2 keep for later)
-- 3 orphaned items found (all drop)
-- 1 complexity issue found (fix)
-- 3 seam findings (1 fix, 2 keep for later; one shared with duplicates)
-- 3 doc mismatches (+ 6 drift notes): 5 fix, 1 keep for later, rest drop
-- commit hygiene: 1 medium (already on the backlog), 1 low drop, 1 fix
-- payload bookkeeping: 0 findings
+- 1 duplicate pattern to keep for later, 2 dropped
+- 0 new orphaned exports
+- 1 complexity issue (keep for later)
+- 1 seam finding to fix, 2 dropped
+- 0 doc mismatches to fix (2 dropped); 4 drift notes to fix, 3 dropped
+- commit-hygiene: 3 findings, all dropped or covered by 00014 B2
+- payload-bookkeeping: 0 new findings
+- To ask at 5.5: fix → done-spec-check-args, late-line-ask-wording, codex-patch-purpose, done-backlog-source-order, tests-readme-journeys; keep for later → next-backlog-number-copies, codex-spec-md-nesting.
