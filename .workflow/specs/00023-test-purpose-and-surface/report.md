@@ -10,7 +10,7 @@ Every new test and journey now declares a purpose (changed, preserved or fault) 
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| CAP-NEW-test-purpose Tests judged by their purpose and surface (id assigned when P1 is applied at 5.3) | PASS | [E1], [E3], [E5] |
+| CAP-021 Tests judged by their purpose and surface (id assigned when P1 is applied at 5.3) | PASS | [E1], [E3], [E5] |
 
 ## Tests and CI
 

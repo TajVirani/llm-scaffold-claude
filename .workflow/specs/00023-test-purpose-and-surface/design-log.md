@@ -148,3 +148,17 @@ Failed lenses: none
 Gaps: duplicated `has_paragraph`/`section` helpers across the new lint suites (standards lens; backlog 00022 B4, the second test-trim pass); target projects that already copied the old e2e-browser example keep its blanket fault line (end-state lens; outside this repo); typecheck, format and boundary have no command in any profile (standards lens).
 Outcome: rework 1 of 5
 Patched directly: F5 (66f48e1, with the same stale "fault-injected run at 1.4" line in `.agents/hooks/claude-settings.template.md:16` that the T3 rework reported)
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: none (the breakdown quiz offered the 2.3 seams; no assumption since)
+- Approval: yes ("Approve both (Recommended)"); publication route shown: local merge into main, no push (gh not installed)
+- PR description: approved as shown
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: done-task-exclusion (run-toolchain stops excluding a done task's Phase 1 tests on sibling branches cut before its merge, found at 3.5): kept for later (B1) ("As recommended (Recommended)")
+- Ruling: concurrent-stop-audits (parallel task toolchain runs overload a loaded machine; refresh the per-task-scoped-runs shelf item): matched the shelf item per-task-scoped-runs.md, Later requests line added (00.26) ("As recommended (Recommended)")
+- Ruling: unused-setup-text (`tests/lint/test-purpose-rules-docs.sh:71` sets SETUP_TEXT and never reads it, pr-quality 5.4): fixed in the second trim branch, no loop back ("As recommended (Recommended)")
+- Ruling: check-task-result-size (check-task-result.sh at 299 of 300 code lines, four-level jq nesting, pr-quality 5.4): kept for later (B2) ("As recommended (Recommended)")
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none

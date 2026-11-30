@@ -18,7 +18,7 @@ Origin: initiative 001-workflow-audit-fixes, slice S2 (Test purpose and surface)
 
 ## Capabilities
 
-- **CAP-NEW-test-purpose** Tests judged by their purpose and surface
+- **CAP-021** Tests judged by their purpose and surface
   - **intent:** Every new test and journey declares what it proves (changed behaviour, preserved behaviour, fault handling) and the surface it proves it at, and each is judged by its purpose's rule.
   - **success:** verification-setup, task-breakdown, implementation-waves and the implementation and review-end-state agents state the three purpose rules, 1.4 no longer requires every journey to fail under a blanket 500 fault, fault tests are checked at 3.11 from a green control, the Journeys table carries Purpose and Surface, and the full path builds a browser suite only for browser journeys; doc lints pin each rule.
 

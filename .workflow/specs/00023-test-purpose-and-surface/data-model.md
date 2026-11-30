@@ -16,7 +16,7 @@ Spec: [spec.md](spec.md) · Placement: feature-workflow
 
 | Field | Type | Required | Validation rule | Change |
 | --- | --- | --- | --- | --- |
-| Purpose | enum changed, preserved, fault | yes | fault rows name the perturbed dependency and the expected outcome (CAP-NEW-test-purpose) | create |
+| Purpose | enum changed, preserved, fault | yes | fault rows name the perturbed dependency and the expected outcome (CAP-021) | create |
 | Surface | enum harness, cli, api, browser, existing | yes | `existing` names the check that proves it; browser only when crossing the browser boundary matters | create |
 
 ### tests_added entry (extend)

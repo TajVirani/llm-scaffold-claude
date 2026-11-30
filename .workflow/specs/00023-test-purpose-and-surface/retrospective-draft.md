@@ -8,7 +8,7 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00023-test-purpose-and-surface/spec.md` (capability CAP-NEW-test-purpose; its id is assigned when P1 is applied at 5.3)
+- Spec: `.workflow/specs/00023-test-purpose-and-surface/spec.md` (capability CAP-021; its id is assigned when P1 is applied at 5.3)
 - Report: `.workflow/specs/00023-test-purpose-and-surface/report.md` (head `fa7fac9`)
 - Tasks: 4 done (T1 to T4), 0 split out (`tasks.md`)
 - History: Phase 0 ran on 2026-11-29 together with the five other specs of initiative 001, and one combined "yes to all" reply answered the questioning round. On 2026-11-30 came the Phase 1 harness, one wave of four parallel tasks, one review pass with rework 1 (T3: F1 to F4) and F5 patched directly. Before 5.4 the spec branch merged `main`, because another session had merged spec 00018 and the first test trim into it (`fa7fac9`).
@@ -34,7 +34,7 @@ verdict: accepted-with-open-items
 
 | Spec item (end state, acceptance, target) | Met | Evidence |
 | --- | --- | --- |
-| CAP-NEW-test-purpose success line: the step files and the two agents state the three purpose rules, 1.4 drops the blanket 500 fault, fault tests are checked at 3.11 from a green control, the Journeys table carries Purpose and Surface, the browser suite is built only for browser journeys, and doc lints pin each rule | yes | report.md § Capabilities and § Journeys; review-end-state checked list (`artifacts/review/pass-1/review-end-state.yaml`) |
+| CAP-021 success line: the step files and the two agents state the three purpose rules, 1.4 drops the blanket 500 fault, fault tests are checked at 3.11 from a green control, the Journeys table carries Purpose and Surface, the browser suite is built only for browser journeys, and doc lints pin each rule | yes | report.md § Capabilities and § Journeys; review-end-state checked list (`artifacts/review/pass-1/review-end-state.yaml`) |
 | Constraint: a changed-behaviour test still reopens its task when it passes on the old code | yes | verification-setup 1.4 and Tests in tasks (review-end-state checked list); JRN-002 |
 | Constraint: no journey is dropped; a journey proven by an existing check links it | yes | Surface `existing` in the verification-plan template, discovery 0.5.2, task-breakdown 2.5 step 3 (review-end-state checked list); JRN-001 |
 | Constraint: the new-feature start path stays within the ADR-0004 byte budget | yes | new-feature start 41,392 of 45,000 bytes, implementation resume 54,977 of 55,000 (`artifacts/review/pass-1/review-targets.yaml`); lint/workflow-load-size passes at 5.4 |

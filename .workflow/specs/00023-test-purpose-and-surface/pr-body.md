@@ -18,7 +18,7 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 - Verification setup reopened a task whenever a new test passed on the old code. That is right for a test of new behaviour or a fix, but wrong for a compatibility test of a refactor (initiative 001 audit item 4).
 - 1.4 required every new browser journey to fail when all API requests return 500. That proves little, and it can fail a correct offline or error-recovery journey (audit item 4).
 - The full path assumed both a harness and a browser suite, while a CLI exit contract or a serialization rule often has a faster, more diagnostic test at its own interface (audit item 10).
-- CAP-NEW-test-purpose: every new test and journey declares what it proves and where it proves it, and is judged by its purpose's rule. No agent is pushed to break a correct compatibility or recovery test.
+- CAP-021: every new test and journey declares what it proves and where it proves it, and is judged by its purpose's rule. No agent is pushed to break a correct compatibility or recovery test.
 
 ## Why this approach
 
