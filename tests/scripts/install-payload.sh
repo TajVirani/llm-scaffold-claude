@@ -24,11 +24,12 @@ git_init_repo "$SC"
 git_commit_all "$SC" scaffold
 INST() { "$TEST_BASH" "$SC/install.sh" "$@" </dev/null; }
 
-# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted.
+# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted. One cksum call covers every file.
 snap() {
-  (cd "$1" && find . -path ./.git -prune -o \( -type f -o -type l \) -print | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then printf '%s -> %s\n' "$f" "$(readlink "$f")"; else cksum "$f"; fi
-  done)
+  (cd "$1" && {
+    find . -path ./.git -prune -o -type f -exec cksum {} +
+    find . -path ./.git -prune -o -type l -print | while IFS= read -r f; do printf '%s -> %s\n' "$f" "$(readlink "$f")"; done
+  } | LC_ALL=C sort)
 }
 # manifest_files SCAFFOLD : expected payload (paths relative to .agents/), sorted.
 manifest_files() {
@@ -135,9 +136,9 @@ eq "no scaffold-only file in the target" "$bad" ""
 
 echo "== idempotent re-run"
 before=$(snap "$A")
-t "re-run --host all" 0 INST "$A" --host all
+out=$(INST "$A" --host all 2>&1)
+eq "re-run --host all" "$?" 0
 eq "re-run changes nothing (VERSION included)" "$(snap "$A")" "$before"
-out=$(INST "$A" 2>&1)
 check "re-run reports up to date" 'printf "%s" "$out" | grep -q "up to date"'
 
 echo "== an upgrade adds the slot file line to an older gitignore block"

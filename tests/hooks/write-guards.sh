@@ -2,8 +2,8 @@
 # Suite: hooks/workflow-write-guard.sh: the thin PreToolUse adapter over feature-workflow/scripts/check-write.sh.
 # Covers: one check-write.sh call per write, covering spec-class and Tier A paths alike; the settings template
 #   wires it as the one write hook; main session vs sub-agent (agent_id), Write / Edit / NotebookEdit payloads, status edits denied through the
-#   proposed-content check, Tier A steps and glossary / profile rules, the review-lessons file at 5.7 only (JRN-004),
-#   worktree cwd, CLAUDE_PROJECT_DIR fallback, fail-closed on bad payload / no jq (static deny) / failure before a decision / no yq / non-repo cwd,
+#   proposed-content check, a Tier A allow and deny passed through (the per-step Tier A, profile, review-lessons and
+#   no-feature-in-flight rules are check-write.sh's, tested in check-write-tier-a), worktree cwd, CLAUDE_PROJECT_DIR fallback, fail-closed on bad payload / no jq (static deny) / failure before a decision / no yq / non-repo cwd,
 #   and silence in a project that does not have the workflow installed. 00020 JRN-005: an Edit appending one line to a done
 #   spec's work-backlog list is allowed, an Edit changing a line of it denied.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
@@ -130,52 +130,15 @@ echo "== Tier A guard"
 at 0.2.3
 expect ".workflow/GLOSSARY.md at 0.2.3, main" allow $TIERA "$(payload Write .workflow/GLOSSARY.md)"
 expect ".workflow/GLOSSARY.md at 0.2.3, sub-agent" deny $TIERA "$(payload Write .workflow/GLOSSARY.md "$P" "$SUB")"
-expect "nested .workflow/GLOSSARY-MAP.md at 0.2.3, main" allow $TIERA "$(payload Write src/a/GLOSSARY-MAP.md)"
 at 3.1
 expect ".workflow/GLOSSARY.md at 3.1 denied with proposals.md pointer" deny $TIERA "$(payload Write .workflow/GLOSSARY.md)" "proposals\.md"
-expect ".workflow/rules.md at 3.1 denied" deny $TIERA "$(payload Edit .workflow/rules.md)"
-expect ".workflow/decisions adr at 3.1 denied" deny $TIERA "$(payload Write .workflow/decisions/adr/0001-x.md)"
 at 0.3.7
 expect ".workflow/rules.md at 0.3.7 allowed" allow $TIERA "$(payload Edit .workflow/rules.md)"
-expect ".workflow/decisions adr at 0.3.7 allowed" allow $TIERA "$(payload Write .workflow/decisions/adr/0001-x.md)"
-for s in 0.2.3 0.3.15 0.4.3; do
-  at $s
-  expect ".workflow/rules.md at $s denied" deny $TIERA "$(payload Edit .workflow/rules.md)" "0\.3\.7 5\.3 5\.7"
-  expect ".workflow/decisions adr at $s denied" deny $TIERA "$(payload Write .workflow/decisions/adr/0001-x.md)"
-done
-for s in 5.3 5.7; do
-  at $s
-  expect ".workflow/rules.md at $s allowed" allow $TIERA "$(payload Edit .workflow/rules.md)"
-  expect ".workflow/decisions adr at $s allowed" allow $TIERA "$(payload Write .workflow/decisions/adr/0001-x.md)"
-done
-at 0.3.7
-expect ".workflow/GLOSSARY.md at 0.3.7 denied" deny $TIERA "$(payload Write .workflow/GLOSSARY.md)"
-expect "existing profile at 0.3.7 denied" deny $TIERA "$(payload Write .workflow/profiles/frontend.md)"
-at 5.3
-expect "existing profile at 5.3 allowed" allow $TIERA "$(payload Write .workflow/profiles/frontend.md)"
-expect "new profile at 5.3 allowed" allow $TIERA "$(payload Write .workflow/profiles/backend.md)"
-expect "existing profile at 5.3, sub-agent denied" deny $TIERA "$(payload Write .workflow/profiles/frontend.md "$P" "$SUB")"
 at 00.19
-expect "new profile at 00.19 allowed" allow $TIERA "$(payload Write .workflow/profiles/backend.md)"
-expect "existing profile at 00.19 denied" deny $TIERA "$(payload Write .workflow/profiles/frontend.md)" "5\.3"
 expect "the same hook denies spec.md at 00.19" deny $TIERA "$(payload Write .workflow/specs/001-demo/spec.md)" "spec\.md is written only at"
 expect "NotebookEdit on Tier A path follows the same rule" deny $TIERA "$(payload NotebookEdit .workflow/rules.md)"
 at 0.3.7
 expect "NotebookEdit on .workflow/rules.md at 0.3.7 allowed" allow $TIERA "$(payload NotebookEdit .workflow/rules.md)"
-
-echo "== Tier A guard: JRN-004, the review-lessons file"
-at 5.7
-expect "JRN-004 review-lessons.md at 5.7 allowed" allow $TIERA "$(payload Write .workflow/review-lessons.md)"
-for s in 0.3.7 5.3; do
-  at $s
-  expect "JRN-004 review-lessons.md at $s denied" deny $TIERA "$(payload Write .workflow/review-lessons.md)" "5\.7"
-done
-
-echo "== Tier A guard: no feature in flight"
-yq --front-matter=process -i '.status="done"' "$P/.workflow/specs/001-demo/spec.md"
-expect "no feature in flight: main allowed" allow $TIERA "$(payload Write .workflow/rules.md)"
-expect "no feature in flight: sub-agent denied" deny $TIERA "$(payload Write .workflow/rules.md "$P" "$SUB")"
-yq --front-matter=process -i '.status="draft"' "$P/.workflow/specs/001-demo/spec.md"
 
 echo "== paths no guard owns"
 at 5.3
