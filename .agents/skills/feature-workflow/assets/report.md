@@ -70,6 +70,12 @@ Behaviour verification: <what was exercised end to end against the running build
 - <Gate skipped or check not run>: <reason>. Handoff: [.workflow/deferred/<slug>.md](../../deferred/<slug>.md)
 - Tests already failing at the implementation base (`baseline` status): <test ids from toolchain.json `tests.baseline`>
 
+## Assumptions
+
+<!-- One line per Assumed entry in the spec's design log, in log order. The stakeholder reads this section at sign-off; no question asks them to keep the assumptions. -->
+
+- <the question, in a phrase>: <the answer taken>. Why safe to assume: <the reason from the entry>
+
 ## Deferred
 
 - [.workflow/deferred/<slug>.md](../../deferred/<slug>.md): <one line> (<severity if a review finding>)
