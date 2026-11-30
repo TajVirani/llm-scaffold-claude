@@ -1,8 +1,8 @@
 ---
-status: ready-for-dev
+status: in-progress
 baseline_revision: fce72b6741a21209308fec5ad969992aa3215fa0
 spec_branch: spec/00024-fewer-stakeholder-asks
-impl_base_revision: ""
+impl_base_revision: 3af337612cd928681c45c423bc2f6c75fc1c1b23
 light_path: false
 followup_review_recommended: false
 deferred: []

@@ -1,0 +1,242 @@
+== test: tests/run-all.sh --junit test-results/harness.xml
+tests/run-all.sh: child setpgid (31695 to 31695): Operation not permitted
+== scripts/budget-check
+== scripts/check-comments
+== scripts/check-merge-artifacts
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-paths
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+== scripts/generate-boundary-config
+== scripts/generate-codex-agents
+== scripts/handoff-skill
+== scripts/initiative-conversion
+== scripts/initiative-emission
+== scripts/initiative-merge
+== scripts/initiative-transition
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+== scripts/install-upgrade-groups
+== scripts/install-upgrade-matchers
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/issue-tracking-setup
+== scripts/issue-tracking
+== scripts/lib-test-paths
+== scripts/lib-workflow-paths
+== scripts/move-to-done
+== scripts/next-spec-number
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/retrospective-evidence
+== scripts/review-lessons
+== scripts/run-all-selection
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/step-progress
+== scripts/task-breakdown
+== scripts/term-list
+== scripts/tracker-adoption
+== scripts/upstream-diff
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/block-destructive-git
+== hooks/codex-adapters
+== hooks/codex-pre-spawn-initiative
+== hooks/codex-shim
+== hooks/evidence-capture-fixture
+== hooks/evidence-capture
+== hooks/initiative-write-guards
+== hooks/pre-launch
+== hooks/session-start-initiatives
+== hooks/worktree-guard
+== hooks/write-guards
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/assumptions-rule-docs
+FAIL JRN-001 conventions: a new assumption is shown with its reason in the next stakeholder update
+FAIL JRN-001 conventions: a shown assumption stands unless the stakeholder objects
+FAIL JRN-001 conventions asks no Keep these assumptions? question and logs no Offered for veto line
+       41:- **Offer every assumption for veto.** Open the next blocking ask with each **Assumed** entry no `Offered for veto:` line names yet, one line each, as its first question: "Keep these assumptions?",
+FAIL JRN-001 the Assumed shape has a Shown line naming what was objected
+FAIL JRN-001 the Assumed shape no longer says the next blocking ask offers it for veto
+       <!-- Any step. A question that changes neither scope nor intent and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, "Asking the stakeholder"). The next blocking ask offers it for veto and logs the `Offered for veto:` line in its own entry. -->
+FAIL JRN-001 the Breakdown shape names no Offered for veto
+       - Offered for veto: <Assumed entry titles, the 2.3 seams among them; vetoed: <titles> | none>
+FAIL JRN-001 the Sign-off shape names no Offered for veto
+       <!-- 5.5. One entry for the one sign-off ask: the assumptions offered for veto, the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per
+FAIL JRN-002 the blocking rule names observable behaviour, acceptance criteria, scope and publication
+FAIL JRN-002 the same blocking rule still names hard-to-reverse actions
+== lint/breakdown-shown-docs
+FAIL JRN-003 2.1 shows the breakdown with a reason for each choice
+FAIL JRN-003 the shown breakdown stands unless the stakeholder objects
+FAIL JRN-003 2.1 no longer asks about granularity, edges, merges or parallel_with
+       granularity is right
+FAIL JRN-003 the opening and 2.1 to 2.3 name no quiz
+       You cut the spec into **tracer-bullet** tasks and write them as the `tasks.md` index plus one task file each, every task with its seam, module, predicted files, size, mode and blocking edges. You are 
+FAIL JRN-003 task breakdown no longer waits for the stakeholder to approve the breakdown
+       stakeholder has approved
+FAIL JRN-003 verification-setup 1.2 asks no breakdown quiz
+       **Ask the breakdown quiz while the build runs.** Once the 1.2 launch is out, draft the task breakdown and ask its quiz as [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices) says, th
+FAIL JRN-001 task-breakdown.md and verification-setup.md offer nothing for veto
+       .agents/skills/feature-workflow/modules/task-breakdown.md:**Quiz the stakeholder.** Verification setup asks this quiz while the Phase 1 builds run ([1.2](verification-setup.md#12-harness-and-ci-checks
+FAIL JRN-005 2.5 states test-to-task assignment, test file placement and shared test files are the agent's call
+FAIL JRN-005 the agent decides parallel_with from predicted-file overlap
+FAIL JRN-005 no parallel_with waits for the stakeholder's approval
+       approved `parallel_with
+== lint/browser-suite-evidence-docs
+== lint/comments
+== lint/deeper-prompt-goal-docs
+FAIL JRN-004 inside the workflow, deeper-prompt names the case of one unambiguous goal
+FAIL JRN-004 with one unambiguous goal, the agreement rides in the single question the loop asks
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/one-goal-docs
+FAIL JRN-004 Entry states the merge condition: a first round with no decision question
+FAIL JRN-004 Entry then asks the deeper prompt and the settled-design summary as one question
+FAIL JRN-004 0.3.19 states the merge condition: a first round with no decision question
+FAIL JRN-004 0.3.19 then asks the deeper prompt and the settled-design summary as one question
+FAIL JRN-001 questioning-loop.md offers nothing for veto
+       52:4. **0.3.11 Ask the whole frontier in one round.** Each question carries options, your recommended answer with its reason (cite the `codebase-map.md` row it rests on), and a **Talk it through (deep
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/signoff-assumptions-docs
+FAIL JRN-006 5.5 asks no veto question
+       4. **Ask, in this order.** First the assumptions not yet offered for veto, as [conventions](../references/conventions.md#asking-the-stakeholder) says, when there are any. Then:
+FAIL JRN-006 00.22 opens with no assumptions for veto
+       This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting, and opens with the assumptions not yet offered for veto ([conventions](../references/conventions
+FAIL JRN-003 00.25 no longer names the breakdown quiz among the blocking asks
+       Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign
+FAIL JRN-006 5.4 writes an Assumptions section from every design-log Assumed entry with its reason
+FAIL JRN-006 report.md has an Assumptions section
+FAIL JRN-006 the report's Assumptions section gives each assumption with its reason
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   70s
+PASS scripts/check-comments                 passed=30   failed=0   skipped=0   xfail=0   4s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   10s
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   26s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   28s
+PASS scripts/check-task-result              passed=157  failed=0   skipped=0   xfail=0   92s
+PASS scripts/check-write-paths              passed=193  failed=0   skipped=0   xfail=0   71s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   81s
+PASS scripts/commit-workflow-data           passed=43   failed=0   skipped=0   xfail=0   24s
+PASS scripts/generate-boundary-config       passed=72   failed=0   skipped=0   xfail=0   17s
+PASS scripts/generate-codex-agents          passed=44   failed=0   skipped=0   xfail=0   35s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   5s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   8s
+PASS scripts/initiative-emission            passed=22   failed=0   skipped=0   xfail=0   5s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   38s
+PASS scripts/initiative-transition          passed=80   failed=0   skipped=0   xfail=0   32s
+PASS scripts/install-claude-settings        passed=61   failed=0   skipped=0   xfail=0   138s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   88s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   51s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   84s
+PASS scripts/install-old-format             passed=13   failed=0   skipped=0   xfail=0   125s
+PASS scripts/install-payload                passed=72   failed=0   skipped=0   xfail=0   133s
+PASS scripts/install-upgrade-groups         passed=53   failed=0   skipped=0   xfail=0   148s
+PASS scripts/install-upgrade-matchers       passed=55   failed=0   skipped=0   xfail=0   168s
+PASS scripts/install-upgrade                passed=27   failed=0   skipped=0   xfail=0   106s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   75s
+PASS scripts/issue-tracking-setup           passed=27   failed=0   skipped=0   xfail=0   19s
+PASS scripts/issue-tracking                 passed=67   failed=0   skipped=0   xfail=0   60s
+PASS scripts/lib-test-paths                 passed=39   failed=0   skipped=0   xfail=0   12s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   46s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   116s
+PASS scripts/next-spec-number               passed=29   failed=0   skipped=0   xfail=0   20s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   10s
+PASS scripts/resolve-launch                 passed=96   failed=0   skipped=0   xfail=0   58s
+PASS scripts/retrospective-evidence         passed=2    failed=0   skipped=0   xfail=0   1s
+PASS scripts/review-lessons                 passed=48   failed=0   skipped=0   xfail=0   21s
+PASS scripts/run-all-selection              passed=96   failed=0   skipped=0   xfail=0   124s
+PASS scripts/run-toolchain                  passed=177  failed=0   skipped=0   xfail=0   151s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   7s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   65s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   112s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   112s
+PASS scripts/step-progress                  passed=73   failed=0   skipped=0   xfail=0   15s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   95s
+PASS scripts/term-list                      passed=53   failed=0   skipped=0   xfail=0   17s
+PASS scripts/tracker-adoption               passed=58   failed=0   skipped=0   xfail=0   144s
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   10s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   62s
+PASS hooks/audit-agent-worktrees            passed=24   failed=0   skipped=0   xfail=0   10s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   105s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   29s
+PASS hooks/codex-adapters                   passed=111  failed=0   skipped=0   xfail=0   85s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   15s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   51s
+PASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   27s
+PASS hooks/evidence-capture                 passed=60   failed=0   skipped=0   xfail=0   67s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   19s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   32s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   31s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   117s
+PASS hooks/write-guards                     passed=66   failed=0   skipped=0   xfail=0   85s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   7s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   3s
+FAIL lint/assumptions-rule-docs             passed=4    failed=9   skipped=0   xfail=0   1s
+FAIL lint/breakdown-shown-docs              passed=3    failed=10  skipped=0   xfail=0   1s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   3s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+FAIL lint/deeper-prompt-goal-docs           passed=1    failed=2   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   1s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   8s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   15s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   1s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   7s
+FAIL lint/one-goal-docs                     passed=2    failed=5   skipped=0   xfail=0   1s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   4s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   11s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   21s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   11s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   14s
+FAIL lint/signoff-assumptions-docs          passed=2    failed=6   skipped=0   xfail=0   1s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   3s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   48s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   28s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   0s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   7s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s
+TOTAL passed=5104 failed=32 skipped=0 xfail=0 (94 suites)
+FAILED suites: lint/assumptions-rule-docs lint/breakdown-shown-docs lint/deeper-prompt-goal-docs lint/one-goal-docs lint/signoff-assumptions-docs
+== test exit 1
+

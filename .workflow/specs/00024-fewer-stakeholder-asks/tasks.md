@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "references/conventions.md and assets/design-log.md, driven by tests/lint/assumptions-rule-docs.sh"
     file: tasks/T01-assumptions-shown-and-standing.md
@@ -23,7 +23,7 @@ tasks:
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "modules/task-breakdown.md 2.1-2.5 and modules/verification-setup.md 1.2, driven by tests/lint/breakdown-shown-docs.sh"
     file: tasks/T02-breakdown-shown-not-quizzed.md
@@ -40,7 +40,7 @@ tasks:
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "modules/questioning-loop.md Entry and 0.3.19, driven by tests/lint/one-goal-docs.sh"
     file: tasks/T03-one-goal-one-question.md
@@ -57,7 +57,7 @@ tasks:
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "deeper-prompt"
     seam: ".agents/skills/deeper-prompt/SKILL.md, driven by tests/lint/deeper-prompt-goal-docs.sh"
     file: tasks/T04-deeper-prompt-one-question.md
@@ -74,7 +74,7 @@ tasks:
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "modules/sign-off.md 5.4-5.5, modules/discovered-work.md 00.22-00.25 and assets/report.md, driven by tests/lint/signoff-assumptions-docs.sh"
     file: tasks/T05-no-veto-at-signoff.md
