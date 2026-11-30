@@ -1,13 +1,13 @@
 {
-  "status": "pass",
+  "status": "fail",
   "task_id": "sign-off-5.4",
   "work_type": "test-harness",
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/sign-off-5.4",
-  "tree": "f758fdd41df8b09f883c948b7716e26517a21a26",
-  "ran_at": "2026-11-30T13:12:32Z",
-  "ran": 2,
+  "tree": "5463238487abec974b944c3859809c38a0e700b6",
+  "ran_at": "2026-11-30T18:30:13Z",
+  "ran": 1,
   "selection": {
     "own": [],
     "excluded": [],
@@ -47,15 +47,10 @@
     {
       "key": "test",
       "command": "tests/run-all.sh --junit test-results/harness.xml",
-      "status": "pass",
-      "exit_code": 0,
-      "tests": {
-        "ran": 83,
-        "failed": [],
-        "expected": [],
-        "baseline": []
-      }
+      "status": "interrupted",
+      "exit_code": null,
+      "reason": "stopped by SIGTERM"
     }
   ],
-  "digest": ""
+  "digest": "Toolchain run for task sign-off-5.4 was stopped by SIGTERM while test ran; the keys after it did not run.\nFull output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/sign-off-5.4/toolchain.txt"
 }
