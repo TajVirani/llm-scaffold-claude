@@ -58,6 +58,7 @@ done_list_append_problem() {
     printf 'the appended line is not an open line numbered B%s, one above the highest on the list\n' "$next_number"
     return 0
   fi
+  # grep exits 1 for no match and 2 for a bad pattern or a read error. Only 1 means the line is wrong, so any other status must stop the check with die, not deny the write.
   if grep -qE -- "$line_pattern" <<<"$appended_line"; then
     return 0
   else
