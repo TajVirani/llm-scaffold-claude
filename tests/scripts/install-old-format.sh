@@ -29,15 +29,17 @@ git_commit_all "$SC" scaffold
 INST() { "$TEST_BASH" "$SC/install.sh" "$@" </dev/null; }
 MODEL_TPL=$SC/.agents/skills/project-setup/assets/model-map.yaml
 
-# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted; .agents/VERSION without its install
+# snap DIR : one line per file (cksum, one call for all) and symlink (target) outside .git, sorted; .agents/VERSION without its install
 #   date and model-map.yaml as sorted JSON, the two files whose bytes an upgrade and a fresh install may write differently.
 snap() {
-  (cd "$1" && find . -path ./.git -prune -o \( -type f -o -type l \) -print | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then printf '%s -> %s\n' "$f" "$(readlink "$f")"
-    elif [ "$f" = ./.agents/VERSION ]; then printf '%s %s\n' "$f" "$(grep -v '^installed: ' "$f" | cksum)"
-    elif [ "$f" = ./.workflow/model-map.yaml ]; then printf '%s %s\n' "$f" "$(yq -o=json -I=0 'sort_keys(..)' "$f")"
-    else cksum "$f"; fi
-  done)
+  (cd "$1" && {
+    find . -path ./.git -prune -o -type f ! -path ./.agents/VERSION ! -path ./.workflow/model-map.yaml -exec cksum {} +
+    find . -path ./.git -prune -o -type l -print | while IFS= read -r f; do printf '%s -> %s\n' "$f" "$(readlink "$f")"; done
+    f=./.agents/VERSION
+    [ ! -f "$f" ] || printf '%s %s\n' "$f" "$(grep -v '^installed: ' "$f" | cksum)"
+    f=./.workflow/model-map.yaml
+    [ ! -f "$f" ] || printf '%s %s\n' "$f" "$(yq -o=json -I=0 'sort_keys(..)' "$f")"
+  } | LC_ALL=C sort)
 }
 
 # user_entries DIR : the user's own settings entries, hook group, Codex text and .gitignore line, added after an install.
@@ -140,6 +142,7 @@ eq "the upgraded tree equals the fresh install plus the project's data" "$(snap 
 diff <(snap "$O") <(printf '%s\n' "$want") >&2 || true
 check "the summary has a removed and a converted line" \
   'grep -q "^  removed: 2 payload file(s)" <<<"$out" && grep -q "^  converted: " <<<"$out"' "$out"
+check "the summary names the retired .gitignore line" 'grep -qF "the .gitignore line(s) .workflow/.cache-staging/" <<<"$out"' "$out"
 check "the finished spec at the top level is reported" 'grep -qF "move-to-done.sh .workflow/specs/004-finished" <<<"$out"' "$out"
 check "the task with no branch is reported" 'grep -qF "task T1 (pending) has no task branch" <<<"$out"' "$out"
 

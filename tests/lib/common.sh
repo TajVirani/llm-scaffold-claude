@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # File: Shared test helpers (sourced by every suite; scaffold-only, never installed in a target project).
 # Provides: repo paths, tool preflight, a scratch-dir factory, a fixture-project builder that copies
-#   .agents/ from this repo, assertion helpers and a result footer. bash 3.2 compatible.
+#   .agents/ from this repo, a fixture setup guard, assertion helpers and a result footer. bash 3.2 compatible.
 # Usage in a suite:
 #   source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 #   preflight                      # exits 2 with a clear message if bash/git/jq/yq v4 are unusable
@@ -10,6 +10,7 @@
 #   t "name" 0 cmd args...         # assert exit code
 #   eq "name" "$got" "$want"       # assert equality
 #   check "name" 'shell expr'      # assert an eval'd expression is true
+#   setup_step "what" cmd args...  # run one fixture setup command; on failure print "setup failed: what" and exit 2
 #   finish                         # prints "RESULT passed=N failed=M skipped=K xfail=X", exits non-zero on failure
 
 set -uo pipefail
@@ -121,12 +122,12 @@ copy_agents() {
   cp -R "$AGENTS_SRC" "$1/.agents"
 }
 
-# git_init_repo DIR : git init (branch main) with a test identity.
+# git_init_repo DIR : git init (branch main) with a test identity; fails when any step does.
 git_init_repo() {
-  mkdir -p "$1"
-  git init -q -b main "$1"
-  git -C "$1" config user.email t@t.invalid
-  git -C "$1" config user.name tester
+  mkdir -p "$1" &&
+    git init -q -b main "$1" &&
+    git -C "$1" config user.email t@t.invalid &&
+    git -C "$1" config user.name tester
 }
 
 # git_commit_all DIR MESSAGE
@@ -135,11 +136,32 @@ git_commit_all() {
   git -C "$1" commit -q --allow-empty -m "$2"
 }
 
-# make_fixture_repo DIR : git repo with a committed copy of .agents/ (the standard hook/script fixture).
+# make_fixture_repo DIR : git repo with a committed copy of .agents/ (the standard hook/script fixture); fails when any step does.
 make_fixture_repo() {
-  git_init_repo "$1"
-  copy_agents "$1"
-  git_commit_all "$1" init
+  git_init_repo "$1" &&
+    copy_agents "$1" &&
+    git_commit_all "$1" init
+}
+
+# setup_step WHAT CMD... : run one fixture setup command. When it fails, print "setup failed: WHAT" and its output and stop
+#   the suite with exit 2: checks run on a half-built fixture would report passes and failures that say nothing.
+setup_step() {
+  local what=$1 output
+  shift
+  if ! output=$("$@" 2>&1); then
+    printf 'setup failed: %s\n' "$what"
+    [ -z "$output" ] || printf '       %s\n' "${output:0:600}"
+    exit 2
+  fi
+}
+
+# exclude_from_git REPO PATTERN : append PATTERN to the info/exclude file of REPO's own git directory. The path is resolved
+#   absolutely from REPO, because a relative one would land in whatever checkout the suite was started from.
+exclude_from_git() {
+  local common_dir
+  common_dir=$(git -C "$1" rev-parse --path-format=absolute --git-common-dir) &&
+    mkdir -p "$common_dir/info" &&
+    printf '%s\n' "$2" >>"$common_dir/info/exclude"
 }
 
 # install_gitignore_lines : print the lines install.sh writes into a target project's .gitignore, read from install.sh itself,

@@ -220,3 +220,5 @@ Patched directly: F1, F2, F3 (a3da77a)
 ## 2026-11-30 Retrospective notes
 
 - The evidence folder's `.gitignore` lists itself, so a direct run's folder adds nothing to git; spec 00026-evidence-tied-to-its-run must add its new hook outputs to the same `printf` in `evidence-capture.sh` (and to the 3.10 hand-copy list in `implementation-finish.md`). See [.workflow/decisions/retrospectives/00018-ignore-e2e-output.md](../../decisions/retrospectives/00018-ignore-e2e-output.md).
+
+- 2026-11-30 5.8: merged main (spec 00022 and others) into the spec branch before publishing; conflicts in `capabilities.md` (CAP-018 kept before CAP-019), `pitfalls.md` (L3 already present as the 00022 load-flaky entry), `tests/README.md` (rows combined) and `tests/hooks/evidence-capture.sh` (main's `exclude_from_git` setup step kept). Full harness on the merged tree: `TOTAL passed=5003 failed=1 (86 suites)`, the one failure `scripts/initiative-conversion` passed 28/0 rerun alone (load-flaky).

@@ -1,0 +1,3 @@
+test-results/harness.xml
+tests/run-all.sh
+tests/scripts/run-all-selection.sh

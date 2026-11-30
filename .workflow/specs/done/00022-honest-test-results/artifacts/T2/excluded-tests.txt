@@ -1,0 +1,3 @@
+tests/scripts/run-toolchain.sh
+tests/scripts/task-breakdown.sh
+tests/lint/honest-results-docs.sh

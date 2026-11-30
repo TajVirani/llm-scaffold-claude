@@ -1,0 +1,34 @@
+status: done
+summary: "Rework 1: the 3.8 Patch step (implementation-gates.md) and the 6.3 Patch-it-yourself step (review-triage.md) now say --reuse reruns test after any change except to paths the profile's reuse_inert names, and 3.1 (implementation-setup.md) says the baseline list never counts a Phase 1 test. tests/lint/honest-results-docs.sh gained a negative check that no feature-workflow module says test is not run when only comments and docs changed. implementation-waves.md is untouched, so the implementation-resume load point is unchanged. A fix round after the stop audit put back the 3.8 clause 'a rename is a code change, so `test` runs too', which lint/review-escalation-docs pins."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t3"
+branch: "task/00022-honest-test-results/T03-step-file-outcomes"
+base_commit: "c8da1b5395ec2c0acd8669841422547b35995608"
+head_commit: "4c5b9e6918a17a77c0fecb526189fb343fbbae47"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/implementation-gates.md"
+  - ".agents/skills/feature-workflow/modules/implementation-setup.md"
+  - ".agents/skills/feature-workflow/modules/review-triage.md"
+  - "tests/lint/honest-results-docs.sh"
+tests_added:
+  - {file: "tests/lint/honest-results-docs.sh", test: "no feature-workflow module says test is not run when only comments and docs changed", kind: negative}
+evidence:
+  red: "tests/run-all.sh --suite lint/honest-results-docs; FAIL no feature-workflow module says test is not run when only comments and docs changed (got=.agents/skills/feature-workflow/modules/implementation-gates.md:31 ...); passed=15 failed=1"
+  green: "tests/run-all.sh --suite lint/honest-results-docs --suite lint/step-list --suite lint/md-links --suite lint/workflow-load-size; TOTAL passed=72 failed=0 (honest-results-docs 16/16, md-links 6/6, step-list 36/36, workflow-load-size 14/14)"
+  suite: "bash <spec>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00022-honest-test-results --task-id T3 --cwd $PWD; scoped test TOTAL passed=730 failed=0 (24 suites); also tests/run-all.sh --suite lint/review-escalation-docs --suite lint/honest-results-docs: 104/104"
+  toolchain: ".workflow/specs/done/00022-honest-test-results/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "Keeping 'a rename is a code change, so test runs too' in the 6.3 patch step: no suite pins it there, and with any non-inert change rerunning test it marks no difference; kept in 3.8, where lint/review-escalation-docs pins it"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed"}
+  - {item: 2, verdict: not-applicable, note: "no agent added"}
+  - {item: R1, verdict: pass, note: "names in the new check (stale_skip_lines) say what they hold; tests/lint/honest-results-docs.sh"}
+  - {item: R2, verdict: pass, note: "the new comment above the check gives only why the old wording is harmful"}
+  - {item: R3, verdict: pass, note: "no comment cites a decision record, task id or document"}
+  - {item: R4, verdict: pass, note: "new step-file clauses are plain and short; implementation-gates.md:31, review-triage.md:152, implementation-setup.md:27"}
+  - {item: R5, verdict: pass, note: "no dead or stale text left; the rename clause made redundant was removed"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exited 0"}

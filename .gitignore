@@ -16,3 +16,4 @@
 test-results/
 playwright-report/
 # <<< workflow-2.0 scaffold: gitignore <<<
+/test-results/

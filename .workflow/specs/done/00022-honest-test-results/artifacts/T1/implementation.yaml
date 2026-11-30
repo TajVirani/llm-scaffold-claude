@@ -1,0 +1,44 @@
+status: done
+summary: "Rework 1: a failing test that any task record's tests selector names (own, done or unfinished task) is never classified baseline; it is expected when its task is unfinished and excluded, otherwise fail, and the --task-id baseline capture leaves such ids out. The audit hook header now states the reuse_inert rule for cross-tree test reuse, and the restating reuse_inert comment is deleted."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t1"
+branch: "task/00022-honest-test-results/T01-run-toolchain-honest-results"
+base_commit: "c8da1b5395ec2c0acd8669841422547b35995608"
+head_commit: "45682cade8185d86c219f6cb23fa921745c2a668"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+  - ".agents/hooks/post-implementation-audit.sh"
+  - "tests/scripts/run-toolchain.sh"
+tests_added:
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-006 the baseline capture leaves out failing tests that a task's tests selector names", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a task's own still-red Phase 1 test fails its run even when the baseline list names it", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 a done task's red Phase 1 test fails the gate even when the baseline list names it", kind: behaviour}
+  - {file: "tests/scripts/run-toolchain.sh", test: "JRN-004 an unfinished task's red test is expected and an untasked listed test is baseline in another task's run", kind: edge}
+evidence:
+  red: "tests/run-all.sh --suite scripts/run-toolchain; FAIL JRN-006 the baseline capture leaves out failing tests that a task's tests selector names (got=suite.done_test); FAIL JRN-004 a task's own still-red Phase 1 test ... (got=0:baseline want=1:fail); FAIL JRN-004 a done task's red Phase 1 test ... (got=0:baseline want=1:fail); passed=174 failed=3"
+  green: "tests/run-all.sh --suite scripts/run-toolchain; PASS passed=177 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00022-honest-test-results --task-id T1 --cwd <worktree>; 13 suites, TOTAL passed=1455 failed=0 (run-toolchain 177, task-breakdown 163, audit-sync-resume 70)"
+  toolchain: ".workflow/specs/done/00022-honest-test-results/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "Excluding unfinished tasks' tests on the --task-id baseline run so it exits 0: the 3.1 text says its exit status gates nothing, and the list it writes already leaves those ids out."
+  - "Updating the tests/README.md row for scripts/run-toolchain: outside the patch lines given for this rework."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no new .workflow/ path in a script; the fixture under tests/ spells its own spec dir"}
+  - {item: 2, verdict: pass, note: "post-implementation-audit.sh change is a header comment only"}
+  - {item: 3, verdict: pass, note: "run-toolchain.sh write_baseline_list and classify_test_run keep their || die on the jq calls"}
+  - {item: 4, verdict: pass, note: "the new jq call in write_baseline_list sits inside the block whose redirect carries || die; classify keeps its own || die"}
+  - {item: 5, verdict: not-applicable, note: "no exit code changed"}
+  - {item: 6, verdict: not-applicable, note: "no new sibling path"}
+  - {item: 7, verdict: pass, note: "header blocks keep their shape; new Test outcomes and Baseline lines carry no decision id"}
+  - {item: 8, verdict: pass, note: "no new file; run-toolchain.sh keeps its [ ] syntax"}
+  - {item: 9, verdict: pass, note: "named_by_def carries a reason comment and its shellcheck disable=SC2016 carries its reason"}
+  - {item: R1, verdict: fixed, note: "renamed phase1_test_def to named_by_def, since the jq def matches any selector list, not only Phase 1 ones; phase1_list and $phase1_selectors name what they hold"}
+  - {item: R2, verdict: pass, note: "run-toolchain.sh phase1_list comment says why Phase 1 tests can never count as old failures"}
+  - {item: R3, verdict: fixed, note: "deleted the restating comment above reuse_inert in run-toolchain.sh"}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key; no changed comment points at another document"}
+  - {item: R5, verdict: pass, note: "new comments use plain words; Phase 1 test is explained in the Baseline header line"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the three changed files exits 0"}

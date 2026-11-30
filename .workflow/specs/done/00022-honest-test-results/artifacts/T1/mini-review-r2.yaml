@@ -1,0 +1,61 @@
+verdict: fail
+task_id: "T1"
+work_type: "shell-scripts"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t1@c8da1b5395ec2c0acd8669841422547b35995608..HEAD"
+tool_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/done/00022-honest-test-results/artifacts/T1/toolchain.json"
+items:
+  - n: 1
+    verdict: not-applicable
+    location: "run-toolchain.sh and post-implementation-audit.sh add no new .workflow/ path in code; the only new .workflow/ path is PHASE1_SPEC_DIR in tests/scripts/run-toolchain.sh, a test fixture"
+  - n: 2
+    verdict: pass
+    location: ".agents/hooks/post-implementation-audit.sh:34-39 (header comment only; the hook body is unchanged)"
+  - n: 3
+    verdict: pass
+    location: "run-toolchain.sh:618 (jq write under || die), run-toolchain.sh:650 (classify jq under || die), run-toolchain.sh:657, 661, 666 (jq reads under || die)"
+  - n: 4
+    verdict: pass
+    location: "run-toolchain.sh:618 (write_baseline_list block redirect carries its own || die, and the caller at 709 adds none), run-toolchain.sh:650 (classify_test_run command substitution carries its own || die)"
+  - n: 5
+    verdict: not-applicable
+    location: "no exit code added or changed in the diff"
+  - n: 6
+    verdict: not-applicable
+    location: "no sibling path added in the diff"
+  - n: 7
+    verdict: pass
+    location: ".agents/hooks/post-implementation-audit.sh:34-39 (hook header keeps its Behaviour shape), run-toolchain.sh:66-71 and 73-75 (Test outcomes and Baseline header lines, no decision id)"
+  - n: 8
+    verdict: pass
+    location: "run-toolchain.sh:281-284 keep the existing [ ] test syntax; no new file added"
+  - n: 9
+    verdict: pass
+    location: "run-toolchain.sh:600-601 (named_by_def comment and the SC2016 directive with its reason); no new function added"
+  - n: R1
+    verdict: fail
+    location: "run-toolchain.sh:601"
+    note: "The reason on the new SC2016 directive names `$names`, a jq variable that the program at 603 does not contain (its variable is `$selectors`); the text was copied from the directive at 383 and misstates what the program holds."
+    fixes:
+      - location: "run-toolchain.sh:601"
+        fix: "replace: # shellcheck disable=SC2016 # $selectors is a jq variable in this program, not a shell one"
+  - n: R2
+    verdict: pass
+    location: "run-toolchain.sh:280 (gives the reason phase1_list is read: the baseline is captured after Phase 1 tests are committed), run-toolchain.sh:600 (gives the reason classname matching covers a whole suite file)"
+  - n: R3
+    verdict: pass
+    location: "run-toolchain.sh:280 and 600 explain reasons; the restating comment above reuse_inert was deleted (diff hunk at old line 340)"
+  - n: R4
+    verdict: tool-covered
+    location: "toolchain.json lint key: check-comments.sh over the changed shell files (exit 0)"
+    note: "Covered by the lint key's comment lint, .agents/skills/feature-workflow/scripts/check-comments.sh (toolchain.json lint, exit 0). No changed comment names a docs/ path or an internal URL."
+  - n: R5
+    verdict: pass
+    location: "run-toolchain.sh:280 and 66-75 use plain words; Phase 1 is already a term of this file (line 276) and is explained in the Baseline header line; reuse_inert is the profile key the audit header names"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh:276-290, 593-650: the yq reads that phase1_list and the sibling reads share, and the classify and write paths the new jq calls sit in"
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh:383: the existing SC2016 directive whose reason the new one at 601 copies"
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh:709: the write_baseline_list call site, checked for a missing || die"
+not_checked:
+  - "Whether a malformed tasks.md should stop run-toolchain.sh with die: the new phase1_list read at run-toolchain.sh:281 swallows yq errors with || true, as the sibling reads at 282-285 already do. Settling it needs a decision on the whole group of reads, not this task alone."
+out_of_scope_noticed: []
+patched: 45682cade8185d86c219f6cb23fa921745c2a668

@@ -1,0 +1,2 @@
+tests/run-all.sh
+tests/scripts/run-all-selection.sh

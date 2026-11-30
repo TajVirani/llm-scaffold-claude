@@ -82,7 +82,7 @@ From `00019-deep-dive-discussion.md`:
 | Failure observed | Where | Prevented by | pitfalls.md entry |
 | --- | --- | --- | --- |
 | L2: T1, T2 and T3 implementation agents backgrounded their own toolchain runs, then stalled ("no progress for 600s"). T1 and T2 left uncommitted work and no result file until resumed. | Phase 3 implementation launches (3.3) | nothing yet | added |
-| L3: Under parallel load from other specs' harness runs, three suites failed once on time-bound checks (`hooks/audit-sync-resume`, `scripts/spec-worktree`, `scripts/install-upgrade` "ends within 20 s"), and each passed when rerun alone. That cost a second full 3.9 run. | 3.6, 3.9 and 4.x toolchain runs | nothing yet | added |
+| L3: Under parallel load from other specs' harness runs, three suites failed once on time-bound checks (`hooks/audit-sync-resume`, `scripts/spec-worktree`, `scripts/install-upgrade` "ends within 20 s"), and each passed when rerun alone. That cost a second full 3.9 run. | 3.6, 3.9 and 4.x toolchain runs | nothing yet | already present (00022 entry "Track a suite that fails only under load the first time it fails a full run") |
 
 ## Feature notes
 

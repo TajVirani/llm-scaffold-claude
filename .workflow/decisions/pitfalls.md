@@ -20,11 +20,23 @@ Entry shape (newest first):
 - Spec: .workflow/specs/00018-ignore-e2e-output
 - Prevented by: none yet (say in the implementation brief: run scoped suites in the foreground with a long timeout, commit before any long run)
 
-## Rerun a time-bound suite alone before reading it as a regression
-- What happened: while other specs' harness runs loaded the machine, `hooks/audit-sync-resume` (3 checks), `scripts/spec-worktree` (1) and `scripts/install-upgrade` ("ends within 20 s", 2) each failed once in a full or scoped run, and each passed when rerun alone; the 3.9 gate had to be run twice.
-- Where: toolchain runs at 3.6, 3.9 and the 4.8 patch check
-- Spec: .workflow/specs/00018-ignore-e2e-output
-- Prevented by: none yet (rerun the failing suite alone and log it before reopening a task; a clean whole run is still required at 3.9)
+## Track a suite that fails only under load the first time it fails a full run
+- What happened: in full parallel harness runs, hooks/codex-adapters died with no RESULT line (Phase 1 known-bad run; as before in 001 and 004), and scripts/next-spec-number failed two fixture checks ("the branch's initiative.md is a loose object") in the wording-p2 run; both passed on the same tree straight after. Since this spec a nonzero test exit is never downgraded, so a flaky suite fails the gate and someone has to rerun it by hand.
+- Where: `tests/hooks/codex-adapters.sh`, `tests/scripts/next-spec-number.sh`; 3.9 gates and 5.4
+- Spec: .workflow/specs/done/00022-honest-test-results
+- Prevented by: none yet; tracked as work backlog B1 (`.workflow/specs/work-backlog/00022-honest-test-results.md`)
+
+## List a path's readers in tests/ before declaring it reuse_inert
+- What happened: this repo's profiles declared README.md and PLAN/** `reuse_inert` (D4, approved as P2) on the premise that only Markdown under `.agents/` is read by tests, but lint/install-matcher-docs, lint/review-escalation-docs, lint/review-lessons and lint/step-list read them, so a README-only or PLAN-only edit that broke those suites would have reused a test pass (F8, medium; corrected by P4).
+- Where: `.workflow/profiles/shell-scripts.md`, `test-harness.md`, `agent-docs.md` (`reuse_inert`)
+- Spec: .workflow/specs/done/00022-honest-test-results
+- Prevented by: none yet (P4 corrected the values, not the habit)
+
+## Keep a scratch-worktree probe's toolchain evidence inside the scratch worktree
+- What happened: two cycle-2 review lenses ran `run-toolchain.sh` from a scratch worktree; its evidence dir resolves to the real spec checkout (`$spec_abs/artifacts/$task_id`, run-toolchain.sh:308), so they wrote `artifacts/probe-1`, `artifacts/probe-2` and `artifacts/probe-readme` into the live spec folder, against the lens rule that a lens changes nothing in the checkout but its pass file; both lenses deleted them.
+- Where: review-standards and review-end-state probes; `.agents/skills/feature-workflow/scripts/run-toolchain.sh` evidence path
+- Spec: .workflow/specs/done/00022-honest-test-results
+- Prevented by: none yet (retrospective 00022 action item L15)
 
 ## Lint a task's tests with the test-harness profile too
 - What happened: T1 (work type shell-scripts) changed `tests/*.sh`; its toolchain linted only the shell-scripts paths, so a shellcheck SC2034 warning in the new test reached the merged spec branch and failed the 3.9 gate, costing a fix round.
