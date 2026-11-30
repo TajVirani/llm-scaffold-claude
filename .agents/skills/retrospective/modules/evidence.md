@@ -8,16 +8,18 @@ List what the feature produced so every later step works from artifacts rather t
 | --- | --- |
 | `.workflow/specs/NNN-slug/spec.md` | Capabilities (`CAP-###`), constraints, non-goals, success signal; frontmatter `baseline_revision`, `deferred[]`, `followup_review_recommended`, `light_path` |
 | `.workflow/specs/NNN-slug/verification-plan.md` | Journeys (`JRN-###`) and targets |
-| `.workflow/specs/NNN-slug/report.md` | Test output, targets against measured values, known gaps, evidence links |
+| `.workflow/specs/NNN-slug/report.md` | Test output, each journey's outcome, targets against measured values, known gaps, evidence links |
 | `.workflow/specs/NNN-slug/tasks.md` | Each task's `status` (read with `yq --front-matter=extract '.tasks[] \| [.id, .status] \| @tsv'`) |
 | `.workflow/specs/NNN-slug/design-log.md` | Triage entries from each review pass (finding ids, verdicts, routes), decisions and their reversals, deep dives |
 | `.workflow/specs/NNN-slug/proposals.md` | What the stakeholder approved, modified or rejected at 5.5 |
-| `.workflow/specs/NNN-slug/artifacts/` | Toolchain output per task, browser evidence per journey |
+| `.workflow/specs/NNN-slug/artifacts/` | Toolchain output and result files per task; browser-suite evidence per journey, on disk only (below) |
 | `.workflow/specs/work-backlog/NNN-slug.md`, and `.workflow/deferred/*.md` whose `origin_spec` is this spec | What the stakeholder kept for later, and what was shelved, and why |
 | Git, from `baseline_revision` to `HEAD` | `git log --oneline <baseline>..HEAD` and `git diff --stat <baseline>..HEAD`: commits and change volume |
 | `.workflow/review-lessons.md`, when present | Recorded review lessons: a new candidate that repeats one is "already present", and one this feature's approved 5.3 proposals now enforce is a retirement candidate |
 | The previous retrospective | The highest-numbered other file in `.workflow/decisions/retrospectives/` |
 | Session logs, when they exist | Why a session took an unexpected turn. They are the evidence most likely to expire, so capture references now. |
+
+Browser-suite evidence (screenshots, traces, videos, logs, the JSON report and the evidence index) stays out of git: a `.gitignore` in each evidence folder keeps it untracked, so it exists only on disk in the spec checkout. Read it there before the spec checkout is removed. Once it is gone, take each journey's outcome from `report.md`, which records it as text.
 
 On the light path (`light_path: true`), the feature went from 0.3.20 straight to implementation, so `verification-plan.md` is absent by design. Record it as "not produced (light path)", not as missing, and judge against `spec.md` alone.
 
