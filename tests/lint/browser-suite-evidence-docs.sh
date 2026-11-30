@@ -49,13 +49,13 @@ sentences() {
 }
 
 while IFS='|' read -r file start name; do
-  text=$(passage "$file" "$start")
-  check "JRN-006 $name: the passage exists" '[ -n "$text" ]' "$file: no line starts with '$start'"
-  said=$(sentences <<<"$text" | grep -Ei "$EVIDENCE_RE" | grep -Ei "$OUT_OF_GIT_RE")
-  check "JRN-006 $name: a sentence says the evidence stays out of git" '[ -n "$said" ]' "$file"
-  copy=$(sentences <<<"$text" | grep -Ei "$HAND_COPY_RE" | grep -Evi "$NEGATED_COPY_RE")
+  passage_text=$(passage "$file" "$start")
+  check "JRN-006 $name: the passage exists" '[ -n "$passage_text" ]' "$file: no line starts with '$start'"
+  out_of_git_sentences=$(sentences <<<"$passage_text" | grep -Ei "$EVIDENCE_RE" | grep -Ei "$OUT_OF_GIT_RE")
+  check "JRN-006 $name: a sentence says the evidence stays out of git" '[ -n "$out_of_git_sentences" ]' "$file"
+  copy=$(sentences <<<"$passage_text" | grep -Ei "$HAND_COPY_RE" | grep -Evi "$NEGATED_COPY_RE")
   check "JRN-006 $name: no instruction to copy the browser report by hand beside harness.json" '[ -z "$copy" ]' "$copy"
-  link=$(grep -E "$JOURNEY_LINK_RE" <<<"$text")
+  link=$(grep -E "$JOURNEY_LINK_RE" <<<"$passage_text")
   check "JRN-006 $name: no link to a journey evidence folder" '[ -z "$link" ]' "$link"
 done <<<"$PASSAGES"
 

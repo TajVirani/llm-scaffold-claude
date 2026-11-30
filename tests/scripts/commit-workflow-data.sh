@@ -110,20 +110,20 @@ git -C "$P" merge --abort
 echo "== JRN-004 browser-suite evidence filed by the hook is left out of the commit"
 # A project with the installed gitignore block, on its spec branch, where a run-toolchain browser-suite run left its toolchain
 # record and the evidence-capture hook filed the run's evidence into the same task folder.
-E=$WORK/evidence-proj
-git_init_repo "$E"
-mkdir -p "$E/$SPECD"
-cp "$FW_SKILL/assets/spec.md" "$E/$SPECD/spec.md"
-yq --front-matter=process -i '.spec_branch = "spec/001-alpha"' "$E/$SPECD/spec.md"
-install_gitignore_lines >"$E/.gitignore"
-git_commit_all "$E" "Spec 001-alpha"
-git -C "$E" switch -q -c spec/001-alpha
+EVIDENCE_PROJ=$WORK/evidence-proj
+git_init_repo "$EVIDENCE_PROJ"
+mkdir -p "$EVIDENCE_PROJ/$SPECD"
+cp "$FW_SKILL/assets/spec.md" "$EVIDENCE_PROJ/$SPECD/spec.md"
+yq --front-matter=process -i '.spec_branch = "spec/001-alpha"' "$EVIDENCE_PROJ/$SPECD/spec.md"
+install_gitignore_lines >"$EVIDENCE_PROJ/.gitignore"
+git_commit_all "$EVIDENCE_PROJ" "Spec 001-alpha"
+git -C "$EVIDENCE_PROJ" switch -q -c spec/001-alpha
 EVID=$SPECD/artifacts/T9
-mkdir -p "$E/$EVID" "$E/test-results/e2e"
-echo '{"status":"fail"}' >"$E/$EVID/toolchain.json"
-echo 'e2e: fail' >"$E/$EVID/toolchain.txt"
-echo png >"$E/test-results/e2e/test-failed-1.png"
-jq -n --arg shot "$E/test-results/e2e/test-failed-1.png" '
+mkdir -p "$EVIDENCE_PROJ/$EVID" "$EVIDENCE_PROJ/test-results/e2e"
+echo '{"status":"fail"}' >"$EVIDENCE_PROJ/$EVID/toolchain.json"
+echo 'e2e: fail' >"$EVIDENCE_PROJ/$EVID/toolchain.txt"
+echo png >"$EVIDENCE_PROJ/test-results/e2e/test-failed-1.png"
+jq -n --arg shot "$EVIDENCE_PROJ/test-results/e2e/test-failed-1.png" '
   { config: {}, stats: {expected: 0, unexpected: 2, flaky: 0, skipped: 0},
     suites: [ { title: "journeys.spec.ts", file: "e2e/journeys.spec.ts", specs: [
       { title: "JRN-001 journey", file: "e2e/journeys.spec.ts", line: 3, tags: ["JRN-001"],
@@ -131,19 +131,19 @@ jq -n --arg shot "$E/test-results/e2e/test-failed-1.png" '
           {name: "screenshot", contentType: "image/png", path: $shot} ] } ] } ] },
       { title: "header renders", file: "e2e/journeys.spec.ts", line: 9, tags: [],
         tests: [ { projectName: "chromium", status: "unexpected", results: [ { retry: 0, status: "failed", attachments: [
-          {name: "screenshot", contentType: "image/png", path: $shot} ] } ] } ] } ] } ] }' >"$E/test-results/e2e-results.json"
-jq -cn --arg d "$E" --arg c ".agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir $SPECD --task-id T9 --work-type e2e-browser --cwd . --e2e" \
+          {name: "screenshot", contentType: "image/png", path: $shot} ] } ] } ] } ] } ] }' >"$EVIDENCE_PROJ/test-results/e2e-results.json"
+jq -cn --arg d "$EVIDENCE_PROJ" --arg c ".agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir $SPECD --task-id T9 --work-type e2e-browser --cwd . --e2e" \
   '{cwd:$d,hook_event_name:"PostToolUse",tool_name:"Bash",tool_input:{command:$c}}' |
-  (cd "$E" && bash "$HOOKS_DIR/evidence-capture.sh" >/dev/null 2>&1)
+  (cd "$EVIDENCE_PROJ" && bash "$HOOKS_DIR/evidence-capture.sh" >/dev/null 2>&1)
 check "JRN-004 fixture: the hook filed the run's evidence beside the toolchain record" \
-  '[ -f "$E/$EVID/evidence-index.json" ] && [ -f "$E/$EVID/e2e-results.json" ] && [ -f "$E/$EVID/JRN-001/screenshot.png" ] && [ -f "$E/$EVID/untagged/screenshot.png" ]'
-out=$(CWD "$SPECD" -m "Workflow data for 001-alpha: implementation done" --cwd "$E"); rc=$?
+  '[ -f "$EVIDENCE_PROJ/$EVID/evidence-index.json" ] && [ -f "$EVIDENCE_PROJ/$EVID/e2e-results.json" ] && [ -f "$EVIDENCE_PROJ/$EVID/JRN-001/screenshot.png" ] && [ -f "$EVIDENCE_PROJ/$EVID/untagged/screenshot.png" ]'
+out=$(CWD "$SPECD" -m "Workflow data for 001-alpha: implementation done" --cwd "$EVIDENCE_PROJ"); rc=$?
 check "JRN-004 commits and exits 0" '[ $rc -eq 0 ] && [[ "$out" == "committed "* ]]' "rc=$rc $out"
-files=$(git -C "$E" show --name-only --format= HEAD)
+files=$(git -C "$EVIDENCE_PROJ" show --name-only --format= HEAD)
 check "JRN-004 the commit holds the toolchain record" 'grep -qx "$EVID/toolchain.json" <<<"$files" && grep -qx "$EVID/toolchain.txt" <<<"$files"' "$files"
 check "JRN-004 the commit holds no evidence file" \
   '! grep -qE -e "/(e2e-results|evidence-index)\.json$" -e "/(JRN-[0-9]+|untagged)/" <<<"$files"' "$files"
-check "JRN-004 the evidence is still on disk after the commit" '[ -f "$E/$EVID/evidence-index.json" ] && [ -f "$E/$EVID/JRN-001/screenshot.png" ]'
+check "JRN-004 the evidence is still on disk after the commit" '[ -f "$EVIDENCE_PROJ/$EVID/evidence-index.json" ] && [ -f "$EVIDENCE_PROJ/$EVID/JRN-001/screenshot.png" ]'
 
 # Usage errors.
 t "no message is a usage error" 2 bash "$CW" "$SPECD" --cwd "$P"
