@@ -72,7 +72,7 @@ Behaviour verification: <what was exercised end to end against the running build
 
 ## Assumptions
 
-<!-- One line per Assumed entry in design-log.md, in log order. The stakeholder reads them here at 5.5; no question asks them to keep the assumptions. -->
+<!-- One line per Assumed entry in the spec's design log, in log order. The stakeholder reads this section at sign-off; no question asks them to keep the assumptions. -->
 
 - <the question, in a phrase>: <the answer taken>. Why safe to assume: <the reason from the entry>
 
