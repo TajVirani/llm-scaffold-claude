@@ -1,0 +1,55 @@
+verdict: pass
+task_id: T2
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.worktrees/s00018_t2@af1881060771da97239d5b2e24ad06d84f5fbcc5..HEAD
+tool_output: .workflow/specs/00018-ignore-e2e-output/artifacts/T2/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: install.sh:141
+  - n: 2
+    verdict: not-applicable
+    location: install.sh
+  - n: 3
+    verdict: not-applicable
+    location: install.sh
+  - n: 4
+    verdict: not-applicable
+    location: install.sh
+  - n: 5
+    verdict: not-applicable
+    location: install.sh
+  - n: 6
+    verdict: not-applicable
+    location: install.sh
+  - n: 7
+    verdict: pass
+    location: install.sh:34-38
+  - n: 8
+    verdict: not-applicable
+    location: install.sh
+  - n: 9
+    verdict: not-applicable
+    location: install.sh
+  - n: R1
+    verdict: not-applicable
+    location: install.sh
+  - n: R2
+    verdict: pass
+    location: install.sh:37
+  - n: R3
+    verdict: pass
+    location: install.sh:34-38
+  - n: R4
+    verdict: tool-covered
+    location: install.sh:34-38
+    note: "covered by the lint key's comment lint (.agents/skills/feature-workflow/scripts/check-comments.sh over install.sh, exit 0); the .agents/lib/workflow-paths.sh path sits in a header block, which R4 allows"
+  - n: R5
+    verdict: pass
+    location: install.sh:37
+read_outside_diff:
+  - ".workflow/GLOSSARY.md:163 and README.md:76: 'browser-suite run' is a defined project term, so R5 passes"
+  - ".gitignore tail in the task worktree: its two new lines match GI_ENTRIES in install.sh:141, so the repo's own block stays equal"
+  - ".workflow/specs/00018-ignore-e2e-output/artifacts/T2/toolchain.txt tail: test key ran 28 suites, TOTAL passed=2488 failed=0, exit 0"
+not_checked: []
+out_of_scope_noticed: []

@@ -1,0 +1,38 @@
+status: done
+summary: "The evidence-capture hook now writes a .gitignore into its destination folder right after mkdir and before any evidence, naming .gitignore, e2e-results.json, evidence-index.json, JRN-*/ and untagged/ and never *, so filed evidence stays out of git while toolchain and audit records beside it stay visible. A re-run rewrites the file; the header block documents it. JRN-001 to JRN-004 are green."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t1"
+branch: "task/00018-ignore-e2e-output/T01-evidence-folder-ignore-file"
+base_commit: "af1881060771da97239d5b2e24ad06d84f5fbcc5"
+head_commit: "6a6878504b7be940359f4a6763cdb53f8b0acc5a"
+files_changed: [".agents/hooks/evidence-capture.sh"]
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite hooks/evidence-capture; FAIL JRN-001 direct run: git status lists none of the filed evidence (plus 5 more JRN-001 to JRN-003 failures; passed=53 failed=6)"
+  green: "tests/run-all.sh --suite hooks/evidence-capture; passed=59 failed=0. tests/run-all.sh --suite scripts/commit-workflow-data; passed=39 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00018-ignore-e2e-output --task-id T1 --cwd <worktree>; lint exit 0, test exit 0 (scripts/commit-workflow-data 39/39, scripts/install-upgrade 140/140, hooks/evidence-capture 59/59)"
+  toolchain: ".workflow/specs/00018-ignore-e2e-output/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "A new test that a re-run overwrites a tampered .gitignore: the write uses > so it truncates on every run, and the Phase 1 tests already pin the exact patterns after a run into a reused task folder."
+  - "Ignore entries for spec 00026's start marker and missing-report record: 00026 has not merged into this branch, the hook has no such output yet."
+  - "A die or systemMessage when the .gitignore write fails: the hook's header documents that any internal failure exits 0 silently, and set -e stops the run before any evidence is copied, so nothing leaks into git."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "No new .workflow/ path in code; the destination path is built from spec_abs as before."}
+  - {item: 2, verdict: pass, note: "evidence-capture.sh:218 is a single printf; no new logic in the hook beyond writing its own output file."}
+  - {item: 3, verdict: pass, note: "A failed .gitignore write at evidence-capture.sh:218 stops the run under set -e before any evidence; the header documents the silent fail-safe exit."}
+  - {item: 4, verdict: not-applicable, note: "The write is top-level, not in a loop, function or substitution with an || caller."}
+  - {item: 5, verdict: not-applicable, note: "No exit code changed; the hook still always exits 0."}
+  - {item: 6, verdict: not-applicable, note: "No new sibling path resolution."}
+  - {item: 7, verdict: pass, note: "Header Destination section gains two lines on the .gitignore (evidence-capture.sh:28-29); hook header shape unchanged."}
+  - {item: 8, verdict: pass, note: "Edited file keeps its existing [ ] test syntax; no new file."}
+  - {item: 9, verdict: not-applicable, note: "No new function or shellcheck directive."}
+  - {item: R1, verdict: not-applicable, note: "No new names added."}
+  - {item: R2, verdict: pass, note: "evidence-capture.sh:216-217 says why the file is written before evidence and why it never holds *."}
+  - {item: R3, verdict: pass, note: "The comment gives reasons (stopped runs, shared folder), not what printf does."}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key; it exits 0 on the changed hook, and no changed comment points at a document."}
+  - {item: R5, verdict: pass, note: "Plain words; run-toolchain.sh and the stop audit are named as the writers of the shared records."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh .agents/hooks/evidence-capture.sh exits 0 with no lines listed."}

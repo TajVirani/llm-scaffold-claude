@@ -1,0 +1,43 @@
+verdict: pass
+task_id: T5
+work_type: agent-docs
+diff: worktree s00018_t5 @ af1881060771da97239d5b2e24ad06d84f5fbcc5..HEAD
+tool_output: .workflow/specs/00018-ignore-e2e-output/artifacts/T5/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: .agents/skills/retrospective/modules/evidence.md:1-8
+    note: no code in the diff the item applies to; the diff hunk starts at line 8 (body text), so the skill frontmatter description is unchanged and no skill description is added or changed
+  - n: 2
+    verdict: not-applicable
+    location: .agents/skills/retrospective/modules/evidence.md:1
+    note: no agent added or changed; the diff touches only one module file
+  - n: R1
+    verdict: not-applicable
+    location: .agents/skills/retrospective/modules/evidence.md:8-22
+    note: the diff adds markdown prose and table cells, no code names or identifiers
+  - n: R2
+    verdict: not-applicable
+    location: .agents/skills/retrospective/modules/evidence.md:8-22
+    note: no code comment or workaround in the diff; the added prose is document text, not a comment
+  - n: R3
+    verdict: not-applicable
+    location: .agents/skills/retrospective/modules/evidence.md:8-22
+    note: no code comment added; the added lines are document text describing evidence sources
+  - n: R4
+    verdict: pass
+    location: .agents/skills/retrospective/modules/evidence.md:22
+    note: the added paragraph names no decision or ADR ID, no task or spec ID, no URL; it names the evidence folder and report.md as sources, which is content, not a citation of a decision record
+  - n: R5
+    verdict: pass
+    location: .agents/skills/retrospective/modules/evidence.md:22
+    note: plain sentences; the terms spec checkout and browser-suite evidence are defined in .workflow/GLOSSARY.md (Spec checkout, Browser-suite evidence)
+read_outside_diff:
+  - ".workflow/specs/00018-ignore-e2e-output/artifacts/T5/implementation.yaml: implementer self-review, cross-checked against the diff"
+  - ".workflow/specs/00018-ignore-e2e-output/artifacts/T5/toolchain.json: confirmed lint and test passed"
+  - ".agents/skills/feature-workflow/references/readable-code.md: R1-R5 and Checking at 3.7"
+  - ".workflow/GLOSSARY.md:131,159: confirmed the terms Spec checkout and Browser-suite evidence"
+  - ".agents/skills/retrospective/modules/evidence.md:1-8: confirmed frontmatter and heading unchanged"
+  - ".agents/agents/: listed; no agent file is in the diff"
+not_checked: []
+out_of_scope_noticed: []

@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Evidence folder ignores the hook's own files"
-    status: pending
+    status: done
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
@@ -20,7 +20,7 @@ tasks:
     issue: null
   - id: T2
     title: "Install block ignores the browser-suite run output"
-    status: pending
+    status: done
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
@@ -38,7 +38,7 @@ tasks:
     issue: null
   - id: T3
     title: "Workflow steps treat browser-suite evidence as kept out of git"
-    status: pending
+    status: done
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
@@ -56,7 +56,7 @@ tasks:
     issue: null
   - id: T4
     title: "Example e2e profile says where the ignore lines come from"
-    status: pending
+    status: done
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
@@ -73,7 +73,7 @@ tasks:
     issue: null
   - id: T5
     title: "Retrospective reads browser-suite evidence on disk"
-    status: pending
+    status: done
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false

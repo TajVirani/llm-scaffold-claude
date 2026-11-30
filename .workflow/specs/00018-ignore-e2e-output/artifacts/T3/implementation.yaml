@@ -1,0 +1,37 @@
+status: "blocked"
+summary: "All four T3 passages are done and committed: 1.4 no longer asks for a hand copy beside harness.json and says the hook files e2e-results.json gitignored; 3.10 hand copy writes the folder's .gitignore; sign-off and report.md Journeys show outcome plus local path as text, no link. Every check on these four passages passes, but the scoped toolchain cannot exit 0 because the task's own suite lint/e2e-evidence-docs also checks the e2e-browser profile and retrospective passages owned by T04/T05, which are not merged yet."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t3"
+branch: "task/00018-ignore-e2e-output/T03-workflow-docs-ignored-evidence"
+base_commit: "af1881060771da97239d5b2e24ad06d84f5fbcc5"
+head_commit: "d8fdde4d65458970d60aabc4faca67faab497748"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/modules/implementation-finish.md"
+  - ".agents/skills/feature-workflow/modules/sign-off.md"
+  - ".agents/skills/feature-workflow/assets/report.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/e2e-evidence-docs at base: 7 failed, including 'FAIL JRN-006 verification-setup 1.4: no instruction to copy the browser report by hand beside harness.json', 'FAIL JRN-006 implementation-finish 3.10 manual copy: a sentence says the evidence stays out of git' and 'FAIL JRN-006 5.4 report template Journeys rows: no link to a journey evidence folder'"
+  green: "tests/run-all.sh --suite lint/e2e-evidence-docs --suite lint/workflow-load-size: 32 passed, 2 failed; all 12 checks on the verification-setup 1.4, implementation-finish 3.10 and report Journeys passages pass; the 2 failures are 'e2e-browser profile run output line' and 'retrospective evidence inventory' (T04/T05 passages). lint/workflow-load-size 14/14 passed."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00018-ignore-e2e-output --task-id T3 --cwd <worktree>: lint pass; test fail, 1259 passed, 2 failed, both in lint/e2e-evidence-docs on the T04/T05 passages; every other scoped suite passed"
+  toolchain: ".workflow/specs/00018-ignore-e2e-output/artifacts/T3/toolchain.txt (fail)"
+considered_not_built:
+  - "Editing the e2e-browser example profile and retrospective evidence.md passages: they belong to T04 and T05"
+  - "Keeping the full key list (lint, typecheck, format, boundary, test) in the 3.10 paragraph: dropped so implementation-finish.md stays net-neutral in size (4995 to 4989 bytes)"
+profile_wrong: null
+scope_expansion: null
+blocked:
+  reason: "The task's own Phase 1 suite, lint/e2e-evidence-docs, also asserts on two passages owned by T04 and T05, so the scoped toolchain (and the stop audit) cannot exit 0 from this task alone. The task notes expect this: the suite goes green at the 3.9 gate once T03, T04 and T05 are merged."
+  tried: "Fixed all four T3 passages; reran the suite: every T3 check passes, the 2 remaining failures are the T04/T05 passages. Editing those files would be out of scope."
+  needed: "Accept T3 as complete on its own four passages (per the task notes) and merge it; the remaining 2 checks turn green when T04 and T05 merge."
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "No skill description is added or changed; only module bodies and the report template."}
+  - {item: 2, verdict: not-applicable, note: "No agent is added."}
+  - {item: R1, verdict: not-applicable, note: "No code names are added; docs only."}
+  - {item: R2, verdict: not-applicable, note: "No code workaround added."}
+  - {item: R3, verdict: fixed, note: "The 1.4 code comment repeated the new paragraph below it; cut back to 'run as the e2e key of the toolchain run above' in verification-setup.md."}
+  - {item: R4, verdict: pass, note: "The report.md HTML comment names no decision, task id or workflow path."}
+  - {item: R5, verdict: pass, note: "New sentences use plain words and the glossary term browser-suite evidence."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exited 0."}

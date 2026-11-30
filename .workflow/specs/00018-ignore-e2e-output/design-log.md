@@ -164,3 +164,19 @@ Agreement: agreed in Questioning round 1
 - Question: D4 says the hook's `.gitignore` names its four outputs; `data-model.md` adds "and itself". Should the file also list `.gitignore`, so the folder adds nothing to git?
 - Answer taken: yes: it lists `.gitignore` too, so a direct run's folder shows nothing in `git status` and the workflow-data commit gains no new file. It never holds `*`, so toolchain and audit records beside it stay tracked (D4 unchanged).
 - Why safe to assume: it follows the stakeholder's goal that no run output is committed, and the Phase 1 checks accept both forms; a veto drops the self line.
+
+## 2026-11-30 Assumed: T3 tool audit judged on its own passages
+
+- Step: 3.6
+- Question: T3's scoped toolchain fails only on two `lint/e2e-evidence-docs` checks for the T4 (profile) and T5 (retrospective) passages, which those tasks fix on their own branches (both passed 3.8). Block T3, or judge its audit on its own passages?
+- Answer taken: judge it on its own passages: `artifacts/T3/toolchain.txt` shows 18 passed and the two failures named; every other suite passed, `lint/workflow-load-size` included. The whole suite is proven at the 3.9 gate once T3, T4 and T5 are merged.
+- Why safe to assume: the T03 task file's Notes plan for exactly this; 3.9 runs the full harness, so nothing reaches review unproven. A veto relaunches T3 after T4 and T5 merge.
+
+## 2026-11-30 Assumed: T3 patch toolchain judged with a flaky suite
+
+- Step: 3.8
+- Question: after the R4 wording patch, T3's toolchain also failed one `scripts/spec-worktree` check ("from the main checkout: 002 listed as running in its spec worktree"), a suite T3 does not touch, while other specs' harness runs loaded the machine. Fix round, or flaky?
+- Answer taken: flaky: the same suite rerun alone in T3's worktree passed 81/81, it passed in T3's first run, and the patch changed one template comment. The two `lint/e2e-evidence-docs` failures are the T4/T5 passages, as before.
+- Why safe to assume: the 3.9 gate runs the full harness on the merged branch; a real failure there reopens the owning task.
+
+- 2026-11-30 3.16: task PRs skipped for T1-T5 (`open-task-pr.sh`: "skipped: gh not installed"); each task merged locally, `pr` left null.
