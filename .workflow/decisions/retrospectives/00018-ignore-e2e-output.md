@@ -1,5 +1,5 @@
 ---
-spec: .workflow/specs/00018-ignore-e2e-output
+spec: .workflow/specs/done/00018-ignore-e2e-output
 date: 2026-11-30
 verdict: accepted-with-open-items
 ---
@@ -8,8 +8,8 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00018-ignore-e2e-output/spec.md` (capabilities: CAP-019)
-- Report: `.workflow/specs/00018-ignore-e2e-output/report.md`
+- Spec: `.workflow/specs/done/00018-ignore-e2e-output/spec.md` (capabilities: CAP-019)
+- Report: `.workflow/specs/done/00018-ignore-e2e-output/report.md`
 - Tasks: 5 done, 0 split out
 - Evidence available:
   - `spec.md`, `verification-plan.md`, `report.md`, `tasks.md`, `design-log.md` (one triage pass), `proposals.md`

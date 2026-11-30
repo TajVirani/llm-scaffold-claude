@@ -17,7 +17,7 @@ Entry shape (newest first):
 ## Run an implementation task's own tests in the foreground, and commit before waiting
 - What happened: T1, T2 and T3 backgrounded their own toolchain or suite runs, then stalled until the host killed them ("no progress for 600s"); T1 and T2 left their edits uncommitted and no result file, so each needed a resume and T2's audit had to be run by the orchestrator.
 - Where: Phase 3 implementation launches (3.3), on a machine loaded by other specs' harness runs
-- Spec: .workflow/specs/00018-ignore-e2e-output
+- Spec: .workflow/specs/done/00018-ignore-e2e-output
 - Prevented by: none yet (say in the implementation brief: run scoped suites in the foreground with a long timeout, commit before any long run)
 
 ## Track a suite that fails only under load the first time it fails a full run

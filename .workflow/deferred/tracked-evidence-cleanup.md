@@ -1,5 +1,5 @@
 ---
-origin_spec: .workflow/specs/00018-ignore-e2e-output
+origin_spec: .workflow/specs/done/00018-ignore-e2e-output
 created: 2026-11-30
 ---
 
@@ -7,7 +7,7 @@ created: 2026-11-30
 
 **Summary:** Browser-suite evidence that specs committed before evidence was ignored stays tracked in git.
 **Mode:** HITL
-**Origin:** [00018-ignore-e2e-output](../specs/00018-ignore-e2e-output/spec.md), 0.3.17 scope decision, design-log entry 2026-11-30 Scope decision: tracked evidence cleanup
+**Origin:** [00018-ignore-e2e-output](../specs/done/00018-ignore-e2e-output/spec.md), 0.3.17 scope decision, design-log entry 2026-11-30 Scope decision: tracked evidence cleanup
 
 ## Goal
 
@@ -28,7 +28,7 @@ Spec 00018 makes the evidence-capture hook mark each evidence folder it files as
 
 ## Decisions already made
 
-- The hook's ignore file names only its own outputs (design-log D4 in [.workflow/specs/00018-ignore-e2e-output/design-log.md](../specs/00018-ignore-e2e-output/design-log.md)).
+- The hook's ignore file names only its own outputs (design-log D4 in [.workflow/specs/done/00018-ignore-e2e-output/design-log.md](../specs/done/00018-ignore-e2e-output/design-log.md)).
 
 ## Evidence
 

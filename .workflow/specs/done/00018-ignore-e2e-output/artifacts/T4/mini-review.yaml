@@ -1,0 +1,40 @@
+verdict: pass
+task_id: T4
+work_type: agent-docs
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t4@af1881060771da97239d5b2e24ad06d84f5fbcc5..HEAD
+tool_output: .workflow/specs/done/00018-ignore-e2e-output/artifacts/T4/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff is one changed line in an example profile asset; no skill description is added or changed.
+  - n: 2
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no agent definition.
+  - n: R1
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no code names; the only change is markdown prose.
+  - n: R2
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no code comment, so no workaround or trade-off is in scope.
+  - n: R3
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no code comment; the changed sentence is profile prose, not a comment.
+  - n: R4
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no code comment and no new doc or workflow reference; the existing 3.12 step reference was already there.
+  - n: R5
+    verdict: not-applicable
+    location: .agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:18
+    note: The diff adds no code comment; the prose is outside the readable-code comment rules.
+read_outside_diff:
+  - ".agents/hooks/evidence-capture.sh: git grep for gitignore writing; the hook writes no .gitignore into evidence folders on this branch (only a header comment mentions the gitignored step file)"
+  - "install.sh and .agents/hooks/*: git grep for test-results and GI_ENTRIES; no test-results or playwright-report entry exists on this branch"
+not_checked:
+  - "The new sentence at e2e-browser.md:18 says the evidence-capture hook writes a .gitignore into each evidence folder, and the install.sh block ignores test-results/ and playwright-report/. Neither is on this branch yet; the Phase 1 red suites (JRN-002, JRN-005) expect them from other tasks. Settle by re-checking the sentence after those tasks merge."
+out_of_scope_noticed: []

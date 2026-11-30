@@ -1,0 +1,71 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "7b39f4e7983c4807877bd1d2cad3884cc2d39974"
+head: "ed71ce728fa483ad45a83f992d3e9eba01e9f60d"
+measurements:
+  - target: "Hook time added by the ignore file"
+    kind: performance
+    threshold: "not measured"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Cannot be measured as a number: the change adds one small file write per filed run, inside the hook's 60 s timeout. JRN-001 proves the behaviour."
+  - target: "Hook errors"
+    kind: error
+    threshold: "exit 0 for every input"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Not measurable as a number: asserted per case by tests/hooks/evidence-capture.sh"
+  - target: "Script lint clean"
+    kind: error
+    threshold: "exit 0; 0 shellcheck findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 shellcheck findings; check-comments exit 0"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/done/00018-ignore-e2e-output/artifacts/review/pass-1/targets/script-lint.txt"
+    reason: "The two pipelines were run as separate commands with the same file list; each exited 0 with no output."
+  - target: "Harness lint clean"
+    kind: error
+    threshold: "exit 0; 0 shellcheck findings"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 shellcheck findings; check-comments exit 0"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/done/00018-ignore-e2e-output/artifacts/review/pass-1/targets/harness-lint.txt"
+    reason: "The two pipelines were run as separate commands with the same file list; each exited 0 with no output."
+  - target: "Agent-docs lint clean"
+    kind: error
+    threshold: "exit 0; each suite reports 0 failed"
+    command: "tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage"
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "the harness is proven at 3.9, not a target: the command runs tests/run-all.sh suites, so it was not run"
+  - target: "Line coverage of changed shell code"
+    kind: coverage
+    threshold: "not measured"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Cannot be measured: no bash line-coverage tool is installed (.workflow/deferred/bash-line-coverage.md)"
+findings: []
+checked:
+  - "Script lint clean"
+  - "Harness lint clean"
+  - "serve: no pair in the profiles shell-scripts and agent-docs (serve is empty); nothing started"
+not_checked:
+  - "Hook time added by the ignore file: not measurable: Cannot be measured as a number: the change adds one small file write per filed run, inside the hook's 60 s timeout. JRN-001 proves the behaviour."
+  - "Hook errors: not measurable: Not measurable as a number: asserted per case by tests/hooks/evidence-capture.sh"
+  - "Agent-docs lint clean: not measurable: the harness is proven at 3.9, not a target: the command runs tests/run-all.sh suites, so it was not run"
+  - "Line coverage of changed shell code: not measurable: Cannot be measured: no bash line-coverage tool is installed"
+  - "serve: no serve in the profiles for shell-scripts, agent-docs; no build started, so no serve_ready poll or PID to stop"

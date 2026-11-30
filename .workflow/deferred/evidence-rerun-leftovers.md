@@ -1,5 +1,5 @@
 ---
-origin_spec: .workflow/specs/00018-ignore-e2e-output
+origin_spec: .workflow/specs/done/00018-ignore-e2e-output
 created: 2026-11-30
 ---
 
@@ -7,7 +7,7 @@ created: 2026-11-30
 
 **Summary:** When a browser-suite run is filed into a folder an interrupted earlier run left behind, the earlier run's files are not cleared.
 **Mode:** AFK
-**Origin:** [00018-ignore-e2e-output](../specs/00018-ignore-e2e-output/spec.md), 0.3.17 scope decision, design-log entry 2026-11-30 Scope decision: evidence re-run leftovers
+**Origin:** [00018-ignore-e2e-output](../specs/done/00018-ignore-e2e-output/spec.md), 0.3.17 scope decision, design-log entry 2026-11-30 Scope decision: evidence re-run leftovers
 
 ## Goal
 
