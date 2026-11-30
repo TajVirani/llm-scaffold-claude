@@ -150,7 +150,7 @@ check "00020 JRN-009 discovered-work 00.26 no longer says commit-workflow-data.s
   '[[ -n $S0026 ]] && ! grep -qi "can no longer name the spec folder" <<<"$S0026"'
 check "00020 JRN-009 sign-off 5.8 points to 00.26's done spec variant for keeping a late line" \
   'grep -F "discovered-work.md#0026-add-the-backlog-line" <<<"$S58" | grep -qi "done spec variant"'
-# The late-line commit rule has one home, 00.26's done spec variant; a copy left in 5.8 drifts when only one is edited.
+# The late-line commit rule has one home; a copy elsewhere drifts when only one is edited.
 check "00020 JRN-009 sign-off 5.8 leaves the late-line commit command to 00.26's done spec variant" \
   '[[ -z $(late_line_commit_lines "$S58") ]]' "$(late_line_commit_lines "$S58")"
 check "00020 JRN-009 discovered-work 00.26 uses the subject Workflow data for NNN-slug: keep B<n> for later" \
