@@ -85,12 +85,13 @@ Facts looked up instead of asked (0.3.10): <fact>: <answer> (source `<path:line>
 
 ## YYYY-MM-DD Assumed: <the question, in a phrase>
 
-<!-- Any step. A question that changes neither scope nor intent and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, "Asking the stakeholder"). The next blocking ask offers it for veto and logs the `Offered for veto:` line in its own entry. -->
+<!-- Any step. A question whose answer changes no observable behaviour, acceptance criteria, scope or publication and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, "Asking the stakeholder"). Add the `Shown:` line when the next stakeholder update shows the assumption with its reason; it stands unless the stakeholder objects. An objection made after that reply is a change, logged in a new entry that names this one as superseded. -->
 
 - Step: <node>
 - Question: <the question as it would have been asked, with the options>
 - Answer taken: <the recommended answer>
-- Why safe to assume: <why the answer changes neither scope nor intent, and how it is undone if vetoed>
+- Why safe to assume: <why the answer changes nothing that blocks, and how it is undone if the stakeholder objects>
+- Shown: <the update or ask that showed it with its reason, and its date>; objected: <none | what the stakeholder objected to, verbatim>
 
 ## YYYY-MM-DD Initiative round <n>
 
@@ -181,7 +182,6 @@ Still researching: <IQ<n> (<task_type>)>, or "none".
 - Asked at: <1.2, beside the harness build | 2.1>
 - Slices: <approved as shown | changed: "<stakeholder's words, verbatim>">
 - Edges, parallel_with and hitl modes: <approved | changed: "<verbatim>">
-- Offered for veto: <Assumed entry titles, the 2.3 seams among them; vetoed: <titles> | none>
 - Size: <within the project defaults: <t> tasks, <f> predicted files | over (<t> tasks, <f> predicted files against <max_tasks> / <max_changed_files>): split as proposed (B<n>, ...) | kept as one spec, budget raised to max_tasks <n>, max_changed_files <n>>
 - Decision: **D<n>** <the breakdown as approved, one line>
 
@@ -228,9 +228,8 @@ Duplicate discovered work (00.26, matched a shelf file or an open backlog line b
 
 ## YYYY-MM-DD Sign-off: stakeholder approval (5.5)
 
-<!-- 5.5. One entry for the one sign-off ask: the assumptions offered for veto, the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per open backlog line) and the retrospective's drafted lessons, all answered in one call. 5.3, 5.9 and the retrospective (5.7) apply these lines without asking again. A change request (5.6) appends its own entry after this one. -->
+<!-- 5.5. One entry for the one sign-off ask: the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per open backlog line) and the retrospective's drafted lessons, all answered in one call. 5.3, 5.9 and the retrospective (5.7) apply these lines without asking again. A change request (5.6) appends its own entry after this one. -->
 
-- Offered for veto: <Assumed entry titles; vetoed: <titles> | none> (or "no assumptions")
 - Approval: yes / change requested: "<stakeholder's words, verbatim>"
 - PR description: approved as shown / changed: "<stakeholder's words, verbatim>"; confirmed in the follow-up | not asked (change requested)
 - Proposals: all approved | exceptions: <P<n>: modify <text> / P<n>: reject <reason>, verbatim> | no proposals
