@@ -126,6 +126,54 @@ tasks:
     tests: ["tests/lint/done-folder-docs.sh"]
     pr: null
     issue: null
+  - id: T8
+    title: "Done-spec check takes its inputs as arguments"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T5]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "check-write.sh --cwd --path --proposed, driven by tests/scripts/check-write-paths.sh (00020 JRN-001 to JRN-004)"
+    file: tasks/T08-done-spec-check-args.md
+    branch: task/00020-backlog-after-sign-off/T08-done-spec-check-args
+    predicted_files: [".agents/skills/feature-workflow/scripts/_done-backlog.sh", ".agents/skills/feature-workflow/scripts/check-write.sh"]
+    size: {files: 2, est_lines: 30, points: S}
+    mode: afk
+    parallel_with: []
+    pr: null
+  - id: T9
+    title: "_codex-patch.sh Purpose names everything it does"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "hooks"
+    seam: "shell-scripts lint (check-comments.sh reads the header); tests/hooks/codex-adapters.sh still passes"
+    file: tasks/T09-codex-patch-purpose.md
+    branch: task/00020-backlog-after-sign-off/T09-codex-patch-purpose
+    predicted_files: [".agents/hooks/_codex-patch.sh"]
+    size: {files: 1, est_lines: 3, points: S}
+    mode: afk
+    parallel_with: []
+    pr: null
+  - id: T10
+    title: "Late-line ask wording and the journey rows"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T7]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "step-file text read by tests/lint/done-folder-docs.sh (00020 JRN-006, JRN-009)"
+    file: tasks/T10-late-line-ask-docs.md
+    branch: task/00020-backlog-after-sign-off/T10-late-line-ask-docs
+    predicted_files: [".agents/skills/feature-workflow/modules/discovered-work.md", "PLAN/decision-flow-reference.md", "tests/README.md"]
+    size: {files: 3, est_lines: 10, points: S}
+    mode: afk
+    parallel_with: []
+    pr: null
 ---
 
 # Tasks: Record leftovers found after sign-off in the work backlog
@@ -143,6 +191,9 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 | 2 | [T5](tasks/T05-done-backlog-helper.md) | Done-spec backlog check in its own sourced file | S (4 files, ~130 lines) | afk | T1 (done): edge |
 | 3 | [T6](tasks/T06-codex-proposed-helper.md) | One error-checked Codex helper for proposed content | S (2 files, ~40 lines) | afk | T3 (done): edge |
 | 2 | [T7](tasks/T07-late-line-docs.md) | Late-line commit route and wording in the step files | S (4 files, ~60 lines) | afk | T2 (done): edge |
+| 3 | [T8](tasks/T08-done-spec-check-args.md) | Done-spec check takes its inputs as arguments | S (2 files, ~30 lines) | afk | T1, T5 (done): edge |
+| 1 | [T9](tasks/T09-codex-patch-purpose.md) | `_codex-patch.sh` Purpose names everything it does | S (1 file, ~3 lines) | afk | none |
+| 3 | [T10](tasks/T10-late-line-ask-docs.md) | Late-line ask wording and the journey rows | S (3 files, ~10 lines) | afk | T2, T7 (done): edge |
 
 ## Dependency graph
 
@@ -153,4 +204,7 @@ graph LR
   T1 --> T5
   T3 --> T6
   T2 --> T7
+  T5 --> T8
+  T7 --> T10
+  T9
 ```
