@@ -205,3 +205,18 @@ Failed lenses: none
 Gaps: hook time added by the ignore file, not measurable as a number (review-targets; JRN-001 proves behaviour); hook exit 0 on every input, asserted per case, not measured (review-targets); line coverage of changed shell code, no bash coverage tool (review-targets; `.workflow/deferred/bash-line-coverage.md`); a real Playwright run in a target project, since this repo has no browser suite (review-end-state; settled by the first target-project spec that runs its browser suite after install); Codex firing evidence-capture after a live browser-suite run, only the template wiring was checked (review-end-state; settled by a live Codex run).
 Outcome: clean, to sign-off
 Patched directly: F1, F2, F3 (a3da77a)
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: Assumed: the evidence folder's .gitignore ignores itself; Assumed: T3 tool audit judged on its own passages; Assumed: T3 patch toolchain judged with a flaky suite; Assumed: flaky hook suite at the 3.9 gate; vetoed: none ("Keep them all (Recommended)")
+- Approval: yes ("Approve both (Recommended)")
+- PR description: approved as shown; follow-up not needed
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: Backlog: no items
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-11-30 Retrospective notes
+
+- The evidence folder's `.gitignore` lists itself, so a direct run's folder adds nothing to git; spec 00026-evidence-tied-to-its-run must add its new hook outputs to the same `printf` in `evidence-capture.sh` (and to the 3.10 hand-copy list in `implementation-finish.md`). See [.workflow/decisions/retrospectives/00018-ignore-e2e-output.md](../../decisions/retrospectives/00018-ignore-e2e-output.md).

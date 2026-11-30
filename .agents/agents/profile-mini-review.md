@@ -84,7 +84,7 @@ tool_output: <spec_dir>/artifacts/<task_id>/toolchain.json
 items:
   - n: 1                                # checklist position, or R1-R5
     verdict: pass | fail | tool-covered | not-applicable
-    location: <file:line>               # evidence for pass; for fail, every offending line, comma-separated
+    location: <file:line>               # every item carries one: evidence for pass; every offending line for fail, comma-separated; for not-applicable, the changed file it was judged against
     note: <fail or tool-covered only, one line; a wording-only fail gives the replacement text>
     fixes:                              # a failing R1-R5 item only: one entry per breach
       - location: <file:line>           # for a rename, the declaration and every use, comma-separated

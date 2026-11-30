@@ -20,8 +20,8 @@ The folder under a spec's `artifacts/` that holds one run's **Browser-suite evid
 
 | Field | Type | Required | Validation rule | Change |
 | --- | --- | --- | --- | --- |
-| `.gitignore` | text file, one pattern per line | yes | Holds exactly `e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/` and itself; never `*`, so toolchain, audit and result files beside it stay tracked (CAP-NEW-untracked-e2e-output, D4) | create |
-| `e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/` | files and folders | as today | Ignored by git; still on disk in the spec checkout (CAP-NEW-untracked-e2e-output) | unchanged layout |
+| `.gitignore` | text file, one pattern per line | yes | Holds exactly `e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/` and itself; never `*`, so toolchain, audit and result files beside it stay tracked (CAP-019, D4) | create |
+| `e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/` | files and folders | as today | Ignored by git; still on disk in the spec checkout (CAP-019) | unchanged layout |
 | `toolchain.json`, `toolchain.txt`, `audit.json`, `audit-loop.json`, result files | files | as today | Still tracked (D4) | unchanged |
 
 **Relationships:** an Evidence folder belongs to one spec (1:N); it moves with the spec folder at 5.8 (`mv`), ignored files included.
@@ -41,7 +41,7 @@ The marker block `install.sh` writes into a target project's `.gitignore` from `
 
 | Field | Type | Required | Validation rule | Change |
 | --- | --- | --- | --- | --- |
-| `test-results/` | gitignore line | yes | Present after install and after an upgrade re-run (CAP-NEW-untracked-e2e-output) | create |
+| `test-results/` | gitignore line | yes | Present after install and after an upgrade re-run (CAP-019) | create |
 | `playwright-report/` | gitignore line | yes | as above | create |
 | existing seven local-state lines | gitignore lines | yes | unchanged; this repo's block equals `GI_ENTRIES` (rules.md § Cross-cutting policy) | unchanged |
 

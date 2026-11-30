@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 baseline_revision: 7b39f4e7983c4807877bd1d2cad3884cc2d39974
 spec_branch: spec/00018-ignore-e2e-output
 impl_base_revision: 23a85b06a0058f72ad092481aa0d7f9cc9e706f3
@@ -18,9 +18,9 @@ Keep a target project's history to code and tests: nothing a browser-suite run p
 
 ## Capabilities
 
-- **CAP-NEW-untracked-e2e-output** Browser-suite output stays out of git
+- **CAP-019** Browser-suite output stays out of git
   - **intent:** A target project's commits never carry browser-suite run output or browser-suite evidence, while the evidence stays on disk in the spec checkout for the workflow steps that read it.
-  - **success:** After a browser-suite run and a workflow-data commit in a fixture project, `git status` and the commit hold none of the hook's files (`e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/`), nor `test-results/` or `playwright-report/`. `toolchain.json` and `toolchain.txt` in the same folder are still tracked, and the evidence files are still on disk. Hook, install and doc suites prove each.
+  - **success:** After a browser-suite run and a workflow-data commit in a fixture project, `git status` and the commit hold none of the hook's files (`e2e-results.json`, `evidence-index.json`, `JRN-*/`, `untagged/`, and the folder's own `.gitignore`), nor `test-results/` or `playwright-report/`. `toolchain.json` and `toolchain.txt` in the same folder are still tracked, and the evidence files are still on disk. Hook, install and doc suites prove each.
 
 ## Constraints
 
@@ -41,10 +41,9 @@ A spec that runs its browser suite ends with a sign-off PR whose diff holds the 
 
 ## Assumptions
 
-- The 1.4 known-bad run writes its e2e report as ignored; `harness.json` stays committed (Assumed: Phase 1 known-bad e2e results).
-- `install.sh` ignores only `test-results/` and `playwright-report/` (Assumed: run-output lines in the install block).
-- The 5.4 report and retrospective show each journey's outcome and local path as text, not as a link (Assumed: sign-off report and retrospective after the merge).
-- Spec 00026 also edits `evidence-capture.sh`; whichever lands second adds the other's new hook output to the ignore list (Deeper prompt, Gotchas).
+- Spec 00026 also edits `evidence-capture.sh`; whichever lands second adds the other's new hook output to the ignore list (Deeper prompt, Gotchas). Not yet tested: 00026 has not merged.
+
+Confirmed in round 1 and shipped as built: the 1.4 known-bad e2e report is filed ignored by the hook while `harness.json` stays committed; `install.sh` ignores only `test-results/` and `playwright-report/`; the 5.4 report and retrospective show each journey's outcome and local path as text, not as a link.
 
 ## Links
 

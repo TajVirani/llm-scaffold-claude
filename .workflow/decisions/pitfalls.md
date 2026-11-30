@@ -14,6 +14,18 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Run an implementation task's own tests in the foreground, and commit before waiting
+- What happened: T1, T2 and T3 backgrounded their own toolchain or suite runs, then stalled until the host killed them ("no progress for 600s"); T1 and T2 left their edits uncommitted and no result file, so each needed a resume and T2's audit had to be run by the orchestrator.
+- Where: Phase 3 implementation launches (3.3), on a machine loaded by other specs' harness runs
+- Spec: .workflow/specs/00018-ignore-e2e-output
+- Prevented by: none yet (say in the implementation brief: run scoped suites in the foreground with a long timeout, commit before any long run)
+
+## Rerun a time-bound suite alone before reading it as a regression
+- What happened: while other specs' harness runs loaded the machine, `hooks/audit-sync-resume` (3 checks), `scripts/spec-worktree` (1) and `scripts/install-upgrade` ("ends within 20 s", 2) each failed once in a full or scoped run, and each passed when rerun alone; the 3.9 gate had to be run twice.
+- Where: toolchain runs at 3.6, 3.9 and the 4.8 patch check
+- Spec: .workflow/specs/00018-ignore-e2e-output
+- Prevented by: none yet (rerun the failing suite alone and log it before reopening a task; a clean whole run is still required at 3.9)
+
 ## Lint a task's tests with the test-harness profile too
 - What happened: T1 (work type shell-scripts) changed `tests/*.sh`; its toolchain linted only the shell-scripts paths, so a shellcheck SC2034 warning in the new test reached the merged spec branch and failed the 3.9 gate, costing a fix round.
 - Where: implementation-setup 3.1 classification; `run-toolchain.sh` per-task lint
