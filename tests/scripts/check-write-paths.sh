@@ -2,7 +2,8 @@
 # Suite: check-write.sh (feature-workflow/scripts): path classes and spec files.
 # Covers: the .step marker (any spelling of its path), the .workflow/ prefixes and their look-alikes, spec.md per step (widened steps,
 #   --proposed edits, creation at 0.1.4), tasks.md (set-task is the only record writer) and .workflow/specs/work-backlog (the per-spec
-#   backlog list <NNN-slug>.md: main session at the origin spec's 00.26 or 5.9 only; a per-item file name is denied).
+#   backlog list <NNN-slug>.md: main session at the origin spec's 00.26 or 5.9, or one appended open line when the origin spec
+#   is done; a per-item file name is denied).
 #   JRN-004 (spec 007): every Write/Edit under .workflow/specs/done/** is denied for the main session and a sub-agent, from the
 #   main checkout and a worktree, in any case and as an absolute path, including done/.step, done/spec.md beside a stray
 #   done/.step at a spec writer step, and a glossary file inside a moved spec at a glossary step; the reason names the Done folder; look-alike folders (done-x/, 012-done/, a done/ inside a spec) stay unguarded.
