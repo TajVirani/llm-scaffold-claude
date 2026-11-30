@@ -388,6 +388,7 @@ write_junit() {
     printf '<?xml version="1.0" encoding="UTF-8"?>\n'
     printf '<testsuites name="run-all" tests="%s" failures="%s">\n' "$suite_count" "${#failed_suites[@]}"
     printf '  <testsuite name="run-all" tests="%s" failures="%s">\n' "$suite_count" "${#failed_suites[@]}"
+    # The guard keeps `set -u` from failing on an empty array in bash 3.2, which happens when no suite is selected.
     for testcase in ${junit_testcases[@]+"${junit_testcases[@]}"}; do printf '%s\n' "$testcase"; done
     printf '  </testsuite>\n</testsuites>\n'
   } >"$file"
