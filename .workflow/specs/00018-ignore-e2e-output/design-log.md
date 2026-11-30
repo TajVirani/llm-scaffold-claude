@@ -1,0 +1,140 @@
+# Design log: Keep e2e test output out of git
+
+Spec: [spec.md](spec.md)
+
+## 2026-11-17 Assumed: terms for the two kinds of e2e output
+
+- Step: 0.2.2
+- Question: what to call (a) the files evidence-capture files under `artifacts/` and (b) the raw Playwright folders `test-results/` and `playwright-report/`. Options: "browser evidence" or "browser-suite evidence" for (a); "e2e run output" or "browser-suite run output" for (b).
+- Answer taken: **Browser-suite evidence** and **Browser-suite run output**, written to `.workflow/GLOSSARY.md` at 0.2.3.
+- Why safe to assume: the glossary held no competing entry; "browser-suite evidence" is already the wording in `evidence-capture.sh:2`, `:172` and `claude-settings.template.md:15`, and "Run output" heads the e2e-browser example profile's line. A veto renames the two glossary entries; nothing else uses them yet.
+
+## 2026-11-17 Placement: hooks
+
+- Owning module: hooks (`.agents/hooks/evidence-capture.sh`): it writes a `.gitignore` holding `*` into each folder of browser-suite evidence it files, as the handoff folder keeps itself out of git (CAP-015). Installer (`install.sh` `GI_ENTRIES`) adds the browser-suite run output lines `test-results/` and `playwright-report/`; feature-workflow, project-setup and retrospective docs change only to match.
+- Alternatives considered: installer alone: its block would have to copy the hook's folder layout as patterns, and existing projects would get it only after re-running `install.sh`.
+- Conflict with an ADR or rule: none. The artifacts gate (CAP-007) diffs tracked files only, so ignored evidence never trips it; `.workflow/rules.md` § Cross-cutting policy keeps this repo's `.gitignore` block in step with `GI_ENTRIES`, so the two new lines go in both.
+- Offered for veto: Assumed: terms for the two kinds of e2e output; vetoed: none
+- Answer: "Hook, plus 2 install lines (Recommended)"
+- Decision: **D1** hooks owns the change; installer adds the two run-output lines. No ADR: the choice is cheap to reverse (a written `.gitignore` file and two block lines), so it fails the three-part test.
+
+## 2026-11-17 Deeper prompt
+
+**What this changes:** After a browser-suite run in a target project, nothing it produced reaches git: the evidence-capture hook marks each evidence folder it files as ignored, and `install.sh` ignores the runner's own output folders. The files stay on disk in the spec checkout for the steps that read them.
+
+**Why:** Traces, videos and screenshots from every run were being committed with the workflow data, cluttering history and diffs.
+
+**Ask:** Keep the history of a target project limited to code and tests: no browser-suite output of any kind is committed, while each spec still has its evidence on disk while it is being built, reviewed and signed off.
+
+**Goals:**
+- After a browser-suite run and a workflow-data commit, `git status` and the commit hold no screenshot, trace, video, log, JSON report or evidence index.
+- `test-results/` and `playwright-report/` are ignored in a freshly installed project and in one upgraded by re-running `install.sh`.
+- 3.11, 4.2 review-end-state and the 5.4 report still find the evidence on disk in the spec checkout.
+- The example profile, step files and retrospective no longer claim evidence is committed or linked after the merge.
+
+**Downstream:** asked in the first questioning ask
+
+**Tools and technologies:** asked in the first questioning ask
+
+**Gotchas:** asked in the first questioning ask
+
+**Not asked for:** removing evidence already committed in a project's history; changing what the hook captures; ignoring the toolchain records (`toolchain.json`, `toolchain.txt`) or result files.
+
+**Original request:** "We have a small issue. Currently the e2e tests results are saved up to the repo. I don't think the results need to be saved, just the actual tests themselves. I think this is cluttering things up."
+
+Revisions: first restatement.
+
+Agreement: pending, asked in the first questioning ask
+
+## 2026-11-17 Assumed: Phase 1 known-bad e2e results
+
+- Step: 0.3.8
+- Question: the 1.4 known-bad run copies the browser suite's JSON report into `artifacts/phase-1-known-bad/` by hand (`verification-setup.md:131-164`); keep it out of git too, or keep committing it?
+- Answer taken: keep it out of git: 1.4 writes it as ignored, the harness record (`harness.json`) stays committed.
+- Why safe to assume: the stakeholder chose "All e2e output" before the spec opened; 2.x reads the file on disk in the spec checkout, which it still is. A veto keeps it committed.
+
+## 2026-11-17 Assumed: run-output lines in the install block
+
+- Step: 0.3.8
+- Question: which run-output folders does `install.sh` ignore: only the two the example profile names (`test-results/`, `playwright-report/`), or also Playwright's `blob-report/` and `playwright/.cache/`?
+- Answer taken: only `test-results/` and `playwright-report/`, the folders the example profile and the `e2e_report` default use.
+- Why safe to assume: they cover the shipped layout; a project with another layout already owns its own `.gitignore` lines. A veto adds lines to `GI_ENTRIES`.
+
+## 2026-11-17 Assumed: sign-off report and retrospective after the merge
+
+- Step: 0.3.8
+- Question: the 5.4 report and the retrospective link to evidence folders that will no longer be in git. Link them anyway, or show each journey's outcome as text with the local path?
+- Answer taken: each journey row shows its outcome (from the evidence index) and the local path as text, saying the evidence is kept in the spec checkout only; no link.
+- Why safe to assume: the stakeholder accepted that the links go after the merge; text keeps the outcome readable in the PR. A veto keeps the links.
+
+## 2026-11-30 Questioning round 1
+
+- Offered for veto: Assumed: Phase 1 known-bad e2e results; Assumed: run-output lines in the install block; Assumed: sign-off report and retrospective after the merge; vetoed: none
+
+**Q1. Pass this deeper prompt on as written?**
+
+- Why now: first ask after 0.3.22.
+- Options: A: yes · B: change it
+- Recommended: A
+- Answer: "All recommended"
+- Decision: **D2** deeper prompt agreed as written.
+
+**Q2-Q4. Downstream, tools and technologies, gotchas?**
+
+- Options: none · name them
+- Recommended: none
+- Answer: "All recommended"
+- Decision: **D3** none known for all three.
+
+**Q5. Keep committing the e2e run's toolchain records (`toolchain.json`, `toolchain.txt`) beside the evidence?**
+
+- Why now: placement D1 put the ignore file in the folder the hook files into, which run-toolchain shares.
+- Options: A: keep them committed; the hook's `.gitignore` names only its own files · B: ignore the whole folder
+- Recommended: A, because the toolchain records are small text and the only committed proof the browser suite passed; the hook's own names are a closed set (codebase-map.md, Module audit, reuse row 2), and a blanket ignore would also hide `audit.json` and `audit-loop.json` (Module audit, constraint row 4).
+- Answer: "All recommended"
+- Decision: **D4** the hook's `.gitignore` names `e2e-results.json`, `evidence-index.json`, `JRN-*/` and `untagged/` only; toolchain and audit records stay committed. It is written right after the folder is created, before any evidence (Module audit, constraint row 1).
+
+**Q6. Settled design: the hook makes its evidence ignore itself (D4); `install.sh` and this repo's block ignore `test-results/` and `playwright-report/`; 1.4 writes its e2e report as ignored; the 5.4 report and retrospective show journey outcomes as text with the local path; the example profile's "gitignored" claim becomes true. Right?**
+
+- Answer: "All recommended"
+- Decision: **D5** settled design confirmed.
+
+Facts looked up instead of asked (0.3.10): None.
+
+## 2026-11-30 Deeper prompt
+
+Revision of the 2026-11-17 block with the first-ask answers filled in; every other line unchanged.
+
+**Downstream:** none known
+
+**Tools and technologies:** no preference
+
+**Gotchas:** spec 00026-evidence-tied-to-its-run (ready-for-dev) also changes `evidence-capture.sh`: a PreToolUse start marker and a missing-report record. Whichever spec lands second adds the other's new hook output to the ignore list and rebases its hook edits.
+
+Agreement: agreed in Questioning round 1
+
+## 2026-11-30 Scope decision: tracked evidence cleanup
+
+- Item: evidence committed by earlier specs stays tracked, since a `.gitignore` does not untrack files (module audit, Out of scope noticed, requirement).
+- Ruling: deferred, because untracking touches each project's existing history and finished specs, a choice outside this spec's agreed scope of new runs.
+- Handoff: [.workflow/deferred/tracked-evidence-cleanup.md](../../deferred/tracked-evidence-cleanup.md) (HITL), also listed in spec.md `deferred`
+
+## 2026-11-30 Scope decision: evidence re-run leftovers
+
+- Item: an interrupted run's files are not cleared when a later run files into the same folder (module audit, Out of scope noticed, bug).
+- Ruling: deferred, because it concerns which run's files share a folder, not whether they are committed.
+- Handoff: [.workflow/deferred/evidence-rerun-leftovers.md](../../deferred/evidence-rerun-leftovers.md) (AFK), also listed in spec.md `deferred`
+
+## 2026-11-30 Impact classification
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| evidence-capture folder layout | extend | adds a `.gitignore` naming the hook's own outputs, written right after `mkdir`; see data-model.md § Evidence folder |
+| `GI_ENTRIES` and this repo's `.gitignore` block | extend | two lines: `test-results/`, `playwright-report/`; see data-model.md § Install gitignore block |
+| e2e-browser example profile, run output line | refactor | the "gitignored" claim names where the lines come from |
+| verification-setup 1.4 known-bad browser report | refactor | the hook files it as `e2e-results.json`, ignored; no copy by hand beside `harness.json` |
+| implementation-finish 3.10 manual copy (hook not wired) | extend | the hand copy also writes the evidence folder's `.gitignore` |
+| sign-off 5.4 report Journeys rows, `assets/report.md` | refactor | outcome and local path as text, no link |
+| retrospective evidence source | refactor | browser-suite evidence is read on disk in the spec checkout, not from git |
+| commit-workflow-data.sh, check-merge-artifacts.sh, run-toolchain.sh | unchanged | `git add -A` and `git diff` skip ignored files |
+| evidence-capture and install-payload suites | extend | assert ignore state and the two block lines |
