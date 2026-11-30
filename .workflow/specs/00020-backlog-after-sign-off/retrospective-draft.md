@@ -8,7 +8,7 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00020-backlog-after-sign-off/spec.md` (capabilities: CAP-NEW-late-backlog-writes)
+- Spec: `.workflow/specs/00020-backlog-after-sign-off/spec.md` (capabilities: CAP-019)
 - Report: `.workflow/specs/00020-backlog-after-sign-off/report.md`
 - Tasks: 10 done (T1-T4 first build, T5-T7 the first 5.6 change request, T8-T10 the second), 0 split out
 - Evidence available: spec.md, verification-plan.md, report.md, tasks.md, design-log.md (three review cycles, three 5.4 pr-quality entries, two 5.5 rulings, two 5.6 change requests, rounds 3 and 4, two "Main moved" entries), proposals.md, artifacts/ (phase-1 rounds 1-2, T1-T10, gates w1-w4, r1, r2, review-cycle-1, review-cycle-2, review/pass-1, sign-off-5.4 with pr-quality.md, pr-quality-r1.md, pr-quality-r2.md), git `31f2f0b^..HEAD`, previous retrospective 00022
@@ -28,7 +28,7 @@ verdict: accepted-with-open-items
 
 | Spec item (end state, acceptance, target) | Met | Evidence |
 | --- | --- | --- |
-| CAP-NEW-late-backlog-writes success (1) pr-quality `--out` and `Recommended:` | yes | T4; "00020 JRN-006" in `lint/pr-quality-docs` |
+| CAP-019 success (1) pr-quality `--out` and `Recommended:` | yes | T4; "00020 JRN-006" in `lint/pr-quality-docs` |
 | success (2) 5.4 findings become `to ask` items, 5.9 keeps them | partly | 5.4 to 5.5 ran three times (design-log 5.4 entries); 5.9 has not run yet for this spec (review-end-state not_verifiable) |
 | success (3) done-spec append allowed, everything else denied | yes | T1, T5, T8; JRN-001 to JRN-003 |
 | success (4) existing verdicts unchanged | yes | JRN-004 |

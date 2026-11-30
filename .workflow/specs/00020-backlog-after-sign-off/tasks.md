@@ -3,7 +3,7 @@ tasks:
   - id: T1
     title: "Done-spec append rule in the write guard"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: []
     touches_core: false
     work_type: shell-scripts
@@ -21,7 +21,7 @@ tasks:
   - id: T2
     title: "Sign-off and discovered-work docs for late backlog lines"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -39,7 +39,7 @@ tasks:
   - id: T3
     title: "Write-guard hooks pass proposed content for backlog paths"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T1]
     touches_core: false
     work_type: shell-scripts
@@ -57,7 +57,7 @@ tasks:
   - id: T4
     title: "pr-quality report file and a recommended disposition per finding"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T2]
     touches_core: false
     work_type: agent-docs
@@ -75,7 +75,7 @@ tasks:
   - id: T5
     title: "Done-spec backlog check in its own sourced file"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T1]
     touches_core: false
     work_type: shell-scripts
@@ -93,7 +93,7 @@ tasks:
   - id: T6
     title: "One error-checked Codex helper for proposed content"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T3]
     touches_core: false
     work_type: shell-scripts
@@ -111,7 +111,7 @@ tasks:
   - id: T7
     title: "Late-line commit route and wording in the step files"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T2]
     touches_core: false
     work_type: agent-docs
@@ -129,7 +129,7 @@ tasks:
   - id: T8
     title: "Done-spec check takes its inputs as arguments"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T5]
     touches_core: false
     work_type: shell-scripts
@@ -145,7 +145,7 @@ tasks:
   - id: T9
     title: "_codex-patch.sh Purpose names everything it does"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: []
     touches_core: false
     work_type: shell-scripts
@@ -161,7 +161,7 @@ tasks:
   - id: T10
     title: "Late-line ask wording and the journey rows"
     status: done
-    capability: CAP-NEW-late-backlog-writes
+    capability: CAP-019
     depends_on: [T7]
     touches_core: false
     work_type: agent-docs

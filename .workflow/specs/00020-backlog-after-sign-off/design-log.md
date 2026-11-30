@@ -235,7 +235,7 @@ Facts looked up instead of asked (0.3.10): None.
 ## 2026-11-22 Phase 1: tests in tasks?
 
 - Step: 1.1
-- The spec adds a new capability (CAP-NEW-late-backlog-writes), so 1.2 builds the journey checks under `test-harness`. No browser suite: the project has no e2e profile.
+- The spec adds a new capability (CAP-019), so 1.2 builds the journey checks under `test-harness`. No browser suite: the project has no e2e profile.
 
 ## 2026-11-22 Discovered work: Phase 1 build notes (current work)
 
@@ -564,3 +564,22 @@ Patched directly: F6 (d9f6bb2)
 Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality.md). Items earlier sign-offs ruled are not repeated.
 
 - `done-backlog-helper-usage` (refactor): `_done-backlog.sh:15-18` lists `frontmatter_status`, `backlog_line_pattern` and `done_list_append_problem` as entry points in its Usage header, though only `done_spec_list_verdict` calls them. to ask (out of scope), recommended drop.
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5, second change request cycle)
+
+- Offered for veto: no assumptions
+- Approval: yes: "Approve both (Recommended)"
+- PR description: approved as shown
+- Proposals: all approved: "Approve all (Recommended)"
+- Ruling: done-backlog-helper-usage: dropped. Asked at 5.5.
+- Ruling: shared-status-reader: kept for later (B1). Asked at 5.5.
+- Ruling: backlog-regex-copies: kept for later (B2). Asked at 5.5.
+- Ruling: codex-profile-proposed: kept for later (B3). Asked at 5.5.
+- Ruling: sign-off-blocking-wording: kept for later (B4). Asked at 5.5.
+- Ruling: next-backlog-number-copies: kept for later (B5). Asked at 5.5.
+- Ruling: codex-spec-md-nesting: kept for later (B6). Asked at 5.5.
+- Ruling: pr-quality-drops: dropped. Asked at 5.5.
+- Ruling: pr-quality-drops-2: dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted: "Record as drafted (Recommended)"
+- Concerns for the retrospective: none
+- Follow-up: none
