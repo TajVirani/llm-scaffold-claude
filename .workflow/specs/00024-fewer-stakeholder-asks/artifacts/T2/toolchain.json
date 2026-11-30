@@ -5,20 +5,25 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t2/.workflow/profiles/agent-docs.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t2",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T2",
-  "tree": "0fac7151cf2eef72d55512231142766f2d30f787",
-  "ran_at": "2026-11-30T22:47:52Z",
+  "tree": "c33e4a0a9bb41ea0792ef1d21c82612b5ba07ed5",
+  "ran_at": "2026-11-30T23:27:10Z",
   "ran": 2,
   "selection": {
     "own": [
       "tests/lint/breakdown-shown-docs.sh"
     ],
-    "excluded": [],
+    "excluded": [
+      "tests/lint/assumptions-rule-docs.sh",
+      "tests/lint/deeper-prompt-goal-docs.sh"
+    ],
     "changed": [
+      ".agents/skills/feature-workflow/assets/design-log.md",
+      ".agents/skills/feature-workflow/assets/spec.md",
       ".agents/skills/feature-workflow/assets/tasks.md",
-      ".agents/skills/feature-workflow/modules/task-breakdown.md",
-      ".agents/skills/feature-workflow/modules/verification-setup.md",
-      "tests/README.md",
-      "tests/lint/size-budget-docs.sh"
+      ".agents/skills/feature-workflow/assets/work-backlog.md",
+      ".agents/skills/feature-workflow/modules/discovered-work.md",
+      ".agents/skills/feature-workflow/modules/implementation-waves.md",
+      ".agents/skills/project-setup/assets/docs/rules.md"
     ],
     "scoped": true,
     "e2e": false,
@@ -59,10 +64,10 @@
       "exit_code": 0,
       "scoped": true,
       "own": 1,
-      "excluded": 0,
-      "changed": 5,
+      "excluded": 2,
+      "changed": 7,
       "tests": {
-        "ran": 59,
+        "ran": 73,
         "failed": [],
         "expected": [],
         "baseline": []

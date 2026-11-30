@@ -1,5 +1,7 @@
+.agents/skills/feature-workflow/assets/design-log.md
+.agents/skills/feature-workflow/assets/spec.md
 .agents/skills/feature-workflow/assets/tasks.md
-.agents/skills/feature-workflow/modules/task-breakdown.md
-.agents/skills/feature-workflow/modules/verification-setup.md
-tests/README.md
-tests/lint/size-budget-docs.sh
+.agents/skills/feature-workflow/assets/work-backlog.md
+.agents/skills/feature-workflow/modules/discovered-work.md
+.agents/skills/feature-workflow/modules/implementation-waves.md
+.agents/skills/project-setup/assets/docs/rules.md

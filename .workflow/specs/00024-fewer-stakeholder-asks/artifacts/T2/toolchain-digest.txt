@@ -1,0 +1,2 @@
+Toolchain run for task T2 was stopped by SIGTERM while test ran; the keys after it did not run.
+Full output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T2/toolchain.txt

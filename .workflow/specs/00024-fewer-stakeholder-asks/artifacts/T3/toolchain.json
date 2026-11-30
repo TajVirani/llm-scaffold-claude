@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t3/.workflow/profiles/agent-docs.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t3",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T3",
-  "tree": "3a7a511221a0dfd48f47fd4bceb6a0a612df69f3",
-  "ran_at": "2026-11-30T22:38:22Z",
+  "tree": "3de37aaaf8c983ea0ed3d8035bb09ccb554de940",
+  "ran_at": "2026-11-30T23:14:39Z",
   "ran": 2,
   "selection": {
     "own": [
@@ -14,10 +14,12 @@
     ],
     "excluded": [
       "tests/lint/assumptions-rule-docs.sh",
-      "tests/lint/breakdown-shown-docs.sh"
+      "tests/lint/breakdown-shown-docs.sh",
+      "tests/lint/deeper-prompt-goal-docs.sh"
     ],
     "changed": [
-      ".agents/skills/feature-workflow/modules/questioning-loop.md"
+      ".agents/skills/feature-workflow/modules/questioning-loop.md",
+      "tests/lint/one-goal-docs.sh"
     ],
     "scoped": true,
     "e2e": false,
@@ -58,15 +60,18 @@
       "exit_code": 0,
       "scoped": true,
       "own": 1,
-      "excluded": 2,
-      "changed": 1,
+      "excluded": 3,
+      "changed": 2,
       "tests": {
-        "ran": 31,
+        "ran": 30,
         "failed": [],
         "expected": [],
         "baseline": []
       }
     }
   ],
-  "digest": ""
+  "digest": "",
+  "reused_from": "T3",
+  "reused_tree": "3de37aaaf8c983ea0ed3d8035bb09ccb554de940",
+  "reused_at": "2026-11-30T23:14:39Z"
 }

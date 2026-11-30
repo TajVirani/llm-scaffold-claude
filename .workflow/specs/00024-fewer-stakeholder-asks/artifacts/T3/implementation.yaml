@@ -1,0 +1,34 @@
+status: "done"
+summary: "Rework 1 (F4): the one-goal merge rule now lives only in 0.3.19 of questioning-loop.md; the Entry step points to it by name ('Unless **One goal** in [0.3.19](#settle-the-goal) applies, open the message with the block ...'). tests/lint/one-goal-docs.sh now checks that Entry names One goal and 0.3.19 and does not restate the merge condition, while its 0.3.19 checks are unchanged."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t3"
+branch: "task/00024-fewer-stakeholder-asks/T03-one-goal-one-question"
+base_commit: "2d94bdb7e1a26828963b53a864ad9f9495f6049d"
+head_commit: "8a5e9d88ad1e086605e4eeede0f08333dfbf7482"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/questioning-loop.md"
+  - "tests/lint/one-goal-docs.sh"
+tests_added:
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 Entry points to One goal in 0.3.19 by name", kind: "behaviour", purpose: "changed"}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 Entry leaves the merge condition to 0.3.19 instead of restating it", kind: "negative", purpose: "changed"}
+evidence:
+  red: "bash tests/lint/one-goal-docs.sh with questioning-loop.md at the base commit: 'FAIL JRN-004 Entry points to One goal in 0.3.19 by name', 'FAIL JRN-004 Entry leaves the merge condition to 0.3.19 instead of restating it'; RESULT passed=5 failed=2"
+  green: "bash tests/lint/one-goal-docs.sh: RESULT passed=7 failed=0. Neighbour suites run one by one with tests/run-all.sh --suite: stakeholder-asks-docs 89/89, step-list 36/36, review-escalation-docs 88/88, light-path-defaults 30/30, workflow-load-size 14/14"
+  suite: "bash $spec/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00024-fewer-stakeholder-asks --task-id T3 --cwd $PWD: lint pass, test pass (scoped, 30 ran, 0 failed)"
+  toolchain: ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "Keeping the condition words ('first round', 'no decision question') in Entry: dropped, since naming the condition there is the copy RL-008 asks us to remove; the pointer by name is enough for a reader to find the rule."
+  - "The deeper-prompt SKILL.md copy of the rule: F4 routes it to T4, so it is outside this rework."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff adds or changes no skill description."}
+  - {item: 2, verdict: "not-applicable", note: "The diff adds no agent."}
+  - {item: R1, verdict: "pass", note: "One new check name in tests/lint/one-goal-docs.sh:23-25 says what it checks; no new variables."}
+  - {item: R2, verdict: "not-applicable", note: "No workaround or trade-off added."}
+  - {item: R3, verdict: "pass", note: "The only changed comment is the suite's Covers header (tests/lint/one-goal-docs.sh:4-8), which states coverage, not code steps."}
+  - {item: R4, verdict: "pass", note: "The Covers header keeps its journey ids, which the test-harness profile requires ('A suite opens with # Suite: and # Covers:'); no ADR, task or .workflow/ path added."}
+  - {item: R5, verdict: "pass", note: "The header uses the doc's own section names (Entry, One goal, 0.3.19)."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over both changed files: exit 0, nothing listed."}

@@ -153,3 +153,4 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 Failed lenses: none
 Gaps: the lenses' not_checked and not_verifiable lines (whether agents follow the new asking rule in a live run, end-state lens; the review-lesson sweep beyond the changed files, standards lens).
 Outcome: rework 1 of 5
+Patched directly: F5 (c0ad447)
