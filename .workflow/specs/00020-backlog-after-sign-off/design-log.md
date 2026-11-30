@@ -396,3 +396,10 @@ Facts looked up instead of asked (0.3.10): the 300 threshold is a pr-quality heu
 - 2.2 specifiable: yes, every slice from D12 and D13.
 - Size: within the project defaults: 7 tasks (T1-T4 done), about 17 predicted non-test files
 - Decision: **D14** three tasks T5-T7 in one wave as shown. Answer: "Approve (Recommended)"
+
+## 2026-11-30 Assumed: edges from the change-request tasks to done tasks
+
+- Step: 2.5
+- Question: `task-waves.sh` implied edges T1 -> T5, T3 -> T6 and T2 -> T7 (the same predicted files). Add them, or take them back to the quiz?
+- Answer taken: add them as `depends_on`. Waves come out T5 and T7 in wave 2 and T6 in wave 3, not the one wave D14 approved: T6 waits for the T5 and T7 merges, but no task waits on unfinished work.
+- Why safe to assume: the blockers are all `done`, so the edges only order merges; the slices, files and sizes D14 approved are unchanged.

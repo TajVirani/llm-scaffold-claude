@@ -72,6 +72,60 @@ tasks:
     tests: ["tests/lint/pr-quality-docs.sh"]
     pr: null
     issue: null
+  - id: T5
+    title: "Done-spec backlog check in its own sourced file"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T1]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "check-write.sh --cwd --path --proposed (tests/scripts/check-write-paths.sh, 00020 JRN-001 to JRN-004) and commit-workflow-data.sh <spec-dir> -m (tests/scripts/commit-workflow-data.sh, 00020 JRN-007)"
+    file: tasks/T05-done-backlog-helper.md
+    branch: task/00020-backlog-after-sign-off/T05-done-backlog-helper
+    predicted_files: [".agents/skills/feature-workflow/scripts/check-write.sh", ".agents/skills/feature-workflow/scripts/_done-backlog.sh", ".agents/skills/feature-workflow/scripts/commit-workflow-data.sh", "tests/scripts/check-write-paths.sh"]
+    size: {files: 4, est_lines: 130, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/scripts/commit-workflow-data.sh"]
+    pr: null
+    issue: null
+  - id: T6
+    title: "One error-checked Codex helper for proposed content"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T3]
+    touches_core: false
+    work_type: null
+    module: "hooks"
+    seam: "the Codex hook fed apply_patch payloads by tests/hooks/codex-adapters.sh (00020 JRN-005, JRN-008)"
+    file: tasks/T06-codex-proposed-helper.md
+    branch: task/00020-backlog-after-sign-off/T06-codex-proposed-helper
+    predicted_files: [".agents/hooks/codex-write-guard.sh", "tests/hooks/codex-adapters.sh"]
+    size: {files: 2, est_lines: 40, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/hooks/codex-adapters.sh"]
+    pr: null
+    issue: null
+  - id: T7
+    title: "Late-line commit route and wording in the step files"
+    status: pending
+    capability: CAP-NEW-late-backlog-writes
+    depends_on: [T2]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "step-file text read by tests/lint/done-folder-docs.sh (00020 JRN-006, JRN-009)"
+    file: tasks/T07-late-line-docs.md
+    branch: task/00020-backlog-after-sign-off/T07-late-line-docs
+    predicted_files: [".agents/skills/feature-workflow/modules/discovered-work.md", ".agents/skills/feature-workflow/modules/sign-off.md", "PLAN/decision-flow-reference.md", "tests/README.md"]
+    size: {files: 4, est_lines: 60, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/done-folder-docs.sh"]
+    pr: null
+    issue: null
 ---
 
 # Tasks: Record leftovers found after sign-off in the work backlog
@@ -86,6 +140,9 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 | 1 | [T2](tasks/T02-sign-off-backlog-docs.md) | Sign-off and discovered-work docs for late backlog lines | M (6 files, ~90 lines) | afk | none |
 | 2 | [T3](tasks/T03-hooks-pass-proposed.md) | Write-guard hooks pass proposed content for backlog paths | S (2 files, ~20 lines) | afk | none |
 | 2 | [T4](tasks/T04-pr-quality-recommended.md) | pr-quality report file and a recommended disposition per finding | S (1 file, ~15 lines) | afk | none |
+| 2 | [T5](tasks/T05-done-backlog-helper.md) | Done-spec backlog check in its own sourced file | S (4 files, ~130 lines) | afk | T1 (done): edge |
+| 3 | [T6](tasks/T06-codex-proposed-helper.md) | One error-checked Codex helper for proposed content | S (2 files, ~40 lines) | afk | T3 (done): edge |
+| 2 | [T7](tasks/T07-late-line-docs.md) | Late-line commit route and wording in the step files | S (4 files, ~60 lines) | afk | T2 (done): edge |
 
 ## Dependency graph
 
@@ -93,4 +150,7 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 graph LR
   T1 --> T3
   T2 --> T4
+  T1 --> T5
+  T3 --> T6
+  T2 --> T7
 ```
