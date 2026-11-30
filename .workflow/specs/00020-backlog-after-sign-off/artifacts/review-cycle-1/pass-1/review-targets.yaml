@@ -1,0 +1,51 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+head: "9a61bed5a3c2c8ac8c53d047d003e53b562e1f6c"
+measurements:
+  - target: "Implementation resume load"
+    kind: performance
+    threshold: "at most 55000 bytes (baseline 54993)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^implementation resume:'"
+    measured: "54991 bytes (limit 55000)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00020-backlog-after-sign-off/artifacts/review/pass-1/targets/implementation-resume-load.txt"
+    reason: ""
+  - target: "New-feature start load"
+    kind: performance
+    threshold: "at most 45000 bytes (baseline 41392)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^new-feature start:'"
+    measured: "41390 bytes (limit 45000)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00020-backlog-after-sign-off/artifacts/review/pass-1/targets/new-feature-start-load.txt"
+    reason: ""
+  - target: "Errors"
+    kind: error
+    threshold: "the guard fails closed: every done-spec case without proposed content denies"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Not measurable as a number: the row gives no command and says it is asserted per case by JRN-003 and JRN-005"
+  - target: "Coverage"
+    kind: coverage
+    threshold: "none set"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Not measurable: the row gives no command; no bash line-coverage tool is installed (.workflow/deferred/bash-line-coverage.md)"
+findings: []
+checked:
+  - "Implementation resume load: bash tests/lint/workflow-load-size.sh | grep '^implementation resume:' (exit 0, 54991 bytes, limit 55000)"
+  - "New-feature start load: bash tests/lint/workflow-load-size.sh | grep '^new-feature start:' (exit 0, 41390 bytes, limit 45000)"
+  - "Before the two measurements, one diagnostic full run of tests/lint/workflow-load-size.sh (exit 0, RESULT passed=14 failed=0), saved to targets/full-suite-resume-run.txt; it is not a target measurement"
+not_checked:
+  - "Errors: not measurable: the row gives no command; asserted per case by JRN-003 and JRN-005"
+  - "Coverage: not measurable: the row gives no command; no bash line-coverage tool is installed"
+  - "Start: no serve command in the profiles for shell-scripts or agent-docs (both serve keys are empty); nothing was started, and the two load measurements do not need a running build"
