@@ -85,7 +85,7 @@ Facts looked up instead of asked (0.3.10): <fact>: <answer> (source `<path:line>
 
 ## YYYY-MM-DD Assumed: <the question, in a phrase>
 
-<!-- Any step. A question whose answer changes no observable behaviour, acceptance criteria, scope or publication and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, "Asking the stakeholder"). Add the `Shown:` line when the next stakeholder update shows the assumption with its reason; it stands unless the stakeholder objects. An objection made after that reply is a change, logged in a new entry that names this one as superseded. -->
+<!-- Any step. A question whose answer changes no observable behaviour, acceptance criteria, scope or publication and gates nothing hard to reverse: its recommended answer was taken without asking. Add the `Shown:` line when the next stakeholder update shows the assumption with its reason; it stands unless the stakeholder objects. An objection made after that reply is a change, logged in a new entry that names this one as superseded. -->
 
 - Step: <node>
 - Question: <the question as it would have been asked, with the options>
