@@ -1,0 +1,3 @@
+tests/scripts/check-task-result.sh
+tests/lint/test-purpose-rules-docs.sh
+tests/lint/test-purpose-agents-docs.sh

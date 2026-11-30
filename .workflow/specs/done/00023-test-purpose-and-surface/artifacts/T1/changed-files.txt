@@ -1,0 +1,2 @@
+.agents/skills/feature-workflow/scripts/check-task-result.sh
+tests/scripts/check-task-result.sh

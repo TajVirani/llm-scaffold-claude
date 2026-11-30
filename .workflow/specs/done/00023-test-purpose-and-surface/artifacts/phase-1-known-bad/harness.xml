@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="86" failures="8">
+  <testsuite name="run-all" tests="86" failures="8">
+    <testcase name="tests/scripts/budget-check.sh" time="262"/>
+    <testcase name="tests/scripts/check-comments.sh" time="6"/>
+    <testcase name="tests/scripts/check-merge-artifacts.sh" time="57"/>
+    <testcase name="tests/scripts/check-pr-body.sh" time="60"/>
+    <testcase name="tests/scripts/check-review-findings.sh" time="43"/>
+    <testcase name="tests/scripts/check-task-result.sh" time="198">
+      <failure message="suite exited 1">FAIL JRN-005 a tests_added entry without a purpose, under a plan with a Purpose column, exits 1 naming the entry
+       rc=0: status: done  task: T2  head: 9f8e7d6  files: 2  tests: 4 (behaviour 2, negative 1, edge 1)  discovered_work: 1  self_review: 4 (fixed 1)
+FAIL JRN-005 a purpose other than changed, preserved or fault exits 1 naming the entry
+       rc=0: status: done  task: T3  head: 9f8e7d6  files: 2  tests: 4 (behaviour 2, negative 1, edge 1)  discovered_work: 1  self_review: 4 (fixed 1)
+</failure>
+    </testcase>
+    <testcase name="tests/scripts/check-write-paths.sh" time="796"/>
+    <testcase name="tests/scripts/check-write-tier-a.sh" time="735"/>
+    <testcase name="tests/scripts/commit-workflow-data.sh" time="64"/>
+    <testcase name="tests/scripts/generate-boundary-config.sh" time="39"/>
+    <testcase name="tests/scripts/generate-codex-agents.sh" time="93"/>
+    <testcase name="tests/scripts/handoff-skill.sh" time="8"/>
+    <testcase name="tests/scripts/initiative-conversion.sh" time="35"/>
+    <testcase name="tests/scripts/initiative-emission.sh" time="23"/>
+    <testcase name="tests/scripts/initiative-merge.sh" time="132"/>
+    <testcase name="tests/scripts/initiative-transition.sh" time="117"/>
+    <testcase name="tests/scripts/install-claude-settings.sh" time="974"/>
+    <testcase name="tests/scripts/install-codex-config.sh" time="466"/>
+    <testcase name="tests/scripts/install-codex-tui.sh" time="355"/>
+    <testcase name="tests/scripts/install-hosts.sh" time="772"/>
+    <testcase name="tests/scripts/install-old-format.sh" time="418"/>
+    <testcase name="tests/scripts/install-payload.sh" time="465"/>
+    <testcase name="tests/scripts/install-upgrade.sh" time="1582"/>
+    <testcase name="tests/scripts/install-workflow-data.sh" time="563"/>
+    <testcase name="tests/scripts/issue-tracking-setup.sh" time="94"/>
+    <testcase name="tests/scripts/issue-tracking.sh" time="166"/>
+    <testcase name="tests/scripts/lib-test-paths.sh" time="38"/>
+    <testcase name="tests/scripts/lib-workflow-paths.sh" time="59"/>
+    <testcase name="tests/scripts/move-to-done.sh" time="229"/>
+    <testcase name="tests/scripts/next-spec-number.sh" time="59"/>
+    <testcase name="tests/scripts/resolve-launch-initiative.sh" time="33"/>
+    <testcase name="tests/scripts/resolve-launch.sh" time="171"/>
+    <testcase name="tests/scripts/retrospective-evidence.sh" time="4"/>
+    <testcase name="tests/scripts/review-lessons.sh" time="77"/>
+    <testcase name="tests/scripts/run-all-selection.sh" time="464">
+      <failure message="suite exited 1">FAIL the sleeper suite was running when HUP was sent
+       rc=1 want=0: 
+FAIL the runner's results directory existed while the suite ran (HUP case)
+       rc=1 want=0: 
+</failure>
+    </testcase>
+    <testcase name="tests/scripts/run-toolchain.sh" time="1109"/>
+    <testcase name="tests/scripts/sign-off-pr.sh" time="12"/>
+    <testcase name="tests/scripts/spec-worktree.sh" time="252">
+      <failure message="suite exited 1">FAIL from the main checkout: 002 listed as running in its spec worktree
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+</failure>
+    </testcase>
+    <testcase name="tests/scripts/status-transition-specs.sh" time="387"/>
+    <testcase name="tests/scripts/status-transition-tasks.sh" time="329"/>
+    <testcase name="tests/scripts/step-progress.sh" time="51"/>
+    <testcase name="tests/scripts/task-breakdown.sh" time="283"/>
+    <testcase name="tests/scripts/term-list.sh" time="41"/>
+    <testcase name="tests/scripts/tracker-adoption.sh" time="302"/>
+    <testcase name="tests/scripts/upstream-diff.sh" time="33"/>
+    <testcase name="tests/scripts/worktree-setup.sh" time="261"/>
+    <testcase name="tests/hooks/audit-agent-worktrees.sh" time="27"/>
+    <testcase name="tests/hooks/audit-sync-resume.sh" time="1014">
+      <failure message="suite exited 1">FAIL in-progress listed with step
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL blocked listed with blocked_from + condition
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL broken frontmatter flagged
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL no .step marker noted
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL discovered work blocked -&gt; prompt pending
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL an older size budget block has no pending prompt and resumes without a ruling
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL handoff naming a spec listed with the spec list; footer names both skills
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+</failure>
+    </testcase>
+    <testcase name="tests/hooks/block-destructive-git.sh" time="35"/>
+    <testcase name="tests/hooks/codex-adapters.sh" time="312"/>
+    <testcase name="tests/hooks/codex-pre-spawn-initiative.sh" time="53"/>
+    <testcase name="tests/hooks/codex-shim.sh" time="138"/>
+    <testcase name="tests/hooks/evidence-capture-fixture.sh" time="68"/>
+    <testcase name="tests/hooks/evidence-capture.sh" time="102"/>
+    <testcase name="tests/hooks/initiative-write-guards.sh" time="79"/>
+    <testcase name="tests/hooks/pre-launch.sh" time="83"/>
+    <testcase name="tests/hooks/session-start-initiatives.sh" time="104"/>
+    <testcase name="tests/hooks/worktree-guard.sh" time="984"/>
+    <testcase name="tests/hooks/write-guards.sh" time="438"/>
+    <testcase name="tests/lint/affected-area.sh" time="9"/>
+    <testcase name="tests/lint/agent-worktree-docs.sh" time="4"/>
+    <testcase name="tests/lint/comments.sh" time="2"/>
+    <testcase name="tests/lint/done-folder-docs.sh" time="4"/>
+    <testcase name="tests/lint/frontmatter.sh" time="31"/>
+    <testcase name="tests/lint/honest-results-docs.sh" time="9"/>
+    <testcase name="tests/lint/install-matcher-docs.sh" time="5"/>
+    <testcase name="tests/lint/issue-tracking-docs.sh" time="21"/>
+    <testcase name="tests/lint/light-path-defaults.sh" time="4"/>
+    <testcase name="tests/lint/md-links.sh" time="71"/>
+    <testcase name="tests/lint/pr-quality-docs.sh" time="9"/>
+    <testcase name="tests/lint/review-escalation-docs.sh" time="22"/>
+    <testcase name="tests/lint/review-lessons.sh" time="53"/>
+    <testcase name="tests/lint/shared-rule-homes.sh" time="28"/>
+    <testcase name="tests/lint/shared-tracker-logic.sh" time="18"/>
+    <testcase name="tests/lint/size-budget-docs.sh" time="12"/>
+    <testcase name="tests/lint/stakeholder-asks-docs.sh" time="8"/>
+    <testcase name="tests/lint/standards-coverage-docs.sh" time="2"/>
+    <testcase name="tests/lint/step-list.sh" time="99"/>
+    <testcase name="tests/lint/step-routing.sh" time="24"/>
+    <testcase name="tests/lint/symlinks.sh" time="4"/>
+    <testcase name="tests/lint/test-purpose-agents-docs.sh" time="1">
+      <failure message="suite exited 1">FAIL JRN-006 implementation.md asks for a purpose on the tests_added entries
+       .agents/agents/implementation.md
+FAIL JRN-006 implementation.md names the purposes changed, preserved and fault together
+       .agents/agents/implementation.md
+FAIL JRN-006 implementation.md says never to weaken a preserved test to make it fail
+       .agents/agents/implementation.md
+FAIL JRN-006 review-end-state.md judges a test against its purpose
+       .agents/agents/review-end-state.md
+FAIL JRN-006 review-end-state.md names the purposes changed, preserved and fault together
+       .agents/agents/review-end-state.md
+</failure>
+    </testcase>
+    <testcase name="tests/lint/test-purpose-plan-docs.sh" time="2">
+      <failure message="suite exited 1">FAIL JRN-001 the Journeys table has a Purpose column
+       | Id | Journey | Proves | Steps | Expected outcome | Check |
+FAIL JRN-001 the Journeys table has a Surface column
+       | Id | Journey | Proves | Steps | Expected outcome | Check |
+FAIL JRN-001 the template names the three purposes changed, preserved and fault together
+       .agents/skills/feature-workflow/assets/verification-plan.md
+FAIL JRN-001 the template names the surfaces harness, cli, api, browser and existing together
+       .agents/skills/feature-workflow/assets/verification-plan.md
+FAIL JRN-001 the 0.5.2 Journeys step asks for a Purpose and a Surface
+       .agents/skills/feature-workflow/modules/discovery-impact.md 0.5
+FAIL JRN-001 0.5 says to choose the cheapest surface that proves the journey
+       .agents/skills/feature-workflow/modules/discovery-impact.md 0.5
+FAIL JRN-001 0.5 says the cheapest surface is the one that crosses the journey's boundary
+       .agents/skills/feature-workflow/modules/discovery-impact.md 0.5
+FAIL JRN-001 0.5 says a journey an existing check already proves links that check
+       .agents/skills/feature-workflow/modules/discovery-impact.md 0.5
+</failure>
+    </testcase>
+    <testcase name="tests/lint/test-purpose-rules-docs.sh" time="2">
+      <failure message="suite exited 1">FAIL JRN-002 1.4 says a changed test must fail on an assertion
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.4
+FAIL JRN-002 1.4 says a changed test that passes on the old code reopens its task
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.4
+FAIL JRN-002 1.4 says a preserved test must pass
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.4
+FAIL JRN-002 1.4 says a preserved test is never weakened to make it fail
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.4
+FAIL JRN-002 1.4 leaves fault tests to the 3.11 check
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.4
+FAIL JRN-002 no line of verification-setup.md requires every journey test to fail
+       got=143 want=
+FAIL JRN-002 no line of verification-setup.md keeps the fault run that always runs
+       got=143 want=
+FAIL JRN-002 no line of verification-setup.md requires every new test to fail
+       got=3 166 want=
+FAIL JRN-002 no line of verification-setup.md requires every test the tasks added to fail
+       got=164 want=
+FAIL JRN-002 every artifacts/phase-1-known-bad path in verification-setup.md starts at &lt;spec checkout&gt;
+       got=146 164 want=
+FAIL JRN-003 3.11 runs each fault journey as a control run
+       .agents/skills/feature-workflow/modules/implementation-finish.md 3.10-3.11
+FAIL JRN-003 3.11 runs the control run before the perturbed run
+       .agents/skills/feature-workflow/modules/implementation-finish.md 3.10-3.11
+FAIL JRN-003 3.11 passes the control run only when it is green
+       .agents/skills/feature-workflow/modules/implementation-finish.md 3.10-3.11
+FAIL JRN-003 3.11 passes the perturbed run when it shows the journey's declared outcome
+       .agents/skills/feature-workflow/modules/implementation-finish.md 3.10-3.11
+FAIL JRN-004 1.3 builds the browser suite for journeys whose Surface is browser
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.3
+FAIL JRN-004 1.3 no longer asks for one test per journey
+       .agents/skills/feature-workflow/modules/verification-setup.md 1.3
+FAIL JRN-004 no line of verification-setup.md asks for the fault switch 1.4 used
+       got=123 want=
+FAIL JRN-004 the Phase 1 done line no longer requires a browser suite for every spec
+       got=3 want=
+FAIL JRN-004 the Tests in tasks rule ties the browser suite to a browser Surface
+       .agents/skills/feature-workflow/modules/verification-setup.md Tests in tasks
+FAIL JRN-004 3.13 reads the journeys' surfaces
+       .agents/skills/feature-workflow/modules/implementation-waves.md 3.13
+FAIL JRN-004 3.13 no longer says both suites always exist on the full path
+       .agents/skills/feature-workflow/modules/implementation-waves.md 3.13
+</failure>
+    </testcase>
+    <testcase name="tests/lint/upstream-lineage.sh" time="11"/>
+    <testcase name="tests/lint/workflow-load-size.sh" time="29">
+      <failure message="suite exited 1">FAIL the hook offers the one in-flight draft spec
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+</failure>
+    </testcase>
+    <testcase name="tests/lint/worktree-setup-docs.sh" time="5"/>
+  </testsuite>
+</testsuites>

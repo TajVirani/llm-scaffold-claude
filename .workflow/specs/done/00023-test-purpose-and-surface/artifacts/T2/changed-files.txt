@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/assets/task.md
+.agents/skills/feature-workflow/assets/verification-plan.md
+.agents/skills/feature-workflow/modules/discovery-impact.md
+.agents/skills/feature-workflow/modules/task-breakdown.md

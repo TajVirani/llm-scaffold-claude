@@ -61,15 +61,16 @@ export default defineConfig({
 
 ### Required `e2e/fixtures.ts`
 
-An auto fixture attaches console errors and network failures to every test, and honours the 1.4 fault switch: with `E2E_INJECT_FAULT=1`, every app API request is answered with a 500, so every journey must fail.
+An auto fixture attaches console errors and network failures to every test, and holds the fault switch for fault journeys. A fault journey's file names the dependency its row says fails, as a route (`test.use({ faultRoute: '**/api/payments/**' })`); with `E2E_INJECT_FAULT=1`, only requests to that route are answered with a 500. 3.11 runs each fault journey twice on the green build: a control run without the switch, which must pass, then a run with it, which must show the row's Expected outcome. Journeys that set no `faultRoute` ignore the switch.
 
 ```ts
 import { test as base, expect } from '@playwright/test';
 
-export const test = base.extend<{ browserLogs: void }>({
-  browserLogs: [async ({ page }, use, testInfo) => {
-    if (process.env.E2E_INJECT_FAULT === '1') {
-      await page.route('**/api/**', (route) => route.fulfill({ status: 500, body: 'E2E_INJECT_FAULT' }));
+export const test = base.extend<{ faultRoute: string; browserLogs: void }>({
+  faultRoute: ['', { option: true }],
+  browserLogs: [async ({ page, faultRoute }, use, testInfo) => {
+    if (process.env.E2E_INJECT_FAULT === '1' && faultRoute) {
+      await page.route(faultRoute, (route) => route.fulfill({ status: 500, body: 'E2E_INJECT_FAULT' }));
     }
     const consoleErrors: string[] = [];
     const network: string[] = [];
@@ -85,7 +86,7 @@ export const test = base.extend<{ browserLogs: void }>({
 export { expect };
 ```
 
-Change `'**/api/**'` to the app's API prefix. A HAR per test (`recordHar` on a custom context fixture) is optional and heavy; leave it off unless a journey needs request bodies as evidence.
+Set `faultRoute` to the route of the dependency the fault row names, never the whole API. A HAR per test (`recordHar` on a custom context fixture) is optional and heavy; leave it off unless a journey needs request bodies as evidence.
 
 ## Toolchain
 
@@ -113,10 +114,10 @@ rule_set: "oxlint defaults + vendored anti-slop (all generic rules at error, plu
 
 ## Mini-review checklist
 
-- [ ] Every journey row in `verification-plan.md` has exactly one test (or describe block) titled and tagged with its `JRN-###` id, and each test drives only that journey's steps.
+- [ ] Every journey row in `verification-plan.md` whose Surface is `browser` has exactly one test (or describe block) titled and tagged with its `JRN-###` id, and each test drives only that journey's steps.
 - [ ] Each journey ends by asserting the expected outcome the journey row names, as the user sees it, not an intermediate state or a network call.
 - [ ] Assertions use user-facing locators (role, label, text) or an agreed test id; no CSS or XPath chains tied to markup structure.
 - [ ] No test depends on another test's state or run order; each seeds its own data from `e2e/data/` or the fixtures.
-- [ ] The journey would fail under `E2E_INJECT_FAULT=1`: it asserts something that needs the backend, not only static page content.
+- [ ] A fault journey sets `faultRoute` to the dependency its row names, passes with `E2E_INJECT_FAULT` unset (the 3.11 control) and asserts the row's Expected outcome with `E2E_INJECT_FAULT=1`; no other journey sets `faultRoute`.
 - [ ] Stubs with `page.route` are limited to third-party services the journey row names as out of scope; the app's own API is never stubbed outside the fault switch.
 - [ ] Whether a console error should fail this journey is decided per journey and stated in the test (assert empty, or leave it attached), not left implicit.

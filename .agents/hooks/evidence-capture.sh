@@ -10,7 +10,7 @@
 #   evidence matters most, so both events are wired. The hook never reads tool_response or error: the JSON report is the source. Paths from the payload `cwd` (a task worktree for a sub-agent); .workflow/specs/ and the gitignored .step
 #   markers are read in the spec checkout (lib/workflow-paths.sh wf_project_root: the main checkout or a spec worktree; an agent
 #   worktree under .workflow/.worktrees/ counts as the checkout it sits in, so a 1.4 run in a scratch worktree there files its evidence in the spec checkout).
-# Match (leading NAME=value env assignments are skipped first; E2E_INJECT_FAULT=1 among them marks the run fault-injected, 1.4):
+# Match (leading NAME=value env assignments are skipped first; E2E_INJECT_FAULT=1 among them marks the run fault-injected):
 #   - the command starts with the `e2e` value of the e2e-browser profile's Toolchain block (.workflow/profiles/e2e-browser.md in cwd, then the
 #     spec checkout), or with `npx playwright test`; followed by end of command or whitespace (agents append --grep @<journey id>, --project, -x); or
 #   - the command runs run-toolchain.sh with --e2e (3.10); its --spec-dir, --task-id, --cwd and --work-type / --profile are used when they

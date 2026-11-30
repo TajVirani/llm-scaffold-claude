@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/modules/implementation-waves.md
+.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/modules/verification-setup.md
+.agents/skills/project-setup/assets/profiles/examples/e2e-browser.md

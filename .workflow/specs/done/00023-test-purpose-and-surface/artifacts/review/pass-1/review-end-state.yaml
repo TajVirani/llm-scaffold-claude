@@ -1,0 +1,48 @@
+lens: review-end-state
+status: done
+blocked_reason: ""
+baseline_revision: "0fb8032c7b45c602076274e22c61faaacbc9f9ca"
+head: "9c4d8751f71fa2f6f7399fde28088fae425511e2"
+findings:
+  - id: RE-1
+    category: missing
+    severity: medium
+    confidence: 85
+    location: ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:64"
+    claim: "The example e2e-browser profile still carries the blanket fault rule and the one-browser-test-per-journey rule the spec removes: its fixture text says every journey must fail under E2E_INJECT_FAULT=1, and its mini-review checklist says every journey row has a browser test that would fail under that switch."
+    consequence: "This example is the source the project-standards interview offers for a target project's e2e-browser profile. A project that adopts it gets a 3.8 mini-review that marks a correct offline or error-recovery browser journey as a breach because it does not fail under a dead backend. It also asks for a browser test for every journey, including the harness, cli and existing ones that 1.3 now leaves out of the browser suite. That is the push toward breaking correct recovery tests that the spec says it removes."
+    evidence:
+      basis: "spec.md Why: 'requires every new browser journey to fail again when all API requests return 500, which proves little and can fail a correct offline or error-recovery journey'; Success signal: 'so no agent is pushed to break a correct compatibility or recovery test'; CAP-NEW-test-purpose success: '1.4 no longer requires every journey to fail under a blanket 500 fault ... the full path builds a browser suite only for browser journeys'"
+      diff: "Unchanged by this change (the diff stat lists no project-setup file). e2e-browser.md:64 'honours the 1.4 fault switch: with `E2E_INJECT_FAULT=1`, every app API request is answered with a 500, so every journey must fail.'; :116 '- [ ] Every journey row in `verification-plan.md` has exactly one test ...'; :120 '- [ ] The journey would fail under `E2E_INJECT_FAULT=1` ...'. Search: rg --hidden 'E2E_INJECT_FAULT|every journey' .agents finds these, plus stale 1.4 comments in .agents/hooks/evidence-capture.sh:13. The project-standards SKILL.md:30 offers the examples as candidate answers."
+    suggested_fix: "Rewrite the example's fixture paragraph and the two checklist lines to match the new rules: a per-fault-journey switch, off by default, used by 3.11; one test per journey whose Surface is browser; a fault journey judged by its declared outcome. Pin the new lines in tests/lint/test-purpose-rules-docs.sh."
+  - id: RE-2
+    category: wrong
+    severity: medium
+    confidence: 85
+    location: ".agents/skills/feature-workflow/modules/verification-setup.md:173"
+    claim: "1.4 sends every fault test to 3.11: task-added tests in the tests-in-tasks pass ('a fault test waits for 3.11') and Phase 1 harness tests ('leave them for 3.11'). But the 3.11 fault check runs only rows of ## Journeys whose Purpose is fault. A fault test that is not a journey row is never given its control and perturbed runs."
+    consequence: "The orchestrator thinks a fault test has been deferred to a later check that never runs it. Such a test is never held to its purpose's rule by the workflow, only by the implementation agent's own claim. That breaks the promise that fault tests are checked at 3.11 from a green control."
+    evidence:
+      basis: "CAP-NEW-test-purpose success: 'fault tests are checked at 3.11 from a green control'"
+      diff: "verification-setup.md:173 '+... a changed test fails on an assertion, a preserved test passes, a fault test waits for 3.11.' and :152 '+... Fault tests may show either status here; leave them for 3.11.' versus implementation-finish.md:9 '+**Fault check from a green control.** 1.4 left every journey whose Purpose in `## Journeys` is `fault` to this step ... Run each fault journey's check twice'"
+    suggested_fix: "Choose one: have 3.11 also run each `tests_added` entry whose purpose is fault (control run, then perturbed run), or have 1.4 and the implementation agent require every fault test to be a fault journey row."
+checked:
+  - "Diff pinned: baseline 0fb8032c7b45c602076274e22c61faaacbc9f9ca to HEAD 9c4d875, 16 files outside the spec folder, read completely; code identical between merge 869b5f8 and HEAD."
+  - "CAP-NEW-test-purpose against its success criterion: verification-setup (1.2, 1.3, 1.4, 1.5, tests in tasks), implementation and review-end-state agents state the three purpose rules. task-breakdown 2.5 step 3 carries purpose and surface into acceptance criteria. implementation-waves 3.13 reads surfaces. I read 'task-breakdown and implementation-waves state the three purpose rules' as met by these, since neither step judges a test."
+  - "End state 1 (template Purpose/Surface columns, 0.5.2 cheapest surface and existing-check link): met in assets/verification-plan.md and discovery-impact.md."
+  - "End state 2 (1.4 three rules, blanket E2E_INJECT_FAULT rule gone from 1.4): met in verification-setup.md; see RE-1 for the leftover in the example profile."
+  - "End state 3 (3.11 control run then perturbed run per fault journey): met in implementation-finish.md; see RE-2 for fault tests that are not journeys."
+  - "End state 4 (1.3 only for browser journeys; 3.13 no longer says both suites always exist): met."
+  - "End state 5 (implementation agent writes purpose; checker rejects a missing or unknown purpose when the plan has a Purpose column): met. Probe in scratch worktree: the shipped assets/verification-plan.md template as the plan, a T1 implementation.yaml with no purpose -> 'tests_added[0].purpose: missing, required because the spec's verification plan has a Purpose column', rc=1."
+  - "End state 6 (review-end-state judges by purpose): met (new step 6)."
+  - "Constraint: a changed test still reopens its task when it passes on the old code: kept in 1.4 bullets and the tests-in-tasks pass."
+  - "Constraint: no journey dropped / existing check linked: template Surface 'existing', 0.5.2, 1.2 done-when, task-breakdown step 3."
+  - "Constraint: ADR-0004 byte budget: tests/run-all.sh --suite lint/workflow-load-size passed=14 failed=0 in the scratch worktree."
+  - "Non-goals: no browser suite added for this repo; no script parses test purposes beyond the result-file shape check that End state 5 asks for."
+  - "JRN-001 to JRN-006: scratch run of tests/run-all.sh with lint/test-purpose-plan-docs (11/11), lint/test-purpose-rules-docs (26/26), lint/test-purpose-agents-docs (6/6), scripts/check-task-result (157/157): all pass."
+  - "Artifacts read: phase-1-known-bad/record.md (the new JRN checks were red on the known-bad build, and the kept-behaviour JRN-005 cases were green), gate-3.9-w1/toolchain.txt (TOTAL passed=5068 failed=0), gate-3.9-w1/toolchain.json, T1-T4 implementation.yaml tests_added and the T1 evidence."
+not_verifiable:
+  - "Target projects that already copied the old e2e-browser example into .workflow/profiles/e2e-browser.md keep the blanket fault checklist line. That is outside this repo. Check whether a migration note or project-standards re-run is wanted."
+not_checked:
+  - "T1 labels the test 'a Purpose cell outside the Journeys header row does not make purpose required' as `changed`, but by its own red evidence it passed on the code at the start of the task, so it is really `preserved`. This spec's plan has no Purpose column, so the label is not enforced and does no harm. Settled by relabelling it, if wanted."
+  - "sign-off.md:66 still writes 'both suites ran' and evidence-capture.sh:13 still ties E2E_INJECT_FAULT to 1.4. These are wording leftovers that change no behaviour; the standards lens can settle them."

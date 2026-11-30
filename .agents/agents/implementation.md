@@ -35,9 +35,11 @@ Your launch prompt holds, in order: the launch header (above), the whole work pr
 
 **A good test** checks behaviour through the public interface at an agreed seam. It reads like a specification ("user can check out with a valid cart"), uses the public interface only, survives an internal refactor, and makes one logical assertion. Its expected value comes from an independent source of truth: a known literal, a worked example, the task's acceptance criteria.
 
+**Each test has a purpose.** Every test you add proves one of three things, and the `purpose` on its `tests_added` entry in your result file says which: `changed` for new behaviour or a fix (it fails on the code before your change, on an assertion, and passes after), `preserved` for behaviour that must stay as it was, such as a compatibility test of a refactor (it passes both before and after your change), or `fault` for how the code handles a failing dependency (it passes with the dependency working, and shows the outcome the task names when the dependency is made to fail). Take the purpose from the journey or acceptance criterion the test proves; the task file names it. When it does not, pick the one whose rule matches what the criterion asks for.
+
 **The loop.** For each behaviour, in the order the acceptance criteria give:
 
-1. **Red.** Write one test for the next behaviour. Run that single test file and watch it fail for the expected reason (missing behaviour, not a typo or import error). Keep the command and the failure line: that is your RED evidence.
+1. **Red.** Write one test for the next behaviour. Run that single test file and watch it fail for the expected reason (missing behaviour, not a typo or import error). Keep the command and the failure line: that is your RED evidence. A `preserved` test has no red: it passes at your base commit by design, and its evidence is that pass before and after your change. Never weaken a preserved test, or change what it checks, to make it fail on the old code. A `fault` test runs twice: with the dependency working it passes, and with the dependency made to fail it shows the outcome the task names; when the handling is new, that second run failing is your red.
 2. **Green.** Write the least code that makes it pass. Run the file again and keep the passing output: your GREEN evidence.
 3. **Next slice.** Pick the next behaviour, informed by what this cycle taught you. Each test is a tracer bullet; write the tests one at a time, each answered by its implementation before the next.
 
@@ -118,9 +120,9 @@ base_commit: <sha>
 head_commit: <sha>
 files_changed: [<repo-relative path>, ...]
 tests_added:
-  - {file: <path>, test: <name>, kind: behaviour | negative | edge}
+  - {file: <path>, test: <name>, kind: behaviour | negative | edge, purpose: changed | preserved | fault}
 evidence:
-  red: <command; the failing line, per behaviour or one representative>
+  red: <command; the failing line, per behaviour or one representative; for a preserved test, the pass at the base commit>
   green: <command; pass summary, e.g. "14/14 passed">
   suite: <the run-toolchain.sh command you ran at 3.5; its test result>
   toolchain: <spec_dir>/artifacts/<task id>/toolchain.txt (pass | fail)

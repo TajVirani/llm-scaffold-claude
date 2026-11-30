@@ -32,6 +32,7 @@ implementation:
     - '2026-11-22 (claude opus, spec 00019-deep-dive-discussion): T1 found that initiative-transition.sh settles a question once and chose a sound alternative order for large-path 6.5 instead of changing the script, reporting the trade-off plainly; T1 and T2 each passed in one launch with no fix round. No alias change.'
     - '2026-11-30 (claude opus, spec 00022-honest-test-results): eight launches (Phase 1 build, T1 to T5, T1 and T3 rework), each finishing in one launch; T1 correctly returned blocks-this-task discovered work for four pre-spec assertions; T2 wrote `tool-covered` in `self_review` and needed one resume; T3 left a known wording gap in considered_not_built that became F5; T5 (change request) went test-first red to green and moved an old test whose premise T5 removed. No alias change.'
     - '2026-11-30 (claude opus, spec 00020-backlog-after-sign-off): T10 ran its toolchain in the background, said it would wait, and stalled until the 600 s watchdog stopped it, killing the run; resumed with an instruction to run its suites in the foreground, it finished. T8 and T9 ran their checks in the foreground and finished. No alias change.'
+    - '2026-11-30 (claude opus, spec 00023-test-purpose-and-surface): six launches (Phase 1 build, T1 to T4, T3 rework), all finishing; the 600 s stall watchdog stopped T1 once and T3 and T4 twice each under load averages of 12 to 17, and 3 resumes finished them; T3 reported the stale e2e-browser example and evidence-hook header as discovered work (F2, F5) and its rework found the stale settings-template line; T3 and T4 returned blocked with an exact diagnosis of the done-task exclusion gap instead of changing the T2 suite; T1 labelled one preserved test `changed` (F7). No alias change.'
 integration:
   tier: strong
   claude: opus
@@ -62,6 +63,7 @@ profile-mini-review:
     - '2026-11-12 (claude haiku, spec 00015-worktree-provisioning): ten reviews; four failed on one real name or comment fault each, with fix text applied without a fix round; two result files failed their shape check and needed a resume, none after the brief asked for quoted values checked with yq. No alias change.'
     - '2026-11-30 (claude haiku, spec 00022-honest-test-results): seven reviews; T1 round 1 and its rework round each caught one real readable-code fault, applied without a fix round; four shape faults in three result files (T2 `fixes` on passing items, a missing `location` on a `tool-covered` R4 item in the T1 rework and T5 reviews, an unquoted `: ` in T5), two fixed by resume and two by the orchestrator; the third spec in a row with shape failures (009, 00015). No alias change; the shape fix is retrospective action item L4.'
     - '2026-11-30 (claude haiku, spec 00020-backlog-after-sign-off): six result files failed check-task-result.sh across the spec (missing `location`: T1, T2 rework, T6, T9; unquoted `: ` breaking the YAML: T7 rework, T8); one resume fixed each; the T10 brief named both rules and its file passed first time; three reviews marked every item not applicable (T2 rework, T7, T10). No alias change.'
+    - '2026-11-30 (claude haiku, spec 00023-test-purpose-and-surface): five reviews (T1, T2, T3, T3 rework, T4), all pass, and every file passed check-task-result.sh the first time, after shape faults in 009, 00015, 00018 and 00022 and once the 00018 location rule had landed (`6fe8b8f`); none of the review findings F1 to F5 sat in a reviewed diff. No alias change.'
 research:
   tier: strong
   claude: opus
@@ -84,6 +86,7 @@ review-end-state:
   why: Writes or judges code across files, where a wrong call costs a rework loop; uses the strongest model.
   observations:
     - '2026-11-30 (claude opus, spec 00022-honest-test-results): cycle 1 found F1 (high, a task''s red Phase 1 tests could pass its gates as baseline), proved in a scratch worktree, and F4; cycle 2 independently found F8, proved that a README-only edit breaks lint/review-escalation-docs, and reported the empty outcome for uncovered-file tasks as not_verifiable rather than as a finding; its first cycle-2 probe wrote probe-readme into the live spec folder and it deleted it (pitfall L15). No alias change.'
+    - '2026-11-30 (claude opus, spec 00023-test-purpose-and-surface): found RE-1 (F2, independently) and RE-2 (F3), a real gap in the D2 design (fault tests that are not journey rows were never checked); proved end state 5 with a scratch-worktree probe of the shipped template; its not_checked items led to F4, F5 and F7. No alias change.'
 review-standards:
   tier: strong
   claude: opus
@@ -91,6 +94,7 @@ review-standards:
   why: Writes or judges code across files, where a wrong call costs a rework loop; uses the strongest model.
   observations:
     - '2026-11-30 (claude opus, spec 00022-honest-test-results): cycle 1 found F2 (high, naming RL-003) and F5 (triage downgraded high to medium, wording only) plus one readable-code low per pass; cycle 2 found F7 to F10, reproducing F8 in a nested fixture repo, and graded two findings high that triage set low and medium; an early probe wrote probe-1 and probe-2 into the live spec folder and it deleted them (pitfall L15). No alias change.'
+    - '2026-11-30 (claude opus, spec 00023-test-purpose-and-surface): found RS-1 (F1, naming RL-003; graded high, set low at triage as wording only) and RS-2 (F2); its not_checked items led to F4 and F6, F6 being false. No alias change.'
 review-targets:
   tier: cheap
   claude: haiku
@@ -99,6 +103,7 @@ review-targets:
   observations:
     - '2026-10-30 (claude, spec 008-pr-description-template): review cycle 1 reported TGT-003 (a plain lint command) as not_measurable; the main session measured it (pass). Cycle 2 measured all seven measurable targets. No alias change.'
     - '2026-11-30 (claude haiku, spec 00022-honest-test-results): cycle 2 clean, three targets passed and one not measurable by design; it split the test-lint target into two steps when the worktree guard refused the combined git pipeline, and said so in the target reason. No alias change.'
+    - '2026-11-30 (claude haiku, spec 00023-test-purpose-and-surface): clean, four targets passed; it reran the load-budget suite with -v to read the byte figures and said so in the target reason. No alias change.'
 standards-discovery:
   tier: strong
   claude: opus

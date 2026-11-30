@@ -1,0 +1,197 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --junit test-results/harness.xml
+== scripts/budget-check
+== scripts/check-comments
+== scripts/check-merge-artifacts
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-paths
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+== scripts/generate-boundary-config
+== scripts/generate-codex-agents
+== scripts/handoff-skill
+== scripts/initiative-conversion
+FAIL JRN-001 fixture: the offer lists the draft spec before conversion
+== scripts/initiative-emission
+== scripts/initiative-merge
+== scripts/initiative-transition
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/issue-tracking-setup
+== scripts/issue-tracking
+== scripts/lib-test-paths
+== scripts/lib-workflow-paths
+== scripts/move-to-done
+== scripts/next-spec-number
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/retrospective-evidence
+== scripts/review-lessons
+== scripts/run-all-selection
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/step-progress
+== scripts/task-breakdown
+== scripts/term-list
+== scripts/tracker-adoption
+== scripts/upstream-diff
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+FAIL blocked listed with blocked_from + condition
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL broken frontmatter flagged
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL discovered work blocked -> prompt pending
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+FAIL an older size budget block has no pending prompt and resumes without a ruling
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+== hooks/block-destructive-git
+== hooks/codex-adapters
+== hooks/codex-pre-spawn-initiative
+== hooks/codex-shim
+FAIL SessionStart command via sh -c from a sub-directory finds the project hooks
+       {"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):\n- ... and 1 more not listed (character or time limit); scan .workflow/specs/*/spec.md for the rest.\nOffer the user to resume one of these. To resume, load the feature-workflow skill for that spec: it reads the spec.md status and loads the module for that phase, continuing from the current step. A spec that runs in another checkout is resumed there: move the session into that check
+FAIL same command without a shell (argv split)
+       {"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):\n- ... and 1 more not listed (character or time limit); scan .workflow/specs/*/spec.md for the rest.\nOffer the user to resume one of these. To resume, load the feature-workflow skill for that spec: it reads the spec.md status and loads the module for that phase, continuing from the current step. A spec that runs in another checkout is resumed there: move the session into that check
+== hooks/evidence-capture-fixture
+== hooks/evidence-capture
+== hooks/initiative-write-guards
+== hooks/pre-launch
+== hooks/session-start-initiatives
+== hooks/worktree-guard
+== hooks/write-guards
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+FAIL the hook offers the one in-flight draft spec
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   146s
+PASS scripts/check-comments                 passed=30   failed=0   skipped=0   xfail=0   5s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   45s
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   41s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   37s
+PASS scripts/check-task-result              passed=157  failed=0   skipped=0   xfail=0   195s
+PASS scripts/check-write-paths              passed=180  failed=0   skipped=0   xfail=0   578s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   693s
+PASS scripts/commit-workflow-data           passed=34   failed=0   skipped=0   xfail=0   41s
+PASS scripts/generate-boundary-config       passed=72   failed=0   skipped=0   xfail=0   33s
+PASS scripts/generate-codex-agents          passed=44   failed=0   skipped=0   xfail=0   70s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   6s
+FAIL scripts/initiative-conversion          passed=27   failed=1   skipped=0   xfail=0   38s
+PASS scripts/initiative-emission            passed=22   failed=0   skipped=0   xfail=0   27s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   70s
+PASS scripts/initiative-transition          passed=80   failed=0   skipped=0   xfail=0   66s
+PASS scripts/install-claude-settings        passed=88   failed=0   skipped=0   xfail=0   923s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   483s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   392s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   583s
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   380s
+PASS scripts/install-payload                passed=63   failed=0   skipped=0   xfail=0   382s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   1339s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   465s
+PASS scripts/issue-tracking-setup           passed=27   failed=0   skipped=0   xfail=0   104s
+PASS scripts/issue-tracking                 passed=67   failed=0   skipped=0   xfail=0   114s
+PASS scripts/lib-test-paths                 passed=39   failed=0   skipped=0   xfail=0   30s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   60s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   214s
+PASS scripts/next-spec-number               passed=29   failed=0   skipped=0   xfail=0   36s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   29s
+PASS scripts/resolve-launch                 passed=96   failed=0   skipped=0   xfail=0   151s
+PASS scripts/retrospective-evidence         passed=2    failed=0   skipped=0   xfail=0   4s
+PASS scripts/review-lessons                 passed=48   failed=0   skipped=0   xfail=0   70s
+PASS scripts/run-all-selection              passed=96   failed=0   skipped=0   xfail=0   330s
+PASS scripts/run-toolchain                  passed=177  failed=0   skipped=0   xfail=0   986s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   11s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   173s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   297s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   262s
+PASS scripts/step-progress                  passed=73   failed=0   skipped=0   xfail=0   31s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   203s
+PASS scripts/term-list                      passed=53   failed=0   skipped=0   xfail=0   28s
+PASS scripts/tracker-adoption               passed=58   failed=0   skipped=0   xfail=0   231s
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   27s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   144s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   28s
+FAIL hooks/audit-sync-resume                passed=66   failed=4   skipped=0   xfail=0   753s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   36s
+PASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   210s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   46s
+FAIL hooks/codex-shim                       passed=32   failed=2   skipped=0   xfail=0   145s
+PASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   70s
+PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   85s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   111s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   94s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   111s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   846s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   297s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   10s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   4s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   2s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   24s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   5s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   15s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   5s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   63s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   7s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   26s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   39s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   10s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   10s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   6s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   4s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   103s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   17s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   6s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s
+FAIL lint/workflow-load-size                passed=13   failed=1   skipped=0   xfail=0   18s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=5060 failed=8 skipped=0 xfail=0 (86 suites)
+FAILED suites: scripts/initiative-conversion hooks/audit-sync-resume hooks/codex-shim lint/workflow-load-size
+== test exit 1
+
