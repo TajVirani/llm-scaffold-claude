@@ -1,0 +1,70 @@
+status: done
+summary: "Three new doc lint suites (tests/lint/test-purpose-plan-docs.sh for JRN-001, tests/lint/test-purpose-rules-docs.sh for JRN-002 to JRN-004, tests/lint/test-purpose-agents-docs.sh for JRN-006), split per the coordinator's change, plus four JRN-005 cases in tests/scripts/check-task-result.sh; all are registered in tests/README.md and every new check is red on an assertion today. check-task-result.sh has no way to find the spec's plan today (it reads only the result file), so the JRN-005 fixtures use the smallest seam: the verification-plan.md two folders above the result file, since result files sit at <spec folder>/artifacts/<task_id>/implementation.yaml. Harness command: tests/run-all.sh --suite lint/test-purpose-plan-docs --suite lint/test-purpose-rules-docs --suite lint/test-purpose-agents-docs --suite scripts/check-task-result (whole harness: tests/run-all.sh); no CI, so no CI check name."
+task_id: phase-1-test-harness
+worktree: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_phase_1_test_harness
+branch: wf/00023-test-purpose-and-surface/s00023_phase_1_test_harness
+base_commit: "0fb8032c7b45c602076274e22c61faaacbc9f9ca"
+head_commit: "649456c236033aa014291f97450dbfc19802ef96"
+files_changed: [tests/lint/test-purpose-plan-docs.sh, tests/lint/test-purpose-rules-docs.sh, tests/lint/test-purpose-agents-docs.sh, tests/scripts/check-task-result.sh, tests/README.md]
+tests_added:
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 the Journeys table has a Purpose column", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 the Journeys table has a Surface column", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 the template names the three purposes changed, preserved and fault together", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 the template names the surfaces harness, cli, api, browser and existing together", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 the 0.5.2 Journeys step asks for a Purpose and a Surface", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 0.5 says to choose the cheapest surface that proves the journey", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 0.5 says the cheapest surface is the one that crosses the journey's boundary", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-plan-docs.sh, test: "JRN-001 0.5 says a journey an existing check already proves links that check", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 1.4 says a changed test must fail on an assertion", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 1.4 says a changed test that passes on the old code reopens its task", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 1.4 says a preserved test must pass", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 1.4 says a preserved test is never weakened to make it fail", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 1.4 leaves fault tests to the 3.11 check", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 no line of verification-setup.md requires every journey test to fail", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 no line of verification-setup.md keeps the fault run that always runs", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 no line of verification-setup.md requires every new test to fail", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 no line of verification-setup.md requires every test the tasks added to fail", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-002 every artifacts/phase-1-known-bad path in verification-setup.md starts at <spec checkout>", kind: edge, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-003 3.11 runs each fault journey as a control run", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-003 3.11 runs the control run before the perturbed run", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-003 3.11 passes the control run only when it is green", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-003 3.11 passes the perturbed run when it shows the journey's declared outcome", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 1.3 builds the browser suite for journeys whose Surface is browser", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 1.3 no longer asks for one test per journey", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 no line of verification-setup.md asks for the fault switch 1.4 used", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 the Phase 1 done line no longer requires a browser suite for every spec", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 the Tests in tasks rule ties the browser suite to a browser Surface", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 3.13 reads the journeys' surfaces", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-rules-docs.sh, test: "JRN-004 3.13 no longer says both suites always exist on the full path", kind: negative, purpose: changed}
+  - {file: tests/lint/test-purpose-agents-docs.sh, test: "JRN-006 implementation.md asks for a purpose on the tests_added entries", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-agents-docs.sh, test: "JRN-006 implementation.md names the purposes changed, preserved and fault together", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-agents-docs.sh, test: "JRN-006 implementation.md says never to weaken a preserved test to make it fail", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-agents-docs.sh, test: "JRN-006 review-end-state.md judges a test against its purpose", kind: behaviour, purpose: changed}
+  - {file: tests/lint/test-purpose-agents-docs.sh, test: "JRN-006 review-end-state.md names the purposes changed, preserved and fault together", kind: behaviour, purpose: changed}
+  - {file: tests/scripts/check-task-result.sh, test: "JRN-005 a purpose of changed, preserved or fault on every tests_added entry passes", kind: behaviour, purpose: preserved}
+  - {file: tests/scripts/check-task-result.sh, test: "JRN-005 a tests_added entry without a purpose, under a plan with a Purpose column, exits 1 naming the entry", kind: negative, purpose: changed}
+  - {file: tests/scripts/check-task-result.sh, test: "JRN-005 a purpose other than changed, preserved or fault exits 1 naming the entry", kind: negative, purpose: changed}
+  - {file: tests/scripts/check-task-result.sh, test: "JRN-005 a tests_added entry without a purpose passes when the plan has no Purpose column", kind: edge, purpose: preserved}
+evidence:
+  red: "bash tests/lint/test-purpose-plan-docs.sh: RESULT passed=3 failed=8 (e.g. 'FAIL JRN-001 the Journeys table has a Purpose column' / '| Id | Journey | Proves | Steps | Expected outcome | Check |'); bash tests/lint/test-purpose-rules-docs.sh: RESULT passed=5 failed=21 (e.g. 'FAIL JRN-002 no line of verification-setup.md requires every journey test to fail' got=143, 'FAIL JRN-002 every artifacts/phase-1-known-bad path ... starts at <spec checkout>' got=146 164); bash tests/lint/test-purpose-agents-docs.sh: RESULT passed=1 failed=5; bash tests/scripts/check-task-result.sh: RESULT passed=151 failed=2 ('FAIL JRN-005 a tests_added entry without a purpose, under a plan with a Purpose column, exits 1 naming the entry' rc=0, and the unknown-purpose case rc=0). The passes in the doc suites are the section-exists guards and the shellcheck assertion; the two passing JRN-005 cases (purposes present; missing purpose under an older plan) pass on the old code by design, as preserved behaviour."
+  green: "Not green by design in Phase 1. Feasibility: the three doc suites run from a scratch copy of tests/ and .agents/ with a plausible rewrite of the target docs passed 11/11, 26/26 and 6/6; the scratch copy was removed."
+  suite: "bash .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00023-test-purpose-and-surface --task-id phase-1-test-harness --work-type test-harness --skip test --cwd <worktree>; lint pass, test skipped (Phase 1)"
+  toolchain: .workflow/specs/00023-test-purpose-and-surface/artifacts/phase-1-test-harness/toolchain.txt (pass)
+considered_not_built:
+  - "one shared section/has_paragraph helper in tests/lib/common.sh: no existing helper there fits, and the coordinator asked for self-contained suites otherwise, so each suite carries its own copy"
+  - "an unknown purpose rejected even under an older plan: data-model M1 only relaxes a missing purpose, and the plan rule for an unknown value without a Purpose column is not settled, so no case pins it"
+  - "forbidding E2E_INJECT_FAULT outright: the evidence hook still detects it and a 3.11 perturbed run may use it, so only the 1.4 blanket-run wording is forbidden"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: pass, note: "no external tool or network: the doc suites only read the repo; check-task-result cases run the copied script on local files"}
+  - {item: 2, verdict: pass, note: "each new suite ends with shellcheck_files over itself (test-purpose-*-docs.sh); check-task-result.sh keeps its shellcheck_files over the script and suite"}
+  - {item: 3, verdict: pass, note: "JRN-005 fixtures live under $WORK/purpose-spec and $WORK/older-spec from new_workdir; the lint suites write nothing; no absolute or home path"}
+  - {item: R1, verdict: pass, note: "names say what they hold: SETUP_1_4, FINISH_3_11, relative_known_bad_lines, line_numbers_with, WITH_PURPOSES, PURPOSE_SPEC, OLDER_SPEC"}
+  - {item: R2, verdict: pass, note: "test-purpose-rules-docs.sh gives why the 1.4 record paths must be absolute (the scratch worktree is removed); lowercase() says why case is folded"}
+  - {item: R3, verdict: pass, note: "helper comments state contracts, not line-by-line restatements; the check-task-result fixture comment explains why the plan sits two folders above the result file"}
+  - {item: R4, verdict: not-applicable, note: "tool-covered by the lint key's check-comments.sh, which passed; no changed comment points at another document"}
+  - {item: R5, verdict: pass, note: "plain wording in the new comments; journey ids appear only in # Suite headers and test names"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the five changed files: exit 0, no lines listed"}

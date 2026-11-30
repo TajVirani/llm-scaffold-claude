@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: 0fb8032c7b45c602076274e22c61faaacbc9f9ca
+spec_branch: spec/00023-test-purpose-and-surface
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false

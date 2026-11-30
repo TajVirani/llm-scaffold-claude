@@ -116,3 +116,18 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 
 - 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
 - Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
+
+## 2026-11-30 Assumed: interfaces under test
+
+- Step: 2.3 (picked before the breakdown quiz, during 1.2)
+- Question: Which seam does each slice's tests drive?
+- Answer taken: T1 the `check-task-result.sh` CLI on result-file fixtures (catches a missing or wrong purpose; misses whether agents write a sensible one). T2, T3 and T4 the shipped Markdown, driven by one doc lint suite each (catches a missing or reworded rule; misses whether agents follow it, which review-end-state judges).
+- Why safe to assume: existing seams only; the same doc-lint pattern S1 and earlier specs used.
+
+## 2026-11-30 Breakdown quiz
+
+- Draft: T1 checker validates purpose (feature-workflow, shell-scripts, JRN-005); T2 plan carries purpose and surface (feature-workflow, agent-docs, JRN-001); T3 purpose rules in the build steps (feature-workflow, agent-docs, JRN-002 to JRN-004; implementation-waves edit byte-neutral, implementation resume at 54,985 of 55,000); T4 agents know the rules (agents, agent-docs, JRN-006). All wave 1, no overlaps.
+- Offered for veto: Assumed: interfaces under test; vetoed: none ("Keep them (Recommended)")
+- Answer: "Approve (Recommended)"
+- 2.2: every slice specifiable from spec.md, design-log.md and verification-plan.md.
+- Size: 4 of 10 tasks, about 11 of 30 non-test files predicted; within.
