@@ -136,8 +136,10 @@ A suite that cannot go red proves nothing. For each suite, run it against a know
 
    ```bash
    npx vitest run --reporter=json --outputFile=<spec checkout>/.workflow/specs/NNN-slug/artifacts/phase-1-known-bad/harness.json
-   npx playwright test        # run as the e2e key of the toolchain run above; the JSON report lands where the e2e profile's e2e_report key says; copy it beside harness.json
+   npx playwright test        # run as the e2e key of the toolchain run above
    ```
+
+   The evidence hook files the browser run's report as `e2e-results.json` in `artifacts/phase-1-known-bad/`, with the run's other evidence, and that folder's `.gitignore` keeps this evidence out of git: it stays on disk in the spec checkout only. `harness.json` and the toolchain record beside it stay committed.
 
    **Pass:** every new harness test and every new `@JRN-###` test has status `failed`, and its first error is an assertion failure. For Vitest read `testResults[].assertionResults[].failureMessages`; for Playwright, `results[].errors[].message` matching `expect(`. A new test that passes on the baseline, or fails only for a setup reason, is not proof.
 2. **Injected fault for the browser suite (always).** The e2e fixture honours `E2E_INJECT_FAULT=1` by routing the app's API to an error (`page.route('**/api/**', r => r.fulfill({ status: 500 }))`; 1.3 builds this into the fixture). Run the toolchain run above again with `E2E_INJECT_FAULT=1` set. **Pass:** every journey test fails. A journey that stays green under a dead backend is vacuous.
