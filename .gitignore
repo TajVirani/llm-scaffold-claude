@@ -13,4 +13,6 @@
 .workflow/.handoff/
 .workflow/.standards-staging/
 .workflow/.slot
+test-results/
+playwright-report/
 # <<< workflow-2.0 scaffold: gitignore <<<
