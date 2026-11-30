@@ -37,9 +37,9 @@ Evidence lives under `.workflow/specs/NNN-slug/artifacts/` in the spec checkout:
 .agents/skills/feature-workflow/scripts/check-task-result.sh .workflow/specs/NNN-slug/artifacts/T3/implementation.yaml
 ```
 
-- **Exit 0:** it prints a header line (the status or verdict and the counts) and a short tab-separated table: discovered-work rows, integration request rows, mini-review `fail` and `tool-covered` rows, and the stop field for a stop status. Route on that output. Read any other single field with `yq`, for example `yq '.head_commit' <file>`.
-- **Exit 1** (one line per shape error, each naming the field), **exit 2 for a missing file or YAML that does not parse**, or no summary at all: resume the same agent once, with the checker's lines (or "write your result file as your Return section says"). If the file is still missing or invalid, it is a [stop](#stops).
-- **Exit 2 for a usage error or a missing `jq` or `yq`:** fix the cause and run it again.
+- **Exit 0:** it prints a header line (the status or verdict and the counts) and a short tab-separated table: discovered-work rows, integration request rows, mini-review `fail` and `tool-covered` rows, and the stop field for a stop status. Route on that output. Read any other field with `yq`, for example `yq '.head_commit' <file>`.
+- **Exit 1** (one line per shape error, each naming the field), **exit 2 for a missing file or YAML that does not parse**, or no summary at all: resume the same agent once, with the checker's lines (or "write your result file"). A file still missing or invalid is a [stop](#stops).
+- **Exit 2 for a usage error, an unreadable `verification-plan.md` or a missing `jq` or `yq`:** fix the cause and run it again.
 
 **Keep earlier rounds.** Before a fix round, a rework launch or a later integration batch of the same work type, rename each result file that already exists in that folder to `<name>-r<k>.yaml`, `k` being 1 + the count of existing `<name>-r*.yaml` files of that name, so the plain name is always the newest round (sign-off and the retrospective read the plain names). Rename once, when the round that produced the file ends (a fix round, a rework, a patch you apply at 3.8). For example, for `mini-review.yaml`:
 

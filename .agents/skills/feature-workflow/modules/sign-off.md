@@ -63,7 +63,7 @@ For a one-task spec (every light-path spec): write `report.md` as these five lin
   # Report: <feature title>
 
   - **Changed:** <what is different, in one sentence>; files: <the `files` list of budget-check.sh>; size budget: <within | over: <n> of <max> changed files>; `<baseline_revision>`..`<head sha>`.
-  - **Tests:** <the harness summary line> ([toolchain.txt](artifacts/sign-off-5.4/toolchain.txt)); <the 3.13–3.14 suite gap, or "both suites ran">.
+  - **Tests:** <the harness summary line> ([toolchain.txt](artifacts/sign-off-5.4/toolchain.txt)); <the 3.13–3.14 suite gap, "both suites ran", or "harness only: no journey needs a browser">.
   - **Findings:** <n> patched, <n> left open as known gaps, <n> dismissed over <n> review passes; failed review: <none | the review>; pr-quality: <n> findings, <n> decision points ([pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)). Detail in design-log.md.
   - **Known gaps:** <spec.md Known gaps, the baseline test ids, and the review's not_checked and not_verifiable lines, one phrase each | None.>
   - **Merge:** `<spec_branch>` into `<main_branch>` at 5.8, by <PR | local merge>.
