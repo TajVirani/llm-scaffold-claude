@@ -10,6 +10,8 @@
 #   a name that implies no kind, an unknown --kind. JRN-005 (spec 00023): a purpose of changed, preserved or fault on every
 #   tests_added entry passes; a missing or unknown purpose exits 1 naming the entry when the verification-plan.md two
 #   folders above the result file has a Purpose column in its Journeys table, and a missing one passes when it has none.
+#   Around it: an unknown purpose fails under any plan, a Purpose cell outside the Journeys header row or no plan at all
+#   leaves purpose optional, and an unreadable plan exits 2.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -190,6 +192,48 @@ check "JRN-005 a purpose other than changed, preserved or fault exits 1 naming t
 variant "$IMPL" "$OLDER_SPEC/artifacts/T1/implementation.yaml" "$WITH_PURPOSES"' | del(.tests_added[1].purpose)'
 run_ctr "$OLDER_SPEC/artifacts/T1/implementation.yaml"
 check "JRN-005 a tests_added entry without a purpose passes when the plan has no Purpose column" '[[ $RC == 0 ]]' "$OUT"
+
+variant "$IMPL" "$OLDER_SPEC/artifacts/T2/implementation.yaml" '.task_id = "T2" | .tests_added[0].purpose = "compat"'
+run_ctr "$OLDER_SPEC/artifacts/T2/implementation.yaml"
+check "an unknown purpose fails even when the plan has no Purpose column" \
+  '[[ $RC == 1 ]] && grep -q "^tests_added\[0\]\.purpose: " <<<"$OUT"' "rc=$RC: $OUT"
+
+OTHER_TABLE_SPEC="$WORK/other-table-spec"
+mkdir -p "$OTHER_TABLE_SPEC"
+cat >"$OTHER_TABLE_SPEC/verification-plan.md" <<'MD'
+# Verification plan: Purpose only outside the Journeys table
+
+## Journeys
+
+| Id | Journey | Proves | Steps | Expected outcome | Check |
+| --- | --- | --- | --- | --- | --- |
+| JRN-001 | Result file checked | CAP-001 | 1. Run the checker. | Exit 0. | tests/scripts/check-task-result.sh |
+
+## Fixtures and oracles
+
+| Fixture | Purpose | Source |
+| --- | --- | --- |
+MD
+variant "$IMPL" "$OTHER_TABLE_SPEC/artifacts/T1/implementation.yaml" '.'
+run_ctr "$OTHER_TABLE_SPEC/artifacts/T1/implementation.yaml"
+check "a Purpose cell outside the Journeys header row does not make purpose required" '[[ $RC == 0 ]]' "$OUT"
+
+variant "$IMPL" "$WORK/no-plan-spec/artifacts/T1/implementation.yaml" '.'
+run_ctr "$WORK/no-plan-spec/artifacts/T1/implementation.yaml"
+check "a spec folder with no verification plan accepts a missing purpose" '[[ $RC == 0 ]]' "$OUT"
+
+if [[ $(id -u) == 0 ]]; then
+  skip "a verification plan that cannot be read exits 2" "root reads a file with no read permission"
+else
+  UNREADABLE_SPEC="$WORK/unreadable-plan-spec"
+  mkdir -p "$UNREADABLE_SPEC"
+  cp "$PURPOSE_SPEC/verification-plan.md" "$UNREADABLE_SPEC/verification-plan.md"
+  chmod 000 "$UNREADABLE_SPEC/verification-plan.md"
+  variant "$IMPL" "$UNREADABLE_SPEC/artifacts/T1/implementation.yaml" "$WITH_PURPOSES"
+  run_ctr "$UNREADABLE_SPEC/artifacts/T1/implementation.yaml"
+  chmod 644 "$UNREADABLE_SPEC/verification-plan.md"
+  check "a verification plan that cannot be read exits 2" '[[ $RC == 2 ]] && grep -q "cannot read" <<<"$OUT"' "rc=$RC: $OUT"
+fi
 
 # --- integration: a valid partial batch
 INTEG="$ART/integration-shell-scripts/integration.yaml"
