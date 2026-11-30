@@ -14,6 +14,12 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Call a fail-closed deny outside any `>file` redirect
+- What happened: under bash 3.2, the Codex guard's fail-closed EXIT trap printed its deny JSON while a `cmd >"$TMP/body"` redirect was still open, so the deny went into the file, the hook exited 0 with empty stdout, and a spec.md Add or Update whose content could not be built was allowed.
+- Where: `.agents/hooks/codex-write-guard.sh` (spec.md Add and Update paths)
+- Spec: .workflow/specs/00020-backlog-after-sign-off
+- Prevented by: the helper checks its own errors and calls `deny_json` outside any redirect; "00020 JRN-008" in `tests/hooks/codex-adapters.sh`
+
 ## Track a suite that fails only under load the first time it fails a full run
 - What happened: in full parallel harness runs, hooks/codex-adapters died with no RESULT line (Phase 1 known-bad run; as before in 001 and 004), and scripts/next-spec-number failed two fixture checks ("the branch's initiative.md is a loose object") in the wording-p2 run; both passed on the same tree straight after. Since this spec a nonzero test exit is never downgraded, so a flaky suite fails the gate and someone has to rerun it by hand.
 - Where: `tests/hooks/codex-adapters.sh`, `tests/scripts/next-spec-number.sh`; 3.9 gates and 5.4

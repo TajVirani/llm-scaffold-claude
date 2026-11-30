@@ -583,3 +583,7 @@ Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality
 - Retrospective lessons: recorded as drafted: "Record as drafted (Recommended)"
 - Concerns for the retrospective: none
 - Follow-up: none
+
+## 2026-11-30 Retrospective notes
+
+- Main moved twice while this spec was paused or running, and each merge brought conflicts (two append-only, then two header-text, found at 5.4 by `git merge-tree`); check main with a dry merge at every 5.4, not only at a resume, so the 5.4 harness runs on the tree 5.8 will merge. See .workflow/decisions/retrospectives/00020-backlog-after-sign-off.md
