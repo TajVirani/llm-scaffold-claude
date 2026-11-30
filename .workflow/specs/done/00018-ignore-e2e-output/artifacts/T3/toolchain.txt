@@ -1,0 +1,117 @@
+== lint: tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage
+== lint/frontmatter
+
+== summary
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   12s
+TOTAL passed=39 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/step-list
+
+== summary
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   51s
+TOTAL passed=36 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/symlinks
+
+== summary
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=41 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/upstream-lineage
+
+== summary
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   9s
+TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
+== lint exit 0
+
+== lint: tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage
+== lint/frontmatter
+
+== summary
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   8s
+TOTAL passed=39 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/step-list
+
+== summary
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   51s
+TOTAL passed=36 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/symlinks
+
+== summary
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   3s
+TOTAL passed=41 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/upstream-lineage
+
+== summary
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   26s
+TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
+== scripts/check-write-paths
+== scripts/move-to-done
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+FAIL from the main checkout: 002 listed as running in its spec worktree
+       In-flight features in this project (from .workflow/specs/*/spec.md frontmatter; status and .step are written only by status-transition.sh):
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/e2e-evidence-docs
+FAIL JRN-006 e2e-browser profile run output line: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t3/.agents/skills/project-setup/assets/profiles/examples/e2e-browser.md
+FAIL JRN-006 retrospective evidence inventory: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t3/.agents/skills/retrospective/modules/evidence.md
+== lint/frontmatter
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/check-write-paths              passed=180  failed=0   skipped=0   xfail=0   766s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   275s
+PASS scripts/run-toolchain                  passed=132  failed=0   skipped=0   xfail=0   842s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   20s
+FAIL scripts/spec-worktree                  passed=80   failed=1   skipped=0   xfail=0   269s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   14s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   13s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   4s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   4s
+FAIL lint/e2e-evidence-docs                 passed=18   failed=2   skipped=0   xfail=0   5s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   22s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   23s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   6s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   52s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   10s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   30s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   35s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   31s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   18s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   11s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   24s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   2s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   115s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   50s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   3s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   30s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   18s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   5s
+TOTAL passed=1258 failed=3 skipped=0 xfail=0 (29 suites)
+FAILED suites: scripts/spec-worktree lint/e2e-evidence-docs
+== test exit 1
+

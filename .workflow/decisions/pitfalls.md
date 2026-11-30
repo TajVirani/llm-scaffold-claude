@@ -20,6 +20,12 @@ Entry shape (newest first):
 - Spec: .workflow/specs/done/00020-backlog-after-sign-off
 - Prevented by: the helper checks its own errors and calls `deny_json` outside any redirect; "00020 JRN-008" in `tests/hooks/codex-adapters.sh`
 
+## Run an implementation task's own tests in the foreground, and commit before waiting
+- What happened: T1, T2 and T3 backgrounded their own toolchain or suite runs, then stalled until the host killed them ("no progress for 600s"); T1 and T2 left their edits uncommitted and no result file, so each needed a resume and T2's audit had to be run by the orchestrator.
+- Where: Phase 3 implementation launches (3.3), on a machine loaded by other specs' harness runs
+- Spec: .workflow/specs/done/00018-ignore-e2e-output
+- Prevented by: none yet (say in the implementation brief: run scoped suites in the foreground with a long timeout, commit before any long run)
+
 ## Track a suite that fails only under load the first time it fails a full run
 - What happened: in full parallel harness runs, hooks/codex-adapters died with no RESULT line (Phase 1 known-bad run; as before in 001 and 004), and scripts/next-spec-number failed two fixture checks ("the branch's initiative.md is a loose object") in the wording-p2 run; both passed on the same tree straight after. Since this spec a nonzero test exit is never downgraded, so a flaky suite fails the gate and someone has to rerun it by hand.
 - Where: `tests/hooks/codex-adapters.sh`, `tests/scripts/next-spec-number.sh`; 3.9 gates and 5.4

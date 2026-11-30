@@ -6,7 +6,9 @@
 #   file line built from its path constant); this repo's .gitignore block equal to GI_ENTRIES; vendored and
 #   scaffold-only files absent from the target; executable hooks; context-bridge.cjs shipped and wired as statusLine and
 #   run in a "type": "module" target; idempotent re-run (no byte changes, VERSION kept); an upgrade adding the slot file
-#   line to an older block.
+#   line to an older block. JRN-005 (spec 00018): a fresh install and an upgrade of an older block both write the
+#   browser-suite run-output lines (test-results/, playwright-report/) in the managed block; GI_ENTRIES and this repo's
+#   block hold them.
 # The scaffold under test is a copy of this repo's install.sh and .agents/ inside the fixture, so the repo is never written.
 # Env: TEST_BASH=<bash binary> runs install.sh under another bash (default: bash).
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
@@ -40,6 +42,14 @@ manifest_files() {
 }
 target_files() { (cd "$1/.agents" && find . -type f ! -name VERSION | sed 's|^\./||' | LC_ALL=C sort); }
 new_target() { rm -rf "$1"; git_init_repo "$1"; }
+# gitignore_block FILE : the lines between the scaffold's gitignore markers in FILE.
+gitignore_block() { sed -n '/^# >>> workflow-2.0 scaffold: gitignore/,/^# <<< workflow-2.0 scaffold: gitignore/{/^# /d;p;}' "$1"; }
+
+# The lines install.sh must write in a target's managed gitignore block: the workflow's local state, and the browser-suite run
+# output a Playwright run leaves in the project.
+LOCAL_STATE_LINES=('.workflow/specs/*/.step' '.workflow/initiatives/*/.step' '.workflow/.worktrees/' '.workflow/.spec-worktrees/'
+  '.workflow/.handoff/' '.workflow/.standards-staging/' '.workflow/.slot')
+RUN_OUTPUT_LINES=('test-results/' 'playwright-report/')
 
 echo "== preflight"
 mkdir -p "$WORK/notgit"
@@ -76,13 +86,14 @@ t "generated agents are current (--check)" 0 "$TEST_BASH" "$A/.agents/hooks/gene
 check "hooks.json equals the Codex template" '[ "$(jq -S . "$A/.codex/hooks.json")" = "$(jq -S . "$SC/.agents/hooks/codex-hooks.template.json")" ]'
 check "config.toml parses to the template values" '[ "$(yq -p toml -o json -I=0 . "$A/.codex/config.toml")" = "$(yq -p toml -o json -I=0 . "$SC/.agents/hooks/codex-config.template.toml")" ]'
 eq "config.toml sets the Codex context bar" "$(yq -p toml -o json -I=0 .tui.status_line "$A/.codex/config.toml")" '["model-with-reasoning","context-remaining","current-dir","git-branch"]'
-for p in '.workflow/specs/*/.step' '.workflow/initiatives/*/.step' '.workflow/.worktrees/' '.workflow/.spec-worktrees/' '.workflow/.handoff/' '.workflow/.standards-staging/' '.workflow/.slot'; do
+for p in "${LOCAL_STATE_LINES[@]}"; do
   check ".gitignore has $p" 'grep -qxF -- "$p" "$A/.gitignore"'
+done
+for p in "${RUN_OUTPUT_LINES[@]}"; do
+  check "JRN-005 the fresh install's gitignore block has $p" 'gitignore_block "$A/.gitignore" | grep -qxF -- "$p"'
 done
 check "GI_ENTRIES builds the slot file line from its path constant" 'grep "^GI_ENTRIES=" "$SC/install.sh" | grep -qF "\"\$WF_SLOT_FILE\""'
 check "the install.sh header names the slot file among the ignored paths" 'sed -n "/^#   5\. /,/^#   6\. /p" "$SC/install.sh" | grep -qF ".workflow/.slot"'
-# gitignore_block FILE : the lines between the scaffold's gitignore markers in FILE.
-gitignore_block() { sed -n '/^# >>> workflow-2.0 scaffold: gitignore/,/^# <<< workflow-2.0 scaffold: gitignore/{/^# /d;p;}' "$1"; }
 eq "this repo's .gitignore block holds the same lines as GI_ENTRIES" "$(gitignore_block "$REPO_ROOT/.gitignore")" "$(install_gitignore_lines)"
 check "install creates no .workflow/" '[ ! -e "$A/.workflow" ]'
 check "path helper installed" '[ -f "$A/.agents/lib/workflow-paths.sh" ]'
@@ -150,6 +161,25 @@ check "the fixture's block lacks the slot file line" '! grep -qxF ".workflow/.sl
 t "the upgrade exits 0" 0 INST "$OLDER_TARGET" --host claude
 eq "the upgraded block holds the slot file line once" "$(grep -cxF '.workflow/.slot' "$OLDER_TARGET/.gitignore")" 1
 eq "the upgraded block holds the same lines as GI_ENTRIES" "$(gitignore_block "$OLDER_TARGET/.gitignore")" "$(install_gitignore_lines)"
+
+echo "== JRN-005 an upgrade adds the browser-suite run-output lines to an older gitignore block"
+PRE_RUN_OUTPUT=$WORK/pre-run-output-block
+new_target "$PRE_RUN_OUTPUT"
+t "JRN-005 a first install exits 0" 0 INST "$PRE_RUN_OUTPUT" --host claude
+for p in "${RUN_OUTPUT_LINES[@]}"; do
+  grep -vxF -- "$p" "$PRE_RUN_OUTPUT/.gitignore" >"$WORK/pre-run-output.gitignore"
+  mv "$WORK/pre-run-output.gitignore" "$PRE_RUN_OUTPUT/.gitignore"
+done
+check "JRN-005 the fixture's block lacks the run-output lines" \
+  '! gitignore_block "$PRE_RUN_OUTPUT/.gitignore" | grep -qxF -e "${RUN_OUTPUT_LINES[0]}" -e "${RUN_OUTPUT_LINES[1]}"'
+t "JRN-005 the upgrade exits 0" 0 INST "$PRE_RUN_OUTPUT" --host claude
+for p in "${RUN_OUTPUT_LINES[@]}"; do
+  eq "JRN-005 the upgraded block holds $p once" "$(gitignore_block "$PRE_RUN_OUTPUT/.gitignore" | grep -cxF -- "$p")" 1
+done
+for p in "${RUN_OUTPUT_LINES[@]}"; do
+  check "JRN-005 GI_ENTRIES and this repo's .gitignore block hold $p" \
+    'install_gitignore_lines | grep -qxF -- "$p" && gitignore_block "$REPO_ROOT/.gitignore" | grep -qxF -- "$p"'
+done
 
 echo "== lint"
 shellcheck_files "shellcheck: install.sh" "$REPO_ROOT/install.sh"

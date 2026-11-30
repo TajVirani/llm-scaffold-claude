@@ -1,0 +1,3 @@
+tests/hooks/evidence-capture.sh
+tests/scripts/commit-workflow-data.sh
+tests/lint/e2e-evidence-docs.sh

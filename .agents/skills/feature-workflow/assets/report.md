@@ -48,11 +48,13 @@ Tool audit (3.5) per task:
 
 ## Journeys
 
-<!-- One row per JRN-### in verification-plan.md. Evidence is filed by run and journey id under artifacts/ (3.12). -->
+<!-- One row per journey in the spec verification plan. Result: the journey outcome in the run evidence index. Evidence: its folder path as plain text, never a link, because that evidence is gitignored. -->
 
-| Journey | Result | Artifacts |
+| Journey | Result | Evidence (local path) |
 | --- | --- | --- |
-| JRN-001 <name> | PASS / FAIL / not exercised | [screenshots, trace, console and network logs](artifacts/<run>/JRN-001/) |
+| JRN-001 <name> | PASS / FAIL / not exercised | `artifacts/<run>/JRN-001/` |
+
+The browser-suite evidence (screenshots, traces, console and network logs) is gitignored and never committed: it stays in the spec checkout only.
 
 Behaviour verification: <what was exercised end to end against the running build and what was observed, or "Runtime behaviour was not exercised: <reason>.">
 

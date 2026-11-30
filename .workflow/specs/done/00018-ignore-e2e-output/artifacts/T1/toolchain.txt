@@ -1,0 +1,15 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
+== scripts/commit-workflow-data
+== scripts/install-upgrade
+== hooks/evidence-capture
+
+== summary
+PASS scripts/commit-workflow-data           passed=39   failed=0   skipped=0   xfail=0   10s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   417s
+PASS hooks/evidence-capture                 passed=59   failed=0   skipped=0   xfail=0   21s
+TOTAL passed=238 failed=0 skipped=0 xfail=0 (3 suites)
+== test exit 0
+
