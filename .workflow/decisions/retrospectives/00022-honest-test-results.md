@@ -1,5 +1,5 @@
 ---
-spec: .workflow/specs/00022-honest-test-results
+spec: .workflow/specs/done/00022-honest-test-results
 date: 2026-11-30
 verdict: accepted-with-open-items
 ---
@@ -8,8 +8,8 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00022-honest-test-results/spec.md` (capability CAP-018, assigned when P1 was applied at the first pass through 5.3)
-- Report: `.workflow/specs/00022-honest-test-results/report.md` (head `74646be`, plus the 5.3 rerun after P4)
+- Spec: `.workflow/specs/done/00022-honest-test-results/spec.md` (capability CAP-018, assigned when P1 was applied at the first pass through 5.3)
+- Report: `.workflow/specs/done/00022-honest-test-results/report.md` (head `74646be`, plus the 5.3 rerun after P4)
 - Tasks: 5 done (T1 to T5; T5 came from the change request), 0 split out (`tasks.md`)
 - History: the first sign-off ask (5.5) was approved, including "Retrospective lessons: recorded as drafted" for L1 to L11 (design-log.md, 2026-11-29 Sign-off entry). At 5.3 the rerun of the harness under P2 came back `interrupted`, and the stakeholder chose a change request (5.6, D7). That gave T5, a second review cycle (F7 to F10) and a second 5.5 ask. The retrospective was not finished after the first ask, so L1 to L11 were asked again with L12 onward. The second ask approved the work, all proposals (P4 included) and every lesson as drafted, with no concerns (design-log.md, 2026-11-30 Sign-off entry). P4 was then applied at 5.3 and the harness reran green (`artifacts/sign-off-5.3/toolchain.txt`).
 - Evidence available: spec.md (Assumptions updated for T5 and D7), verification-plan.md (JRN-007 step 2 added), report.md, tasks.md, design-log.md (triage cycle 1 passes 1 and 2, the Change request (5.6) entry, Questioning round 2 with D7, Assumed: change request breakdown, triage cycle 2 pass 1, both Sign-off entries), proposals.md (P1 to P4 `approved`), work backlog `.workflow/specs/work-backlog/00022-honest-test-results.md` (B1 to B4), artifacts/ (phase-1-test-harness; phase-1-known-bad with its T5 section and harness-T5.txt; T1 to T5 with result files; gate-3.9-w1 to w3, r1 and cr; wording-p2, wording-p2-docs, wording-c2p1, wording-c2p1-docs; review/cycle-1/pass-1 and pass-2; review/pass-1 for cycle 2; sign-off-5.3; sign-off-5.4 with the second pr-quality.md), git `c7b004e..884f7d0` (42 commits; the measurements below use `c7b004e..de79d9b`, and `884f7d0` holds workflow data only; 21 files outside `.workflow/` changed, +1099 / -269; budget-check counts 19), `.workflow/review-lessons.md`, `.workflow/decisions/pitfalls.md`, `.workflow/model-map.yaml`, previous retrospective 00019, and the orchestrator session log (`aa4157d5-283c-456b-bf86-bb8a201052d6.jsonl`, read for agent launches, result-file checks and the lenses' hand-back notes).
@@ -128,7 +128,7 @@ From `.workflow/decisions/retrospectives/00019-deep-dive-discussion.md` § Actio
 
 ## Feature notes
 
-- L7: the run-toolchain suite went from 132 checks taking 96 to 156 s (full runs in specs 00015 to 00019) to 177 checks taking 216 to 397 s in this spec's full runs. It is now the second slowest suite, after scripts/install-upgrade (`artifacts/gate-3.9-*/toolchain.txt`, `artifacts/phase-1-known-bad/harness.txt`). `run-toolchain.sh` itself is 511 code lines (pr-quality.md, backlog B2). Speeding up suites was a non-goal of this spec (audit item 11, `chore/trim-tests`), so that work should count this suite. Recorded in `.workflow/specs/00022-honest-test-results/design-log.md`, "2026-11-30 Retrospective notes".
+- L7: the run-toolchain suite went from 132 checks taking 96 to 156 s (full runs in specs 00015 to 00019) to 177 checks taking 216 to 397 s in this spec's full runs. It is now the second slowest suite, after scripts/install-upgrade (`artifacts/gate-3.9-*/toolchain.txt`, `artifacts/phase-1-known-bad/harness.txt`). `run-toolchain.sh` itself is 511 code lines (pr-quality.md, backlog B2). Speeding up suites was a non-goal of this spec (audit item 11, `chore/trim-tests`), so that work should count this suite. Recorded in `.workflow/specs/done/00022-honest-test-results/design-log.md`, "2026-11-30 Retrospective notes".
 
 ## Model observations
 

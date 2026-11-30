@@ -1,0 +1,32 @@
+status: "done"
+summary: "tests/run-all.sh --junit FILE now creates FILE's parent folder before writing the report, so test-results/harness.xml can be written in a fresh checkout or worktree; a folder that cannot be created (under a regular file) still exits 2 with the existing 'cannot write the JUnit report' message. The existing unwritable-report case used a missing folder, which is now writable, so it was moved to a path under a regular file. The toolchain run left an untracked test-results/ folder in the worktree because .gitignore at the base commit does not ignore it; it is not committed."
+task_id: "T5"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t5"
+branch: "task/00022-honest-test-results/T05-junit-report-folder"
+base_commit: "d4fed748074aa14868738142d3c63ba27dc4d387"
+head_commit: "9a4d9aa51da4d4bef9288c99067e462973f7f194"
+files_changed: ["tests/run-all.sh", "tests/scripts/run-all-selection.sh"]
+tests_added:
+  - {file: "tests/scripts/run-all-selection.sh", test: "JRN-007 --junit into a missing folder creates it and writes the same testcases", kind: "behaviour"}
+  - {file: "tests/scripts/run-all-selection.sh", test: "JRN-007 the report written into the new folder parses with yq", kind: "behaviour"}
+  - {file: "tests/scripts/run-all-selection.sh", test: "a --junit file that cannot be written makes the run exit 2 (path now under a regular file)", kind: "negative"}
+evidence:
+  red: "bash tests/scripts/run-all-selection.sh; FAIL JRN-007 --junit into a missing folder creates it and writes the same testcases / got=2:: want=1:tests/hooks/gamma.sh tests/lint/delta.sh:tests/hooks/gamma.sh; RESULT passed=94 failed=2"
+  green: "bash tests/scripts/run-all-selection.sh; RESULT passed=96 failed=0 skipped=0 xfail=0"
+  suite: "bash run-toolchain.sh --spec-dir .workflow/specs/done/00022-honest-test-results --task-id T5 --cwd $PWD; test pass, 6 suites, TOTAL passed=610 failed=0"
+  toolchain: ".workflow/specs/done/00022-honest-test-results/artifacts/T5/toolchain.txt (pass)"
+considered_not_built: ["printing mkdir's own error: the call site already silences write_junit's stderr and prints the one 'cannot write the JUnit report' line, which the criteria keep"]
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "no external tool or network is called; the suite drives the runner copied into its fixture tree with stub suites"}
+  - {item: 2, verdict: "pass", note: "tests/scripts/run-all-selection.sh ends with shellcheck_files over run-all.sh and itself"}
+  - {item: 3, verdict: "pass", note: "new fixtures $WORK/missing-dir and $WORK/plain-file sit in the new_workdir temp dir"}
+  - {item: R1, verdict: "pass", note: "JUNIT_IN_NEW_DIR names the report path in a not-yet-made folder"}
+  - {item: R2, verdict: "pass", note: "run-all.sh write_junit header says why the folder is created first (gitignored folder missing in a fresh checkout)"}
+  - {item: R3, verdict: "pass", note: "the two new suite comments give reasons (fresh checkout lacks the folder; a folder cannot sit under a regular file), not restatements"}
+  - {item: R4, verdict: "pass", note: "comment lint passes on both files; no changed comment points at another document"}
+  - {item: R5, verdict: "pass", note: "new comments use plain words"}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh on tests/run-all.sh and tests/scripts/run-all-selection.sh exits 0"}

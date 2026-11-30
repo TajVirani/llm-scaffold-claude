@@ -46,4 +46,4 @@ The scaffold is bash scripts plus markdown, with no web UI for a browser to driv
 - .workflow/specs/done/00013-validator-diagnostic, 3.14: light-path browser gate skipped again; no e2e-browser profile at commit 5ae07ecabe569190e5bca4a7083232d6009faed5.
 - .workflow/specs/done/00016-per-run-handoffs, 3.14: browser gate skipped again; no e2e-browser profile at commit 342efd27fdb19344eced8ee79947e2822599ee33.
 - .workflow/specs/done/00019-deep-dive-discussion, 3.14: browser gate skipped again; no e2e-browser profile at commit ec367b9bda476ea4131ec0e818ba1e457f664684.
-- .workflow/specs/00022-honest-test-results, 3.14: browser gate skipped again; no e2e-browser profile at commit 09e548c914f7de4c36d4524c9b285632c608fb0d.
+- .workflow/specs/done/00022-honest-test-results, 3.14: browser gate skipped again; no e2e-browser profile at commit 09e548c914f7de4c36d4524c9b285632c608fb0d.
