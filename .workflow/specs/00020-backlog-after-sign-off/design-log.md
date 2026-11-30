@@ -549,3 +549,12 @@ Gaps: the success signal's first half (a 5.4 finding kept at 5.5 becomes an open
 - 2026-11-30 4.8 wording-p1 second run: 4 failures, all load timeouts (`scripts/install-upgrade` JRN-012 `--dry-run` got=124 under load average 15; `hooks/audit-sync-resume` session-start checks); both suites alone passed 210/0. The patch is one sentence in `discovered-work.md` that no failing check reads.
 Outcome: clean, to sign-off
 Patched directly: F6 (d9f6bb2)
+
+## 2026-11-30 Main moved during the session
+
+- Main: 7f8e3f8..f8bba0b (main), found at 5.4
+- Commit 012e4d7 test(harness): split install-upgrade and drop cases other suites cover
+- Commit bfba334 test(harness): checksum a target in one cksum call per snapshot
+- Commit f8bba0b Merge chore/trim-tests: trim duplicate tests and split install-upgrade
+- File tests/README.md +7 -7 (conflict), tests/hooks/write-guards.sh +3 -38 (conflict), tests/scripts/install-upgrade.sh, two new install-upgrade suites and a fixture; no contract this spec relies on changed
+- Merged into the spec branch at f02d16d: both conflicts were header and README text; kept main's text and added the 00020 JRN-005 clause. `hooks/write-guards` passed 66/0 on the merge.
