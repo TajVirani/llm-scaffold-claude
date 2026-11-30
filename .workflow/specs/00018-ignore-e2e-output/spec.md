@@ -7,6 +7,7 @@ light_path: false
 followup_review_recommended: false
 deferred: [.workflow/deferred/tracked-evidence-cleanup.md, .workflow/deferred/evidence-rerun-leftovers.md]
 tracker_issue: ""
+budget: {max_tasks: 10, max_changed_files: 30}
 ---
 
 # Keep e2e test output out of git
