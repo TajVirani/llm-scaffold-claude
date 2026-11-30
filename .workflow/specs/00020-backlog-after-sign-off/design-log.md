@@ -470,3 +470,59 @@ Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality
 - Request: the five items ruled fold in at 5.5, as one change request: "As recommended (Recommended)" — done-spec-check-args, late-line-ask-wording, codex-patch-purpose, done-backlog-source-order, tests-readme-journeys (problems and evidence in "Discovered work: pr-quality findings at sign-off (5.4, change request cycle)").
 - Nothing else from 5.5 is applied yet: P1 stays `proposed`; the keep-for-later rulings of both sign-offs (shared-status-reader, backlog-regex-copies, codex-profile-proposed, sign-off-blocking-wording, next-backlog-number-copies, codex-spec-md-nesting) and the lessons L1-L6 wait for the next 5.5, where these answers are the recommended ones.
 Outcome: loop back (5.6 change request)
+
+## 2026-11-30 Questioning round 4
+
+- Seed: the 5.6 change request (the five items ruled fold in at the second 5.5).
+- Offered for veto: no assumptions
+
+**Q1. Is this the settled design?**
+
+- Options: A: yes · B: change it
+- Recommended: A
+- Answer: "Yes (Recommended)"
+- Decision: **D15** fold in the five items as their findings say: (1) `done_spec_list_verdict ROOT ORIGIN ABS REL PROPOSED` takes its inputs as arguments and resolves `assets/work-backlog.md` from its own `BASH_SOURCE`; `check-write.sh` drops `BACKLOG_TEMPLATE` (lines 87-88); `WF_SPECS` and `WF_SPECS_DONE` still come from `.agents/lib/workflow-paths.sh`; (2) `discovered-work.md:43,107` and `PLAN/decision-flow-reference.md:278,293` say a `to ask` item is ruled at 5.5, or, found after 5.5, in chat at 5.8; (3) the `_codex-patch.sh:3-4` Purpose says it also reads section bodies and applies Update hunks; (4) the `_done-backlog.sh:7` Usage says `die`, `allow` and `deny` must exist before `done_spec_list_verdict` runs; (5) `tests/README.md` rows for `scripts/commit-workflow-data`, `hooks/codex-adapters` and `lint/done-folder-docs` list 00020 JRN-007, JRN-008 and JRN-009. Everything else in the spec stands.
+
+Facts looked up instead of asked (0.3.10): none needed; every item's file and line is in [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality.md).
+
+## 2026-11-30 Impact classification (second 5.6 change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| `scripts/_done-backlog.sh` `done_spec_list_verdict` | refactor | takes `ROOT ORIGIN ABS REL PROPOSED` as arguments; resolves `assets/work-backlog.md` from its own `BASH_SOURCE`; Usage header says `die`, `allow`, `deny` must exist before it runs (D15 items 1, 4) |
+| `check-write.sh` backlog rule | refactor | passes the five values; drops `BACKLOG_TEMPLATE` (lines 87-88); verdicts unchanged; stays under 300 code lines |
+| `hooks/_codex-patch.sh` header | refactor | Purpose names body reads and Update hunk applies (D15 item 3) |
+| `modules/discovered-work.md:43,107`, `PLAN/decision-flow-reference.md:278,293` | refactor | a `to ask` item is ruled at 5.5, or, found after 5.5, in chat at 5.8 (D15 item 2) |
+| `tests/README.md` rows | refactor | list 00020 JRN-007 to JRN-009 (D15 item 5) |
+| Backlog write rule verdicts, line shape, `data-model.md`, `verification-plan.md` journeys | unchanged | JRN-001 to JRN-004 cover the refactor |
+
+## 2026-11-30 Assumed: no new module audit for the second change request
+
+- Step: 0.4.6
+- Question: launch `module-audit` again for the five D15 items?
+- Answer taken: no. Every part is already in `codebase-map.md` (Module audit (5.6 change request): `_done-backlog.sh`, `check-write.sh`, `_codex-patch.sh`, the docs and `tests/README.md`) and the pr-quality report cites each line to change.
+- Why safe to assume: the owning modules are unchanged and no 0.4.4 row names a part the last audit's brief did not cover.
+
+## 2026-11-30 0.4.7 conflict check (second 5.6 change request)
+
+- Goal: no conflict; no capability added, no verdict changed.
+- Placement: no conflict; every file stays where it is.
+
+- 2026-11-30 1.1-1.5 re-entry (second 5.6 change request): `baseline_revision` kept; no target or journey is new or changed (JRN-001 to JRN-004 cover the D15 refactor), so no Phase 1 build and no new 1.4 run; `## Suites` stands.
+
+## 2026-11-30 Assumed: the second change-request seams under test
+
+- Step: 1.2 (2.3 rules)
+- Question: which interface does each second change-request slice's tests drive?
+- Answer taken: T8 `check-write.sh --cwd --path --proposed` (JRN-001 to JRN-004 in `tests/scripts/check-write-paths.sh`, unchanged): catches a changed verdict after the argument refactor, misses nothing new (the size target measures the line count). T9 none beyond the shell-scripts lint (`check-comments.sh` reads the header): a comment-only change. T10 the step-file text read by `tests/lint/done-folder-docs.sh` (JRN-006, JRN-009): catches a missing late-line wording if the task adds a check for it, misses an agent following it.
+- Why safe to assume: all existing seams, the same as the first change request's.
+
+## 2026-11-30 Breakdown quiz (second 5.6 change request)
+
+- Asked at: 1.5 (no Phase 1 build this cycle)
+- Offered for veto: Assumed: no new module audit for the second change request; Assumed: the second change-request seams under test; vetoed: none
+- Slices: approved as shown. T8 `done_spec_list_verdict` arguments, template path from its own `BASH_SOURCE`, Usage header; `check-write.sh` drops `BACKLOG_TEMPLATE` (feature-workflow, shell-scripts; S; JRN-001 to JRN-004). T9 `_codex-patch.sh` Purpose line (hooks, shell-scripts; S; lint). T10 late-line ask wording in `discovered-work.md` and `PLAN/decision-flow-reference.md`, `tests/README.md` JRN-007 to JRN-009 rows (feature-workflow, agent-docs; S; JRN-006, JRN-009).
+- Edges, parallel_with and hitl modes: approved; edges only to done tasks; all afk; one wave.
+- 2.2 specifiable: yes, every slice from D15.
+- Size: within the project defaults: 10 tasks (T1-T7 done), about 24 predicted non-test files
+- Decision: **D16** three tasks T8-T10 as shown. Answer: "Approve (Recommended)"
