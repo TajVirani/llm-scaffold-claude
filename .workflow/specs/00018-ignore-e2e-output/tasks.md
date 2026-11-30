@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "hooks"
     seam: "evidence-capture stdin payload against a fixture git repo, read back with git status --porcelain and git check-ignore"
     file: tasks/T01-evidence-folder-ignore-file.md
@@ -24,7 +24,7 @@ tasks:
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "installer"
     seam: "install.sh against fresh and upgrade fixture targets, and this repo's .gitignore block against GI_ENTRIES"
     file: tasks/T02-install-run-output-lines.md
@@ -42,7 +42,7 @@ tasks:
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "doc lint tests/lint/e2e-evidence-docs.sh over the 1.4, 3.10-3.11 and report Journeys passages"
     file: tasks/T03-workflow-docs-ignored-evidence.md
@@ -60,7 +60,7 @@ tasks:
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "project-setup"
     seam: "doc lint tests/lint/e2e-evidence-docs.sh, the profile run-output passage"
     file: tasks/T04-example-profile-run-output.md
@@ -77,7 +77,7 @@ tasks:
     capability: CAP-NEW-untracked-e2e-output
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "retrospective"
     seam: "doc lint tests/lint/e2e-evidence-docs.sh, the retrospective evidence passage"
     file: tasks/T05-retrospective-evidence-source.md
