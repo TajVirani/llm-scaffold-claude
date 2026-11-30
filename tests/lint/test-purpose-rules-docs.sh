@@ -26,18 +26,6 @@ SETUP_REL=${SETUP#"$REPO_ROOT"/}
 FINISH_REL=${FINISH#"$REPO_ROOT"/}
 WAVES_REL=${WAVES#"$REPO_ROOT"/}
 
-# section FILE TITLE_PREFIX : the lines of FILE from the heading whose title starts with TITLE_PREFIX up to the next
-# heading of the same or a higher level.
-section() {
-  awk -v prefix="$2" '
-    /^#+ / {
-      match($0, /^#+/); level = RLENGTH; title = substr($0, level + 2)
-      if (inside && level <= start_level) exit
-      if (!inside && index(title, prefix) == 1) { inside = 1; start_level = level }
-    }
-    inside { print }' "$1"
-}
-
 # has_paragraph TEXT NEEDLE... : true when one line of TEXT holds every NEEDLE. A markdown paragraph or list item is one
 # line in these step files, so a line is the unit a statement lives in.
 has_paragraph() {
@@ -68,12 +56,11 @@ line_numbers_with() { grep -nF -- "$1" "$2" | cut -d: -f1 | paste -sd ' ' -; }
 # lowercase TEXT : TEXT with capitals lowered, so a purpose or surface matches whether the writer capitalises it or not.
 lowercase() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
-SETUP_TEXT=$(cat "$SETUP")
-SETUP_1_3=$(section "$SETUP" "1.3 ")
-SETUP_1_4=$(lowercase "$(section "$SETUP" "1.4 ")")
-TESTS_IN_TASKS=$(lowercase "$(section "$SETUP" "Tests in tasks")")
-FINISH_3_11=$(lowercase "$(section "$FINISH" "3.10")")
-WAVES_3_13=$(section "$WAVES" "3.13 ")
+SETUP_1_3=$(md_section "$SETUP" "1.3 ")
+SETUP_1_4=$(lowercase "$(md_section "$SETUP" "1.4 ")")
+TESTS_IN_TASKS=$(lowercase "$(md_section "$SETUP" "Tests in tasks")")
+FINISH_3_11=$(lowercase "$(md_section "$FINISH" "3.10")")
+WAVES_3_13=$(md_section "$WAVES" "3.13 ")
 
 # The 1.4 runs happen in a scratch worktree that is removed afterwards, so a relative record path loses the records.
 KNOWN_BAD_ABSOLUTE='<spec checkout>/.workflow/specs/NNN-slug/artifacts/phase-1-known-bad'
