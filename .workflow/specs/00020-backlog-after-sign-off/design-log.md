@@ -532,3 +532,20 @@ Facts looked up instead of asked (0.3.10): none needed; every item's file and li
 - 2026-11-30 3.16 wave 4: task PRs skipped (`gh` not installed), as in earlier waves; T8-T10 merged locally with `pr: null`.
 
 - 2026-11-30 3.14: browser gate skipped after the second change-request wave; no e2e-browser profile. Added a Later requests line to [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md). 3.9 gate wave 4: `TOTAL passed=5065 failed=0` (83 suites, `artifacts/gate-3.9-w4/toolchain.txt`).
+
+- 2026-11-30 4.1: the first change-request cycle's pass files moved to `artifacts/review-cycle-2/pass-1/`, so this cycle's pass 1 does not overwrite them.
+
+## 2026-11-30 Triage, review pass 1 (second 5.6 change request cycle)
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F6 (RS not_checked 2) | review-standards | The done spec variant of 00.26 inherits step 3's "create the list from the template (delete its comment and example line)", which leaves the heading and two blank lines; the done-spec rule then denies the first line of a done spec's list | `.agents/skills/feature-workflow/modules/discovered-work.md:158` (with `:148`) | low | Settled at 4.8 with one probe in a scratch repo (a `done` spec, no list yet): the template with lines 3-18 and the example line deleted plus one B1 line gives `deny: ... the proposed list is not the current list plus one appended line ...`, exit 2; the heading, one blank line and the B1 line gives `allow`, exit 0. Harm: a denied write at 5.8, recovered by a retry because the deny names the shape | patch (wording; applied directly: the done spec variant says the list is the template's first line, one blank line and the B1 line) |
+
+review-targets: 0 findings; Implementation resume load 54983 bytes (pass), New-feature start load 41390 bytes (pass), `check-write.sh` size 293 code lines (pass); Errors and Coverage not measurable. review-end-state: 0 findings. review-standards: 0 findings.
+
+Failed lenses: none
+Gaps: the success signal's first half (a 5.4 finding kept at 5.5 becomes an open line after 5.9; settled by this spec's 5.9, check `.workflow/specs/work-backlog/00020-backlog-after-sign-off.md`) (review-end-state); live Codex `apply_patch` and live Claude Edit payloads appending to a done spec's list, fixtures only (review-end-state, review-standards; a live 5.8 run); a post-merge late-line commit in a target project with its own branch protections (review-end-state); the done-spec rule compares `$(cat)` text, so trailing blank lines at the end of a list are dropped by an allowed append and an existing empty list file takes one line with no heading (review-end-state, below 80; a stakeholder ruling on "changes nothing else"); `conventions.md` Codex Host note names `--proposed` only for spec.md while 00.26 says it for a done spec's list (review-standards, below 80; a live Codex 5.8 run); PROVENANCE.md pr-quality row still 1.4.0 (review-standards; no rule requires it); the late-line subject is not a Conventional Commit (review-standards; D13 item 8); typecheck, format and boundary keys empty in both profiles (review-standards); Errors and Coverage targets not measurable, no `serve` pair (review-targets).
+- 2026-11-30 4.8 wording-p1 toolchain: first run failed one `hooks/audit-sync-resume` check ("broken frontmatter flagged", 552s under the full parallel run); alone it passed 70/0, the same flake as at resume; the toolchain was run again for a passing record.
+- 2026-11-30 4.8 wording-p1 second run: 4 failures, all load timeouts (`scripts/install-upgrade` JRN-012 `--dry-run` got=124 under load average 15; `hooks/audit-sync-resume` session-start checks); both suites alone passed 210/0. The patch is one sentence in `discovered-work.md` that no failing check reads.
+Outcome: clean, to sign-off
+Patched directly: F6 (d9f6bb2)
