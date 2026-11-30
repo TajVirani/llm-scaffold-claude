@@ -1,0 +1,21 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
+== scripts/install-old-format
+== scripts/install-upgrade
+== hooks/codex-adapters
+== hooks/initiative-write-guards
+== hooks/worktree-guard
+== hooks/write-guards
+
+== summary
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   25s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   114s
+PASS hooks/codex-adapters                   passed=103  failed=0   skipped=0   xfail=0   19s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   8s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   51s
+PASS hooks/write-guards                     passed=92   failed=0   skipped=0   xfail=0   22s
+TOTAL passed=618 failed=0 skipped=0 xfail=0 (6 suites)
+== test exit 0
+

@@ -1,0 +1,2 @@
+tests/scripts/install-payload.sh
+tests/lint/e2e-evidence-docs.sh

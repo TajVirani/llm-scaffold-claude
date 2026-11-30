@@ -2,13 +2,18 @@
 # Suite: check-write.sh (feature-workflow/scripts): path classes and spec files.
 # Covers: the .step marker (any spelling of its path), the .workflow/ prefixes and their look-alikes, spec.md per step (widened steps,
 #   --proposed edits, creation at 0.1.4), tasks.md (set-task is the only record writer) and .workflow/specs/work-backlog (the per-spec
-#   backlog list <NNN-slug>.md: main session at the origin spec's 00.26 or 5.9 only; a per-item file name is denied).
+#   backlog list <NNN-slug>.md: main session at the origin spec's 00.26 or 5.9, or one appended open line when the origin spec
+#   is done; a per-item file name is denied).
 #   JRN-004 (spec 007): every Write/Edit under .workflow/specs/done/** is denied for the main session and a sub-agent, from the
 #   main checkout and a worktree, in any case and as an absolute path, including done/.step, done/spec.md beside a stray
 #   done/.step at a spec writer step, and a glossary file inside a moved spec at a glossary step; the reason names the Done folder; look-alike folders (done-x/, 012-done/, a done/ inside a spec) stay unguarded.
 #   JRN-012 (spec 00014): a backlog list named old_NNN-slug.md, the list of a Done spec renamed with the old_ prefix, passes
 #   the list-name rule a misnamed list fails, and malformed old_ list names still fail it; such a list is written at 00.26
 #   or 5.9 of the step marker in its Done folder spec, and denied at another step or without one.
+#   00020 JRN-001 to JRN-003: the list of a spec whose status is done (at 5.7, then in the Done folder with no step marker)
+#   takes a main-session write that appends one well-formed open line with the next B<n>, or creates the list as the
+#   template heading plus one B1 line; a sub-agent, a write without proposed content, two lines, an edited, removed or
+#   promoted line, a wrong B<n> or a malformed line are denied, and the deny names the append rule.
 # Env: TEST_BASH=<bash binary> runs the scripts under another bash (default: bash).
 # Each section builds its own fixture repository with the same specs and sets the markers it judges, so sections_run
 #   runs them side by side.
@@ -249,7 +254,84 @@ done_folder() {
   rm -f "$R/$DN/.step"
 }
 
-sections_run marker prefixes spec_md spec_creation tasks_md work_backlog done_folder
+done_backlog() {
+  build_repo done_backlog
+  delta_in_flight
+  ST step $D 5.3 >/dev/null
+  DN=.workflow/specs/done
+  mkdir -p "$R/$DN" "$R/.workflow/specs/work-backlog"
+  echo "== check-write: the backlog list of a done spec (00020 JRN-001 to JRN-003)"
+  # Once 5.7 sets a spec done its step can no longer change, so a leftover the stakeholder keeps after that reaches the list
+  # only as a main-session write that appends one well-formed line and changes nothing else.
+  C=.workflow/specs/008-closed
+  CB=.workflow/specs/work-backlog/008-closed.md
+  mkdir -p "$R/$C"; cp "$SRC/assets/spec.md" "$R/$C/spec.md"
+  yq --front-matter=process -i '.status="done"' "$R/$C/spec.md"
+  printf 'step: "5.7"\nupdated_at: "2026-11-20T10:00:00Z"\n' >"$R/$C/.step"
+  LIST_HEADING=$(sed -n '1s/<NNN-slug>/008-closed/p' "$SRC/assets/work-backlog.md")
+  LINE_B1='- [open] B1 bug (4.4): The retry loop never stops. Evidence: tests/x.sh:12 hangs.'
+  LINE_B2='- [open] B2 refactor (5.5): Two helpers repeat the path split. Evidence: scripts/a.sh:40 and scripts/b.sh:18.'
+  LINE_B3='- [open] B3 bug (5.8): The merge leaves a stale branch. Evidence: git branch -a lists spec/008-closed.'
+  LINE_B4='- [open] B4 refactor (5.8): The close step repeats a path. Evidence: scripts/c.sh:7 and scripts/c.sh:31.'
+  LINE_B5='- [open] B5 bug (5.8): The merge leaves a stale branch. Evidence: git branch -a lists spec/008-closed.'
+  LINE_B1_EDITED='- [open] B1 bug (4.4): The retry loop stops too late. Evidence: tests/x.sh:12 hangs.'
+  LINE_B1_PROMOTED='- [promoted] B1 bug (4.4): The retry loop never stops. Evidence: tests/x.sh:12 hangs. -> .workflow/specs/009-retry'
+  LINE_MALFORMED='- [open] B3 bug: the merge leaves a stale branch'
+  # backlog_list FILE LINE... : write a backlog list of 008-closed holding these lines under its heading.
+  backlog_list() {
+    local list_file=$1
+    shift
+    { printf '%s\n\n' "$LIST_HEADING"; printf '%s\n' "$@"; } >"$list_file"
+  }
+  backlog_list "$R/$CB" "$LINE_B1" "$LINE_B2"
+  # The template's own line check prefixes each line with grep -n's line number; drop that prefix to test a bare line.
+  LINE_PATTERN=$(sed -n "s/.*grep -vE '\(.*\)'\$/\1/p" "$SRC/assets/work-backlog.md" | sed 's/^\^\[0-9\]+:/^/')
+  # lines_break_pattern LINE... : true when any of the lines fails the template's line check.
+  lines_break_pattern() { printf '%s\n' "$@" | grep -vqE "$LINE_PATTERN"; }
+  check "fixture: the list lines match the template's line check and the malformed line does not" \
+    '[[ -n $LIST_HEADING && -n $LINE_PATTERN ]] && ! lines_break_pattern "$LINE_B1" "$LINE_B2" "$LINE_B3" "$LINE_B4" "$LINE_B5" "$LINE_B1_EDITED" "$LINE_B1_PROMOTED" && lines_break_pattern "$LINE_MALFORMED"' \
+    "heading=$LIST_HEADING pattern=$LINE_PATTERN"
+  backlog_list "$F/late-append-b3.md" "$LINE_B1" "$LINE_B2" "$LINE_B3"
+  backlog_list "$F/late-append-two.md" "$LINE_B1" "$LINE_B2" "$LINE_B3" "$LINE_B4"
+  backlog_list "$F/late-edited.md" "$LINE_B1_EDITED" "$LINE_B2" "$LINE_B3"
+  backlog_list "$F/late-removed.md" "$LINE_B1" "$LINE_B3"
+  backlog_list "$F/late-promoted.md" "$LINE_B1_PROMOTED" "$LINE_B2" "$LINE_B3"
+  backlog_list "$F/late-b5.md" "$LINE_B1" "$LINE_B2" "$LINE_B5"
+  backlog_list "$F/late-malformed.md" "$LINE_B1" "$LINE_B2" "$LINE_MALFORMED"
 
-shellcheck_files "shellcheck: scripts under test" "$SRC/scripts/check-write.sh"
+  t "00020 JRN-001 a done spec at 5.7: appending one well-formed open line B3 is allowed" \
+    0 CW --cwd "$R" --path $CB --proposed "$F/late-append-b3.md"
+  t "00020 JRN-003 (guard) a done spec: the same append from a sub-agent is denied" \
+    2 CW --cwd "$R" --path $CB --proposed "$F/late-append-b3.md" --agent impl
+  t "00020 JRN-003 (guard) a done spec: a write without proposed content is denied" 2 CW --cwd "$R" --path $CB
+  t "00020 JRN-003 (guard) a done spec: appending two lines is denied" 2 CW --cwd "$R" --path $CB --proposed "$F/late-append-two.md"
+  t "00020 JRN-003 (guard) a done spec: editing an existing line while appending is denied" \
+    2 CW --cwd "$R" --path $CB --proposed "$F/late-edited.md"
+  t "00020 JRN-003 (guard) a done spec: removing a line while appending is denied" \
+    2 CW --cwd "$R" --path $CB --proposed "$F/late-removed.md"
+  t "00020 JRN-003 (guard) a done spec: marking a line promoted while appending is denied" \
+    2 CW --cwd "$R" --path $CB --proposed "$F/late-promoted.md"
+  t "00020 JRN-003 (guard) a done spec: appending B5 where B3 is next is denied" 2 CW --cwd "$R" --path $CB --proposed "$F/late-b5.md"
+  t "00020 JRN-003 (guard) a done spec: appending a malformed line is denied" \
+    2 CW --cwd "$R" --path $CB --proposed "$F/late-malformed.md"
+  late_deny=$(CW --cwd "$R" --path $CB 2>&1 >/dev/null)
+  check "00020 JRN-003 the deny for a done spec names the append rule and does not say to set step 00.26 or 5.9" \
+    'grep -qi "append" <<<"$late_deny" && ! grep -q "status-transition.sh step" <<<"$late_deny"' "$late_deny"
+
+  # After the 5.8 move the spec sits in the Done folder with no step marker; its list stays under work-backlog.
+  mv "$R/$C" "$R/$DN/008-closed"
+  rm -f "$R/$DN/008-closed/.step"
+  t "00020 JRN-002 a done spec in the Done folder, no step marker: appending one well-formed open line B3 is allowed" \
+    0 CW --cwd "$R" --path $CB --proposed "$F/late-append-b3.md"
+  rm -f "$R/$CB"
+  LINE_FIRST='- [open] B1 bug (5.8): The merge leaves a stale branch. Evidence: git branch -a lists spec/008-closed.'
+  backlog_list "$F/late-new-list.md" "$LINE_FIRST"
+  t "00020 JRN-002 a done spec in the Done folder with no list: creating it as the template heading plus one open B1 line is allowed" \
+    0 CW --cwd "$R" --path $CB --proposed "$F/late-new-list.md"
+  rm -rf "${R:?}/$DN/008-closed"
+}
+
+sections_run marker prefixes spec_md spec_creation tasks_md work_backlog done_folder done_backlog
+
+shellcheck_files "shellcheck: scripts under test" "$SRC/scripts/check-write.sh" "$SRC/scripts/_done-backlog.sh"
 finish

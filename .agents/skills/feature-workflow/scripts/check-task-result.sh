@@ -3,7 +3,7 @@
 # Purpose: The implementation, integration and profile-mini-review agents write their full result block to a file under the
 #   spec's artifacts/ folder. The orchestrator reads each one through this script instead of retyping or reading the whole
 #   block, so a malformed block is caught at once and the orchestrator sees one header line and a few rows. The script only
-#   reads the file.
+#   reads the file and, for an implementation result in <spec_dir>/artifacts/<folder>/, that spec's verification-plan.md.
 #   Kind: from the file name (implementation*.yaml, integration*.yaml, mini-review*.yaml), or from --kind, which wins.
 #   The result files live at <spec_dir>/artifacts/<task_id>/implementation.yaml, artifacts/phase-1-<work_type>/implementation.yaml,
 #   artifacts/integration-<work_type>/integration.yaml and artifacts/<task_id>/mini-review.yaml; an older round keeps the
@@ -21,8 +21,11 @@
 #   - status is done, profile-wrong, scope-expansion, discovered-work or blocked; summary, task_id, worktree and base_commit
 #     are non-empty strings; branch is a string or null; head_commit as above.
 #   - task_id equals the folder name when the file sits in artifacts/<folder>/.
-#   - files_changed is a list of strings; tests_added is a list of {file, test, kind}, kind behaviour, negative or edge;
-#     evidence is a mapping with a non-empty toolchain; considered_not_built is a list; profile_wrong, scope_expansion and
+#   - files_changed is a list of strings; tests_added is a list of {file, test, kind, purpose}, kind behaviour, negative or
+#     edge, purpose changed, preserved or fault. purpose may be left out only when the file is not in
+#     <spec_dir>/artifacts/<folder>/, or that spec has no verification-plan.md, or the plan's Journeys header row has no
+#     Purpose cell (a plan written before purposes existed); a purpose that is present is always checked.
+#   - evidence is a mapping with a non-empty toolchain; considered_not_built is a list; profile_wrong, scope_expansion and
 #     blocked are each null or a mapping; discovered_work is a list of discovered-work entries.
 #   - profile-wrong needs profile_wrong.line; scope-expansion needs a non-empty scope_expansion.requested_paths list;
 #     blocked needs blocked.reason; discovered-work needs a non-empty discovered_work.
@@ -62,8 +65,8 @@
 #     fixes entry (n, `fix`, location, fix); then one discovered-work row per out_of_scope_noticed entry.
 #   A null head_commit prints as "-".
 # Exit: 0 the shape is valid and the table was printed; 1 one or more shape errors (one line each on stdout, nothing else);
-#   2 usage error, missing or unreadable file, YAML that does not parse, unknown kind, or missing jq or mikefarah yq v4
-#   (message on stderr).
+#   2 usage error, missing or unreadable file or verification plan, YAML that does not parse, unknown kind, or missing jq
+#   or mikefarah yq v4 (message on stderr).
 # Called by: modules/implementation-gates.md (after each implementation and mini-review agent returns; the check itself is described
 #   in modules/implementation-waves.md), modules/implementation-shared-core.md (after each integration agent returns)
 #   and modules/verification-setup.md (after the Phase 1 implementation agents return).
@@ -99,6 +102,30 @@ artifacts_folder() {
   if [[ $(basename "$(dirname "$dir")") == artifacts ]]; then
     basename "$dir"
   fi
+}
+
+# plan_has_purposes FILE : succeed when FILE sits in <spec_dir>/artifacts/<folder>/ and that spec's verification-plan.md
+#   has a Purpose cell in the header row of its Journeys table; die when the plan exists but cannot be read.
+plan_has_purposes() {
+  local plan found
+  [[ -n $(artifacts_folder "$1") ]] || return 1
+  plan="$(dirname "$(dirname "$(dirname "$1")")")/verification-plan.md"
+  [[ -f $plan ]] || return 1
+  [[ -r $plan ]] || die "cannot read: $plan"
+  # Only the first table row after the Journeys heading is looked at: that row is the header.
+  found=$(awk '
+    /^##[[:space:]]/ { in_journeys = ($0 ~ /^##[[:space:]]+Journeys[[:space:]]*$/); next }
+    in_journeys && /^[[:space:]]*\|/ {
+      cell_count = split($0, cells, "|")
+      for (i = 1; i <= cell_count; i++) {
+        cell = cells[i]
+        gsub(/^[[:space:]]+|[[:space:]]+$/, "", cell)
+        if (cell == "Purpose") { print "yes"; exit }
+      }
+      exit
+    }
+  ' "$plan") || die "cannot read: $plan"
+  [[ $found == yes ]]
 }
 
 # The jq programs read the file as a one-element array (jq -s), so a multi-document file is caught as a shape error.
@@ -195,7 +222,7 @@ def check_self_review:
   elif (.self_review | is_list) | not then "self_review: not a list"
   else .self_review | to_entries[] | .key as $i | .value | check_self_review_entry("self_review[\($i)]") end;
 
-def check_implementation($folder):
+def check_implementation($folder; $purpose_required):
   (.status | text) as $s
   | need_enum("status"; ["done", "profile-wrong", "scope-expansion", "discovered-work", "blocked"]),
     need_str("summary"),
@@ -209,7 +236,12 @@ def check_implementation($folder):
          else
            (["file", "test"][] as $k | if (.[$k] | str_filled) then empty else "tests_added[\($i)].\($k): missing or empty" end),
            (if (.kind | one_of(["behaviour", "negative", "edge"])) then empty
-            else "tests_added[\($i)].kind: '\(.kind | text)' is not behaviour, negative or edge" end)
+            else "tests_added[\($i)].kind: '\(.kind | text)' is not behaviour, negative or edge" end),
+           (if .purpose == null then
+              (if $purpose_required then "tests_added[\($i)].purpose: missing, required because the spec's verification plan has a Purpose column"
+               else empty end)
+            elif (.purpose | one_of(["changed", "preserved", "fault"])) then empty
+            else "tests_added[\($i)].purpose: '\(.purpose | text)' is not changed, preserved or fault" end)
          end
      end),
     (if (.evidence | type) != "object" then "evidence: not a mapping"
@@ -301,7 +333,7 @@ def check_mini_review($folder):
 if length != 1 then "root: expected one YAML document, found \(length)"
 else .[0]
   | if type != "object" then "root: not a mapping"
-    elif $kind == "implementation" then check_implementation($folder)
+    elif $kind == "implementation" then check_implementation($folder; $purpose_required)
     elif $kind == "integration" then check_integration
     else check_mini_review($folder) end
 end
@@ -377,8 +409,12 @@ esac
 
 json=$(yq -o=json '.' "$file" 2>&1) || die "cannot parse YAML in $file: $(printf '%s' "$json" | head -n 1)"
 folder=$(artifacts_folder "$file")
+purpose_required=false
+if [[ $kind == implementation ]] && plan_has_purposes "$file"; then
+  purpose_required=true
+fi
 
-errors=$(printf '%s\n' "$json" | jq -r -s --arg kind "$kind" --arg folder "$folder" "$JQ_DEFS $JQ_CHECK") ||
+errors=$(printf '%s\n' "$json" | jq -r -s --arg kind "$kind" --arg folder "$folder" --argjson purpose_required "$purpose_required" "$JQ_DEFS $JQ_CHECK") ||
   die "jq failed while checking $file"
 if [[ -n $errors ]]; then
   printf '%s\n' "$errors"

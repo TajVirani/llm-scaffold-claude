@@ -1,0 +1,3 @@
+TOTAL passed=261 failed=0 skipped=0 xfail=0 (4 suites)
+
+[exited with code 0]

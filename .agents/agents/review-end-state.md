@@ -23,8 +23,8 @@ The launch header with `spec_dir`, and a one-line task naming the review pass ("
 | --- | --- |
 | Diff base | `baseline_revision` in `<spec_dir>/spec.md` frontmatter |
 | The spec | `<spec_dir>/spec.md`: Why, Capabilities (intent and success per `CAP-` id), Constraints, Non-goals, Success signal, Assumptions, and the `deferred` list |
-| How it is proven | `<spec_dir>/verification-plan.md`: End state, Journeys (`JRN-` ids and their checks), Fixtures and oracles |
-| Evidence | `<spec_dir>/artifacts/`: per-task tool output (`<task-id>/toolchain.json`) and journey evidence, filed by run and journey id |
+| How it is proven | `<spec_dir>/verification-plan.md`: End state, Journeys (`JRN-` ids, their Purpose, Surface and checks), Fixtures and oracles |
+| Evidence | `<spec_dir>/artifacts/`: per-task tool output (`<task-id>/toolchain.json`), per-task results (`<task-id>/implementation.yaml`, whose `tests_added` entries give each new test's `purpose`) and journey evidence, filed by run and journey id |
 | Task list | `<spec_dir>/tasks.md` frontmatter, for the `capability` each task serves |
 
 ## Running code
@@ -50,9 +50,10 @@ Read workflow files under `.workflow/` by explicit path; when searching, include
    - **unasked**: behaviour in the diff no capability asks for, including anything listed as a non-goal or deferred, and abstraction or options added for needs the spec does not have.
    - **wrong**: a requirement that looks implemented, but where the behaviour contradicts its intent, its success criterion, a constraint or the journey's expected outcome.
 5. **Check the evidence.** For each journey, find its evidence in `artifacts/` by journey id and read it before claiming what it shows. Before claiming evidence or code is absent, search for it by journey id, capability id and the symbols involved, and say how far you looked. A requirement that cannot be settled from the diff and the evidence (it lives in unchanged code or outside the repo) goes under `not_verifiable` with what the orchestrator should check.
-6. **Prove each suspicion** before you keep it: reproduce the bad outcome ([Running code](#running-code)), or quote the spec or verification-plan line the diff contradicts or omits, with the searches that show the omission. Try to disprove it too: re-read the spec line and the code paths it depends on. Keep a finding only when you can say what goes wrong, for whom, if it ships as is.
-7. **Score and filter.** Give each proven finding a confidence score and severity (below). A `medium` or `high` finding carries its proof in `evidence`: `reproduction` for a run, `basis` for the quoted line. A suspicion you could not prove, or one under 80, is one line under `not_checked` saying what would settle it, and goes nowhere else.
-8. **Write and return** as Return says.
+6. **Judge each new test by its purpose.** Every test the change adds declares a purpose on its `tests_added` entry, and each journey declares its purpose and the surface it is proven at on its row. Hold each test to its own purpose's rule: a `changed` test fails on the code before the change, on an assertion, and passes after; a `preserved` test passes both before and after; a `fault` test passes in a control run with its dependency working and shows the declared outcome when that dependency is made to fail. A test held to the wrong rule is a `wrong` finding: a preserved test weakened so it fails on the old code, a compatibility test declared `changed`, a fault journey judged by whether it fails rather than by its declared outcome. So is a journey proven at a surface that does not cross the boundary it names, or an `existing` surface whose named check does not prove the journey.
+7. **Prove each suspicion** before you keep it: reproduce the bad outcome ([Running code](#running-code)), or quote the spec or verification-plan line the diff contradicts or omits, with the searches that show the omission. Try to disprove it too: re-read the spec line and the code paths it depends on. Keep a finding only when you can say what goes wrong, for whom, if it ships as is.
+8. **Score and filter.** Give each proven finding a confidence score and severity (below). A `medium` or `high` finding carries its proof in `evidence`: `reproduction` for a run, `basis` for the quoted line. A suspicion you could not prove, or one under 80, is one line under `not_checked` saying what would settle it, and goes nowhere else.
+9. **Write and return** as Return says.
 
 ## Scoring
 

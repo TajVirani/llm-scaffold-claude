@@ -1,0 +1,2 @@
+.agents/hooks/codex-write-guard.sh
+tests/hooks/codex-adapters.sh

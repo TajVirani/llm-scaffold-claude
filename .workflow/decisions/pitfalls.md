@@ -14,6 +14,30 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Limit how many task toolchain runs go at once on a loaded machine
+- What happened: four parallel wave-1 tasks each ran a scoped stop-audit toolchain (26 to 32 suites for the three doc tasks, since `--covering-file` pulls in every lint suite that reads a changed step file) while other sessions' harness runs held the load average at 12 to 17; the 600 s stall watchdog stopped T1, T3 and T4 five times, each stop leaving uncommitted edits and an `interrupted` run that needed a resume or an orchestrator rerun, and running in the background and polling did not prevent it.
+- Where: Phase 3 wave 1 (3.3-3.5) stop audits; `.agents/skills/feature-workflow/scripts/run-toolchain.sh` scoped selection
+- Spec: .workflow/specs/done/00023-test-purpose-and-surface
+- Prevented by: none yet (Later requests line in `.workflow/deferred/per-task-scoped-runs.md`; retrospective 00023 action item L2)
+
+## Check a process's parent before killing a duplicate toolchain run
+- What happened: the orchestrator saw two processes matching `task-id T4` in `pgrep -fl`, took the second for a duplicate stop-audit run and killed PID 56367; it was the real run and the other line was its zsh wrapper, so the run was recorded `interrupted` and redone, costing about 7 minutes.
+- Where: orchestrator, 3.5 toolchain reruns
+- Spec: .workflow/specs/done/00023-test-purpose-and-surface
+- Prevented by: none yet
+
+## Call a fail-closed deny outside any `>file` redirect
+- What happened: under bash 3.2, the Codex guard's fail-closed EXIT trap printed its deny JSON while a `cmd >"$TMP/body"` redirect was still open, so the deny went into the file, the hook exited 0 with empty stdout, and a spec.md Add or Update whose content could not be built was allowed.
+- Where: `.agents/hooks/codex-write-guard.sh` (spec.md Add and Update paths)
+- Spec: .workflow/specs/done/00020-backlog-after-sign-off
+- Prevented by: the helper checks its own errors and calls `deny_json` outside any redirect; "00020 JRN-008" in `tests/hooks/codex-adapters.sh`
+
+## Run an implementation task's own tests in the foreground, and commit before waiting
+- What happened: T1, T2 and T3 backgrounded their own toolchain or suite runs, then stalled until the host killed them ("no progress for 600s"); T1 and T2 left their edits uncommitted and no result file, so each needed a resume and T2's audit had to be run by the orchestrator.
+- Where: Phase 3 implementation launches (3.3), on a machine loaded by other specs' harness runs
+- Spec: .workflow/specs/done/00018-ignore-e2e-output
+- Prevented by: none yet (say in the implementation brief: run scoped suites in the foreground with a long timeout, commit before any long run)
+
 ## Track a suite that fails only under load the first time it fails a full run
 - What happened: in full parallel harness runs, hooks/codex-adapters died with no RESULT line (Phase 1 known-bad run; as before in 001 and 004), and scripts/next-spec-number failed two fixture checks ("the branch's initiative.md is a loose object") in the wording-p2 run; both passed on the same tree straight after. Since this spec a nonzero test exit is never downgraded, so a flaky suite fails the gate and someone has to rerun it by hand.
 - Where: `tests/hooks/codex-adapters.sh`, `tests/scripts/next-spec-number.sh`; 3.9 gates and 5.4

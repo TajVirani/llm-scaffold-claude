@@ -1,0 +1,43 @@
+verdict: fail
+task_id: T7
+work_type: agent-docs
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t7@00a8f291a0631f3f8b33a5285ae5f95608b8ed5e..HEAD"
+tool_output: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T7/toolchain.json"
+items:
+  - n: 1
+    verdict: not-applicable
+    location: "no SKILL.md or skill description in the diff"
+    note: "no code in the diff the item applies to"
+  - n: 2
+    verdict: not-applicable
+    location: "no agent file added or changed in the diff"
+    note: "no code in the diff the item applies to"
+  - n: R1
+    verdict: pass
+    location: "tests/lint/done-folder-docs.sh:150-160"
+  - n: R2
+    verdict: pass
+    location: "tests/lint/done-folder-docs.sh:153 (the reason given: a copy in 5.8 drifts when only one is edited)"
+  - n: R3
+    verdict: pass
+    location: "tests/lint/done-folder-docs.sh:153, .agents/skills/feature-workflow/scripts/commit-workflow-data.sh:23 (header Called by line, allowed by R4)"
+  - n: R4
+    verdict: fail
+    location: "tests/lint/done-folder-docs.sh:153"
+    note: "The body comment points the reader at a workflow doc step (00.26's done spec variant), which goes stale when discovered-work.md is renumbered or reworded; the reader cannot follow it from the test file."
+    fixes:
+      - location: "tests/lint/done-folder-docs.sh:153"
+        fix: "replace: # The late-line commit rule has one home; a copy elsewhere drifts when only one is edited."
+  - n: R5
+    verdict: pass
+    location: "tests/lint/done-folder-docs.sh:153 (plain sentence; late line is explained in the file header)"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: the rules and Checking section for R1 to R5 and the breach table"
+  - "tests/lint/done-folder-docs.sh: whole file, to read the header block against the body comment and the names the diff uses"
+  - "tests/lint/done-folder-docs.sh base blob (00a8f29): confirmed S58, S0026, DONE_SPEC_VARIANT, LATE_LINE_SUBJECT, late_line_commit_lines pre-date the diff, so no new identifier is judged under R1"
+  - ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T7/implementation.yaml: its self_review, used as a starting point only"
+  - "scripts/check-comments.sh run over the two changed shell files: exit 0, so the comment lint does not catch the step-ID reference"
+not_checked:
+  - "tests/lint/done-folder-docs.sh:14-22 (header Covers block) names 00020 JRN-009 and 00.26's done spec variant. readable-code.md says the header block may name paths and callers, and R4 governs body comments, so it is not judged. Settling it needs a project ruling that Covers lists must not name spec or step IDs."
+out_of_scope_noticed: []
+patched: 0c98c9719d4c6cb764f40fc62df72a224854a672

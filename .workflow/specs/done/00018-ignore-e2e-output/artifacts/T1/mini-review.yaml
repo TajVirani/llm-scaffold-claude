@@ -1,0 +1,61 @@
+verdict: pass
+task_id: T1
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t1@af1881060771da97239d5b2e24ad06d84f5fbcc5..HEAD
+tool_output: .workflow/specs/done/00018-ignore-e2e-output/artifacts/T1/toolchain.json
+
+items:
+  - n: 1
+    verdict: not-applicable
+    location: no new .workflow/ path in the diff; the destination is built from spec_abs as before
+  - n: 2
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:218 (one printf of static names; no real work added to the hook)
+  - n: 3
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:218 (printf runs under set -euo pipefail at line 46; the trap at line 56 and header line 34 document the silent exit 0 as the fail-safe)
+  - n: 4
+    verdict: not-applicable
+    location: the printf at .agents/hooks/evidence-capture.sh:218 is top-level, not in a loop, function or command substitution
+  - n: 5
+    verdict: not-applicable
+    location: no exit code added or changed; the hook still exits 0 at lines 56 and 313
+  - n: 6
+    verdict: not-applicable
+    location: no sibling path added in the diff
+  - n: 7
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:28-29 (Destination section gains two lines; header shape for a hook unchanged)
+  - n: 8
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:218 (new line adds no test; the file's existing tests at line 61 keep [ ] syntax)
+  - n: 9
+    verdict: not-applicable
+    location: no new function and no new shellcheck directive in the diff
+  - n: R1
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:216-218 (the diff adds no variable, function or file name that needs a telling name)
+  - n: R2
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:216-217 (gives the reason the file is written first and why it never holds an asterisk); header lines 28-29 give the reason (the evidence stays out of git)
+  - n: R3
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:216-217 (states reasons, not what the printf does); header lines 28-29 describe the output folder, not the code
+  - n: R4
+    verdict: tool-covered
+    location: .agents/hooks/evidence-capture.sh:28-29, 216-217
+    note: covered by the lint key comment lint check-comments.sh, which exited 0 in toolchain.json; no changed comment names a docs path or an internal URL
+  - n: R5
+    verdict: pass
+    location: .agents/hooks/evidence-capture.sh:216-217 (plain words; the file header on line 29 names audit.json in the same breath as the stop audit)
+
+read_outside_diff:
+  - .agents/hooks/evidence-capture.sh whole file (set -euo pipefail at line 46, the trap at line 56, the header fail-safe at line 34)
+  - .agents/skills/feature-workflow/references/readable-code.md (rules R1 to R5 and the Checking at 3.7 lines)
+  - .workflow/specs/done/00018-ignore-e2e-output/artifacts/T1/toolchain.json and implementation.yaml (tool keys and the implementer self-review)
+  - .agents/hooks/post-implementation-audit.sh grep only, to confirm the stop audit names audit.json
+
+not_checked:
+  - R5 judgement: the phrase the stop audit at evidence-capture.sh:217 is defined only in post-implementation-audit.sh; it reads as plain enough here because line 29 names audit.json, so no fix is proposed. Would change only if the team wants the name spelled out.
+
+out_of_scope_noticed: []

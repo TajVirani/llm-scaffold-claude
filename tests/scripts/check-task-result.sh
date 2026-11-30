@@ -7,7 +7,11 @@
 #   shape-checked on a stop status), a mini-review verdict that disagrees with its items, the readable-code items (R1 to R5) with the fixes a failing one
 #   must carry and their rows, the orchestrator's patched sha, an older round's mode, previous
 #   and carried_from keys ignored, a multi-document file, and the exit-2 cases: no argument, missing file, YAML that does not parse,
-#   a name that implies no kind, an unknown --kind.
+#   a name that implies no kind, an unknown --kind. JRN-005 (spec 00023): a purpose of changed, preserved or fault on every
+#   tests_added entry passes; a missing or unknown purpose exits 1 naming the entry when the verification-plan.md two
+#   folders above the result file has a Purpose column in its Journeys table, and a missing one passes when it has none.
+#   Around it: an unknown purpose fails under any plan, a Purpose cell outside the Journeys header row or no plan at all
+#   leaves purpose optional, and an unreadable plan exits 2.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -143,6 +147,93 @@ eq "a Phase 1 implementation file whose task_id is its folder exits 0" "$RC" 0
 variant "$IMPL" "$WORK/loose/implementation.yaml" '.task_id = "T9"'
 run_ctr "$WORK/loose/implementation.yaml"
 eq "outside artifacts/ any task_id is accepted" "$RC" 0
+
+# --- implementation: each tests_added entry's purpose, required only when the spec's verification plan asks for one.
+# A result file sits in <spec folder>/artifacts/<task_id>/, so the plan it is held to is the verification-plan.md two
+# folders above its own.
+PURPOSE_SPEC="$WORK/purpose-spec"
+OLDER_SPEC="$WORK/older-spec"
+mkdir -p "$PURPOSE_SPEC" "$OLDER_SPEC"
+cat >"$PURPOSE_SPEC/verification-plan.md" <<'MD'
+# Verification plan: fixture with purposes
+
+## Journeys
+
+| Id | Journey | Purpose | Surface | Proves | Steps | Expected outcome | Check |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| JRN-001 | Result file checked | changed | harness | CAP-001 | 1. Run the checker. | Exit 0. | tests/scripts/check-task-result.sh |
+MD
+cat >"$OLDER_SPEC/verification-plan.md" <<'MD'
+# Verification plan: fixture written before purposes
+
+## Journeys
+
+| Id | Journey | Proves | Steps | Expected outcome | Check |
+| --- | --- | --- | --- | --- | --- |
+| JRN-001 | Result file checked | CAP-001 | 1. Run the checker. | Exit 0. | tests/scripts/check-task-result.sh |
+MD
+WITH_PURPOSES='.tests_added[0].purpose = "changed" | .tests_added[1].purpose = "preserved"
+  | .tests_added[2].purpose = "fault" | .tests_added[3].purpose = "changed"'
+
+variant "$IMPL" "$PURPOSE_SPEC/artifacts/T1/implementation.yaml" "$WITH_PURPOSES"
+run_ctr "$PURPOSE_SPEC/artifacts/T1/implementation.yaml"
+check "JRN-005 a purpose of changed, preserved or fault on every tests_added entry passes" '[[ $RC == 0 ]]' "$OUT"
+
+variant "$IMPL" "$PURPOSE_SPEC/artifacts/T2/implementation.yaml" "$WITH_PURPOSES"' | .task_id = "T2" | del(.tests_added[1].purpose)'
+run_ctr "$PURPOSE_SPEC/artifacts/T2/implementation.yaml"
+check "JRN-005 a tests_added entry without a purpose, under a plan with a Purpose column, exits 1 naming the entry" \
+  '[[ $RC == 1 ]] && grep -q "^tests_added\[1\]\.purpose: " <<<"$OUT"' "rc=$RC: $OUT"
+
+variant "$IMPL" "$PURPOSE_SPEC/artifacts/T3/implementation.yaml" "$WITH_PURPOSES"' | .task_id = "T3" | .tests_added[2].purpose = "compat"'
+run_ctr "$PURPOSE_SPEC/artifacts/T3/implementation.yaml"
+check "JRN-005 a purpose other than changed, preserved or fault exits 1 naming the entry" \
+  '[[ $RC == 1 ]] && grep -q "^tests_added\[2\]\.purpose: " <<<"$OUT"' "rc=$RC: $OUT"
+
+variant "$IMPL" "$OLDER_SPEC/artifacts/T1/implementation.yaml" "$WITH_PURPOSES"' | del(.tests_added[1].purpose)'
+run_ctr "$OLDER_SPEC/artifacts/T1/implementation.yaml"
+check "JRN-005 a tests_added entry without a purpose passes when the plan has no Purpose column" '[[ $RC == 0 ]]' "$OUT"
+
+variant "$IMPL" "$OLDER_SPEC/artifacts/T2/implementation.yaml" '.task_id = "T2" | .tests_added[0].purpose = "compat"'
+run_ctr "$OLDER_SPEC/artifacts/T2/implementation.yaml"
+check "an unknown purpose fails even when the plan has no Purpose column" \
+  '[[ $RC == 1 ]] && grep -q "^tests_added\[0\]\.purpose: " <<<"$OUT"' "rc=$RC: $OUT"
+
+OTHER_TABLE_SPEC="$WORK/other-table-spec"
+mkdir -p "$OTHER_TABLE_SPEC"
+cat >"$OTHER_TABLE_SPEC/verification-plan.md" <<'MD'
+# Verification plan: Purpose only outside the Journeys table
+
+## Journeys
+
+| Id | Journey | Proves | Steps | Expected outcome | Check |
+| --- | --- | --- | --- | --- | --- |
+| JRN-001 | Result file checked | CAP-001 | 1. Run the checker. | Exit 0. | tests/scripts/check-task-result.sh |
+
+## Fixtures and oracles
+
+| Fixture | Purpose | Source |
+| --- | --- | --- |
+MD
+variant "$IMPL" "$OTHER_TABLE_SPEC/artifacts/T1/implementation.yaml" '.'
+run_ctr "$OTHER_TABLE_SPEC/artifacts/T1/implementation.yaml"
+check "a Purpose cell outside the Journeys header row does not make purpose required" '[[ $RC == 0 ]]' "$OUT"
+
+variant "$IMPL" "$WORK/no-plan-spec/artifacts/T1/implementation.yaml" '.'
+run_ctr "$WORK/no-plan-spec/artifacts/T1/implementation.yaml"
+check "a spec folder with no verification plan accepts a missing purpose" '[[ $RC == 0 ]]' "$OUT"
+
+if [[ $(id -u) == 0 ]]; then
+  skip "a verification plan that cannot be read exits 2" "root reads a file with no read permission"
+else
+  UNREADABLE_SPEC="$WORK/unreadable-plan-spec"
+  mkdir -p "$UNREADABLE_SPEC"
+  cp "$PURPOSE_SPEC/verification-plan.md" "$UNREADABLE_SPEC/verification-plan.md"
+  chmod 000 "$UNREADABLE_SPEC/verification-plan.md"
+  variant "$IMPL" "$UNREADABLE_SPEC/artifacts/T1/implementation.yaml" "$WITH_PURPOSES"
+  run_ctr "$UNREADABLE_SPEC/artifacts/T1/implementation.yaml"
+  chmod 644 "$UNREADABLE_SPEC/verification-plan.md"
+  check "a verification plan that cannot be read exits 2" '[[ $RC == 2 ]] && grep -q "cannot read" <<<"$OUT"' "rc=$RC: $OUT"
+fi
 
 # --- integration: a valid partial batch
 INTEG="$ART/integration-shell-scripts/integration.yaml"

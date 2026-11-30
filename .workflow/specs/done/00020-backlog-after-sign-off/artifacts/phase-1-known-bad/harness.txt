@@ -1,0 +1,190 @@
+== scripts/budget-check
+== scripts/check-comments
+tests/run-all.sh: child setpgid (12571 to 12571): Operation not permitted
+== scripts/check-merge-artifacts
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-paths
+FAIL 00020 JRN-001 a done spec at 5.7: appending one well-formed open line B3 is allowed
+       rc=2 want=0: deny: .workflow/specs/work-backlog/008-closed.md: origin spec .workflow/specs/008-closed is at step 5.7; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step .workflow/specs/008-closed 00.26 | 5.9.
+FAIL 00020 JRN-003 the deny for a done spec names the append rule and does not say to set step 00.26 or 5.9
+       deny: .workflow/specs/work-backlog/008-closed.md: origin spec .workflow/specs/008-closed is at step 5.7; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step .workflow/specs/008-closed 00.26 | 5.9.
+FAIL 00020 JRN-002 a done spec in the Done folder, no step marker: appending one well-formed open line B3 is allowed
+       rc=2 want=0: deny: .workflow/specs/work-backlog/008-closed.md: origin spec .workflow/specs/008-closed is at step <none>; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step .workflow/specs/008-closed 00.26 | 5.9.
+FAIL 00020 JRN-002 a done spec in the Done folder with no list: creating it as the template heading plus one open B1 line is allowed
+       rc=2 want=0: deny: .workflow/specs/work-backlog/008-closed.md: origin spec .workflow/specs/008-closed is at step <none>; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step .workflow/specs/008-closed 00.26 | 5.9.
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+== scripts/generate-boundary-config
+== scripts/generate-codex-agents
+== scripts/handoff-skill
+== scripts/initiative-conversion
+== scripts/initiative-emission
+== scripts/initiative-merge
+== scripts/initiative-transition
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/issue-tracking-setup
+== scripts/issue-tracking
+== scripts/lib-test-paths
+== scripts/lib-workflow-paths
+== scripts/move-to-done
+== scripts/next-spec-number
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/retrospective-evidence
+== scripts/review-lessons
+== scripts/run-all-selection
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/step-progress
+== scripts/task-breakdown
+== scripts/term-list
+== scripts/tracker-adoption
+== scripts/upstream-diff
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/block-destructive-git
+== hooks/codex-adapters
+FAIL 00020 JRN-005 apply_patch appending one open line to a done spec's list, main session -> allow
+       rc=0 out={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"apply_patch denied: .workflow/specs/work-backlog/002-closed.md: deny: .workflow/specs/work-backlog/002-closed.md: origin spec .workflow/specs/002-closed is at step 5.7; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step .workflow/specs/002-closed 00.26 | 5.9."}}
+== hooks/codex-pre-spawn-initiative
+== hooks/codex-shim
+== hooks/evidence-capture
+== hooks/initiative-write-guards
+== hooks/pre-launch
+== hooks/session-start-initiatives
+== hooks/worktree-guard
+== hooks/write-guards
+FAIL 00020 JRN-005 Edit appending one open line to a done spec's list, main session -> allow
+       rc=0 out={
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/comments
+== lint/done-folder-docs
+FAIL 00020 JRN-006 sign-off 5.8 says a leftover kept while merging is one well-formed line, kept by the stakeholder at its node
+FAIL 00020 JRN-006 discovered-work 00.26 has a done spec variant that commits the line with git commit
+FAIL 00020 JRN-006 the conventions' guarded-writes row for the work-backlog names the done spec case
+         | `.workflow/specs/work-backlog/**` | 00.26, 5.9, 0.1.4 (marking a seeded item `promoted`) |
+FAIL 00020 JRN-006 the work-backlog template numbers a line as the highest plus one, not never reused
+== lint/frontmatter
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+FAIL 00020 JRN-006 sign-off 5.4's PR quality bullet records each finding to ask and runs pr-quality with --out
+       - **PR quality**: run the `pr-quality` skill from the spec checkout, on the spec branch against the main branch, so its findings reach the stakeholder before the PR exists. Its Step 0 skips the checks this spec's Phase 4 review settled and says so. Save its consolidated report to `artifacts/sign-off-5.4/pr-quality.md` and put its Summary lines here with that link. Fix nothing at this step: list each finding under Known gaps with its anchor, and each expert-panel Decision Point under Open items, so 5.5 shows them and a fix comes back as a change request (5.6).
+FAIL 00020 JRN-006 sign-off 5.4's PR quality bullet no longer lists each finding under Known gaps
+       - **PR quality**: run the `pr-quality` skill from the spec checkout, on the spec branch against the main branch, so its findings reach the stakeholder before the PR exists. Its Step 0 skips the checks this spec's Phase 4 review settled and says so. Save its consolidated report to `artifacts/sign-off-5.4/pr-quality.md` and put its Summary lines here with that link. Fix nothing at this step: list each finding under Known gaps with its anchor, and each expert-panel Decision Point under Open items, so 5.5 shows them and a fix comes back as a change request (5.6).
+FAIL 00020 JRN-006 pr-quality documents --out and a Recommended line per finding, and names no feature-workflow path
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   37s
+PASS scripts/check-comments                 passed=30   failed=0   skipped=0   xfail=0   3s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   11s
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   16s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   11s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   29s
+FAIL scripts/check-write-paths              passed=189  failed=4   skipped=0   xfail=0   94s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   99s
+PASS scripts/commit-workflow-data           passed=34   failed=0   skipped=0   xfail=0   11s
+PASS scripts/generate-boundary-config       passed=72   failed=0   skipped=0   xfail=0   11s
+PASS scripts/generate-codex-agents          passed=44   failed=0   skipped=0   xfail=0   27s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   3s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   8s
+PASS scripts/initiative-emission            passed=22   failed=0   skipped=0   xfail=0   6s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   27s
+PASS scripts/initiative-transition          passed=80   failed=0   skipped=0   xfail=0   17s
+PASS scripts/install-claude-settings        passed=88   failed=0   skipped=0   xfail=0   132s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   63s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   40s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   81s
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   69s
+PASS scripts/install-payload                passed=63   failed=0   skipped=0   xfail=0   91s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   261s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   98s
+PASS scripts/issue-tracking-setup           passed=27   failed=0   skipped=0   xfail=0   17s
+PASS scripts/issue-tracking                 passed=67   failed=0   skipped=0   xfail=0   37s
+PASS scripts/lib-test-paths                 passed=39   failed=0   skipped=0   xfail=0   8s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   23s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   67s
+PASS scripts/next-spec-number               passed=29   failed=0   skipped=0   xfail=0   11s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   6s
+PASS scripts/resolve-launch                 passed=96   failed=0   skipped=0   xfail=0   35s
+PASS scripts/retrospective-evidence         passed=2    failed=0   skipped=0   xfail=0   1s
+PASS scripts/review-lessons                 passed=48   failed=0   skipped=0   xfail=0   12s
+PASS scripts/run-all-selection              passed=80   failed=0   skipped=0   xfail=0   70s
+PASS scripts/run-toolchain                  passed=132  failed=0   skipped=0   xfail=0   153s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   7s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   40s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   54s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   52s
+PASS scripts/step-progress                  passed=73   failed=0   skipped=0   xfail=0   8s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   44s
+PASS scripts/term-list                      passed=53   failed=0   skipped=0   xfail=0   11s
+PASS scripts/tracker-adoption               passed=58   failed=0   skipped=0   xfail=0   78s
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   7s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   34s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   7s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   125s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   19s
+FAIL hooks/codex-adapters                   passed=98   failed=1   skipped=0   xfail=0   41s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   9s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   35s
+PASS hooks/evidence-capture                 passed=50   failed=0   skipped=0   xfail=0   26s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   13s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   18s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   23s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   164s
+FAIL hooks/write-guards                     passed=91   failed=1   skipped=0   xfail=0   62s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   3s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   2s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+FAIL lint/done-folder-docs                  passed=16   failed=4   skipped=0   xfail=0   1s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   7s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   9s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   6s
+FAIL lint/pr-quality-docs                   passed=31   failed=3   skipped=0   xfail=0   4s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   8s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   11s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   6s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   5s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   2s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   2s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   0s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   27s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   13s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   5s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   4s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=4944 failed=13 skipped=0 xfail=0 (81 suites)
+FAILED suites: scripts/check-write-paths hooks/codex-adapters hooks/write-guards lint/done-folder-docs lint/pr-quality-docs
+exit 1

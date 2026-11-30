@@ -40,7 +40,7 @@ Take each discovered-work report through these questions in order. The agent's a
 | Unproven | one design-log line; back to the caller |
 | Current work | back to the caller as a fix for the owning worker |
 | Blocker | [00.21](#0021-block) block → [00.22](#0022-present) present every blocker in one call → [00.23–00.24](#0023-0024-blocker), or [00.25](#0025-batched-ask) when the stakeholder overrules → [00.28](#0028-resume) |
-| For the stakeholder | a `to ask` entry in `design-log.md`; back to the caller; asked at the next blocking ask, or at the sign-off ask (5.5) at the latest |
+| For the stakeholder | a `to ask` entry in `design-log.md`; back to the caller; asked at the next blocking ask, or at the sign-off ask (5.5) at the latest; found after 5.5, a late line ruled in chat at 5.8 |
 
 Done when every report has a route and its reason.
 
@@ -104,7 +104,7 @@ Tasks still running in Phase 3 finish their gates first; record their results th
 
 ## 00.25 Batched ask
 
-Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it.
+Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
 
 1. **List the waiting items:** every **Discovered work** entry in `design-log.md` whose ruling reads `to ask` and that no later `Ruling:` line names.
 
@@ -125,9 +125,9 @@ Done when every waiting item has a `Ruling:` line and its outcome is carried out
 
 ## 00.26 Add the backlog line
 
-Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings) and for a piece split off in the breakdown quiz (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
+Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings), for a piece split off in the breakdown quiz (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)), and for a leftover of a `done` spec the stakeholder kept in chat (the done spec variant below). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
 
-1. **Set the step.** The work-backlog write guard admits a write only while the origin spec's `.step` is 00.26 or 5.9; while the spec is `blocked`, step mode keeps `blocked_from`. At 5.9 the step is already set.
+1. **Set the step.** The work-backlog write guard admits a write only while the origin spec's `.step` is 00.26 or 5.9, or through its done-spec rule below; while the spec is `blocked`, step mode keeps `blocked_from`. At 5.9 the step is already set.
 
    ```bash
    ST step .workflow/specs/NNN-slug 00.26
@@ -154,6 +154,29 @@ Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 fro
    On Codex, run `.agents/skills/feature-workflow/scripts/check-write.sh --cwd "$PWD" --path .workflow/specs/work-backlog/NNN-slug.md` before the write and write only on exit 0. Then run the line check from the template's comment; it must print nothing.
 4. **Log it:** the item's `Ruling:` line names the line (`kept for later (B<n>)`); a split piece is named in the **Breakdown quiz** entry.
 5. **Leave.** Set the caller's step back (`ST step .workflow/specs/NNN-slug <origin node>`; for a spec that is `blocked`, go to 00.28 instead) and return with what was written or appended.
+
+**A done spec.** Once the spec's status is `done` (at 5.8, or later with the spec in the Done folder), `ST` refuses every step call on it, so the done spec variant skips steps 1 and 5 and adds the line only after the stakeholder has ruled keep in chat. Before the Done folder move, step 2 runs as written. After it, a match writes nothing to `design-log.md`, which the guard denies like every write into the Done folder, and makes no shelf or list edit the guard would deny; tell the stakeholder which shelf file or open line already holds the item. In step 3 the origin node is `5.8`, and the guard's done-spec rule admits one write that appends exactly one well-formed `- [open]` line with the next `B<n>` and changes nothing else, or creates the list as the template's first line, one blank line and that line as `B1` (deleting the comment and example line as written leaves two blank lines, which the rule denies); on Codex add `--proposed <file holding the whole new list>` to the `check-write.sh` call, since the rule compares the old list with the new one. Step 4: before the Done folder move, append the item's **Discovered work** entry to `design-log.md` with its `Ruling:` line naming the line (`kept for later (B<n>)`, asked at 5.8); after the move nothing writes into the Done folder, so the line is the record: end its Evidence with `kept by the stakeholder at 5.8, <date>` instead.
+
+Until the merge, commit in the spec checkout with `commit-workflow-data.sh`. Before the move, commit the line and its design-log entry together on the spec folder:
+
+```bash
+.agents/skills/feature-workflow/scripts/commit-workflow-data.sh .workflow/specs/NNN-slug -m "Workflow data for NNN-slug: keep B<n> for later" --cwd <spec checkout>
+```
+
+After the move, commit the line on the moved folder; the script accepts it:
+
+```bash
+.agents/skills/feature-workflow/scripts/commit-workflow-data.sh .workflow/specs/done/NNN-slug -m "Workflow data for NNN-slug: keep B<n> for later" --cwd <spec checkout>
+```
+
+"Until the merge" means until the spec branch is merged into the main branch. The script checks only that the spec checkout is on the spec branch, by name, and that branch stays until `spec-worktree.sh remove` deletes it, so after a PR/MR has merged a commit there still succeeds but never reaches the main branch. After the merge, commit the line in the main checkout with `git commit`:
+
+```bash
+git add -- .workflow/specs/work-backlog/<NNN-slug>.md
+git commit -m "Workflow data for <NNN-slug>: keep B<n> for later" -- .workflow/specs/work-backlog/<NNN-slug>.md
+```
+
+Push only when the stakeholder asks.
 
 The line waits on the list. The next spec that picks it up starts from it ([discovery](discovery.md#seeded-from-a-work-item)).
 

@@ -1,0 +1,45 @@
+verdict: fail
+task_id: T3
+work_type: agent-docs
+diff: worktree /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_t3 at base af1881060771da97239d5b2e24ad06d84f5fbcc5..HEAD
+tool_output: .workflow/specs/done/00018-ignore-e2e-output/artifacts/T3/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: '.agents/skills/feature-workflow/assets/report.md, .agents/skills/feature-workflow/modules/implementation-finish.md, .agents/skills/feature-workflow/modules/sign-off.md, .agents/skills/feature-workflow/modules/verification-setup.md'
+    note: 'No skill description is in the diff; the four changed files are module bodies and the report template.'
+  - n: 2
+    verdict: not-applicable
+    location: '.agents/skills/feature-workflow/assets/report.md, .agents/skills/feature-workflow/modules/implementation-finish.md, .agents/skills/feature-workflow/modules/sign-off.md, .agents/skills/feature-workflow/modules/verification-setup.md'
+    note: 'No agent file is added or changed.'
+  - n: R1
+    verdict: not-applicable
+    location: '.agents/skills/feature-workflow/assets/report.md, .agents/skills/feature-workflow/modules/implementation-finish.md, .agents/skills/feature-workflow/modules/sign-off.md, .agents/skills/feature-workflow/modules/verification-setup.md'
+    note: 'The diff adds no code name; it adds prose and one template comment.'
+  - n: R2
+    verdict: not-applicable
+    location: '.agents/skills/feature-workflow/assets/report.md, .agents/skills/feature-workflow/modules/implementation-finish.md, .agents/skills/feature-workflow/modules/sign-off.md, .agents/skills/feature-workflow/modules/verification-setup.md'
+    note: 'The diff adds no workaround or trade-off comment.'
+  - n: R3
+    verdict: pass
+    location: verification-setup.md:139, report.md:51
+    note: 'verification-setup.md:139 says where the command fits in the run, not what it does; report.md:51 is the column rule a writer follows, a process explanation.'
+  - n: R4
+    verdict: fail
+    location: report.md:51
+    note: 'The template comment names verification-plan.md and evidence-index.json, spec and run files, so it points at documents a reader cannot follow once they move. Replace the comment with the text in fixes.'
+    fixes:
+      - location: report.md:51
+        fix: 'replace: <!-- One row per journey in the spec verification plan. Result: the journey outcome in the run evidence index. Evidence: its folder path as plain text, never a link, because that evidence is gitignored. -->'
+  - n: R5
+    verdict: pass
+    location: report.md:51
+    note: 'Short plain sentences; no shorthand beyond the journey id used across the workflow.'
+read_outside_diff:
+  - 'report.md (worktree): read lines 43 and 51 to compare the new comment with the sibling comment in the same template.'
+  - '.agents/skills/feature-workflow/references/readable-code.md: read the rules, the Checking section and the breach table.'
+not_checked:
+  - 'Whether an R4 rule written for code also covers a markdown template comment: judged in scope because the diff changes that line. Orchestrator may decide otherwise.'
+  - 'lint/e2e-evidence-docs failures (2 checks): owned by T04 and T05 per the orchestrator, not counted against T3.'
+out_of_scope_noticed: []
+patched: d8fdde4d65458970d60aabc4faca67faab497748

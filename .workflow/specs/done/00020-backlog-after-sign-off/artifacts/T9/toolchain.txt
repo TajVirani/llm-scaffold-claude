@@ -1,0 +1,19 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== hooks/codex-adapters
+
+== summary
+PASS hooks/codex-adapters                   passed=111  failed=0   skipped=0   xfail=0   228s
+TOTAL passed=111 failed=0 skipped=0 xfail=0 (1 suites)
+== test exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== hooks/codex-adapters
+
+== summary
+PASS hooks/codex-adapters                   passed=111  failed=0   skipped=0   xfail=0   227s
+TOTAL passed=111 failed=0 skipped=0 xfail=0 (1 suites)
+== test exit 0
+

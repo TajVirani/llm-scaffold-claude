@@ -48,11 +48,13 @@ Tool audit (3.5) per task:
 
 ## Journeys
 
-<!-- One row per JRN-### in verification-plan.md. Evidence is filed by run and journey id under artifacts/ (3.12). -->
+<!-- One row per journey in the spec verification plan. Result: the journey outcome in the run evidence index. Evidence: its folder path as plain text, never a link, because that evidence is gitignored. -->
 
-| Journey | Result | Artifacts |
+| Journey | Result | Evidence (local path) |
 | --- | --- | --- |
-| JRN-001 <name> | PASS / FAIL / not exercised | [screenshots, trace, console and network logs](artifacts/<run>/JRN-001/) |
+| JRN-001 <name> | PASS / FAIL / not exercised | `artifacts/<run>/JRN-001/` |
+
+The browser-suite evidence (screenshots, traces, console and network logs) is gitignored and never committed: it stays in the spec checkout only.
 
 Behaviour verification: <what was exercised end to end against the running build and what was observed, or "Runtime behaviour was not exercised: <reason>.">
 
@@ -60,7 +62,7 @@ Behaviour verification: <what was exercised end to end against the running build
 
 - Review passes: <n> (rework ceiling 5) · Findings: <n> patched, <n> left open as known gaps, <n> dismissed with reason (see design-log.md triage entries)
 - Follow-up review recommended: <yes / no, with the reason>
-- PR quality (5.4): <the Summary lines of the pr-quality report, or the checks Step 0 skipped> · [pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)
+- PR quality (5.4): <the Summary lines of the pr-quality report, or the checks Step 0 skipped>; each finding waits under Open items for the 5.5 ruling · [pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)
 - Size budget: <tasks> of <max_tasks> tasks, <changed_files> of <max_changed_files> changed files (budget-check.sh at 5.4) · <within | over: first logged at 3.15 in design-log.md>
 
 ## Known gaps

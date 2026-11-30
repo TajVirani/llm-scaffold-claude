@@ -4,7 +4,8 @@
 #   wires it as the one write hook; main session vs sub-agent (agent_id), Write / Edit / NotebookEdit payloads, status edits denied through the
 #   proposed-content check, a Tier A allow and deny passed through (the per-step Tier A, profile, review-lessons and
 #   no-feature-in-flight rules are check-write.sh's, tested in check-write-tier-a), worktree cwd, CLAUDE_PROJECT_DIR fallback, fail-closed on bad payload / no jq (static deny) / failure before a decision / no yq / non-repo cwd,
-#   and silence in a project that does not have the workflow installed.
+#   and silence in a project that does not have the workflow installed. 00020 JRN-005: an Edit appending one line to a done
+#   spec's work-backlog list is allowed, an Edit changing a line of it denied.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -103,6 +104,27 @@ expect "work-backlog list at 3.1 denied" deny $SPECG "$(payload Write .workflow/
 expect "the same hook denies a Tier A path at 3.1" deny $SPECG "$(payload Write .workflow/GLOSSARY.md)" "proposals\.md"
 expect "source file allowed" allow $SPECG "$(payload Write src/app.ts)"
 expect "spec guard: feature without marker denied" deny $SPECG "$(payload Write .workflow/specs/004-new/spec.md)"
+
+echo "== work-backlog list of a done spec (00020 JRN-005)"
+# The hook must hand check-write.sh the list as the Edit would leave it, since a done spec's list may only gain one line.
+CLOSED=.workflow/specs/002-closed
+CLOSED_LIST=.workflow/specs/work-backlog/002-closed.md
+mkdir -p "$P/$CLOSED"; cp "$TPL/spec.md" "$P/$CLOSED/spec.md"
+yq --front-matter=process -i '.status="done"' "$P/$CLOSED/spec.md"
+printf 'step: "5.7"\nupdated_at: "2026-11-20T10:00:00Z"\n' >"$P/$CLOSED/.step"
+CLOSED_B1='- [open] B1 bug (4.4): The retry loop never stops. Evidence: tests/x.sh:12 hangs.'
+CLOSED_B2='- [open] B2 refactor (5.5): Two helpers repeat the path split. Evidence: scripts/a.sh:40 and scripts/b.sh:18.'
+CLOSED_B3='- [open] B3 bug (5.8): The merge leaves a stale branch. Evidence: git branch -a lists spec/002-closed.'
+printf '# Work backlog: 002-closed\n\n%s\n%s\n' "$CLOSED_B1" "$CLOSED_B2" >"$P/$CLOSED_LIST"
+# edit_payload OLD NEW : a main-session Edit of the done spec's list replacing OLD with NEW.
+edit_payload() {
+  payload Edit "$CLOSED_LIST" | jq -c --arg o "$1" --arg n "$2" '.tool_input={file_path:.tool_input.file_path,old_string:$o,new_string:$n}'
+}
+expect "00020 JRN-005 Edit appending one open line to a done spec's list, main session -> allow" allow $SPECG \
+  "$(edit_payload "$CLOSED_B2" "$CLOSED_B2"$'\n'"$CLOSED_B3")"
+expect "00020 JRN-005 (guard) Edit changing a line of a done spec's list -> deny" deny $SPECG \
+  "$(edit_payload "never stops" "stops too late")"
+rm -rf "${P:?}/$CLOSED" "${P:?}/$CLOSED_LIST"
 
 echo "== Tier A guard"
 at 0.2.3

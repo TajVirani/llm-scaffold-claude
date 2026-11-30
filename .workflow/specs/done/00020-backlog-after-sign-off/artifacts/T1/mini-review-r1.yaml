@@ -1,0 +1,63 @@
+verdict: fail
+task_id: T1
+work_type: shell-scripts
+diff: '/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t1@e639f678397fb2b2657014835495dc1e1c7e4ab3..HEAD'
+tool_output: .workflow/specs/done/00020-backlog-after-sign-off/artifacts/T1/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:352, .agents/skills/feature-workflow/scripts/check-write.sh:354 build the origin spec paths from $WF_SPECS and $WF_SPECS_DONE, defined at .agents/lib/workflow-paths.sh:98-99'
+  - n: 2
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:350-367 holds the new logic in the owning skill script; no hook file is in the diff'
+  - n: 3
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:198, 199, 205, 222, 354, 361, 362, 364, 366 each reach die; the done-spec cases without or with a bad proposal reach deny after line 366'
+  - n: 4
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:198, 199, 205, 222 carry their own || die inside done_list_append_problem; its caller at 366 and the frontmatter_status and backlog_line_pattern callers at 354 and 362 also add || die'
+  - n: 5
+    verdict: pass
+    location: 'no code in the diff the item applies to: the diff adds no shell exit code; the only new exit is inside the awk program of frontmatter_status'
+  - n: 6
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:85 resolves BACKLOG_TEMPLATE from BASH_SOURCE with cd -P'
+  - n: 7
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:1-35 header and .agents/skills/feature-workflow/scripts/status-transition.sh:21-24 usage: added lines name paths and step ids only, no decision or task id'
+  - n: 8
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:198-222 new code uses [[ ]]; no new file is added'
+  - n: 9
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:178 frontmatter_status, :187 backlog_line_pattern, :194 done_list_append_problem each have a name ARGS : line directly above; no shellcheck disable directive is added'
+  - n: R1
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:194-222 names say what each holds: current_text, highest_number, proposed_text, kept_text, appended_line, next_number, grep_status, LIST_HEADING, LINE_PATTERN, APPEND_PROBLEM'
+  - n: R2
+    verdict: fail
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:208'
+    note: 'readable-code.md R2: the line that empties kept_text when the proposal has no line break is a workaround with no reason; a reader who deletes it as odd makes a one-line write into an empty list file get denied'
+    fixes:
+      - location: '.agents/skills/feature-workflow/scripts/check-write.sh:208'
+        fix: 'insert: # A proposal with no line break has no list text before its one line, so the kept text is empty; that lets an empty list take its first line.'
+  - n: R3
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:84 (reason for no step), :176-177 (awk not yq), :185-186 (why the grep prefix is dropped), :350 (why two lookup paths)'
+  - n: R4
+    verdict: tool-covered
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:84, :350 (body comments name no docs path or URL; the lint covers ids and workflow paths)'
+    note: 'lint key: check-comments.sh, which passed in toolchain.json; no changed comment points at a docs path or an internal URL'
+  - n: R5
+    verdict: pass
+    location: '.agents/skills/feature-workflow/scripts/check-write.sh:84, :350 are plain English; merge and close is spec-local wording but reads plainly to a newcomer'
+read_outside_diff:
+  - '.agents/skills/feature-workflow/references/readable-code.md: rules R1-R5 and the Checking at 3.7 lines'
+  - '.agents/lib/workflow-paths.sh:98-99: WF_SPECS and WF_SPECS_DONE definitions'
+  - '.agents/skills/feature-workflow/assets/work-backlog.md: template first line and the line check the guard reads at run time'
+  - '.agents/skills/feature-workflow/scripts/check-write.sh:262, 319: existing uses of WF_SPECS and the ROOT lookup, for context'
+  - 'merge and close: grep over .agents and .workflow; it appears only in spec-local files of 00020, not as a defined term'
+not_checked:
+  - 'check-write.sh:208 empty-list case: running done_list_append_problem on an empty list file with a one-line proposal, with and without line 208, would confirm the effect the R2 fail names; the sandbox refused my probe commands, so the R2 fail rests on code reading'
+out_of_scope_noticed: []
+patched: 515a6d76612b4de1f2d1950249591f43825bddf3

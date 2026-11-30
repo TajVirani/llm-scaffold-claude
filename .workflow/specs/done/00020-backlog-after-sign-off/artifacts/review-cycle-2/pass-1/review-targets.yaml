@@ -1,0 +1,60 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+head: "b591c6b9ae9102cc0272e0f5523ab6d5744d86ca"
+measurements:
+  - target: "Implementation resume load"
+    kind: performance
+    threshold: "at most 55,000 bytes (baseline 54,993)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^implementation resume:'"
+    measured: "54991 bytes"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/review/pass-1/targets/implementation-resume-load.txt"
+    reason: ""
+  - target: "New-feature start load"
+    kind: performance
+    threshold: "at most 45,000 bytes (baseline 41,392)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^new-feature start:'"
+    measured: "41390 bytes"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/review/pass-1/targets/new-feature-start-load.txt"
+    reason: ""
+  - target: "check-write.sh size"
+    kind: maintainability
+    threshold: "under 300 code lines, blank and whole-line comment lines excluded (baseline 350)"
+    command: "grep -v '^[[:space:]]*$' .agents/skills/feature-workflow/scripts/check-write.sh | grep -vc '^[[:space:]]*#'"
+    measured: "294 code lines"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/review/pass-1/targets/check-write-size.txt"
+    reason: ""
+  - target: "Errors"
+    kind: error
+    threshold: "the guard fails closed: every done-spec case without proposed content denies"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "no command in verification-plan.md: not measurable as a number, asserted per case by JRN-003 and JRN-005"
+  - target: "Coverage"
+    kind: coverage
+    threshold: "none set"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "no command in verification-plan.md: no bash line-coverage tool is installed (.workflow/deferred/bash-line-coverage.md)"
+findings: []
+checked:
+  - "Implementation resume load: bash tests/lint/workflow-load-size.sh, 54991 bytes, limit 55000"
+  - "New-feature start load: bash tests/lint/workflow-load-size.sh, 41390 bytes, limit 45000"
+  - "check-write.sh size: 294 code lines, limit under 300"
+not_checked:
+  - "Errors: not measurable: no command in verification-plan.md"
+  - "Coverage: not measurable: no command in verification-plan.md; no bash line-coverage tool is installed"
+  - "no serve started: shell-scripts and agent-docs profiles both leave serve and serve_ready empty; the three measured targets are static scripts and need no running build"
