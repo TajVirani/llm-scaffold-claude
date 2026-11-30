@@ -5,8 +5,17 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/sign-off-5.4",
-  "tree": "414980f6f305eb46f8f7ad73e703265e0aee47bc",
+  "tree": "f758fdd41df8b09f883c948b7716e26517a21a26",
+  "ran_at": "2026-11-30T13:12:32Z",
   "ran": 2,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
   "results": [
     {
       "key": "lint",
@@ -37,11 +46,16 @@
     },
     {
       "key": "test",
-      "command": "tests/run-all.sh",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
       "status": "pass",
-      "exit_code": 0
+      "exit_code": 0,
+      "tests": {
+        "ran": 83,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
     }
   ],
-  "digest": "",
-  "reused_from": "gate-3.9-r2"
+  "digest": ""
 }
