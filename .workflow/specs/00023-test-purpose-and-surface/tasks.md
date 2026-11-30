@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "check-task-result.sh CLI on implementation.yaml result files"
     file: tasks/T01-checker-validates-purpose.md
@@ -23,7 +23,7 @@ tasks:
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "the verification-plan template, discovery-impact 0.5.2 and task-breakdown 2.5 text, driven by tests/lint/test-purpose-plan-docs.sh"
     file: tasks/T02-plan-carries-purpose-and-surface.md
@@ -40,7 +40,7 @@ tasks:
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "verification-setup 1.3-1.4, implementation-finish 3.10-3.11 and implementation-waves 3.13 text, driven by tests/lint/test-purpose-rules-docs.sh"
     file: tasks/T03-purpose-rules-in-build-steps.md
@@ -57,7 +57,7 @@ tasks:
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "agents"
     seam: "the implementation and review-end-state agent definitions, driven by tests/lint/test-purpose-agents-docs.sh"
     file: tasks/T04-agents-know-the-rules.md
