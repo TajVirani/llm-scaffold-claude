@@ -1,0 +1,4 @@
+== shellcheck
+exit: 0
+== check-comments
+exit: 0

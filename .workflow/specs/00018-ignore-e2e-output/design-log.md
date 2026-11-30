@@ -189,3 +189,19 @@ Agreement: agreed in Questioning round 1
 - Why safe to assume: no decision is skipped; the clean full run is still required.
 
 - 2026-11-30 3.9 wave 1 (last): full harness `TOTAL passed=4976 failed=0 skipped=0 xfail=0 (82 suites)` (`artifacts/gate-3.9-w1-r2/`). Budget: 5 tasks, 9 of 30 changed files. No CI. 3.10-3.11: no browser suite (Suites, Browser row: not applicable), so no e2e run; in-review at 3.11.
+
+## 2026-11-30 Triage, review pass 1
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 (RS-1) | review-standards | The new lint suite is named with the glossary's avoided alias "e2e evidence" | `tests/lint/e2e-evidence-docs.sh` | low | `.workflow/GLOSSARY.md:161` lists "e2e evidence" under _Avoid_ for **Browser-suite evidence** | patch: renamed to `tests/lint/browser-suite-evidence-docs.sh`, `tests/README.md` row and `verification-plan.md` JRN-006 updated; done task records keep the old selector as history |
+| F2 (RS-2) | review-standards | Single-letter fixture project name `E` in the JRN-004 block | `tests/scripts/commit-workflow-data.sh:113-146` | low | readable-code R1 ("or a single letter"); `E` used 20 times | patch: renamed to `EVIDENCE_PROJ` |
+| F3 (RS-3) | review-standards | Generic loop names `text` and `said` | `tests/lint/e2e-evidence-docs.sh:52-58` | low | readable-code R1 (generic name when a telling one is available) | patch: renamed to `passage_text` and `out_of_git_sentences` |
+| F4 (RS-4) | review-standards | The 3.10 hand-copy fallback restates the hook's ignore list | `.agents/skills/feature-workflow/modules/implementation-finish.md:7` | low | the five names appear in the module and in the hook's `printf` | none (dismissed: the fallback is for a host without the hook, so it must name the files to be followable without reading hook source; the one planned change to the list, spec 00026, is named in spec.md Assumptions) |
+
+Failed lenses: none
+| F5 (RT gap) | review-targets | "Agent-docs lint clean" left `not_measurable` | `verification-plan.md` Targets | false | settled at 4.8: `tests/run-all.sh --suite lint/frontmatter && ... --suite lint/step-list && ... --suite lint/symlinks && ... --suite lint/upstream-lineage` exit 0: 39, 36, 41 and 13 passed, 0 failed | none (target met) |
+
+Gaps: hook time added by the ignore file, not measurable as a number (review-targets; JRN-001 proves behaviour); hook exit 0 on every input, asserted per case, not measured (review-targets); line coverage of changed shell code, no bash coverage tool (review-targets; `.workflow/deferred/bash-line-coverage.md`); a real Playwright run in a target project, since this repo has no browser suite (review-end-state; settled by the first target-project spec that runs its browser suite after install); Codex firing evidence-capture after a live browser-suite run, only the template wiring was checked (review-end-state; settled by a live Codex run).
+Outcome: clean, to sign-off
+Patched directly: F1, F2, F3 (a3da77a)

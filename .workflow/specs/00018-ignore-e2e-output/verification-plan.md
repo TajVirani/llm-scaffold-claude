@@ -20,7 +20,7 @@ Spec: [spec.md](spec.md)
 | JRN-003 | Ignore file comes first | CAP-NEW-untracked-e2e-output | 1. Run the hook with an attachment path that fails to copy. 2. `git status --porcelain`. | Partial evidence present and ignored. | `hooks/evidence-capture`: "JRN-003 a run stopped partway leaves only ignored evidence" |
 | JRN-004 | Workflow-data commit skips evidence | CAP-NEW-untracked-e2e-output | 1. Spec with filed evidence and a toolchain record on its spec branch. 2. `commit-workflow-data.sh`. 3. `git show --name-only HEAD`. | Commit holds the toolchain record, no evidence file. | `scripts/commit-workflow-data`: "JRN-004 the commit holds no evidence file" |
 | JRN-005 | Install writes the run-output lines | CAP-NEW-untracked-e2e-output | 1. Fresh install into a fixture. 2. Upgrade install into a fixture with an older block. 3. Compare this repo's block with `GI_ENTRIES`. | Both lines in both blocks; this repo's block matches. | `scripts/install-payload`: the JRN-005 block checks |
-| JRN-006 | Docs describe ignored evidence | CAP-NEW-untracked-e2e-output | 1. Search the named docs for the out-of-git wording and for a hand copy into `phase-1-known-bad/` or a journey evidence link. | Wording present; no hand copy or link instruction. | `lint/e2e-evidence-docs` |
+| JRN-006 | Docs describe ignored evidence | CAP-NEW-untracked-e2e-output | 1. Search the named docs for the out-of-git wording and for a hand copy into `phase-1-known-bad/` or a journey evidence link. | Wording present; no hand copy or link instruction. | `lint/browser-suite-evidence-docs` |
 
 ## Fixtures and oracles
 
