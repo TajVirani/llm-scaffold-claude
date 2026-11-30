@@ -21,11 +21,12 @@ git_init_repo "$SC"
 git_commit_all "$SC" scaffold
 INST() { "$TEST_BASH" "$SC/install.sh" "$@" </dev/null; }
 
-# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted.
+# snap DIR : one line per file (cksum) and symlink (target) outside .git, sorted. One cksum call covers every file.
 snap() {
-  (cd "$1" && find . -path ./.git -prune -o \( -type f -o -type l \) -print | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then printf '%s -> %s\n' "$f" "$(readlink "$f")"; else cksum "$f"; fi
-  done)
+  (cd "$1" && {
+    find . -path ./.git -prune -o -type f -exec cksum {} +
+    find . -path ./.git -prune -o -type l -print | while IFS= read -r f; do printf '%s -> %s\n' "$f" "$(readlink "$f")"; done
+  } | LC_ALL=C sort)
 }
 new_target() { rm -rf "$1"; git_init_repo "$1"; }
 
@@ -35,21 +36,19 @@ new_target "$C"
 t "install --host claude" 0 INST "$C" --host claude
 check "claude: .claude shim present, no .codex" '[ -L "$C/.claude/skills" ] && [ -f "$C/.claude/settings.json" ] && [ ! -e "$C/.codex" ]'
 check "claude: .gitignore block still written" 'grep -qxF ".workflow/.worktrees/" "$C/.gitignore"'
+before=$(snap "$C")
 out=$(INST "$C" --host claude 2>&1)
 check "claude: next steps name .claude/ but not .codex/" 'printf "%s" "$out" | grep -qF "(.agents/, .claude/, .gitignore)" && ! printf "%s" "$out" | grep -qF ".codex/"' "$out"
-before=$(snap "$C")
-INST "$C" --host claude >/dev/null 2>&1
 eq "claude: re-run changes nothing" "$(snap "$C")" "$before"
 X=$WORK/codex
 new_target "$X"
 t "install --host codex" 0 INST "$X" --host codex
 check "codex: .codex shim present, no .claude" '[ -f "$X/.codex/hooks.json" ] && [ -f "$X/.codex/config.toml" ] && [ -f "$X/.codex/agents/fact_lookup.toml" ] && [ ! -e "$X/.claude" ]'
+before=$(snap "$X")
 out=$(INST "$X" --host codex 2>&1)
 check "codex: next steps print the trust and /hooks steps" 'printf "%s" "$out" | grep -q "/hooks" && printf "%s" "$out" | grep -qi "trust"'
 check "next steps point at project-setup" 'printf "%s" "$out" | grep -q "project-setup"'
 check "codex: next steps name .codex/ but not .claude/" 'printf "%s" "$out" | grep -qF "(.agents/, .codex/, .gitignore)"' "$out"
-before=$(snap "$X")
-INST "$X" --host codex >/dev/null 2>&1
 eq "codex: re-run changes nothing" "$(snap "$X")" "$before"
 
 echo "== dry run"

@@ -34,7 +34,7 @@ git_commit_all "$SC" scaffold
 # INST ARGS... : runs the scaffold's install.sh with no input.
 INST() { "$TEST_BASH" "$SC/install.sh" "$@" </dev/null; }
 # snap DIR : one line per file under DIR/.workflow (cksum), sorted.
-snap() { (cd "$1" && find .workflow -type f | LC_ALL=C sort | while IFS= read -r f; do cksum "$f"; done); }
+snap() { (cd "$1" && find .workflow -type f -exec cksum {} + | LC_ALL=C sort); }
 LINE_RE='^- \[(open|promoted)\] B[0-9]+ (bug|requirement|refactor|scope-expansion|decision|budget-split) \([0-9.]+[^)]*\): .+ Evidence: .+'
 
 # old_project DIR : a target installed before the one model table and the per-spec backlog list.
