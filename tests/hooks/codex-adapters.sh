@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Suite: Codex adapter hooks: hooks/_codex-patch.sh (apply_patch parser), hooks/codex-write-guard.sh (PreToolUse
-#   apply_patch), hooks/codex-pre-spawn.sh (PreToolUse .*spawn_agent) and hooks/codex-rules-sync.sh (PostToolUse apply_patch), plus
+# Suite: Codex adapter hooks: hooks/_codex-patch.sh (lists apply_patch paths, reads section bodies, applies Update
+#   hunks), hooks/codex-write-guard.sh (PreToolUse apply_patch), hooks/codex-pre-spawn.sh (PreToolUse .*spawn_agent) and hooks/codex-rules-sync.sh (PostToolUse apply_patch), plus
 #   their wiring in hooks/codex-hooks.template.json.
 # Covers: Add/Update/Delete/Move parsing, heredoc wrapper, CRLF, every parse error; write guard per path and class (spec, Tier A),
 #   multi-file deny with all reasons, Move targets, sub-agent identity from agent_id, spec.md status protection (Add proposed
-#   content, Update status-line comparison), 00020 JRN-005 (an Update appending one line to a done spec's work-backlog list
+#   content, Update status-line comparison, an Update whose hunks cannot be read denied, fail closed), 00020 JRN-005 (an Update appending one line to a done spec's work-backlog list
 #   allowed, one changing a line denied; an `@@` anchor and End of File hunk and an Add of the list allowed; a moved list and
 #   hunks whose context is not in the list denied), 00020 JRN-008 (a spec.md Add whose content cannot be built denied, fail
 #   closed; a spec.md Add and an Add rewriting a done spec's list keep their verdicts), worktree cwd, fail closed on unparsable payload, missing patch text, parse errors and
@@ -167,6 +167,8 @@ PATH="$BODY_READ_FAILS:$PATH" expect "00020 JRN-008 spec.md Add whose content ca
   "$(wp "$SAME_SPEC_ADD")" "fail closed"
 check "00020 JRN-008 the spec.md Add deny comes from the content build, not the patch parse" \
   '[[ -n $(reason) ]] && ! reason | grep -q "parse error"' "reason: $(reason)"
+PATH="$BODY_READ_FAILS:$PATH" expect "spec.md Update whose hunks cannot be read -> deny (fail closed)" deny \
+  "$(wp $'*** Begin Patch\n*** Update File: .workflow/specs/001-demo/spec.md\n@@\n-status: draft\n+status: done\n*** End Patch\n')" "fail closed"
 expect "00020 JRN-008 spec.md Add with the same content -> allow" allow "$(wp "$SAME_SPEC_ADD")"
 expect "00020 JRN-008 spec.md Add with a changed status -> deny" deny \
   "$(wp "*** Begin Patch${NL}*** Add File: .workflow/specs/001-demo/spec.md${NL}${done_spec}${NL}*** End Patch${NL}")" "status"

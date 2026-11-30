@@ -14,6 +14,7 @@
 #       Add File: the `+` lines are the proposed content, passed as check-write.sh --proposed (a new spec.md must say status: draft).
 #       Update File: the hunks are not applied. Instead the `-` and `+` lines of top-level `status:` / `blocked_condition:` keys are compared;
 #       any difference denies. Conservative: a body line that starts with `status:` and is edited also denies.
+#       Either, when its lines cannot be read out of the patch: deny, fail closed, without asking check-write.sh.
 #   - .workflow/specs/work-backlog/** (a done spec's list takes only one appended line, judged on the proposed content):
 #       Add File: the `+` lines; Update File without `*** Move to:`: the hunks applied to the current file (codex_patch_apply). Either is
 #       passed as check-write.sh --proposed. A Delete, a Move, or hunks that do not apply exactly pass no proposed content, which
@@ -134,18 +135,34 @@ if [ -n "$agent_id" ]; then
 fi
 scope=$here/../skills/feature-workflow/scripts/check-worktree-scope.sh
 
+# Callers run these helpers from `if`, `&&` or `||`, where set -e is off, so each step checks its own result. They also must not
+#   exit on a failure: an exit inside a `>file` redirect would send the EXIT trap's deny JSON into that file and the hook would allow.
+
+# read_section_body INDEX : write the hunk lines of file section INDEX of the patch to $TMP/body; fail when they cannot be read.
+read_section_body() {
+  codex_patch_body "$TMP/patch" "$1" >"$TMP/body" || return 1
+}
+
+# added_content INDEX : write the content Add File section INDEX creates (its `+` lines) to $TMP/proposed.<INDEX>; fail when that
+#   content cannot be built.
+added_content() {
+  read_section_body "$1" || return 1
+  sed -n 's/^+//p' "$TMP/body" >"$TMP/proposed.$1" || return 1
+}
+
 # backlog_proposed INDEX OP PATH : write the backlog list as file section INDEX would leave it to $TMP/proposed.<INDEX>; fail when
 #   that content cannot be built, so check-write.sh gets no proposed content and denies the write when the list belongs to a done spec.
 backlog_proposed() {
   local idx=$1 op=$2 path=$3 abs_path
   case "$path" in /*) abs_path=$path ;; *) abs_path=$cwd/$path ;; esac
-  codex_patch_body "$TMP/patch" "$idx" >"$TMP/body" || return 1
   case "$op" in
-    add) sed -n 's/^+//p' "$TMP/body" >"$TMP/proposed.$idx" || return 1 ;;
+    add) added_content "$idx" || return 1 ;;
     update)
       # A moved list leaves its old path empty, which no done spec's list may become, whatever the hunks add.
       ! section_is_moved "$idx" || return 1
-      [ -f "$abs_path" ] && codex_patch_apply "$TMP/body" "$abs_path" >"$TMP/proposed.$idx" || return 1 ;;
+      [ -f "$abs_path" ] || return 1
+      read_section_body "$idx" || return 1
+      codex_patch_apply "$TMP/body" "$abs_path" >"$TMP/proposed.$idx" || return 1 ;;
     *) return 1 ;;
   esac
 }
@@ -155,13 +172,17 @@ while IFS=$'\t' read -r idx op path; do
   [ -n "$path" ] || continue
   proposed=""
   if is_spec_md "$path"; then
-    codex_patch_body "$TMP/patch" "$idx" >"$TMP/body"
     if [ "$op" = add ]; then
-      sed -n 's/^+//p' "$TMP/body" >"$TMP/proposed.$idx"
+      added_content "$idx" || deny_json "codex write guard: cannot build the content the patch proposes for $path; denying (fail closed)"
       proposed=$TMP/proposed.$idx
-    elif [ "$op" = update ] && [ "$(status_keys -)" != "$(status_keys +)" ]; then
-      reasons+=("$path: the patch changes status or blocked_condition; only status-transition.sh may change them (use status-transition.sh, then patch the rest)")
-      continue
+    elif [ "$op" = update ]; then
+      read_section_body "$idx" || deny_json "codex write guard: cannot read the hunks the patch makes to $path; denying (fail closed)"
+      removed_status_keys=$(status_keys -) || deny_json "codex write guard: cannot read the status lines the patch removes from $path; denying (fail closed)"
+      added_status_keys=$(status_keys +) || deny_json "codex write guard: cannot read the status lines the patch adds to $path; denying (fail closed)"
+      if [ "$removed_status_keys" != "$added_status_keys" ]; then
+        reasons+=("$path: the patch changes status or blocked_condition; only status-transition.sh may change them (use status-transition.sh, then patch the rest)")
+        continue
+      fi
     fi
   elif is_backlog_path "$path"; then
     backlog_proposed "$idx" "$op" "$path" && proposed=$TMP/proposed.$idx
