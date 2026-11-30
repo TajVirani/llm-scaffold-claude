@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/modules/discovered-work.md
+.agents/skills/feature-workflow/modules/sign-off.md
+PLAN/decision-flow-reference.md
+tests/README.md

@@ -403,3 +403,5 @@ Facts looked up instead of asked (0.3.10): the 300 threshold is a pr-quality heu
 - Question: `task-waves.sh` implied edges T1 -> T5, T3 -> T6 and T2 -> T7 (the same predicted files). Add them, or take them back to the quiz?
 - Answer taken: add them as `depends_on`. Waves come out T5 and T7 in wave 2 and T6 in wave 3, not the one wave D14 approved: T6 waits for the T5 and T7 merges, but no task waits on unfinished work.
 - Why safe to assume: the blockers are all `done`, so the edges only order merges; the slices, files and sizes D14 approved are unchanged.
+
+- 2026-11-30 3.4 T6: the spec.md Update path had the same fail-open as the Add path (deny JSON written into `$TMP/body` under bash 3.2); T6 fixed it on the lines it was already changing and added a negative check at the same seam. Current work on this task's own lines, not discovered work.

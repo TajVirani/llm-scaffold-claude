@@ -1,0 +1,2 @@
+tests/scripts/commit-workflow-data.sh
+tests/lint/done-folder-docs.sh
