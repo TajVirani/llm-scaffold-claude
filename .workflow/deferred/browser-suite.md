@@ -49,3 +49,4 @@ The scaffold is bash scripts plus markdown, with no web UI for a browser to driv
 - .workflow/specs/done/00022-honest-test-results, 3.14: browser gate skipped again; no e2e-browser profile at commit 09e548c914f7de4c36d4524c9b285632c608fb0d.
 - .workflow/specs/00020-backlog-after-sign-off, 3.14: browser gate skipped again; no e2e-browser profile at commit f333a63a4e9e475bd907e60745a9e52afdb1978f.
 - .workflow/specs/00020-backlog-after-sign-off, 3.14: browser gate skipped again after the 5.6 change request; no e2e-browser profile at commit 44b397a5ddc16fe79f1c386caf32f9e899c86746.
+- .workflow/specs/00020-backlog-after-sign-off, 3.14: browser gate skipped again after the second 5.6 change request; no e2e-browser profile at commit 8abb78fe62d6aea14078c3d520f4696607cc2398.

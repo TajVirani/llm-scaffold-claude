@@ -530,3 +530,5 @@ Facts looked up instead of asked (0.3.10): none needed; every item's file and li
 - 2026-11-30 Resume check: the full harness at resume failed 8 tests in `scripts/initiative-conversion`, `scripts/run-all-selection`, `hooks/audit-sync-resume` and `hooks/codex-shim` while worktrees were being set up; the four suites run alone serially passed 228/0. Load flakes, as the handoff warned.
 - 2026-11-30 3.5 T10: the agent stalled during its own toolchain run (SIGTERM). The orchestrator's run failed one `lint/workflow-load-size` check ("the hook offers the one in-flight draft spec", 20s under 31 parallel suites); alone it passed 14/14 twice (3-4s), and the re-run toolchain passed. Load flake, not a T10 fault.
 - 2026-11-30 3.16 wave 4: task PRs skipped (`gh` not installed), as in earlier waves; T8-T10 merged locally with `pr: null`.
+
+- 2026-11-30 3.14: browser gate skipped after the second change-request wave; no e2e-browser profile. Added a Later requests line to [.workflow/deferred/browser-suite.md](../../deferred/browser-suite.md). 3.9 gate wave 4: `TOTAL passed=5065 failed=0` (83 suites, `artifacts/gate-3.9-w4/toolchain.txt`).
