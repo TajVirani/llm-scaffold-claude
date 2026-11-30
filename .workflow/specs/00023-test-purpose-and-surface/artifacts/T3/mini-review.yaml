@@ -1,0 +1,32 @@
+verdict: pass
+task_id: T3
+work_type: agent-docs
+diff: "task worktree s00023_t3 at base 438e81b1ef37dafbe2687ccc776c50d304f87e13 to HEAD b3981998191beb5eaa2b051115e9c2493618f6eb (rework 1)"
+tool_output: .workflow/specs/00023-test-purpose-and-surface/artifacts/T3/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: "no SKILL.md in the diff; the four changed files are feature-workflow modules and one project-setup example profile"
+  - n: 2
+    verdict: not-applicable
+    location: "no agent file added or changed in the diff"
+  - n: R1
+    verdict: pass
+    location: ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:69-73 (faultRoute option and its use in the browserLogs fixture)"
+  - n: R2
+    verdict: not-applicable
+    location: "the diff adds no code comment or workaround"
+  - n: R3
+    verdict: not-applicable
+    location: "the diff adds no code comment"
+  - n: R4
+    verdict: not-applicable
+    location: "the diff adds no code comment; a grep of added lines for comment or description markers found nothing"
+  - n: R5
+    verdict: not-applicable
+    location: "the diff adds no code comment; the added markdown prose is not a code comment"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: R1 to R5 rules and Checking at 3.7 lines"
+  - ".workflow/specs/00023-test-purpose-and-surface/artifacts/T3/implementation.yaml: self_review cross-checked against the diff; its verdicts for items 1, 2, R1 to R4 match, its R5 pass is vacuous and is marked not-applicable here"
+not_checked: []
+out_of_scope_noticed: []

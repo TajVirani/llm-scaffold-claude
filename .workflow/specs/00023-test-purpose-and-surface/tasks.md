@@ -36,7 +36,7 @@ tasks:
     pr: null
   - id: T3
     title: "Purpose rules in the build steps"
-    status: in-progress
+    status: done
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false

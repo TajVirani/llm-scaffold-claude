@@ -1,0 +1,39 @@
+status: "done"
+summary: "Rework 1 applies F1-F4. The check-task-result exit-2 routing in implementation-waves.md and verification-setup.md now names an unreadable verification-plan.md under fix the cause, and implementation-waves.md got 9 bytes smaller (28996). 1.4 now says a fault test that sets up its own perturbation is a harness test, checked at its task's gates and 3.9, which must pass on the built code, and that 3.11 is for fault journeys. The sign-off Tests line covers a harness-only spec. The e2e-browser example's fault switch fails only a fault journey's faultRoute, checked at 3.11 from a green control, and its checklist asks for a test for each browser-surface journey. implementation-finish.md 3.10-3.11 already talks only about fault journeys, so it is unchanged."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_t3"
+branch: "task/00023-test-purpose-and-surface/T03-purpose-rules-in-build-steps"
+base_commit: "438e81b1ef37dafbe2687ccc776c50d304f87e13"
+head_commit: "b3981998191beb5eaa2b051115e9c2493618f6eb"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/modules/sign-off.md"
+  - ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md"
+tests_added: []
+evidence:
+  red: "No new test: this rework changes only wording, and tests/lint/test-purpose-rules-docs.sh already pins the 1.4 fault line (fault plus 3.11 on one line), which the new wording keeps."
+  green: "tests/run-all.sh --suite lint/workflow-load-size before the edits: 14/14 passed; implementation-waves.md went from 29005 to 28996 bytes."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00023-test-purpose-and-surface --task-id T3 --cwd <worktree>: exit 0; scoped test TOTAL passed=1370 failed=0 (32 suites, including lint/test-purpose-rules-docs 26/26, lint/workflow-load-size 14/14, hooks/evidence-capture 51/51)"
+  toolchain: ".workflow/specs/00023-test-purpose-and-surface/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "e2e-browser example lines 2, 13 and 30 (one test or file per JRN-### journey): left alone because the brief says to keep the rest of the example as it is. They describe how a test maps to its journey, and the checklist line now limits that to browser-surface journeys."
+  - "implementation-finish.md 3.10-3.11: unchanged, because it already gives 3.11 only the fault journeys (Purpose fault in Journeys) and says nothing about fault tests outside them."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work:
+  - kind: "bug"
+    summary: "The PostToolUseFailure row of the Claude settings template still calls the fault-injected run a 1.4 run, but 1.4 no longer runs a fault-injected browser suite. Under the new rules that run is the perturbed run at 3.11. This is a stale reference like F5, the evidence-capture.sh header comment."
+    evidence: ".agents/hooks/claude-settings.template.md:16 says \"a failing suite (or the fault-injected run at 1.4) is the run whose evidence matters most\" and ends its row with \"| 3.11, 1.4; F-1 |\"; verification-setup.md 1.4 now says fault tests are not judged there."
+    blocker_assessment: "can-wait"
+    reason: "It is a wording fix in a hook settings doc outside the patch lines. No step reads it to decide what to run."
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff adds or changes no skill description."}
+  - {item: 2, verdict: "not-applicable", note: "The diff adds no agent."}
+  - {item: R1, verdict: "pass", note: "The new fixture option is named faultRoute, after the route it fails (e2e-browser.md:69-73)."}
+  - {item: R2, verdict: "not-applicable", note: "The diff adds no workaround or trade-off in code."}
+  - {item: R3, verdict: "not-applicable", note: "The diff adds no code comment."}
+  - {item: R4, verdict: "not-applicable", note: "The diff adds no code comment."}
+  - {item: R5, verdict: "pass", note: "The new prose uses plain terms: control run, the dependency the row names, unreadable verification-plan.md."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over the four changed files exited 0. None of them is a shell file."}

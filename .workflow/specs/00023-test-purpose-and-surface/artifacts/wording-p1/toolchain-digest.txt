@@ -1,0 +1,44 @@
+Toolchain failed for task wording-p1 (1 of 2 commands). Fix these in the same context, then stop again.
+Full output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/specs/00023-test-purpose-and-surface/artifacts/wording-p1/toolchain.txt
+
+[test] tests/run-all.sh --junit test-results/harness.xml exited 1 (failing tests: tests/scripts/initiative-conversion.sh tests/hooks/audit-sync-resume.sh tests/hooks/codex-shim.sh tests/lint/workflow-load-size.sh). Last 40 lines:
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   36s
+PASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   210s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   46s
+FAIL hooks/codex-shim                       passed=32   failed=2   skipped=0   xfail=0   145s
+PASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   70s
+PASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   85s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   111s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   94s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   111s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   846s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   297s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   10s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   4s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   2s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   24s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   5s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   15s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   5s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   63s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   7s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   26s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   39s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   10s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   10s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   6s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   4s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   103s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   17s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   6s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s
+FAIL lint/workflow-load-size                passed=13   failed=1   skipped=0   xfail=0   18s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=5060 failed=8 skipped=0 xfail=0 (86 suites)
+FAILED suites: scripts/initiative-conversion hooks/audit-sync-resume hooks/codex-shim lint/workflow-load-size
