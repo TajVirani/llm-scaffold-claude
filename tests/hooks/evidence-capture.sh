@@ -3,9 +3,11 @@
 # Covers: command match (default prefix, argv-array command, profile e2e value, env prefix with E2E_INJECT_FAULT=1, --list excluded, run-toolchain.sh --e2e
 #   with --task-id / --spec-dir, run-toolchain.sh without --e2e), selection (failing and journey-tagged tests; passing untagged skipped),
 #   layout (JRN-### / untagged dirs, retry suffix, name clash counter, base64 bodies decoded, report copy, index JSON), profile
-#   e2e_report key, re-run into a task dir replaces earlier output, in-flight spec choice by latest .step, a scratch worktree cwd under .workflow/.worktrees/ -> the checkout it sits in,
+#   e2e_report key, re-run into a task dir replaces earlier output, filed evidence kept out of git (JRN-001 to JRN-003: git status and
+#   git check-ignore after a direct run, after a run-toolchain run beside its toolchain records, whose folder .gitignore names only
+#   the hook's outputs and never *, and after a run stopped partway), in-flight spec choice by latest .step, a scratch worktree cwd under .workflow/.worktrees/ -> the checkout it sits in,
 #   failure event (PostToolUseFailure payload: error, no tool_response; hookEventName echoed), silence (non-Bash, unrelated command, no .workflow/specs/), notices (missing / stale report, no in-flight spec), fail-safe exit 0, shellcheck.
-# shellcheck disable=SC2016,SC2329  # check expressions (and the helpers they call) are single-quoted and eval'd on purpose
+# shellcheck disable=SC2016,SC2034,SC2329  # check expressions (and the helpers and variables they use) are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 preflight
@@ -190,9 +192,70 @@ check "re-run replaces this hook's output, keeps toolchain.txt" '[ ! -e "$D/JRN-
 check "unexpanded --cwd ignored: payload cwd used" 'jq -e ".cwd == \"$P\"" "$D/evidence-index.json" >/dev/null'
 clean_art
 
+# --- filed evidence stays out of git ----------------------------------------------------------------------------------------------
+# shown_by_git DIR : the paths under DIR that git status lists (untracked files one by one), relative to the fixture root.
+shown_by_git() { git -C "$P" status --porcelain --untracked-files=all -- "$1" | sed 's/^...//'; }
+# shown_besides DIR NAME... : the paths shown_by_git lists under DIR other than DIR/NAME; the evidence folder's own ignore file
+#   may stay visible.
+shown_besides() {
+  local dir=$1 rel name
+  rel=${dir#"$P"/}
+  shift
+  shown_by_git "$dir" | while IFS= read -r path; do
+    for name in .gitignore "$@"; do [ "$path" != "$rel/$name" ] || continue 2; done
+    printf '%s\n' "$path"
+  done
+}
+# all_ignored DIR REL... : true when git ignores every DIR/REL.
+all_ignored() {
+  local dir=$1 rel
+  shift
+  for rel in "$@"; do git -C "$P" check-ignore -q -- "$dir/$rel" || return 1; done
+}
+# ignore_patterns DIR : the patterns of DIR/.gitignore, sorted, without blank lines, comments, a leading / or a line for itself.
+ignore_patterns() {
+  sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's#^/##' "$1/.gitignore" 2>/dev/null |
+    grep -v -e '^$' -e '^#' -e '^\.gitignore$' | LC_ALL=C sort
+}
+FILED_EVIDENCE='e2e-results.json evidence-index.json JRN-001/trace.zip JRN-002/screenshot.png untagged/screenshot.png'
+
+hook 'npx playwright test'
+D=$(art 002-live)
+check "JRN-001 direct run: the evidence is on disk" '[ -n "$D" ] && (cd "$D" && ls $FILED_EVIDENCE >/dev/null 2>&1)'
+check "JRN-001 direct run: git status lists none of the filed evidence" '[ -n "$D" ] && [ -z "$(shown_besides "$D")" ]' \
+  "$(shown_besides "$D")"
+check "JRN-001 direct run: git check-ignore ignores each evidence file" '[ -n "$D" ] && all_ignored "$D" $FILED_EVIDENCE'
+clean_art
+
+TASK_RUN='.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/001-old --task-id T7 --work-type e2e-browser --cwd . --e2e'
+D=$P/.workflow/specs/001-old/artifacts/T7
+mkdir -p "$D"
+echo 'lint: pass' >"$D/toolchain.txt"
+echo '{"status":"pass"}' >"$D/toolchain.json"
+hook "$TASK_RUN"
+REL=${D#"$P"/}
+check "JRN-002 toolchain run: toolchain.txt and toolchain.json still show in git status" \
+  'shown_by_git "$D" | grep -qx "$REL/toolchain.txt" && shown_by_git "$D" | grep -qx "$REL/toolchain.json"' "$(shown_by_git "$D")"
+check "JRN-002 toolchain run: the evidence beside them is ignored" '[ -f "$D/evidence-index.json" ] && all_ignored "$D" $FILED_EVIDENCE' \
+  "$(shown_by_git "$D")"
+check "JRN-002 the evidence folder's .gitignore has no * line" '[ -f "$D/.gitignore" ] && ! grep -Eqx "[[:space:]]*/?\*[[:space:]]*" "$D/.gitignore"'
+eq "JRN-002 the evidence folder's .gitignore names exactly the hook's own outputs" "$(ignore_patterns "$D" | tr '\n' ' ')" \
+  "JRN-*/ e2e-results.json evidence-index.json untagged/ "
+clean_art
+
+# A regular file where the untagged/ folder must go makes the hook stop partway, after the report and the journey files are filed.
+D=$P/.workflow/specs/001-old/artifacts/T8
+mkdir -p "$D"
+echo blocker >"$D/untagged"
+hook "${TASK_RUN/--task-id T7/--task-id T8}"
+check "JRN-003 fixture: the run stopped partway (report and journey files filed, no index)" \
+  '[ "$rc" = 0 ] && [ -f "$D/e2e-results.json" ] && [ -f "$D/JRN-001/screenshot.png" ] && [ ! -e "$D/evidence-index.json" ]'
+check "JRN-003 a run stopped partway leaves only ignored evidence" '[ -z "$(shown_besides "$D" untagged)" ]' "$(shown_besides "$D" untagged)"
+clean_art
+
 # --- scratch worktree: report in the worktree, evidence in the checkout it sits in ------------------------------------------------------------
 # A scratch worktree (the 1.4 known-bad build) under the spec checkout's agent worktree folder, kept out of git as the install block does.
-echo '.workflow/.worktrees/' >> "$(git -C "$P" rev-parse --git-common-dir)/info/exclude"
+echo '.workflow/.worktrees/' >>"$P/.git/info/exclude"
 SCRATCH=$P/.workflow/.worktrees/scratch
 git -C "$P" worktree add -q --detach "$SCRATCH" HEAD
 write_report "$SCRATCH"
