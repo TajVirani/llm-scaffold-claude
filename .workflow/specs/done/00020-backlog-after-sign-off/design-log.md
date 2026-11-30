@@ -235,7 +235,7 @@ Facts looked up instead of asked (0.3.10): None.
 ## 2026-11-22 Phase 1: tests in tasks?
 
 - Step: 1.1
-- The spec adds a new capability (CAP-019), so 1.2 builds the journey checks under `test-harness`. No browser suite: the project has no e2e profile.
+- The spec adds a new capability (CAP-020), so 1.2 builds the journey checks under `test-harness`. No browser suite: the project has no e2e profile.
 
 ## 2026-11-22 Discovered work: Phase 1 build notes (current work)
 

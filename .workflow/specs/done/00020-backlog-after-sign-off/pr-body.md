@@ -18,7 +18,7 @@ Source: GitHub issue https://github.com/TajVirani/llm-scaffold-claude/issues/6 (
 
 - Work found at the end of a spec had nowhere to go: the guard admitted backlog writes only at 00.26 and 5.9, a `done` spec's step cannot change, and the Done folder move deletes `.step` (issue #6, Commonplace spec 00046).
 - pr-quality findings at 5.4 reached the stakeholder only as known gaps, so they could not be kept for later.
-- The stakeholder wants no kept work lost or kept outside the workflow, without weakening the guard for any other write (CAP-019).
+- The stakeholder wants no kept work lost or kept outside the workflow, without weakening the guard for any other write (CAP-020).
 
 ## Why this approach
 

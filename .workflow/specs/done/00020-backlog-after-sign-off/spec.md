@@ -18,7 +18,7 @@ No piece of work the stakeholder chooses to keep for later should be lost or kep
 
 ## Capabilities
 
-- **CAP-019** Leftovers found at or after sign-off can be kept on the work backlog
+- **CAP-020** Leftovers found at or after sign-off can be kept on the work backlog
   - **intent:** The stakeholder can keep for later any discovered work found at sign-off (the 5.4 `pr-quality` findings) or after it (during the merge and close, or for a spec already in the Done folder), and it lands on the spec's work-backlog list.
   - **success:** (1) `pr-quality` writes its report to a path the caller names and gives each finding a `Recommended: fix | keep for later | drop` line, naming nothing in feature-workflow; (2) sign-off 5.4 records each finding as a `to ask` Discovered work entry, the 5.5 list question carries it, and a "keep" ruling is a backlog line after 5.9; (3) `check-write.sh` allows, for an origin spec whose status is `done` (in `.workflow/specs/` or the Done folder), a main-session write that appends exactly one well-formed `- [open]` line with the next `B<n>` and changes nothing else (or creates the list as the template heading plus that one line), and denies it from a sub-agent, without proposed content, or with any other change; (4) every backlog write the guard allows or denies today keeps its verdict; (5) `tests/run-all.sh` passes.
 

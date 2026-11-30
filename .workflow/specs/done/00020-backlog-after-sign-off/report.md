@@ -10,7 +10,7 @@ A `done` spec can gain one guarded backlog line, before or after the Done folder
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| CAP-019 Leftovers found at or after sign-off can be kept on the work backlog | PASS | [E1], [E2], [E3] |
+| CAP-020 Leftovers found at or after sign-off can be kept on the work backlog | PASS | [E1], [E2], [E3] |
 
 ## Tests and CI
 
