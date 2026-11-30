@@ -91,7 +91,7 @@ The three facts (all must be clean for the light path):
 1. `ST step .workflow/specs/NNN-slug 0.5.1`.
 2. Write `verification-plan.md` from [../assets/verification-plan.md](../assets/verification-plan.md):
    - **0.5.1 End state:** binary, observable objectives, each naming the capability it proves.
-   - **0.5.2 Journeys:** `JRN-001`, `JRN-002`, ... with steps, expected outcome and the check that will run it (`MISSING` until 1.3 builds it).
+   - **0.5.2 Journeys:** `JRN-001`, `JRN-002`, ... with purpose, surface, steps, expected outcome and the check that will run it (`MISSING` until Phase 1 builds it). Pick the cheapest surface that crosses the boundary the journey is about; when an existing check already proves the journey, link that check (Surface `existing`, its name in Check) instead of planning a new test. A fault journey names the dependency it breaks and what should happen.
    - **0.5.3 Fixtures and oracles:** where test data comes from and how a correct result is known.
    - Leave **Targets** for 1.1.
 3. In `spec.md` (step 0.5.1 is still set), write the **Success signal** as the end-state summary and fill **Links**.
