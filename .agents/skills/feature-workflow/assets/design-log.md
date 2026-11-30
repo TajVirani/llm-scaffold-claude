@@ -1,6 +1,6 @@
 <!--
 File: Template for .workflow/specs/NNN-slug/design-log.md: the append-only decision log for one feature. No frontmatter. An initiative keeps the same log at .workflow/initiatives/NNN-slug/design-log.md: conversion moves the spec's log there and replaces its `Spec:` line with `Initiative: [initiative.md](initiative.md)`.
-Created by modules/discovery.md (0.3.21); appended by questioning-loop (every round and deep dive), discovery (0.3.4), discovery-impact (0.4.4), questioning-loop (0.3.17), review-triage (4.4, triage entries), the discovered-work protocol (00.21-00.28 rulings), implementation-waves (3.15, a Size budget overrun entry), discovery 0.1.4 (Origin entry, for specs seeded from a work item), the deeper-prompt skill (0.3.22, Deeper prompt entry), sign-off (5.5 Sign-off entry, 5.6, 5.9) / retrospective (5.7), any step that assumes an answer (an Assumed entry, references/conventions.md "Asking the stakeholder"), verification-setup (1.2, a Breakdown quiz asked while Phase 1 builds), the handoff skill on resume (a `Main moved since handoff` entry; its shape is in that skill's Resume step 4) and the large path (Conversion at 0.3.23; Initiative round at 6.8, with the deep dives held at 6.5, and Emission at 6.9, both in an initiative's log; the Origin entry of an emitted spec at its 0.1.4).
+Created by modules/discovery.md (0.3.21); appended by questioning-loop (every round and deep dive), discovery (0.3.4), discovery-impact (0.4.4), questioning-loop (0.3.17), review-triage (4.4, triage entries), the discovered-work protocol (00.21-00.28 rulings), implementation-waves (3.15, a Size budget overrun entry), discovery 0.1.4 (Origin entry, for specs seeded from a work item), the deeper-prompt skill (0.3.22, Deeper prompt entry), sign-off (5.5 Sign-off entry, 5.6, 5.9) / retrospective (5.7), any step that assumes an answer (an Assumed entry, references/conventions.md "Asking the stakeholder"), task-breakdown (2.1, a Breakdown entry, or verification-setup at 1.2 while Phase 1 builds), the handoff skill on resume (a `Main moved since handoff` entry; its shape is in that skill's Resume step 4) and the large path (Conversion at 0.3.23; Initiative round at 6.8, with the deep dives held at 6.5, and Emission at 6.9, both in an initiative's log; the Origin entry of an emitted spec at its 0.1.4).
 
 Rules:
   - Append only. Never edit or delete an earlier entry. A reversal is a new entry that names what it supersedes; the old entry stays.
@@ -175,15 +175,16 @@ Still researching: <IQ<n> (<task_type>)>, or "none".
 | --- | --- | --- |
 | <entity, field, interface or migration> | create / extend / refactor / unchanged | <one line; see data-model.md § <heading>> |
 
-## YYYY-MM-DD Breakdown quiz
+## YYYY-MM-DD Breakdown
 
-<!-- 2.1, asked while the Phase 1 builds run (verification-setup 1.2) or at 2.1 itself. Task breakdown takes the answers from here and asks again only about what Phase 1 changed. -->
+<!-- 2.1, drafted while the Phase 1 builds run (verification-setup 1.2) or at 2.1 itself, and shown with a reason for each choice; it stands unless the stakeholder objects. Task breakdown takes it from here and shows again only what Phase 1 changed. -->
 
-- Asked at: <1.2, beside the harness build | 2.1>
-- Slices: <approved as shown | changed: "<stakeholder's words, verbatim>">
-- Edges, parallel_with and hitl modes: <approved | changed: "<verbatim>">
+- Shown at: <1.2, beside the harness build | 2.1>
+- Slices: <as shown | changed on an objection: "<stakeholder's words, verbatim>">
+- Edges and parallel_with: <as shown, each overlap an edge or a parallel_with with its reason | changed on an objection: "<verbatim>">
+- Hitl modes: <none | T<n> kept hitl or changed to afk, as the stakeholder answered>
 - Size: <within the project defaults: <t> tasks, <f> predicted files | over (<t> tasks, <f> predicted files against <max_tasks> / <max_changed_files>): split as proposed (B<n>, ...) | kept as one spec, budget raised to max_tasks <n>, max_changed_files <n>>
-- Decision: **D<n>** <the breakdown as approved, one line>
+- Decision: **D<n>** <the breakdown as shown, one line>
 
 ## YYYY-MM-DD Triage, review pass <n>
 
