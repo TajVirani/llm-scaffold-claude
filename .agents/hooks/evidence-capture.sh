@@ -25,6 +25,8 @@
 #   Inside: <JRN-###>/ (or untagged/ for a failing test without a journey tag) holding <name>[-retry<r>][-<k>].<ext> (k on a name clash),
 #   e2e-results.json (the report) and evidence-index.json (run, command, stats, and per test: title, file:line, project, tags,
 #   journeys, outcome, final status, files).
+#   .gitignore, rewritten on every run before any evidence is copied, names .gitignore, e2e-results.json, evidence-index.json, JRN-*/ and
+#   untagged/, so the evidence stays out of git; it never holds `*`, so toolchain.txt, toolchain.json and audit.json beside it stay visible.
 #   Attachments with a `path` are copied; those with only a `body` (base64 in the JSON report; the console / network logs) are decoded.
 # Outputs/handoff: Evidence for 3.11, 4.2 and 5.4. stdout: nothing when the command is not a browser-suite run (or no workflow is
 #   installed); after filing, {"hookSpecificOutput":{"hookEventName":"PostToolUse" (or "PostToolUseFailure", echoing the payload),"additionalContext":"..."}} naming the directory;
@@ -211,6 +213,9 @@ case "$task_id" in
 esac
 dest=$spec_abs/artifacts/$dest_name
 mkdir -p "$dest"
+# Written before any evidence, so a run that stops partway leaves nothing git would commit. It names only this hook's
+# outputs, never `*`: run-toolchain.sh and the stop audit keep records in the same folder that must stay committable.
+printf '%s\n' .gitignore e2e-results.json evidence-index.json 'JRN-*/' untagged/ >"$dest/.gitignore"
 if [ -f "$dest/evidence-index.json" ]; then
   # Replace this hook's earlier output in a reused task directory; leave everything else (toolchain.*) alone.
   rm -rf "$dest"/JRN-* "$dest/untagged" "$dest/evidence-index.json" "$dest/e2e-results.json"

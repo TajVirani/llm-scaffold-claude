@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/assets/report.md
+.agents/skills/feature-workflow/modules/implementation-finish.md
+.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/modules/verification-setup.md

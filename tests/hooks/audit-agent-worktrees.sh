@@ -4,7 +4,7 @@
 # Covers: JRN-005: a Claude Phase 1 implementation stop runs the toolchain in .workflow/.worktrees/s<NNN>_phase_1_<enc(work_type)>
 #   with --skip test; an integration stop runs the full toolchain in .workflow/.worktrees/s<NNN>_integration_<enc(work_type)> and a
 #   failing run blocks it; with the agent worktree missing either stop is allowed with a warning and the toolchain is not run; the
-#   SubagentStop matcher covers implementation and integration. run-toolchain.sh is replaced in the fixture by a stand-in that
+#   SubagentStop matcher covers implementation and integration, in the template's one SubagentStop entry. run-toolchain.sh is replaced in the fixture by a stand-in that
 #   records its arguments, so the suite sees where and how the hook runs it.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
@@ -125,6 +125,7 @@ for agent in implementation integration; do
 done
 check "template SubagentStop matcher does not cover fact-lookup" '! matcher_covers "$TPL" fact-lookup'
 eq "JRN-005 template has one SubagentStop group running the stop audit" "$(stop_audit_matchers "$TPL" | grep -c '')" 1
+eq "template has one SubagentStop entry in all" "$(jq '.hooks.SubagentStop | length' "$TPL")" 1
 eq "JRN-005 this repo's .claude/settings.json has one SubagentStop group running the stop audit" \
   "$(stop_audit_matchers "$REPO_ROOT/.claude/settings.json" | grep -c '')" 1
 

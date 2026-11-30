@@ -146,8 +146,10 @@ Work in a scratch worktree under `.workflow/.worktrees/`, made and set up from t
 
    ```bash
    npx vitest run --reporter=json --outputFile=<spec checkout>/.workflow/specs/NNN-slug/artifacts/phase-1-known-bad/harness.json
-   npx playwright test        # run as the e2e key of the toolchain run above; the JSON report lands where the e2e profile's e2e_report key says; copy it beside harness.json
+   npx playwright test        # run as the e2e key of the toolchain run above
    ```
+
+   The evidence hook files the browser run's report as `e2e-results.json` in `<spec checkout>/.workflow/specs/NNN-slug/artifacts/phase-1-known-bad/`, with the run's other evidence, and that folder's `.gitignore` keeps this evidence out of git: it stays on disk in the spec checkout only. `harness.json` and the toolchain record beside it stay committed.
 
    **Pass:** every new changed test, harness or `@JRN-###`, has status `failed` and its first error is an assertion failure, and every new preserved test has status `passed`. For Vitest read `testResults[].assertionResults[].failureMessages`; for Playwright, `results[].errors[].message` matching `expect(`. A changed test that passes on the baseline, or fails only for a setup reason, is not proof; nor is a preserved test that fails. Fault tests may show either status here; they are checked as **Fault** above says.
 2. **StrykerJS on the harness (optional).** Only when the change modifies **existing** behaviour that the changed tests on the baseline cannot prove red, run StrykerJS with `testRunner: "vitest"` and `mutate` scoped to the owning module from `codebase-map.md`, for example `npx stryker run --mutate "src/<module>/**/*.ts,!src/<module>/**/*.test.ts"`. **Pass:** exit 0 (the mutation score is at least `thresholds.break`). Read `reports/mutation/mutation.json` for `Survived` and `NoCoverage` mutants on the lines this feature will change and name them in the record. Skip this step when StrykerJS is not installed and say so in the record; it is never a silent pass.

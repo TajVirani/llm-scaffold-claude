@@ -1,0 +1,65 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE"
+== scripts/budget-check
+== scripts/check-merge-artifacts
+== scripts/check-task-result
+== scripts/check-write-paths
+== scripts/check-write-tier-a
+== scripts/handoff-skill
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/lib-workflow-paths
+== scripts/run-toolchain
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/codex-adapters
+== hooks/codex-shim
+== hooks/worktree-guard
+== hooks/write-guards
+== lint/comments
+== lint/install-matcher-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   161s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   29s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   165s
+PASS scripts/check-write-paths              passed=180  failed=0   skipped=0   xfail=0   418s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   426s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   6s
+PASS scripts/install-claude-settings        passed=88   failed=0   skipped=0   xfail=0   516s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   287s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   261s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   431s
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   236s
+PASS scripts/install-payload                passed=72   failed=0   skipped=0   xfail=0   384s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   820s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   382s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   44s
+PASS scripts/run-toolchain                  passed=132  failed=0   skipped=0   xfail=0   454s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   159s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   280s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   238s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   155s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   16s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   541s
+PASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   168s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   105s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   552s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   265s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s
+TOTAL passed=2488 failed=0 skipped=0 xfail=0 (28 suites)
+== test exit 0
+

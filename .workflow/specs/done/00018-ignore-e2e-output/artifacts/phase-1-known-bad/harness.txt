@@ -1,0 +1,203 @@
+== scripts/budget-check
+== scripts/check-comments
+== scripts/check-merge-artifacts
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-paths
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+FAIL JRN-004 the commit holds no evidence file
+       .workflow/specs/001-alpha/artifacts/T9/JRN-001/screenshot.png
+== scripts/generate-boundary-config
+== scripts/generate-codex-agents
+== scripts/handoff-skill
+== scripts/initiative-conversion
+== scripts/initiative-emission
+== scripts/initiative-merge
+== scripts/initiative-transition
+== scripts/install-claude-settings
+== scripts/install-codex-config
+== scripts/install-codex-tui
+== scripts/install-hosts
+== scripts/install-old-format
+== scripts/install-payload
+FAIL JRN-005 the fresh install's gitignore block has test-results/
+FAIL JRN-005 the fresh install's gitignore block has playwright-report/
+FAIL JRN-005 the upgraded block holds test-results/ once
+       got=0 want=1
+FAIL JRN-005 the upgraded block holds playwright-report/ once
+       got=0 want=1
+FAIL JRN-005 GI_ENTRIES and this repo's .gitignore block hold test-results/
+FAIL JRN-005 GI_ENTRIES and this repo's .gitignore block hold playwright-report/
+== scripts/install-upgrade
+== scripts/install-workflow-data
+== scripts/issue-tracking-setup
+== scripts/issue-tracking
+== scripts/lib-test-paths
+== scripts/lib-workflow-paths
+== scripts/move-to-done
+== scripts/next-spec-number
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/retrospective-evidence
+== scripts/review-lessons
+== scripts/run-all-selection
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== scripts/status-transition-specs
+== scripts/status-transition-tasks
+== scripts/step-progress
+== scripts/task-breakdown
+== scripts/term-list
+== scripts/tracker-adoption
+== scripts/upstream-diff
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/block-destructive-git
+== hooks/codex-adapters
+== hooks/codex-pre-spawn-initiative
+== hooks/codex-shim
+== hooks/evidence-capture
+FAIL JRN-001 direct run: git status lists none of the filed evidence
+       .workflow/specs/002-live/artifacts/e2e-20261130T153630Z-29ec11f/JRN-001/console-errors.txt
+FAIL JRN-001 direct run: git check-ignore ignores each evidence file
+FAIL JRN-002 toolchain run: the evidence beside them is ignored
+       .workflow/specs/001-old/artifacts/T7/JRN-001/console-errors.txt
+FAIL JRN-002 the evidence folder's .gitignore has no * line
+FAIL JRN-002 the evidence folder's .gitignore names exactly the hook's own outputs
+       got= want=JRN-*/ e2e-results.json evidence-index.json untagged/ 
+FAIL JRN-003 a run stopped partway leaves only ignored evidence
+       .workflow/specs/001-old/artifacts/T8/JRN-001/console-errors.txt
+== hooks/initiative-write-guards
+== hooks/pre-launch
+== hooks/session-start-initiatives
+== hooks/worktree-guard
+== hooks/write-guards
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/e2e-evidence-docs
+FAIL JRN-006 e2e-browser profile run output line: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_known_bad/.agents/skills/project-setup/assets/profiles/examples/e2e-browser.md
+FAIL JRN-006 verification-setup 1.4: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_known_bad/.agents/skills/feature-workflow/modules/verification-setup.md
+FAIL JRN-006 verification-setup 1.4: no instruction to copy the browser report by hand beside harness.json
+          ```bash    npx vitest run --reporter=json --outputFile=<spec checkout>/.workflow/specs/NNN-slug/artifacts/phase-1-known-bad/harness.json    npx playwright test        # run as the e2e key of the toolchain run above; the JSON report lands where the e2e profile's e2e_report key says; copy it beside harness.json    ```
+FAIL JRN-006 implementation-finish 3.10 manual copy: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_known_bad/.agents/skills/feature-workflow/modules/implementation-finish.md
+FAIL JRN-006 5.4 report template Journeys rows: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_known_bad/.agents/skills/feature-workflow/assets/report.md
+FAIL JRN-006 5.4 report template Journeys rows: no link to a journey evidence folder
+       | JRN-001 <name> | PASS / FAIL / not exercised | [screenshots, trace, console and network logs](artifacts/<run>/JRN-001/) |
+FAIL JRN-006 retrospective evidence inventory: a sentence says the evidence stays out of git
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/.worktrees/s00018_known_bad/.agents/skills/retrospective/modules/evidence.md
+== lint/frontmatter
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/budget-check                   passed=81   failed=0   skipped=0   xfail=0   66s
+PASS scripts/check-comments                 passed=30   failed=0   skipped=0   xfail=0   2s
+PASS scripts/check-merge-artifacts          passed=23   failed=0   skipped=0   xfail=0   14s
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   27s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   18s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   61s
+PASS scripts/check-write-paths              passed=180  failed=0   skipped=0   xfail=0   194s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   192s
+FAIL scripts/commit-workflow-data           passed=38   failed=1   skipped=0   xfail=0   18s
+PASS scripts/generate-boundary-config       passed=72   failed=0   skipped=0   xfail=0   16s
+PASS scripts/generate-codex-agents          passed=44   failed=0   skipped=0   xfail=0   53s
+PASS scripts/handoff-skill                  passed=15   failed=0   skipped=0   xfail=0   3s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   12s
+PASS scripts/initiative-emission            passed=22   failed=0   skipped=0   xfail=0   8s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   51s
+PASS scripts/initiative-transition          passed=80   failed=0   skipped=0   xfail=0   32s
+PASS scripts/install-claude-settings        passed=88   failed=0   skipped=0   xfail=0   247s
+PASS scripts/install-codex-config           passed=24   failed=0   skipped=0   xfail=0   127s
+PASS scripts/install-codex-tui              passed=8    failed=0   skipped=0   xfail=0   80s
+PASS scripts/install-hosts                  passed=33   failed=0   skipped=0   xfail=0   188s
+PASS scripts/install-old-format             passed=12   failed=0   skipped=0   xfail=0   130s
+FAIL scripts/install-payload                passed=66   failed=6   skipped=0   xfail=0   195s
+PASS scripts/install-upgrade                passed=140  failed=0   skipped=0   xfail=0   499s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   182s
+PASS scripts/issue-tracking-setup           passed=27   failed=0   skipped=0   xfail=0   23s
+PASS scripts/issue-tracking                 passed=67   failed=0   skipped=0   xfail=0   66s
+PASS scripts/lib-test-paths                 passed=39   failed=0   skipped=0   xfail=0   10s
+PASS scripts/lib-workflow-paths             passed=198  failed=0   skipped=0   xfail=0   44s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   121s
+PASS scripts/next-spec-number               passed=29   failed=0   skipped=0   xfail=0   22s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   22s
+PASS scripts/resolve-launch                 passed=96   failed=0   skipped=0   xfail=0   65s
+PASS scripts/retrospective-evidence         passed=2    failed=0   skipped=0   xfail=0   1s
+PASS scripts/review-lessons                 passed=48   failed=0   skipped=0   xfail=0   16s
+PASS scripts/run-all-selection              passed=80   failed=0   skipped=0   xfail=0   120s
+PASS scripts/run-toolchain                  passed=132  failed=0   skipped=0   xfail=0   275s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   10s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   75s
+PASS scripts/status-transition-specs        passed=240  failed=0   skipped=0   xfail=0   116s
+PASS scripts/status-transition-tasks        passed=165  failed=0   skipped=0   xfail=0   101s
+PASS scripts/step-progress                  passed=73   failed=0   skipped=0   xfail=0   12s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   84s
+PASS scripts/term-list                      passed=53   failed=0   skipped=0   xfail=0   14s
+PASS scripts/tracker-adoption               passed=58   failed=0   skipped=0   xfail=0   143s
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   10s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   64s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   9s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   275s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   22s
+PASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   96s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   26s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   52s
+FAIL hooks/evidence-capture                 passed=53   failed=6   skipped=0   xfail=0   54s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   35s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   25s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   32s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   314s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   135s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   13s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   2s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   1s
+FAIL lint/e2e-evidence-docs                 passed=13   failed=7   skipped=0   xfail=0   6s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   9s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   11s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   11s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   4s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   11s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   17s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   7s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   10s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   4s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   40s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   15s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   6s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   6s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=4956 failed=20 skipped=0 xfail=0 (82 suites)
+FAILED suites: scripts/commit-workflow-data scripts/install-payload hooks/evidence-capture lint/e2e-evidence-docs
+exit=1
