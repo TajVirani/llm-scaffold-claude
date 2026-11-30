@@ -16,7 +16,8 @@
 #                                     runs the selection minus G
 #   tests/run-all.sh --junit FILE     also write a JUnit XML report of the run to FILE: one testcase per suite run, named by
 #                                     the suite's repo-relative path (tests/scripts/NAME.sh), with a failure element on each
-#                                     failing suite (a suite with no RESULT line fails); console output is unchanged
+#                                     failing suite (a suite with no RESULT line fails), creating FILE's folder when it
+#                                     is missing; console output is unchanged
 #   tests/run-all.sh -j N             run N suites at once (default: the number of CPUs, else 4; -j 1 runs serially)
 #   tests/run-all.sh --list           list suite names
 #   tests/run-all.sh -v               print each suite's full output (default: only failures and xfail lines); when a suite
@@ -25,7 +26,8 @@
 # Interrupted by INT, TERM or HUP, the runner stops every running suite and its child processes, removes its results
 # directory and prints no summary.
 # Exit: 0 all suites passed; 1 any suite failed; 2 missing prerequisite, unknown suite or selector, bad argument, or a
-#   --junit FILE that cannot be written (named on stderr after the summary);
+#   --junit FILE that cannot be written, a folder for it that cannot be created included (named on stderr after the
+#   summary);
 #   130, 143 or 129 interrupted by INT, TERM or HUP.
 # Requires: bash 3.2+, git, jq, mikefarah yq v4, shellcheck (a missing shellcheck fails the run here;
 #   a suite run directly skips its shellcheck assertion instead).
@@ -377,9 +379,11 @@ junit_testcase() {
   printf '</failure>\n    </testcase>'
 }
 
-# write_junit FILE : the JUnit report of every reported suite.
+# write_junit FILE : the JUnit report of every reported suite. The report's folder is created first, because the report
+# path usually sits under a gitignored folder that a fresh checkout or worktree does not have yet.
 write_junit() {
   local file=$1 testcase
+  mkdir -p "$(dirname "$file")" || return 1
   {
     printf '<?xml version="1.0" encoding="UTF-8"?>\n'
     printf '<testsuites name="run-all" tests="%s" failures="%s">\n' "$suite_count" "${#failed_suites[@]}"
