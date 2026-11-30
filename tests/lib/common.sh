@@ -12,6 +12,7 @@
 #   check "name" 'shell expr'      # assert an eval'd expression is true
 #   setup_step "what" cmd args...  # run one fixture setup command; on failure print "setup failed: what" and exit 2
 #   md_section FILE "Title"        # the lines of a markdown section, up to the next heading of the same or a higher level
+#   has_line "$TEXT" ERE...        # true when one line of TEXT matches every pattern, ignoring case
 #   bg_start cmd args...           # run a command in the background, BG_JOBS at a time, keeping its output and exit code
 #   bg_collect judge_fn            # wait for them all, then call judge_fn INDEX for each in start order (BG_OUT, BG_RC set)
 #   sections_run fn1 fn2 ...       # run independent sections side by side; their output is printed in the order given
@@ -183,6 +184,16 @@ md_section() {
       if (!start_level && index(title, prefix) == 1) { start_level = level; next }
     }
     start_level { print }' "$1"
+}
+
+# has_line TEXT PATTERN... : true when one line of TEXT matches every extended regex PATTERN, ignoring case. A markdown
+#   paragraph or list item is one line in the skill files, so a line is the unit one statement lives in.
+has_line() {
+  local lines=$1 pattern
+  shift
+  for pattern in "$@"; do
+    lines=$(grep -iE -- "$pattern" <<<"$lines") || return 1
+  done
 }
 
 # SESSION_START_CLOCK : the SECONDS value suites start session-start-resume.sh with (SECONDS=$SESSION_START_CLOCK bash ...).
