@@ -1,0 +1,28 @@
+status: "done"
+summary: "The work is done and committed: the implementation agent now writes purpose (changed, preserved or fault) on every tests_added entry, taken from the journey or criterion the test proves, and never weakens a preserved test to make it fail on the old code; the end-state lens judges each new test by its declared purpose and surface and reports one held to the wrong rule as a wrong finding. The JRN-006 suite and lint/frontmatter pass. The 3.5 toolchain's scoped test step still exits 1 for two reasons this task cannot fix: tests/lint/test-purpose-plan-docs.sh belongs to T2, which was merged into the spec branch (fb826cb) after this task's base and is marked done in the checkout's tasks.md, so it is no longer excluded but its fix is not on this branch; and tests/lint/workflow-load-size.sh failed one case under machine load but passes 14/14 when run alone."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_t4"
+branch: "task/00023-test-purpose-and-surface/T04-agents-know-the-rules"
+base_commit: "74cdd0190ccbd471a7345ee06cb4046246e93515"
+head_commit: "b21406f6fb68d8b75786e2892b4d6db53c3c5881"
+files_changed: [".agents/agents/implementation.md", ".agents/agents/review-end-state.md"]
+tests_added: []
+evidence:
+  red: "bash tests/lint/test-purpose-agents-docs.sh at base; FAIL JRN-006 implementation.md asks for a purpose on the tests_added entries (RESULT passed=1 failed=5)"
+  green: "tests/run-all.sh --suite lint/test-purpose-agents-docs --suite lint/frontmatter; PASS lint/frontmatter passed=39, PASS lint/test-purpose-agents-docs passed=6, TOTAL passed=45 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00023-test-purpose-and-surface --task-id T4 --cwd <worktree>; lint pass; test exit 1: TOTAL passed=1147 failed=9 (30 suites), FAILED suites lint/test-purpose-plan-docs (T2's Phase 1 suite, 8 failures, fix merged on the spec branch after this base) and lint/workflow-load-size (1 failure, 'the hook offers the one in-flight draft spec'; the suite run alone afterwards passed 14/14)"
+  toolchain: ".workflow/specs/00023-test-purpose-and-surface/artifacts/T4/toolchain.txt (fail)"
+considered_not_built:
+  - "Purpose rules in review-combined.md (the light-path lens built from review-end-state): the task and its seam name only the implementation and review-end-state agents."
+profile_wrong: null
+scope_expansion: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff changes no skill description; only agent body text in implementation.md and review-end-state.md."}
+  - {item: 2, verdict: "not-applicable", note: "No new agent; both agents keep their frontmatter (lint/frontmatter 39/39)."}
+  - {item: R1, verdict: "not-applicable", note: "Markdown only; no code names added."}
+  - {item: R2, verdict: "not-applicable", note: "No code or comments added."}
+  - {item: R3, verdict: "not-applicable", note: "No code comments added."}
+  - {item: R4, verdict: "pass", note: "The new text in implementation.md:38,42 and review-end-state.md:53 cites no decision id, task id or workflow path."}
+  - {item: R5, verdict: "pass", note: "The new paragraphs use plain sentences and define each purpose where it is named (implementation.md:38, review-end-state.md:53)."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over both changed files exited 0 (it skips markdown)."}

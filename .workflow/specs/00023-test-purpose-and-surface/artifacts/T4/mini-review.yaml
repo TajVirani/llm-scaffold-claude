@@ -1,0 +1,31 @@
+verdict: pass
+task_id: T4
+work_type: agent-docs
+diff: "s00023_t4 worktree, 74cdd0190ccbd471a7345ee06cb4046246e93515..9e051108b01de3c2891b8f4e2fc370e24735b5ed"
+tool_output: .workflow/specs/00023-test-purpose-and-surface/artifacts/T4/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: the diff changes only .agents/agents/implementation.md and .agents/agents/review-end-state.md, and no SKILL.md description is touched"
+  - n: 2
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: no new agent file is added, and both changed agents keep their existing frontmatter"
+  - n: R1
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: the change is markdown prose with no code names"
+  - n: R2
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: no code comment is added"
+  - n: R3
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: no code comment is added"
+  - n: R4
+    verdict: not-applicable
+    location: "no code in the diff the item applies to: the added paths at .agents/agents/review-end-state.md:27 are agent instruction text, not code comments, and match the path style the file already uses"
+  - n: R5
+    verdict: pass
+    location: ".agents/agents/implementation.md:38, .agents/agents/implementation.md:42"
+read_outside_diff:
+  - ".agents/agents/implementation.md:122: confirmed the tests_added template line the diff changes is the one under review"
+not_checked: []
+out_of_scope_noticed: []

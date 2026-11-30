@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Checker validates purpose"
-    status: pending
+    status: done
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
@@ -19,7 +19,7 @@ tasks:
     pr: null
   - id: T2
     title: "Plan carries purpose and surface"
-    status: pending
+    status: done
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
@@ -36,7 +36,7 @@ tasks:
     pr: null
   - id: T3
     title: "Purpose rules in the build steps"
-    status: pending
+    status: done
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false
@@ -53,7 +53,7 @@ tasks:
     pr: null
   - id: T4
     title: "Agents know the rules"
-    status: pending
+    status: done
     capability: CAP-NEW-test-purpose
     depends_on: []
     touches_core: false

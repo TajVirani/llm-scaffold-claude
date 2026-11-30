@@ -1,0 +1,55 @@
+verdict: pass
+task_id: T1
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_t1@74cdd0190ccbd471a7345ee06cb4046246e93515..HEAD
+tool_output: .workflow/specs/00023-test-purpose-and-surface/artifacts/T1/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:112 plan path is built from the result file's own dirname calls; no .workflow/ path is spelled
+  - n: 2
+    verdict: not-applicable
+    location: no hook changed in the diff
+  - n: 3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:114,127 unreadable plan and awk failure both reach die; a missing purpose is reported as a shape line at :241
+  - n: 4
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:127 the command substitution carries its own die; plan_has_purposes is called from an if condition at :413, which has no || die
+  - n: 5
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:67-68 Exit documents 2 for an unreadable verification plan; tests/scripts/check-task-result.sh:226-234 covers it (root skip branch at 226, chmod 000 case after it)
+  - n: 6
+    verdict: not-applicable
+    location: no sibling script path added in the diff
+  - n: 7
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:2-30 helper header keeps File, Purpose, Usage, Exit, Called by, Notes and Sources; Purpose and shape text updated for the plan read
+  - n: 8
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:114,413 new tests use [[ ]]; no new file added and the existing file keeps set -euo pipefail at :76
+  - n: 9
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:107 plan_has_purposes has its # name FILE : line; no new shellcheck directive added
+  - n: R1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:109-127 plan, found, in_journeys, cell_count, cells and cell say what they hold; purpose_required at :412 names its flag
+  - n: R2
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:115 the comment gives the reason only the first Journeys row is read, since that row is the header
+  - n: R3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:115 the one added body comment states a reason about the table format rather than restating the awk; no other added body comment exists
+  - n: R4
+    verdict: tool-covered
+    location: lint key (check-comments.sh over .agents/skills/*/scripts/*.sh) covers R4; no added comment points at a docs/ path or internal URL
+    note: covered by the lint key, check-comments.sh, which passed with exit 0
+  - n: R5
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-task-result.sh:107,115 plain words; Journeys is the plan section heading the code reads (.agents/skills/feature-workflow/assets/verification-plan.md:24)
+read_outside_diff:
+  - ".agents/skills/feature-workflow/assets/verification-plan.md: checked that the template's Journeys heading is exactly '## Journeys', which the awk match depends on"
+  - ".workflow/specs/00023-test-purpose-and-surface/tasks/T01-checker-validates-purpose.md: acceptance criteria"
+not_checked:
+  - "The awk resets its section only on '##' headings with a space after the hashes, so a '###' heading inside the Journeys section does not end it; this would only matter for a plan with a Purpose cell in a later table under a '###' heading. Settle by running the checker on such a plan. Not run: no plan in the repo has that shape and it is not a checklist item."
+out_of_scope_noticed: []

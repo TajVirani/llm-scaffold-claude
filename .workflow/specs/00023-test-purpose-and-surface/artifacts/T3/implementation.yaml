@@ -1,0 +1,43 @@
+status: "done"
+summary: "The work is finished and committed. 1.4 now judges each new test by its purpose: a changed test must fail on an assertion and reopens its task when it passes on the old code, a preserved test must pass and is never weakened, and fault tests wait for 3.11. The blanket E2E_INJECT_FAULT run is removed, the 1.4 record paths are absolute, 1.3 runs only for browser journeys, 3.11 checks each fault journey with a control run and then a perturbed run, 3.13 reads the journeys' surfaces, and the spec.md blocked wording is reworded. The task's own suite and every lint that names these files pass. The scoped toolchain run exits 1 for one reason only: it ran lint/test-purpose-plan-docs (T2's suite, not excluded because T2 is now done), but this branch forks from before the T2 merge, so T2's changes are absent here."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_t3"
+branch: "task/00023-test-purpose-and-surface/T03-purpose-rules-in-build-steps"
+base_commit: "74cdd0190ccbd471a7345ee06cb4046246e93515"
+head_commit: "441d325b6e6e489e116a9705fe805cce142108e3"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/modules/implementation-finish.md"
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/assets/spec.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/test-purpose-rules-docs at base 74cdd01: FAIL lint/test-purpose-rules-docs passed=5 failed=21. After the verification-setup edits: passed=20 failed=6 (the JRN-003 3.11 cases and the JRN-004 3.13 cases still failing)"
+  green: "tests/run-all.sh --suite lint/test-purpose-rules-docs --suite lint/workflow-load-size --suite lint/review-escalation-docs: TOTAL passed=128 failed=0 (3 suites). Also passing on the final text: honest-results-docs 16/16, step-routing 26/26, md-links 6/6, agent-worktree-docs 67/67, light-path-defaults 30/30, size-budget-docs 45/45, stakeholder-asks-docs 100/100, worktree-setup-docs 40/40, shared-rule-homes 24/24, scripts/status-transition-specs 240/240. implementation-waves.md is 29005 bytes, down from 29013."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00023-test-purpose-and-surface --task-id T3 --cwd $PWD: lint exit 0 (frontmatter 39/39, step-list 36/36, symlinks 41/41, upstream-lineage 13/13). test exit 1: every selected suite passes except lint/test-purpose-plan-docs, which fails 8 JRN-001 cases because T2's template and discovery-impact changes are not on this branch. On the merged tree (git merge-tree --write-tree HEAD spec/00023-test-purpose-and-surface, unpacked in a scratch folder), lint/test-purpose-plan-docs 11/11, lint/test-purpose-rules-docs 26/26 and lint/workflow-load-size 14/14 all pass."
+  toolchain: ".workflow/specs/00023-test-purpose-and-surface/artifacts/T3/toolchain.txt (fail)"
+considered_not_built:
+  - "Naming the 3.11 fault check in the implementation-waves.md opening line (where it says implementation-finish runs the browser suite): left out because the file must not grow. The 3.13 paragraph is byte-neutral, and the opening line is 8 bytes shorter after it stopped assuming both suites."
+  - "An E2E_INJECT_FAULT example in the 1.3 brief: left out. A fault journey now names its own dependency, so the brief asks for a switch for that dependency instead of one fault that fails every API call."
+profile_wrong: null
+scope_expansion: null
+discovered_work:
+  - kind: "requirement"
+    summary: "The example e2e-browser profile still describes the old blanket rule: its fixture answers every API call with a 500 under E2E_INJECT_FAULT=1, 'so every journey must fail', and its checklist asks that each journey fail under that switch. 1.4 no longer runs that fault, and 1.3 no longer asks for it."
+    evidence: ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md:64, :71-72, :120"
+    blocker_assessment: "can-wait"
+    reason: "The file is in the project-setup module, outside this task's module. It is a shipped example that only affects new projects, and nothing in the build steps reads it now."
+  - kind: "requirement"
+    summary: "The evidence-capture hook still flags a leading E2E_INJECT_FAULT=1 as a fault-injected 1.4 run, and its header comment names 1.4. That run is gone; fault journeys now use their own switch at 3.11."
+    evidence: ".agents/hooks/evidence-capture.sh:13, :84, :306"
+    blocker_assessment: "can-wait"
+    reason: "It is a shell-scripts change in the hooks, outside this module and work type. The leftover flag does no harm: no step sets the variable any more."
+self_review:
+  - {item: 1, verdict: not-applicable, note: "The diff adds or changes no skill description; only step-file body text and a template comment change."}
+  - {item: 2, verdict: not-applicable, note: "No new agent."}
+  - {item: R1, verdict: not-applicable, note: "Markdown only; no names in code."}
+  - {item: R2, verdict: not-applicable, note: "No code comments added. The spec.md template change is in its existing frontmatter-contract comment, which is documentation and not code."}
+  - {item: R3, verdict: not-applicable, note: "No code comments added."}
+  - {item: R4, verdict: pass, note: "The reworded template comment (assets/spec.md:26) gives the rule in plain words and cites no decision id, task id or workflow path."}
+  - {item: R5, verdict: pass, note: "New text uses the plan's own terms (Purpose, Surface, changed, preserved, fault, control run, perturbed run) in short sentences, for example verification-setup.md 1.4 purpose bullets and implementation-finish.md 'Fault check from a green control'."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exits 0; it reads only shell files and none were changed."}
