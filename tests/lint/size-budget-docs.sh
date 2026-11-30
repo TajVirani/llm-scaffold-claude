@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Suite: lint over the feature-workflow text for the size budget: the breakdown quiz, 2.5, 2.6 and 3.15 in the step files,
+# Suite: lint over the feature-workflow text for the size budget: the 2.1 split question, 2.5, 2.6 and 3.15 in the step files,
 #   the 5.4 report, the design-log, report and spec templates, the router, the discovered-work module, the step list and
 #   the shipped rules text.
-# Covers: the budget is never asked (2.5 and 0.3.20 write the project defaults, the Breakdown quiz shape has no Budget line);
-#   a breakdown predicted over budget is a split proposal inside the quiz ("Split as proposed" or "Keep as one spec", the
+# Covers: the budget is never asked (2.5 and 0.3.20 write the project defaults, the Breakdown shape has no Budget line);
+#   a breakdown predicted over budget is the one split question 2.1 asks ("Split as proposed" or "Keep as one spec", the
 #   pieces going to the backlog list through 00.26); 2.6 runs only budget-check.sh --predicted and an exit 2 returns to the
-#   quiz, never blocks; the task issues are filed only on a 2.6 exit 0, before the commit, under step 2.5 for the Tracker
+#   2.1 split question, never blocks; the task issues are filed only on a 2.6 exit 0, before the commit, under step 2.5 for the Tracker
 #   issue line and then 2.6 again, and never in 2.5, so a split never leaves an issue for a removed task; 3.15 logs an overrun once as a Size budget overrun entry and goes on; sign-off reports the figures;
 #   no size-budget block route or 00.29 step is left, while the router still resumes an older size-budget block and an
 #   older 00.29 re-scope. Reads the repo; writes nothing.
@@ -28,29 +28,30 @@ check "2.1 no longer proposes or agrees a budget" '! grep -qiE "agree other valu
 check "2.5 writes the project defaults without asking" 'grep "Write the budget" <<<"$S25" | grep "project defaults" | grep -q "without asking"'
 check "0.3.20 writes the defaults without asking" \
   'grep "budget: {max_tasks" "$MODULES/discovery-impact.md" | grep -q "without asking" && ! grep -q "stakeholder agreed other values" "$MODULES/discovery-impact.md"'
-check "verification-setup 1.2 asks no budget in the quiz" '! grep -q "the budget with it" "$MODULES/verification-setup.md"'
-QUIZ=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz")
-check "the Breakdown quiz shape has no Budget line" '! grep -q "^- Budget:" <<<"$QUIZ"'
-check "the Breakdown quiz shape has a Size line for the split answer" \
-  'grep "^- Size:" <<<"$QUIZ" | grep "split as proposed" | grep -q "kept as one spec"'
+check "verification-setup 1.2 asks no budget" '! grep -q "the budget with it" "$MODULES/verification-setup.md"'
+# The prefix matches the shape under its old name, Breakdown quiz, as well as its new one, Breakdown.
+BREAKDOWN_SHAPE=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown")
+check "the Breakdown shape has no Budget line" '[ -n "$BREAKDOWN_SHAPE" ] && ! grep -q "^- Budget:" <<<"$BREAKDOWN_SHAPE"'
+check "the Breakdown shape has a Size line for the split answer" \
+  'grep "^- Size:" <<<"$BREAKDOWN_SHAPE" | grep "split as proposed" | grep -q "kept as one spec"'
 
-echo "== a predicted overrun is a split proposal in the quiz"
-check "the quiz offers Split as proposed (Recommended) and Keep as one spec" \
+echo "== a predicted overrun is the 2.1 split question"
+check "the split question offers Split as proposed (Recommended) and Keep as one spec" \
   'grep -q "\"Split as proposed (Recommended)\"" <<<"$S21" && grep -q "\"Keep as one spec\"" <<<"$S21"'
 check "a split piece goes to the backlog list through 00.26 as budget-split" \
   'grep "Split as proposed" <<<"$S21" | grep "0026-add-the-backlog-line" | grep -q "budget-split"'
-check "the orchestrator totals the draft itself before the quiz" 'grep -q "total the draft yourself" <<<"$S21"'
+check "the orchestrator totals the draft itself before showing the breakdown" 'grep -q "total the draft yourself" <<<"$S21"'
 check "Keep raises the budget at 2.5 for this spec only" 'grep "raise each limit" <<<"$S25" | grep -q "for this spec only"'
 
 echo "== 2.6: predicted only, never a block"
 S26=$(md_section "$BREAKDOWN" "2.6 ")
 eq "2.6 runs budget-check.sh once" "$(grep -c "scripts/budget-check.sh" <<<"$S26")" "1"
 check "that run is --predicted" 'grep "scripts/budget-check.sh" <<<"$S26" | grep -q -- "--predicted"'
-check "2.6 exit 2 returns to the quiz and never blocks" 'grep "Exit 2" <<<"$S26" | grep "never block" | grep -q "2.1 quiz"'
+check "2.6 exit 2 returns to the 2.1 split question and never blocks" 'grep "Exit 2" <<<"$S26" | grep "never block" | grep -q "2.1 split question"'
 check "2.6 exit 2 after a recorded Keep raises the budget without asking again" \
   'grep "Exit 2" <<<"$S26" | grep "already says kept as one spec, do not ask again" | grep -q "raise .budget. in .spec.md. to the JSON figures"'
-check "only a 2.6 overrun with no recorded Keep returns to the quiz" 'grep "Exit 2" <<<"$S26" | grep -q "Otherwise take the figures back to the"'
-check "the split's origin node names every step that asks the quiz" 'grep -q "origin node the step you are at (1.2, 2.1 or 2.6)" <<<"$S21"'
+check "only a 2.6 overrun with no recorded Keep returns to the split question" 'grep "Exit 2" <<<"$S26" | grep -q "Otherwise take the figures back to the"'
+check "the split's origin node names every step that asks the split question" 'grep -q "origin node the step you are at (1.2, 2.1 or 2.6)" <<<"$S21"'
 check "2.6 loads no discovered-work" '! grep -q "discovered-work" <<<"$S26"'
 
 echo "== task issues are filed only once 2.6 passes"

@@ -83,7 +83,7 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 
 ## Waves
 
-<Derived from `depends_on` at 2.5 and shown in the 2.1 quiz. Overlaps: the other tasks whose `predicted_files` intersect this one's, and how each was settled (an edge, or `parallel_with`).>
+<Derived from `depends_on` at 2.5 and shown with the 2.1 breakdown. Overlaps: the other tasks whose `predicted_files` intersect this one's, and how each was settled (an edge, or `parallel_with`).>
 
 | Wave | Task | Title | Size | Mode | Overlaps |
 | --- | --- | --- | --- | --- | --- |
