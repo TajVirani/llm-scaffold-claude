@@ -75,7 +75,7 @@ Then ask one question per report whose options are the routes, recommended optio
 | --- | --- |
 | `discovered work:` | Blocker, go to discovery (00.24 Yes) · Blocker, keep the spec blocked until I resolve it (00.24 No) · Not a blocker, keep it for later (00.26) · Not a blocker, drop it (00.25 drop) |
 
-This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting, and opens with the assumptions not yet offered for veto ([conventions](../references/conventions.md#asking-the-stakeholder)).
+This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting.
 
 - **Claude Code:** AskUserQuestion, one question per report plus the batched question, all in one call (a second call straight after when past four).
 - **Codex, or chat:** one message per round, then wait:
@@ -104,7 +104,7 @@ Tasks still running in Phase 3 finish their gates first; record their results th
 
 ## 00.25 Batched ask
 
-Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
+Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
 
 1. **List the waiting items:** every **Discovered work** entry in `design-log.md` whose ruling reads `to ask` and that no later `Ruling:` line names.
 
