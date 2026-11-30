@@ -29,6 +29,7 @@ implementation:
     - '2026-11-12 (claude opus, spec 00015-worktree-provisioning): nine tasks and one rework, each converging in one launch; gate 3.4 sent T1 and T3 back for listing no tests of their own, and T2 correctly returned discovered work for a lint that failed in every new worktree. No alias change.'
     - '2026-11-13 (claude opus, spec 00017-handoffs-from-session-worktrees): T1 done in one launch with 7 tests (negative and edge included) and reported the stale step reference it caused as discovered work; it did not run the test-harness lint on its new tests, so the 3.9 gate cost one fix round, which converged in one launch. No alias change.'
     - '2026-11-22 (claude opus, spec 00019-deep-dive-discussion): T1 found that initiative-transition.sh settles a question once and chose a sound alternative order for large-path 6.5 instead of changing the script, reporting the trade-off plainly; T1 and T2 each passed in one launch with no fix round. No alias change.'
+    - '2026-11-30 (claude opus, spec 00022-honest-test-results): eight launches (Phase 1 build, T1 to T5, T1 and T3 rework), each finishing in one launch; T1 correctly returned blocks-this-task discovered work for four pre-spec assertions; T2 wrote `tool-covered` in `self_review` and needed one resume; T3 left a known wording gap in considered_not_built that became F5; T5 (change request) went test-first red to green and moved an old test whose premise T5 removed. No alias change.'
 integration:
   tier: strong
   claude: opus
@@ -57,6 +58,7 @@ profile-mini-review:
     - '2026-10-31 (claude, spec 007-done-folder): caught real faults (unchecked writes under suspended `set -e` three times in T5, the sweep''s partial state, a missing reason comment), but wrote an unreadable result file twice (missing `location` fields; an unquoted `: ` in a note), each needing a resume, and twice again reported a false `toolchain.json` tree mismatch. No alias change.'
     - '2026-11-02 (claude, spec 009-slim-workflow-context): its full re-review of T1 in rework 1 caught a missing `# die MSG :` comment that four earlier rounds had passed, and T1 round 1 again asked for single-bracket tests in a new file (as in 008; profile line clarified at 5.3, P4); one result file missed an item `location` and needed a resume. No alias change.'
     - '2026-11-12 (claude haiku, spec 00015-worktree-provisioning): ten reviews; four failed on one real name or comment fault each, with fix text applied without a fix round; two result files failed their shape check and needed a resume, none after the brief asked for quoted values checked with yq. No alias change.'
+    - '2026-11-30 (claude haiku, spec 00022-honest-test-results): seven reviews; T1 round 1 and its rework round each caught one real readable-code fault, applied without a fix round; four shape faults in three result files (T2 `fixes` on passing items, a missing `location` on a `tool-covered` R4 item in the T1 rework and T5 reviews, an unquoted `: ` in T5), two fixed by resume and two by the orchestrator; the third spec in a row with shape failures (009, 00015). No alias change; the shape fix is retrospective action item L4.'
 research:
   tier: strong
   claude: opus
@@ -77,11 +79,15 @@ review-end-state:
   claude: opus
   codex: gpt-6-sol
   why: Writes or judges code across files, where a wrong call costs a rework loop; uses the strongest model.
+  observations:
+    - '2026-11-30 (claude opus, spec 00022-honest-test-results): cycle 1 found F1 (high, a task''s red Phase 1 tests could pass its gates as baseline), proved in a scratch worktree, and F4; cycle 2 independently found F8, proved that a README-only edit breaks lint/review-escalation-docs, and reported the empty outcome for uncovered-file tasks as not_verifiable rather than as a finding; its first cycle-2 probe wrote probe-readme into the live spec folder and it deleted it (pitfall L15). No alias change.'
 review-standards:
   tier: strong
   claude: opus
   codex: gpt-6-sol
   why: Writes or judges code across files, where a wrong call costs a rework loop; uses the strongest model.
+  observations:
+    - '2026-11-30 (claude opus, spec 00022-honest-test-results): cycle 1 found F2 (high, naming RL-003) and F5 (triage downgraded high to medium, wording only) plus one readable-code low per pass; cycle 2 found F7 to F10, reproducing F8 in a nested fixture repo, and graded two findings high that triage set low and medium; an early probe wrote probe-1 and probe-2 into the live spec folder and it deleted them (pitfall L15). No alias change.'
 review-targets:
   tier: cheap
   claude: haiku
@@ -89,6 +95,7 @@ review-targets:
   why: Bounded reading or checking task with a fixed return format; a fast, low-cost model is enough, and the strong tier is kept for writing and judging code.
   observations:
     - '2026-10-30 (claude, spec 008-pr-description-template): review cycle 1 reported TGT-003 (a plain lint command) as not_measurable; the main session measured it (pass). Cycle 2 measured all seven measurable targets. No alias change.'
+    - '2026-11-30 (claude haiku, spec 00022-honest-test-results): cycle 2 clean, three targets passed and one not measurable by design; it split the test-lint target into two steps when the worktree guard refused the combined git pipeline, and said so in the target reason. No alias change.'
 standards-discovery:
   tier: strong
   claude: opus
