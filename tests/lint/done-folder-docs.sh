@@ -14,10 +14,10 @@
 #   origin_spec rule names the Done folder. 00020 JRN-006: 5.8 describes a leftover kept while merging as one well-formed line
 #   kept by the stakeholder at its node, discovered-work 00.26 has a done spec variant committed with git commit, the
 #   conventions' work-backlog row names the done case, and the work-backlog template numbers by the highest plus one.
-#   00020 JRN-009: 00.26's done spec variant and 5.8 commit a late line with `commit-workflow-data.sh ... --cwd` under the
-#   subject `Workflow data for NNN-slug: keep B<n> for later`, never `chore(workflow): keep B<n> for later`; 00.26 no longer
-#   says the script cannot name the moved folder; sign-off's opening paragraph and the 5.5 lead name the late line ruled in
-#   chat. The checks match the design's intent, not exact prose. Reads the repo; writes nothing.
+#   00020 JRN-009: 00.26's done spec variant commits a late line with `commit-workflow-data.sh ... --cwd` under the
+#   subject `Workflow data for NNN-slug: keep B<n> for later`, and neither file uses `chore(workflow): keep B<n> for later`;
+#   5.8 points to that variant and keeps no copy of its commit command; 00.26 no longer says the script cannot name the
+#   moved folder; sign-off's opening paragraph and the 5.5 lead name the late line ruled in chat. The checks match the design's intent, not exact prose. Reads the repo; writes nothing.
 # shellcheck disable=SC2016,SC2034,SC2329  # check expressions are single-quoted and eval'd on purpose, and read variables and call helpers shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -148,10 +148,13 @@ check "00020 JRN-009 discovered-work 00.26's done spec variant commits the line 
   '[[ -n $DONE_SPEC_VARIANT && -n $(late_line_commit_lines "$DONE_SPEC_VARIANT") ]]' "$DONE_SPEC_VARIANT"
 check "00020 JRN-009 discovered-work 00.26 no longer says commit-workflow-data.sh cannot name the moved spec folder" \
   '[[ -n $S0026 ]] && ! grep -qi "can no longer name the spec folder" <<<"$S0026"'
-check "00020 JRN-009 sign-off 5.8 commits a late line with commit-workflow-data.sh --cwd" \
-  '[[ -n $(late_line_commit_lines "$S58") ]]' "$(grep -F 'commit-workflow-data.sh' <<<"$S58")"
-check "00020 JRN-009 sign-off 5.8 and discovered-work 00.26 both use the subject Workflow data for NNN-slug: keep B<n> for later" \
-  'grep -Eq "$LATE_LINE_SUBJECT" <<<"$S58" && grep -Eq "$LATE_LINE_SUBJECT" <<<"$S0026"'
+check "00020 JRN-009 sign-off 5.8 points to 00.26's done spec variant for keeping a late line" \
+  'grep -F "discovered-work.md#0026-add-the-backlog-line" <<<"$S58" | grep -qi "done spec variant"'
+# The late-line commit rule has one home, 00.26's done spec variant; a copy left in 5.8 drifts when only one is edited.
+check "00020 JRN-009 sign-off 5.8 leaves the late-line commit command to 00.26's done spec variant" \
+  '[[ -z $(late_line_commit_lines "$S58") ]]' "$(late_line_commit_lines "$S58")"
+check "00020 JRN-009 discovered-work 00.26 uses the subject Workflow data for NNN-slug: keep B<n> for later" \
+  'grep -Eq "$LATE_LINE_SUBJECT" <<<"$S0026"'
 check "00020 JRN-009 neither sign-off.md nor discovered-work.md uses the old chore(workflow) late-line subject" \
   '! grep -qF "$OLD_LATE_LINE_SUBJECT" "$SIGN_OFF" "$DISCOVERED_WORK"' \
   "$(grep -nF "$OLD_LATE_LINE_SUBJECT" "$SIGN_OFF" "$DISCOVERED_WORK")"

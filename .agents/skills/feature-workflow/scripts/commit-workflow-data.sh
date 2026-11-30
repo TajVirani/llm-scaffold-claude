@@ -20,7 +20,7 @@
 #   2 usage or environment error (bad arguments, not a git repository, spec.md missing, yq missing, local state not gitignored,
 #   git add or commit failing).
 # Called by: modules/implementation-waves.md (wave start, end of 3.16), modules/implementation-finish.md (hand off),
-#   modules/sign-off.md (5.8, a backlog line kept for later) and spec-worktree.sh (the spec branch's first commit).
+#   modules/discovered-work.md (00.26's done spec variant, a late line kept at 5.8) and spec-worktree.sh (the spec branch's first commit).
 # Notes: Requires git and mikefarah yq v4. Never pushes. bash 3.2 compatible.
 # Sources: first-party. Pattern: status-transition.sh (spec-checkout resolution, spec-dir normalising).
 
