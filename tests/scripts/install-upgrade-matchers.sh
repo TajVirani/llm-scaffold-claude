@@ -11,7 +11,7 @@
 #   writing nothing. Groups that run two template groups' commands and the other edges are in install-upgrade-groups.
 # The scaffold under test is a copy of this repo's install.sh and .agents/ inside the fixture, so the repo is never written.
 # Every install.sh run reads stdin from /dev/null, an open pipe or a pseudo-terminal, never from the caller's terminal, and
-# the runs that could wait on input are killed after 20 s, so a prompting installer cannot hang the suite.
+# the runs that could wait on input are killed after 120 s, so a prompting installer cannot hang the suite.
 # Env: TEST_BASH=<bash binary> runs install.sh under another bash (default: bash).
 # shellcheck disable=SC2016,SC2329  # check expressions are single-quoted and eval'd on purpose; sections run through sections_run
 # shellcheck source=../lib/common.sh
@@ -26,6 +26,9 @@ new_workdir
 build_scaffold
 
 echo "== matcher resolution fixtures: the template upgraded to and the old install"
+# WAIT_LIMIT : seconds a run that could wait on input gets before it is killed. A prompting installer would wait for ever, so
+#   any limit catches it; this one is long enough for an install on a machine loaded by a full parallel run.
+WAIT_LIMIT=120
 build_matcher_bases
 eq "the widened template's stop audit matches implementation|integration" \
   "$(stop_audit_matchers "$SCW/.agents/hooks/claude-settings.template.json")" 'implementation|integration'
@@ -105,13 +108,13 @@ matchers_flag() {
     before=$(snap "$X")
     if [ "$mode" = default ]; then
       label="--dry-run without --matchers"
-      run_with_open_stdin 20 "$X.out" "$TEST_BASH" "$SCW/install.sh" "$X" --host claude --dry-run
+      run_with_open_stdin "$WAIT_LIMIT" "$X.out" "$TEST_BASH" "$SCW/install.sh" "$X" --host claude --dry-run
     else
       label="--dry-run --matchers=$mode"
-      run_with_open_stdin 20 "$X.out" "$TEST_BASH" "$SCW/install.sh" "$X" --host claude --dry-run "--matchers=$mode"
+      run_with_open_stdin "$WAIT_LIMIT" "$X.out" "$TEST_BASH" "$SCW/install.sh" "$X" --host claude --dry-run "--matchers=$mode"
     fi
     out=$(cat "$X.out")
-    eq "JRN-012 $label ends within 20 s on an open, empty stdin, with exit 0" "$RUN_RC" 0
+    eq "JRN-012 $label ends within $WAIT_LIMIT s on an open, empty stdin, with exit 0" "$RUN_RC" 0
     eq "JRN-012 $label writes nothing" "$(snap "$X")" "$before"
     check "JRN-012 $label previews the matcher $want" 'printf "%s\n" "$out" | grep -qF -- "$want"' "$out"
   done
@@ -161,7 +164,7 @@ non_plain_template_and_prompt() {
   pty_upgrade() {
     PTY_DIR=$WORK/pty-$1
     clone_target "$3" "$PTY_DIR"
-    run_on_pty 20 "$2" "$PTY_DIR.out" "$TEST_BASH" "$SCW/install.sh" "$PTY_DIR" --host claude
+    run_on_pty "$WAIT_LIMIT" "$2" "$PTY_DIR.out" "$TEST_BASH" "$SCW/install.sh" "$PTY_DIR" --host claude
     PTY_OUT=$(cat "$PTY_DIR.out")
   }
   pty_matcher() { group_matchers "$PTY_DIR/.claude/settings.json" SubagentStop "$STOP_AUDIT"; }
@@ -175,7 +178,7 @@ non_plain_template_and_prompt() {
     done
   else
     pty_upgrade enter "" "$FOO_BASE"
-    eq "JRN-013 Enter: the upgrade ends within 20 s with exit 0" "$RUN_RC" 0
+    eq "JRN-013 Enter: the upgrade ends within $WAIT_LIMIT s with exit 0" "$RUN_RC" 0
     check "JRN-013 the prompt names the event SubagentStop and the command $STOP_AUDIT" \
       'contains_all "$PTY_OUT" SubagentStop "$STOP_AUDIT"' "$PTY_OUT"
     check "JRN-013 the prompt shows the current, replace and merge lines" \
@@ -184,24 +187,24 @@ non_plain_template_and_prompt() {
     eq "JRN-013 Enter merges" "$(pty_matcher)" 'implementation|foo|integration'
 
     pty_upgrade replace r "$FOO_BASE"
-    eq "JRN-013 r: the upgrade ends within 20 s with exit 0" "$RUN_RC" 0
+    eq "JRN-013 r: the upgrade ends within $WAIT_LIMIT s with exit 0" "$RUN_RC" 0
     eq "JRN-013 r replaces" "$(pty_matcher)" 'implementation|integration'
 
     pty_upgrade keep k "$FOO_BASE"
-    eq "JRN-013 k: the upgrade ends within 20 s with exit 0" "$RUN_RC" 0
+    eq "JRN-013 k: the upgrade ends within $WAIT_LIMIT s with exit 0" "$RUN_RC" 0
     eq "JRN-013 k keeps" "$(pty_matcher)" 'implementation|foo'
 
     mixed_before=$(group_json "$MIXED_BASE/.claude/settings.json" SubagentStop "$STOP_AUDIT")
     pty_upgrade mixed-keep k "$MIXED_BASE"
-    eq "JRN-013 mixed group, k: the upgrade ends within 20 s with exit 0" "$RUN_RC" 0
+    eq "JRN-013 mixed group, k: the upgrade ends within $WAIT_LIMIT s with exit 0" "$RUN_RC" 0
     check "JRN-013 a mixed group's prompt lists every hook in it" 'contains_all "$PTY_OUT" "$STOP_AUDIT" "$USER_STOP_HOOK"' "$PTY_OUT"
     eq "JRN-013 k keeps the mixed group as it was" "$(group_json "$PTY_DIR/.claude/settings.json" SubagentStop "$STOP_AUDIT")" "$mixed_before"
 
     PTY_DIR=$WORK/pty-non-plain-template
     clone_target "$FOO_BASE" "$PTY_DIR"
-    run_on_pty 20 "" "$PTY_DIR.out" "$TEST_BASH" "$SCN/install.sh" "$PTY_DIR" --host claude
+    run_on_pty "$WAIT_LIMIT" "" "$PTY_DIR.out" "$TEST_BASH" "$SCN/install.sh" "$PTY_DIR" --host claude
     PTY_OUT=$(cat "$PTY_DIR.out")
-    eq "JRN-013 non-plain template matcher, Enter: the upgrade ends within 20 s with exit 0" "$RUN_RC" 0
+    eq "JRN-013 non-plain template matcher, Enter: the upgrade ends within $WAIT_LIMIT s with exit 0" "$RUN_RC" 0
     check "JRN-013 the prompt says merge is not offered since the template matcher is not a plain | list" \
       'contains_all "$PTY_OUT" "merge:   not offered, since the template matcher"' "$PTY_OUT"
     eq "JRN-013 Enter keeps a group whose template matcher is not a plain | list" "$(pty_matcher)" 'implementation|foo'
