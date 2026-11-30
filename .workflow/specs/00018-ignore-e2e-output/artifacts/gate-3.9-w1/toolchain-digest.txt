@@ -1,0 +1,44 @@
+Toolchain failed for task gate-3.9-w1 (1 of 2 commands). Fix these in the same context, then stop again.
+Full output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00018-ignore-e2e-output/.workflow/specs/00018-ignore-e2e-output/artifacts/gate-3.9-w1/toolchain.txt
+
+[test] tests/run-all.sh exited 1. Last 40 lines:
+PASS scripts/upstream-diff                  passed=36   failed=0   skipped=0   xfail=0   10s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   142s
+PASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   13s
+FAIL hooks/audit-sync-resume                passed=67   failed=3   skipped=0   xfail=0   540s
+PASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   33s
+PASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   206s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   15s
+PASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   83s
+PASS hooks/evidence-capture                 passed=59   failed=0   skipped=0   xfail=0   85s
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   25s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   39s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   46s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   545s
+PASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   270s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   3s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   3s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/e2e-evidence-docs                 passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   11s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   11s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   17s
+PASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   4s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   44s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   18s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   10s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   7s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   2s
+PASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   6s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   74s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   19s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   6s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   8s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=4973 failed=3 skipped=0 xfail=0 (82 suites)
+FAILED suites: hooks/audit-sync-resume

@@ -180,3 +180,12 @@ Agreement: agreed in Questioning round 1
 - Why safe to assume: the 3.9 gate runs the full harness on the merged branch; a real failure there reopens the owning task.
 
 - 2026-11-30 3.16: task PRs skipped for T1-T5 (`open-task-pr.sh`: "skipped: gh not installed"); each task merged locally, `pr` left null.
+
+## 2026-11-30 Assumed: flaky hook suite at the 3.9 gate
+
+- Step: 3.9
+- Question: the first 3.9 run (`artifacts/gate-3.9-w1/`) failed three `hooks/audit-sync-resume` checks (session-start listing), a suite this spec does not touch, after 540 s while other specs' harness runs loaded the machine. Reopen a task, or rerun?
+- Answer taken: rerun: the suite alone passed 70/70 in 149 s, it passed in the 1.4 baseline run, and no task changed the session-start hook. The gate is rerun whole as `gate-3.9-w1-r2`, and only a clean whole run counts.
+- Why safe to assume: no decision is skipped; the clean full run is still required.
+
+- 2026-11-30 3.9 wave 1 (last): full harness `TOTAL passed=4976 failed=0 skipped=0 xfail=0 (82 suites)` (`artifacts/gate-3.9-w1-r2/`). Budget: 5 tasks, 9 of 30 changed files. No CI. 3.10-3.11: no browser suite (Suites, Browser row: not applicable), so no e2e run; in-review at 3.11.
