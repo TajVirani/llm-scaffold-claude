@@ -33,3 +33,7 @@ Found by the feature-workflow module audit for spec 006. It concerns Phase 1 evi
 ## Out of scope
 
 - Result files and the artifacts merge gate (spec 006).
+
+## Later requests
+
+- .workflow/specs/00023-test-purpose-and-surface, 0.4.6: the per-purpose 1.4 rewrite makes the two remaining relative record paths absolute.

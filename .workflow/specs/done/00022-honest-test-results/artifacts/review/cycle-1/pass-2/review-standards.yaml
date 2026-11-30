@@ -1,0 +1,54 @@
+lens: review-standards
+status: done
+blocked_reason: ""
+baseline_revision: "c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9"
+head: "4a8f235a4517fd6bf551f21b86862946286f92ed"
+findings:
+  - id: RS-1
+    category: lesson
+    severity: high
+    lesson: "RL-003"
+    confidence: 82
+    location: ".agents/skills/feature-workflow/modules/implementation-waves.md:169"
+    claim: "The 3.9 gate paragraph, edited by this change, still says a passing record of the same merged tree with the same commands is copied. run-toolchain.sh now also requires an equal test selection, so that statement is false whenever a task's status or selectors changed."
+    consequence: "The orchestrator reads the 3.9 step as saying a gate re-run on an unchanged merged tree reuses the earlier record. After a task moves to done the excluded set changes, so the whole harness runs again and the record has no reused_from. The orchestrator then misjudges the cost and the reuse stamp of the gate run. The 3.5 text in implementation-gates.md was updated to 'same tree with the same commands and test selection', so the two step files now give different reuse rules."
+    evidence:
+      basis: "review-lessons.md RL-003: \"A change alters what a script accepts, prints or exits with, but the module or SKILL.md prose that tells agents how to call it or read its result still describes the old behaviour.\" New run-toolchain.sh header: \"--reuse before running anything, look for an earlier passing record of the same checkout content and test selection\" and \"for test and e2e the record's `selection` equals this run's (a record without one never matches them)\". The suite added by this change asserts the new behaviour: \"JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing\" (tests/scripts/run-toolchain.sh). implementation-gates.md:9 (changed in this diff) reads \"passed on the same tree with the same commands and test selection\"."
+      diff: "+It runs the `test-harness` profile's keys, ... With `--reuse`, a passing record of the same merged tree with the same commands is copied (`reused_from`) and nothing runs again; ... Failures that are `expected` (unfinished tasks) or `baseline` (failing at the base) are reported, not failed; `empty` and `interrupted` runs fail."
+    suggested_fix: "In implementation-waves.md 3.9, change 'a passing record of the same merged tree with the same commands is copied' to 'a passing record of the same merged tree, commands and test selection is copied'. Then add a short reason, for example: 'a gate after a task turns done selects other tests, so it runs again'."
+  - id: RS-2
+    category: standard
+    severity: low
+    confidence: 80
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:316,326,375"
+    claim: "test_scoped_ran is set while the commands are being planned, before anything runs. It is read into the selection, which is compared against candidate records before any key runs. So 'ran' misstates what it holds: whether test_scoped was chosen for the test key."
+    consequence: "A reader of the reuse code assumes the selection's scoped flag reflects a completed run. It does not when services_up fails and test is skipped: the record then says scoped true. Beside it, the names test_planned and e2e_planned are set in the same loop, so the odd one out reads as if it were set later."
+    evidence:
+      basis: "readable-code.md R1: \"Give each function, variable, type and test a name that says what it is for.\" Checking table, R1: \"A name is generic, or hides or misstates what the thing is for\" (standard, low, confidence 80+, always routed to patch)."
+      diff: "+planned='[]' test_planned=0 e2e_planned=0 test_scoped_ran=false\n+        if [ -n \"$scmd\" ]; then cmd=$scmd scoped=true test_scoped_ran=true\n+    --argjson scoped \"$test_scoped_ran\" --argjson e2e \"$e2e_selected\" --arg services_up \"$services_cmd\" '"
+    suggested_fix: "Rename test_scoped_ran to test_scoped_planned at lines 316, 326 and 375. Change the header's selection line from 'scoped: whether test_scoped ran' to 'scoped: whether test_scoped was chosen for test'."
+checked:
+  - "Diff c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9...4a8f235a4517fd6bf551f21b86862946286f92ed (21 files, spec folder excluded), its --stat and commit log; rework delta 89682aa..HEAD read in full (7 files)"
+  - "Pass 1 findings re-checked: RS-1 (RL-003, stale no-code reuse sentences) fixed in implementation-gates.md:31, review-triage.md:152 and post-implementation-audit.sh:37, with a new lint check in tests/lint/honest-results-docs.sh; RS-2 (R3 comment above the reuse_inert read) deleted"
+  - ".workflow/specs/done/00022-honest-test-results/spec.md: baseline_revision, Non-goals, Assumptions, Known gaps (browser suite only; no repeated lesson set aside as an accepted gap)"
+  - ".workflow/specs/done/00022-honest-test-results/tasks.md: T1 shell-scripts, T2 test-harness, T3 agent-docs, T4 agent-docs"
+  - "AGENTS.md (root; the only AGENTS.md or CLAUDE.md governing the changed files); no CODING_STANDARDS.md or CONTRIBUTING.md in the repo"
+  - ".workflow/rules.md, all sections. Ownership: every changed file stays in its owning module. Nothing in .agents/ depends on tests/. No new .agents/ file, so no PROVENANCE or manifest change is needed. Task commits use Conventional Commits; workflow-data and merge commits come from the workflow's own scripts. Bash 3.2: the added lines use no bash 4 construct. The --path-format flag in the new exclude helper is already used in .agents/lib/workflow-paths.sh at baseline"
+  - ".workflow/profiles/shell-scripts.md: every new function in run-toolchain.sh has its usage line (refuse_placeholder, write_record, stop_on_signal, read_test_report, read_baseline_ids, write_baseline_list, classify_test_run, only_inert_paths_differ, reused_across_inert_change). shellcheck disables carry reasons, including the corrected SC2016 reason on named_by_def. # Exit: is updated and the task-breakdown test changed with it. New writes carry || die. No .workflow/ path is spelled in code"
+  - ".workflow/profiles/test-harness.md: the new suites tests/hooks/evidence-capture-fixture.sh and tests/lint/honest-results-docs.sh open with # Suite/# Covers, call preflight, end with shellcheck_files and finish, stub the version-control tool on PATH and stay in new_workdir, and each has a README row. The new tests/lib/common.sh helpers (setup_step and the exclude helper) are shared helpers, not tests"
+  - ".workflow/profiles/agent-docs.md (no skill description or agent definition changed)"
+  - ".workflow/specs/done/00022-honest-test-results/design-log.md 'Assumed: placement': no placement ADR and no new module or boundary; no placement breach"
+  - ".workflow/GLOSSARY.md: no _Avoid_ alias in the added lines. 'test results' in the suite headers means unit test results, not the browser suite's run output. No 'task worktree' was added. No .workflow/GLOSSARY-MAP.md in the repo"
+  - ".agents/skills/feature-workflow/references/readable-code.md: R1-R5 over every added comment and name in run-toolchain.sh, run-all.sh, tests/lib/common.sh and the changed suites. The added comments give reasons (baseline captured after Phase 1, stale report, newest-first candidates, TERM kill timeout, JUnit escape). One R1 breach was found (RS-2)"
+  - "Smell baseline: no smell reached the 80 floor"
+  - ".workflow/review-lessons.md: RL-001..RL-006, RL-008 and RL-009 are live; RL-007 is retired and was skipped. RL-003 is repeated (RS-1). RL-004 (only NNN-slug and <slug> placeholder paths in the changed assets and modules), RL-006 (no doc-extraction placeholder filling), RL-008 and RL-009 (test_report and reuse_inert are profile keys, written by project-setup profiles.md) were checked against their path hunks and not repeated. RL-001, RL-002 and RL-005 have no matching file in the diff"
+  - ".workflow/decisions/pitfalls.md: all entries read against the diff. 'Grep the modules for the old behaviour' was skipped (same mistake as RL-003). 'Lint a task's tests with the test-harness profile too' is not repeated in the shipped diff: T1 changed tests/scripts/run-toolchain.sh, and gate-3.9-r1 ran the test-harness lint and passed. No other repeat"
+  - ".workflow/decisions/retrospectives/*.md Process lessons tables (00010-00019, 002-009): none repeated by this diff"
+  - "Tool output read: artifacts/T1, T2, T3, T4 and gate-3.9-w1, w2, w3, r1 toolchain.json (lint and test pass in each)"
+  - "Other module prose that reads run-toolchain results, checked against the new behaviour: sign-off.md 5.4 and 5.8 --reuse-check (the selection is equal once every task is done, and the suite asserts it), retrospective evidence.md Harness runs command (new statuses only add rows), and implementation-shared-core.md Toolchain. None is stale"
+not_checked:
+  - "typecheck, format and boundary are skipped (no command) in every task's toolchain.json. No tool covers those concerns for bash or markdown here"
+  - "run-toolchain.sh comment above named_by_def ('A task's tests selector names a failing test by its id or by its classname, which covers a whole suite file.') partly restates the def on the next line. Its last clause gives context, so it scored below 80 as R3. Settled by a reviewer judging whether the classname clause counts as a reason"
+  - "The new phase1_list read ends in '2>/dev/null || true' with no reason comment, like the existing excl_list and own_list reads. If tasks.md is malformed, phase1_list stays empty with no message, and a Phase 1 test listed in the baseline file could then count as baseline. This copies the existing pattern and no malformed-tasks.md case was reproduced, so it scored below 80"
+  - "The JSON split helper (split on newline, drop empty lines) appears four times in run-toolchain.sh's jq programs (listed, sorted_lines, write_baseline_list, classify_test_run). This is possible Duplicated Code. No harm was reproduced, so it scored below 80"
+  - "Whether gate-3.9-r1 ran on HEAD's tree (it ran at 20:30:43Z; the commits after it are merges and workflow data) was not probed. It is the targets and end-state lenses' question"

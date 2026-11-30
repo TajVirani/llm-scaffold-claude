@@ -17,7 +17,7 @@ On a spec with unfinished tasks, each implementation agent's 3.5 toolchain and s
 
 004-scoped-test-runs built the runner side (selector files, parallel runs). The profile side is a Tier A change, which happens only at sign-off 5.3 (proposals P1-P3 in that spec), and the duplicate toolchain run in the stop audit belongs to a separate spec. Until both land, the success signal "an agent's toolchain runs its own suites in seconds" cannot be observed.
 
-**Current behaviour:** every work profile has an empty `test_scoped`, so a task's `test` key runs the whole harness (about 2.5 minutes in parallel) and a failure is reported `unscoped`.
+**Current behaviour:** every work profile has an empty `test_scoped`, so a task's `test` key runs the whole harness (about 2.5 minutes in parallel).
 
 **Desired behaviour:** with unfinished tasks, the toolchain runs the profile's `test_scoped` line, which passes the task's own and the excluded selector files to the runner; with nothing excluded, the full `test` runs.
 
