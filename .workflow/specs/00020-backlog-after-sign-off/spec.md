@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready-for-dev
 baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
 spec_branch: spec/00020-backlog-after-sign-off
 impl_base_revision: "e7791e9c66a7106625465b81b6d724d0928e995c"
@@ -30,6 +30,7 @@ No piece of work the stakeholder chooses to keep for later should be lost or kep
 - `pr-quality` names nothing in feature-workflow: `standalone-skills` may depend on no module (`.workflow/rules.md` § Ownership, D1).
 - The guard's backlog branch keeps running before `require_yq`: the done-spec status read uses sed or awk.
 - The allowed backlog steps stay in step in all seven places that name them.
+- `check-write.sh` stays under 300 code lines: the done-spec check lives in `scripts/_done-backlog.sh`, sourced by it (D12). The 5.6 change request folds in the eight fixes listed in D13.
 
 ## Non-goals
 
@@ -41,7 +42,7 @@ No piece of work the stakeholder chooses to keep for later should be lost or kep
 
 ## Success signal
 
-A pr-quality finding at 5.4 that the stakeholder rules "keep for later" at 5.5 is an open line on the spec's backlog list after 5.9; and a leftover the stakeholder keeps after 5.7, before or after the Done folder move, is added as one open line that the guard allows, while the same edit from a sub-agent, or one that changes any other line, is denied.
+A pr-quality finding at 5.4 that the stakeholder rules "keep for later" at 5.5 is an open line on the spec's backlog list after 5.9; and a leftover the stakeholder keeps after 5.7, before or after the Done folder move, is added as one open line that the guard allows, while the same edit from a sub-agent, or one that changes any other line, is denied. Until the merge that line is committed through `commit-workflow-data.sh` under one subject, and `check-write.sh` stays under 300 code lines.
 
 ## Assumptions
 

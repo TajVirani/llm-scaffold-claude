@@ -327,3 +327,72 @@ Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality
 - Request: the eight items ruled fold in at 5.5, as one change request: "As recommended (Recommended)" — check-write-size, codex-add-helper, late-line-commit-route, data-model-origin-node, commit-route-assumption, asks-nothing-drift, tests-readme-drift, late-line-subject (problems and evidence in "Discovered work: pr-quality findings at sign-off (5.4)").
 - Nothing else from 5.5 is applied yet: P1 stays `proposed`, the four keep-for-later rulings and the lessons wait for the next 5.5, where these answers are the recommended ones.
 Outcome: loop back (5.6 change request)
+
+## 2026-11-29 Questioning round 3
+
+- Seed: the 5.6 change request (the eight items ruled fold in at 5.5).
+- Offered for veto: no assumptions
+
+**Q1. check-write-size: where does the done-spec check go so `check-write.sh` drops under pr-quality's 300 code-line guideline?**
+
+- Why now: moving only the three new helpers leaves about 310 code lines; the whole done-spec check (helpers and branch, about 55 lines) must move (fact-lookup Q1, Q2).
+- Options: A: a sibling file sourced by `check-write.sh`, `.agents/skills/feature-workflow/scripts/_done-backlog.sh` · B: a new `.agents/lib/` file through 3.2 integration · C: leave it at 350 and log 300 as a guideline only
+- Recommended: A, because only `check-write.sh` uses it (not shared code, `.workflow/profiles/shell-scripts.md:8`), the `skills/feature-workflow` folder line installs it (`.agents/install-manifest.txt:19`), and no integration is needed.
+- Answer: "Sibling helper (Recommended)"
+- Decision: **D12** the done-spec check (`frontmatter_status`, `backlog_line_pattern`, `done_list_append_problem` and the done-spec branch, as one function) moves to `.agents/skills/feature-workflow/scripts/_done-backlog.sh`, sourced by `check-write.sh`; `check-write.sh` ends under 300 code lines counted as `pr-quality/modules/complexity-analysis.md:12-13` says.
+
+**Q2. Is this the settled design?**
+
+- Options: A: yes · B: change it
+- Recommended: A
+- Answer: "Yes (Recommended)"
+- Decision: **D13** fold in the eight items as their findings say: (1) D12; (2) `codex-write-guard.sh` gets one helper for the spec.md Add branch, error-checked; (3) a late line's commit goes through `commit-workflow-data.sh` until the merge, in `discovered-work.md` and `sign-off.md`; (4) `data-model.md` allows origin node `5.8` only; (5) a design-log entry supersedes "Assumed: committing a late line" with the spec checkout until the merge; (6) `sign-off.md:92` and `PLAN/decision-flow-reference.md` name the late-line ask and the 5.8 / done-spec backlog writes; (7) `tests/README.md` and the `check-write-paths.sh` header name the done-spec case and `_codex-patch.sh`'s role; (8) one late-line commit subject, `Workflow data for NNN-slug: keep B<n> for later`, as `commit-workflow-data.sh` writes it. Everything else in the spec stands.
+
+Facts looked up instead of asked (0.3.10): the 300 threshold is a pr-quality heuristic only (`.agents/skills/pr-quality/modules/complexity-analysis.md:9,12-13`), not in `.workflow/rules.md` or the shell-scripts profile; `check-write.sh` is 350 code lines (main 291); `.agents/lib/**` is shared core changed only through integration (`.workflow/rules.md:101,109`); no skill script sources a sibling yet, and the profile forbids only sourcing across skills (`.workflow/profiles/shell-scripts.md:8`); no test counts the script's lines or calls its functions.
+
+## 2026-11-29 Supersedes: Assumed: committing a late line
+
+- Supersedes "Assumed: committing a late line" (its main-checkout claim before the merge).
+- A late line is committed in the spec checkout through `commit-workflow-data.sh` until the merge, and in the main checkout after it (D13 item 5; matches `modules/discovered-work.md`).
+
+## 2026-11-29 Impact classification (5.6 change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| `scripts/_done-backlog.sh` | create | the done-spec check as one function, sourced by `check-write.sh` (D12) |
+| `check-write.sh` backlog rule | refactor | sources `_done-backlog.sh`; under 300 code lines; verdicts unchanged |
+| `codex-write-guard.sh` spec.md Add branch | refactor | one error-checked helper for both Add branches |
+| `modules/discovered-work.md` 00.26 done-spec variant, `modules/sign-off.md` 5.8 | refactor | late line committed through `commit-workflow-data.sh` until the merge; one commit subject |
+| `modules/sign-off.md:92`, `PLAN/decision-flow-reference.md` | refactor | name the late-line ask and the 5.8 / done-spec backlog writes |
+| `tests/README.md`, `tests/scripts/check-write-paths.sh` header | refactor | name the done-spec case and `_codex-patch.sh`'s role |
+| `data-model.md`, design log | refactor | origin node `5.8` only; supersede "Assumed: committing a late line" (done at 0.4) |
+| Backlog write rule verdicts, line shape, `commit-workflow-data.sh` | unchanged | |
+
+## 2026-11-29 Assumed: the change-request audit's out-of-scope lines
+
+- Step: 0.4.6
+- Question: the module audit's three Out of scope noticed lines: `tests/hooks/codex-adapters.sh:2` calls `_codex-patch.sh` only a parser; `sign-off.md:3` says sign-off asks once (5.5); `check-write.sh:333` invalid-name deny names only 00.26 or 5.9.
+- Answer taken: the first two are the same drift as D13 items 7 and 6, one line away, so they are fixed with them; the third was in the `pr-quality-drops` group the stakeholder dropped at 5.5 ("`check-write.sh:333` wording"), so it stays dropped. No shelf file.
+- Why safe to assume: no new work: the first two finish what D13 rules, and the third repeats a 5.5 ruling. The audit's gaps (Codex fail-closed and `$TMP/body`, `--cwd` for the 5.8 commit, no test of a Done folder spec dir, the `Called by` header) are how D13 items 2 and 3 are built, not new scope.
+
+## 2026-11-29 0.4.7 conflict check (5.6 change request)
+
+- Goal: no conflict; the change request adds no capability and changes no verdict.
+- Placement: no conflict; `_done-backlog.sh` sits in feature-workflow's own `scripts/`, outside shared core.
+
+## 2026-11-29 Assumed: the change-request seams under test
+
+- Step: 1.2 (2.3 rules)
+- Question: which interface does each change-request slice's tests drive?
+- Answer taken: T5 `check-write.sh --cwd --path --proposed` (JRN-001 to JRN-004 unchanged in `tests/scripts/check-write-paths.sh`) plus `commit-workflow-data.sh <spec-dir> -m` (JRN-007 in `tests/scripts/commit-workflow-data.sh`): catches a changed verdict and a refused Done folder commit, misses the code-line count (the size target measures it). T6 the Codex hook fed apply_patch payloads (JRN-005, JRN-008 in `tests/hooks/codex-adapters.sh`): catches the shared helper's verdicts and fail-closed Add, misses a live Codex run. T7 the step-file text read by `tests/lint/done-folder-docs.sh` (JRN-006, JRN-009): catches missing wording, misses an agent following it.
+- Why safe to assume: all existing seams, the highest that reach each behaviour, the same as the first build's.
+
+## 2026-11-29 Breakdown quiz (5.6 change request)
+
+- Asked at: 1.2, beside the Phase 1 harness build
+- Offered for veto: Assumed: the change-request audit's out-of-scope lines; Assumed: the change-request seams under test; vetoed: none
+- Slices: approved as shown. T5 done-spec check into `scripts/_done-backlog.sh`, plus the `commit-workflow-data.sh` "Called by" header and the `check-write-paths.sh` header (feature-workflow, shell-scripts; S; JRN-001 to JRN-004, JRN-007). T6 one error-checked Codex helper for the spec.md Add and backlog add, plus the `codex-adapters.sh` header (hooks, shell-scripts; S; JRN-005, JRN-008). T7 late-line docs: 00.26 and 5.8 commit through `commit-workflow-data.sh --cwd` under one subject, `sign-off.md:3,92`, `PLAN/decision-flow-reference.md`, `tests/README.md` (feature-workflow, agent-docs; S; JRN-006, JRN-009).
+- Edges, parallel_with and hitl modes: approved; no edges, no overlaps; all afk; one wave.
+- 2.2 specifiable: yes, every slice from D12 and D13.
+- Size: within the project defaults: 7 tasks (T1-T4 done), about 17 predicted non-test files
+- Decision: **D14** three tasks T5-T7 in one wave as shown. Answer: "Approve (Recommended)"

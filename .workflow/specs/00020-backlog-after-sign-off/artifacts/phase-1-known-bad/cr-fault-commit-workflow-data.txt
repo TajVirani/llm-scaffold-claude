@@ -1,0 +1,14 @@
+== scripts/commit-workflow-data
+FAIL 00020 JRN-007 a Done folder spec dir on the spec branch: exit 0 and committed <sha>
+       got=2|commit-workflow-data.sh: spec dir must be .workflow/specs/NNN-slug: .workflow/specs/done/001-alpha want=0|committed f3edb5f9a42a5e3c94814188878a752d08ec2f78
+FAIL 00020 JRN-007 the late-line commit's subject is the message given
+       got=Spec 001-alpha moved to the Done folder want=Workflow data for 001-alpha: keep B2 for later
+FAIL 00020 JRN-007 the late-line commit adds the B2 line to the backlog list
+        .workflow/specs/{ => done}/001-alpha/spec.md  | 16 ++++++++--------
+FAIL 00020 JRN-007 a Done folder spec dir off the spec branch: refused, exit 1
+       rc=2 commit-workflow-data.sh: spec dir must be .workflow/specs/NNN-slug: .workflow/specs/done/001-alpha
+
+== summary
+FAIL scripts/commit-workflow-data           passed=34   failed=4   skipped=0   xfail=0   11s
+TOTAL passed=34 failed=4 skipped=0 xfail=0 (1 suites)
+FAILED suites: scripts/commit-workflow-data

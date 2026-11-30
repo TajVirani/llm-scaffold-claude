@@ -8,7 +8,7 @@ Spec: [spec.md](spec.md) · Placement: `feature-workflow` and `pr-quality`, spli
 | --- | --- | --- | --- |
 | Backlog write rule (`check-write.sh`) | interface | extend | feature-workflow |
 | `--proposed` for a work-backlog path (write-guard hooks) | interface | extend | hooks |
-| Work-backlog line | entity | unchanged (new origin node values) | feature-workflow |
+| Work-backlog line | entity | unchanged (new origin node value `5.8`) | feature-workflow |
 | Work-backlog list file | entity | unchanged (numbering wording fixed, D9) | feature-workflow |
 | Discovered work entry for a 5.4 pr-quality finding | entity | extend | feature-workflow |
 | pr-quality report | entity | extend | standalone-skills (pr-quality) |
@@ -49,7 +49,7 @@ The guard's verdict on a main-session Write/Edit of `.workflow/specs/work-backlo
 
 ### Work-backlog line (unchanged)
 
-`- [open] B<n> <kind> (<origin node>): <problem>. Evidence: <...>`. A line added after 5.7 uses origin node `5.8` (found during the merge and close) or `done` (spec already in the Done folder); after the move its Evidence ends `kept by the stakeholder at <node>, <date>` (D8).
+`- [open] B<n> <kind> (<origin node>): <problem>. Evidence: <...>`. A line added after 5.7 uses origin node `5.8`, before and after the Done folder move (design-log "Discovered work: Phase 1 build notes"); after the move its Evidence ends `kept by the stakeholder at <node>, <date>` (D8).
 
 ## Migrations
 

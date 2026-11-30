@@ -12,6 +12,10 @@ Spec: [spec.md](spec.md)
 - [ ] CAP-NEW-late-backlog-writes: `sign-off.md` 5.4 records each pr-quality finding as a `to ask` Discovered work entry with its mapped recommendation, and 5.8 and `discovered-work.md` describe the done-spec append (ruling in chat first, origin node, Evidence suffix, commit command).
 - [ ] CAP-NEW-late-backlog-writes: `pr-quality/SKILL.md` documents `--out <path>` and a `Recommended:` line per finding, and names nothing under `.agents/skills/feature-workflow/`.
 - [ ] CAP-NEW-late-backlog-writes: the seven places naming the allowed backlog steps agree, and the template says `B<n>` is the highest plus one.
+- [ ] CAP-NEW-late-backlog-writes (5.6): `check-write.sh` is under 300 code lines (blank and whole-line comment lines excluded), with the done-spec check in `scripts/_done-backlog.sh`, sourced by it; every verdict and deny message is unchanged.
+- [ ] CAP-NEW-late-backlog-writes (5.6): `codex-write-guard.sh` builds the proposed content for a spec.md Add and a backlog add through one helper; a spec.md Add whose content cannot be built still denies.
+- [ ] CAP-NEW-late-backlog-writes (5.6): `commit-workflow-data.sh` commits a late line for a Done folder spec dir while on the spec branch.
+- [ ] CAP-NEW-late-backlog-writes (5.6): `discovered-work.md` 00.26 and `sign-off.md` 5.8 commit a late line through `commit-workflow-data.sh` (with `--cwd` the spec checkout) until the merge, under the one subject `Workflow data for NNN-slug: keep B<n> for later`; `sign-off.md:3,92`, `PLAN/decision-flow-reference.md`, `tests/README.md`, and the headers of `check-write-paths.sh`, `codex-adapters.sh` and `commit-workflow-data.sh` name the late-line ask, the 5.8 / done-spec writes and `_codex-patch.sh`'s role; `data-model.md` allows origin node `5.8` only.
 
 ## Journeys
 
@@ -23,6 +27,9 @@ Spec: [spec.md](spec.md)
 | JRN-004 | Existing verdicts hold | CAP-NEW-late-backlog-writes | Run the existing backlog cases of `tests/scripts/check-write-paths.sh`, `tests/scripts/status-transition-tasks.sh` and `tests/hooks/write-guards.sh`. | all pass unchanged | existing suites |
 | JRN-005 | Hooks pass proposed content for a backlog path | CAP-NEW-late-backlog-writes | Feed `workflow-write-guard.sh` and `codex-write-guard.sh` an Edit/patch that appends one line to a done spec's list, and one that edits a line. | allow, then deny | "00020 JRN-005" checks in `tests/hooks/write-guards.sh` and `tests/hooks/codex-adapters.sh` |
 | JRN-006 | Sign-off and discovered-work text | CAP-NEW-late-backlog-writes | Read `sign-off.md` 5.4 and 5.8, `discovered-work.md` 00.26, `conventions.md`, the template and `pr-quality/SKILL.md`. | the wording in End state items 6-8 is present; `pr-quality/SKILL.md` names no feature-workflow path | "00020 JRN-006" checks in `tests/lint/done-folder-docs.sh` and `tests/lint/pr-quality-docs.sh` |
+| JRN-007 | Commit a late line after the move | CAP-NEW-late-backlog-writes | 1. Build a repo on the spec branch with the spec under `specs/done/` and a list with one appended line. 2. Run `commit-workflow-data.sh .workflow/specs/done/<NNN-slug> -m "Workflow data for <NNN-slug>: keep B2 for later"`. | `committed <sha>`; the commit holds the list change | "00020 JRN-007" in `tests/scripts/commit-workflow-data.sh` |
+| JRN-008 | Codex spec.md Add fails closed | CAP-NEW-late-backlog-writes | Feed `codex-write-guard.sh` a spec.md Add whose body cannot be built, then a valid spec.md Add and a backlog add. | deny, then the existing verdicts | "00020 JRN-008" in `tests/hooks/codex-adapters.sh` |
+| JRN-009 | Change-request text and size | CAP-NEW-late-backlog-writes | Read 00.26, 5.8, `sign-off.md:3,92`; count `check-write.sh` code lines. | the End state 5.6 wording is present; under 300 code lines | "00020 JRN-009" checks in `tests/lint/done-folder-docs.sh`; the size is the `check-write.sh` size target |
 
 ## Fixtures and oracles
 
@@ -40,6 +47,7 @@ Spec: [spec.md](spec.md)
 | --- | --- | --- | --- | --- |
 | Implementation resume load | performance | at most 55,000 bytes (baseline 54,993) | `bash tests/lint/workflow-load-size.sh \| grep '^implementation resume:'` | ADR-0004 (`.workflow/decisions/adr/0004-workflow-load-budget.md`) |
 | New-feature start load | performance | at most 45,000 bytes (baseline 41,392) | `bash tests/lint/workflow-load-size.sh \| grep '^new-feature start:'` | ADR-0004 |
+| `check-write.sh` size | maintainability | under 300 code lines, blank and whole-line comment lines excluded (baseline 350) | `grep -v '^[[:space:]]*$' .agents/skills/feature-workflow/scripts/check-write.sh \| grep -vc '^[[:space:]]*#'` | stakeholder decision D12; counting from `.agents/skills/pr-quality/modules/complexity-analysis.md:12-13` |
 | Errors | error | the guard fails closed: every done-spec case without proposed content denies | Not measurable as a number: asserted per case by JRN-003 and JRN-005 | spec.md Constraints; assumed (design-log.md) |
 | Coverage | coverage | none set | Not measurable: no bash line-coverage tool is installed ([.workflow/deferred/bash-line-coverage.md](../../deferred/bash-line-coverage.md)) | assumed (design-log.md) |
 
