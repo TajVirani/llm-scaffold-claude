@@ -5,9 +5,9 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/00022-honest-test-results/artifacts/sign-off-5.4",
-  "tree": "81cdba66082b40b51f6f1335737c7b84ba373087",
-  "ran_at": "2026-11-29T20:56:07Z",
-  "ran": 1,
+  "tree": "690ce0178a0b3f48f58d3e491d550f7229fb6338",
+  "ran_at": "2026-11-30T04:34:47Z",
+  "ran": 2,
   "selection": {
     "own": [],
     "excluded": [],
@@ -46,13 +46,19 @@
     },
     {
       "key": "test",
-      "command": "tests/run-all.sh",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
       "status": "pass",
       "exit_code": 0,
-      "reused_from": "wording-p2-docs",
-      "reused_tree": "81cdba66082b40b51f6f1335737c7b84ba373087",
-      "reused_at": "2026-11-29T20:49:05Z"
+      "tests": {
+        "ran": 83,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
     }
   ],
-  "digest": ""
+  "digest": "",
+  "reused_from": "wording-c2p1",
+  "reused_tree": "690ce0178a0b3f48f58d3e491d550f7229fb6338",
+  "reused_at": "2026-11-30T04:34:47Z"
 }

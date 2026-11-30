@@ -42,7 +42,7 @@ A gate passes only when the tests it needs actually ran on this tree with this s
 
 - feature-workflow owns the change; the fixture fix stays in tests (design-log Assumed: placement).
 - Reuse identity covers tree, command, own/excluded/changed selectors, scoped flag, e2e flag and services_up (Assumed: reuse identity contents).
-- `tests/run-all.sh --junit` writes one testcase per suite (built, T2); the three profiles name it only once the 5.3 profile proposals are applied (Assumed: harness report in this repo).
+- `tests/run-all.sh --junit` writes one testcase per suite (built, T2) and creates the report's folder (T5, change request D7); the three profiles name it (P2, applied at 5.3) (Assumed: harness report in this repo).
 - A failing test that any task's `tests` selector names is never `baseline` (review pass 1, F1).
 
 ## Links
