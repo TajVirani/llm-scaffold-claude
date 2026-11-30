@@ -47,3 +47,4 @@ The scaffold is bash scripts plus markdown, with no web UI for a browser to driv
 - .workflow/specs/done/00016-per-run-handoffs, 3.14: browser gate skipped again; no e2e-browser profile at commit 342efd27fdb19344eced8ee79947e2822599ee33.
 - .workflow/specs/done/00019-deep-dive-discussion, 3.14: browser gate skipped again; no e2e-browser profile at commit ec367b9bda476ea4131ec0e818ba1e457f664684.
 - .workflow/specs/00020-backlog-after-sign-off, 3.14: browser gate skipped again; no e2e-browser profile at commit f333a63a4e9e475bd907e60745a9e52afdb1978f.
+- .workflow/specs/00020-backlog-after-sign-off, 3.14: browser gate skipped again after the 5.6 change request; no e2e-browser profile at commit 44b397a5ddc16fe79f1c386caf32f9e899c86746.
