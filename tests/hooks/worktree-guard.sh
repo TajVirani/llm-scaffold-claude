@@ -82,17 +82,35 @@ NOTR='{"agent_id":"zz","agent_type":"implementation"}'
 AP1='{"agent_id":"p1","agent_type":"implementation"}'
 AIG='{"agent_id":"ig","agent_type":"integration"}'
 
-guard() { out=$(printf '%s' "$1" | (cd "$P" && bash "$H/worktree-write-guard.sh" 2>/dev/null)); rc=$?; }
-reason() { jq -r '.hookSpecificOutput.permissionDecisionReason // empty' <<<"$out"; }
+run_guard() { cd "$P" && bash "$H/worktree-write-guard.sh" 2>/dev/null; }
+guard() { out=$(printf '%s' "$1" | run_guard); rc=$?; }
 # judge NAME allow|deny [REASON_REGEX] : passes when the last guard run (out, rc) made that decision; allow means exit 0 and no output.
 judge() {
+  local decision
   if [ "$2" = allow ]; then
     if [ "$rc" = 0 ] && [ -z "$out" ]; then ok "$1"; else ko "$1" "rc=$rc out=$out"; fi
-  elif [ "$rc" = 0 ] && [ "$(jq -r '.hookSpecificOutput.permissionDecision' <<<"$out" 2>/dev/null)" = deny ]; then
-    if [ -z "${3:-}" ] || reason | grep -Eq -- "$3"; then ok "$1"; else ko "$1" "reason lacks /$3/: $(reason)"; fi
+    return
+  fi
+  # One jq call reads both fields: the decision, a tab, then the reason.
+  decision=$(jq -r '.hookSpecificOutput | "\(.permissionDecision // "")\t\(.permissionDecisionReason // "")"' <<<"$out" 2>/dev/null)
+  if [ "$rc" = 0 ] && [ "${decision%%$'\t'*}" = deny ]; then
+    if [ -z "${3:-}" ] || [[ "${decision#*$'\t'}" =~ $3 ]]; then ok "$1"; else ko "$1" "reason lacks /$3/: ${decision#*$'\t'}"; fi
   else ko "$1" "rc=$rc out=$out"; fi
 }
-expect() { guard "$3"; judge "$1" "$2" "${4:-}"; } # name allow|deny payload [reason-regex]
+# expect NAME allow|deny PAYLOAD [REASON_REGEX] : runs the guard in the background; the next settle judges it. No guard run
+#   changes the fixture, so the runs can overlap.
+EXPECT_NAMES=() EXPECT_DECISIONS=() EXPECT_REGEXES=()
+expect() {
+  EXPECT_NAMES[BG_COUNT]=$1 EXPECT_DECISIONS[BG_COUNT]=$2 EXPECT_REGEXES[BG_COUNT]=${4:-}
+  bg_start "$3" run_guard
+}
+# shellcheck disable=SC2329  # called by bg_collect
+judge_expect() {
+  out=$BG_OUT rc=$BG_RC
+  judge "${EXPECT_NAMES[$1]}" "${EXPECT_DECISIONS[$1]}" "${EXPECT_REGEXES[$1]}"
+}
+# settle : judge every expect started since the last settle, before an assertion that must print after them.
+settle() { bg_collect judge_expect; }
 
 # The cause each deny reason must name when an agent's worktree cannot be established.
 WORKTREE_MISSING='(does not exist|missing|not found)'
@@ -100,6 +118,7 @@ TRANSCRIPT_MISSING='transcript.*(not found|missing|does not exist)'
 HEADER_NOT_PARSED='[Hh]eader.*(not parsed|unparsable|parse|malformed|missing|not found|invalid)|no launch header'
 NOT_IN_GIT_REPO='not (in|inside) a git repo'
 
+settle
 echo "== Claude: file tools"
 expect "main session write to the main checkout -> allow" allow "$(pl Write "$P/src/a.ts")"
 expect "main session Bash without cd -> allow" allow "$(pl Bash 'git status')"
@@ -118,6 +137,7 @@ expect "other agent type (fact-lookup) -> allow" allow "$(pl Write "$P/src/a.ts"
 ATP=$(jq -cn --arg t "$TR/sess/subagents/agent-a3.jsonl" '{agent_id:"q",agent_type:"implementation",agent_transcript_path:$t}')
 expect "agent_transcript_path in the payload is used when present" deny "$(pl Write "$P/src/a.ts" "$P" "$ATP")"
 
+settle
 echo "== Claude: isolation and integration (linked-worktree cwd)"
 expect "JRN-002 isolation agent (agent worktree missing) write in its cwd worktree -> allow" allow "$(pl Write "$ISO/src/a.ts" "$ISO" "$A9")"
 expect "JRN-002 isolation agent (agent worktree missing) write to the main checkout -> deny" deny "$(pl Write "$P/src/a.ts" "$ISO" "$A9")" "agent-iso"
@@ -128,6 +148,7 @@ NOHEADER='{"agent_id":"nohdr","agent_type":"implementation"}'
 expect "JRN-002 isolation agent with no launch header: write in its cwd worktree -> allow" allow "$(pl Write "$ISO/src/a.ts" "$ISO" "$NOHEADER")"
 expect "JRN-002 isolation agent with no launch header: write to the main checkout -> deny" deny "$(pl Write "$P/src/a.ts" "$ISO" "$NOHEADER")" "agent-iso"
 
+settle
 echo "== Claude: an agent whose worktree cannot be established is denied every call (JRN-001)"
 mk_sub badyaml $'```yaml launch-header\ntask_type: implementation\nspec_dir: [unclosed\n```\n\nBuild T5.'
 BADHEADER='{"agent_id":"badyaml","agent_type":"implementation"}'
@@ -153,6 +174,7 @@ expect "JRN-001 task agent whose cwd is outside any git repo: Write there -> den
 expect "JRN-001 task agent whose cwd is outside any git repo: Bash 'cat f' -> deny naming the cause" deny \
   "$(pl Bash 'cat f' "$OUTSIDE" "$A3")" "$NOT_IN_GIT_REPO"
 
+settle
 echo "== Claude: Bash"
 expect "task agent Bash with cd <worktree> && -> allow" allow "$(pl Bash "cd $W3 && git status" "$P" "$A3")"
 expect "task agent Bash with quoted cd into a subdir -> allow" allow "$(pl Bash "cd \"$W3/src\" && ls" "$P" "$A3")"
@@ -165,6 +187,7 @@ expect "task agent Bash whose cwd is already its worktree -> allow" allow "$(pl 
 expect "JRN-001 task agent without a worktree: Bash -> deny naming the missing worktree" deny "$(pl Bash 'ls' "$P" "$A9")" \
   "s007_t9.*$WORKTREE_MISSING"
 
+settle
 echo "== Claude: read-only commands without cd (JRN-009)"
 for cmd in 'cat src/a.ts' 'head -n 5 src/a.ts' 'tail -n 5 src/a.ts' 'grep -n x src/a.ts' 'rg x src' 'ls src' 'wc -l src/a.ts' \
   "sed -n '1,5p' src/a.ts" "find . -name '*.ts'" 'git log --oneline -3' 'git show HEAD' 'git diff HEAD' 'git status' \
@@ -208,6 +231,7 @@ for cmd in "sed -n '/w/p' f" "sed -n '1,5p' src/view.ts" "sed -n -e '1p' -e '5p'
   expect "JRN-009 task agent sed print-only script '$cmd' from the main checkout -> allow" allow "$(pl Bash "$cmd" "$P" "$A3")"
 done
 
+settle
 echo "== Claude: \$ and backticks inside single quotes in read-only commands (JRN-006)"
 for cmd in "sed -n '\$p' f" "sed -n -e '1p' -e '\$p' f" "grep 'x\$' f" "grep 'a' f | tail -n 1" "grep '\`' f"; do
   expect "JRN-006 task agent read-only '$cmd' (\$ or backtick only inside single quotes) from the main checkout -> allow" allow \
@@ -218,6 +242,7 @@ for cmd in 'grep "x$" f' 'cat $HOME/f' 'grep \$ f' 'grep `id` f' "grep 'a'\\''\$
     deny "$(pl Bash "$cmd" "$P" "$A3")" "cd .*s007_t3 &&"
 done
 
+settle
 echo "== Claude: result files from the briefs (JRN-002, JRN-003, JRN-004)"
 UNKNOWN_PLACEHOLDERS="" FILLED=""
 # fill_placeholders TEXT AGENT_WORKTREE RESULT_ID : sets FILLED to TEXT with each <placeholder> replaced by the fixture value it
@@ -262,6 +287,7 @@ integration_result() {
 #   written there is one check-task-result.sh accepts; a Write to a neighbouring file under artifacts/ is still denied.
 result_journey() {
   local jrn=$1 label=$2 agent=$3 doc=$4 file=$5 id=$6 wt=$7 body=$8 path landed
+  settle
   path=$(brief_result_path "$doc" "$file")
   check "$jrn $label: ${doc##*/} names a result-file path for $file" '[ -n "$path" ]'
   UNKNOWN_PLACEHOLDERS=""
@@ -273,6 +299,7 @@ result_journey() {
   expect "$jrn $label: Write to its result path from its agent worktree cwd -> allow" allow "$(pl Write "$FILLED" "$wt" "$agent")"
   expect "$jrn $label: Write to a toolchain file beside the result file -> deny" deny \
     "$(pl Write "$P/.workflow/specs/007-demo/artifacts/$id/toolchain.txt" "$P" "$agent")" "denied write outside it"
+  settle
   mkdir -p "${landed%/*}"
   printf '%s\n' "$body" >"$landed"
   t "$jrn $label: check-task-result.sh accepts the file" 0 bash "$P/.agents/skills/feature-workflow/scripts/check-task-result.sh" "$landed"
@@ -299,6 +326,7 @@ expect "JRN-003 integration agent Bash write without cd -> deny with the cd hint
 
 result_journey JRN-004 "Phase 3 task agent" "$A3" "$IMPL_DOC" implementation.yaml T3 "$W3" "$(implementation_result T3 "$W3")"
 
+settle
 echo "== Claude: the own result file is the one write allowed outside the agent worktree"
 R=$P/.workflow/specs/007-demo/artifacts
 expect "task agent Write to another task's result file -> deny" deny "$(pl Write "$R/T4/implementation.yaml" "$P" "$A3")" "denied write outside it"
@@ -314,9 +342,11 @@ expect "integration agent Write to the Phase 1 result file -> deny" deny \
 expect "task agent whose worktree is missing: Write to its own result file -> allow" allow "$(pl Write "$R/T9/implementation.yaml" "$P" "$A9")"
 expect "task agent whose worktree is missing: Write to another file -> deny naming the missing worktree" deny \
   "$(pl Write "$R/T9/toolchain.txt" "$P" "$A9")" "s007_t9.*$WORKTREE_MISSING"
+settle
 t "check-worktree-scope.sh: own result file and a neighbour in one call -> exit 2" 2 \
   bash "$SCOPE" --cwd "$P" --worktree-name s007_t3 --path "$R/T3/implementation.yaml" --path "$R/T3/notes.md"
 
+settle
 echo "== fail closed (JRN-003)"
 for payload in 'not json' '[1,2]'; do
   guard "$payload"
@@ -341,6 +371,7 @@ pl Write "$P/src/a.ts" "$P" "$A3" > "$WORK/noflow.json"
 out=$(bash "$N/.agents/hooks/worktree-write-guard.sh" < "$WORK/noflow.json" 2>/dev/null); rc=$?
 check "no workflow installed -> silent" '[ $rc -eq 0 ] && [ -z "$out" ]' "rc=$rc out=$out"
 
+settle
 echo "== check-worktree-scope.sh CLI"
 rc=0; bash "$SCOPE" --cwd "$P" >/dev/null 2>&1 || rc=$?
 eq "no --path or --command -> exit 1" "$rc" 1
@@ -368,6 +399,7 @@ check "JRN-004 --confined, cwd outside any repo -> exit 2 naming the cause" \
 scope --cwd "$ISO" --worktree-name s007_t9 --path "$ISO/a" --confined
 eq "JRN-004 --confined, agent worktree missing, cwd in a linked worktree -> exit 0 (confined to it)" "$scope_rc" 0
 
+settle
 echo "== agent worktree wording (JRN-005)"
 # deny_wording LABEL ARGS... : the scope check denies with a reason that says "agent worktree" and never "task worktree".
 deny_wording() {
@@ -419,6 +451,7 @@ missing_worktree_denied=$(awk '{
 check "JRN-005 implementation-waves.md says a confined agent whose agent worktree is missing is denied" \
   '[ -n "$missing_worktree_denied" ]' "no sentence names a missing agent worktree as denied"
 
+settle
 echo "== Codex: codex-write-guard.sh worktree check"
 mk_rollout() { # file task_name
   jq -cn --arg n "$2" '{type:"session_meta",payload:{agent_path:("/root/" + $n)}}' > "$1"
@@ -447,6 +480,7 @@ out=$(jq -cn --arg p "$(add src/a.ts)" --arg c "$P" --arg tp "$WORK/rollout-t3.j
   | (cd "$P" && bash "$H/codex-write-guard.sh" 2>/dev/null)); rc=$?
 check "Codex main session (no agent_id) unaffected" '[ $rc -eq 0 ] && [ -z "$out" ]' "rc=$rc out=$out"
 
+settle
 echo "== Claude: a spec run in its own spec worktree"
 # The orchestrator runs spec 008 in a spec worktree inside the main checkout; its agent worktree nests inside the spec worktree.
 SW=$P/.workflow/.spec-worktrees/008-wt
@@ -468,9 +502,11 @@ expect "spec worktree: task agent whose cwd is its agent worktree, write inside 
 expect "spec worktree: task agent whose cwd is its agent worktree, write to the spec worktree -> deny" deny "$(pl Write "$SW/b.ts" "$SWT" "$S1")" "s008_t1"
 expect "spec worktree: task agent with no agent worktree is denied, never confined to the spec worktree" deny \
   "$(pl Write "$SW/src/a.ts" "$SW" "$S9")" "s008_t9.*$WORKTREE_MISSING"
+settle
 rc=0; bash "$SCOPE" --cwd "$SW" --confined --path "$SW/x" >/dev/null 2>&1 || rc=$?
 eq "spec worktree: check-worktree-scope.sh --confined with no name from a spec worktree -> exit 2 (no confinement root)" "$rc" 2
 
+settle
 echo "== wiring"
 # shellcheck disable=SC2034  # TPL is read inside the eval-ed check strings below
 TPL=$P/.agents/hooks/claude-settings.template.json
