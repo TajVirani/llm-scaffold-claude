@@ -1,0 +1,2 @@
+PROVENANCE.md
+tests/scripts/check-write-paths.sh

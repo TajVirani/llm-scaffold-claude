@@ -1,0 +1,37 @@
+status: "done"
+summary: "codex-write-guard.sh now builds the proposed content for a spec.md Add and a work-backlog Add through one helper (added_content, over read_section_body), each step checking its own result. A spec.md Add whose content cannot be built, or a spec.md Update whose hunks or status lines cannot be read, denies with a fail-closed reason written at top level, outside any stdout redirect; the backlog path still treats a failure as no proposed content. The codex-adapters suite header now says _codex-patch.sh lists paths, reads bodies and applies hunks."
+task_id: "T6"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t6"
+branch: "task/00020-backlog-after-sign-off/T06-codex-proposed-helper"
+base_commit: "8717c1a2f112e6e0af07a79aa7f456e277c4c7c4"
+head_commit: "c09507a4f2fc3198b54d7dc208301c61bac6bcb8"
+files_changed: [".agents/hooks/codex-write-guard.sh", "tests/hooks/codex-adapters.sh"]
+tests_added:
+  - {file: "tests/hooks/codex-adapters.sh", test: "spec.md Update whose hunks cannot be read -> deny (fail closed)", kind: "negative"}
+evidence:
+  red: "tests/run-all.sh --suite hooks/codex-adapters; FAIL 00020 JRN-008 spec.md Add whose content cannot be built -> deny (fail closed) (rc=0 out=), FAIL 00020 JRN-008 the spec.md Add deny comes from the content build, not the patch parse (reason: empty); the added Update test run against the base hook: FAIL spec.md Update whose hunks cannot be read -> deny (fail closed) (rc=0 out=)"
+  green: "tests/run-all.sh --suite hooks/codex-adapters; PASS passed=111 failed=0. tests/run-all.sh --suite hooks/write-guards; passed=92 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00020-backlog-after-sign-off --task-id T6 --cwd <worktree>; test pass: hooks/codex-adapters 111/111, hooks/worktree-guard 250/250"
+  toolchain: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T6/toolchain.txt (pass)"
+considered_not_built:
+  - "A fail-closed deny for a Delete or Move-to row naming spec.md: those rows never read a section body, so nothing there can fail to build; they go straight to check-write.sh as before."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "No new .workflow/ path spelled in the hook; paths still come from WF_* via is_spec_md/is_backlog_path."}
+  - {item: 2, verdict: "pass", note: "The Codex hook is the owning adapter for apply_patch; the helpers only read the patch and hand content to check-write.sh, which judges it."}
+  - {item: 3, verdict: "fixed", note: "codex-write-guard.sh:176-182 the spec.md Add/Update body read and the status_keys substitutions now reach deny_json on failure instead of relying on set -e inside a redirect."}
+  - {item: 4, verdict: "pass", note: "read_section_body, added_content and backlog_proposed (codex-write-guard.sh:141-168) give every step its own || return 1, since callers use ||/&&."}
+  - {item: 5, verdict: "not-applicable", note: "Exit code unchanged: always 0 with or without a deny JSON."}
+  - {item: 6, verdict: "not-applicable", note: "No new sibling path resolution."}
+  - {item: 7, verdict: "pass", note: "Header keeps its hook shape; the Behaviour block gains one line on the fail-closed body read (codex-write-guard.sh:17)."}
+  - {item: 8, verdict: "pass", note: "Edited file keeps its [ ] test syntax and set -euo pipefail."}
+  - {item: 9, verdict: "pass", note: "read_section_body and added_content each carry a '# name ARGS : what it does' line; no new shellcheck directive."}
+  - {item: R1, verdict: "pass", note: "read_section_body, added_content, removed_status_keys, added_status_keys say what each holds or does."}
+  - {item: R2, verdict: "pass", note: "codex-write-guard.sh:138-139 explains why each helper step checks itself and must return rather than exit (EXIT trap inside a redirect)."}
+  - {item: R3, verdict: "pass", note: "No added comment restates the next line."}
+  - {item: R4, verdict: "pass", note: "tool-covered by check-comments.sh (exit 0 on both changed files); no comment points at another document."}
+  - {item: R5, verdict: "pass", note: "Comments use plain terms (set -e, redirect, EXIT trap)."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over .agents/hooks/codex-write-guard.sh and tests/hooks/codex-adapters.sh exits 0."}

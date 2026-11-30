@@ -1,0 +1,37 @@
+lens: review-end-state
+status: done
+blocked_reason: ""
+baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+head: "b591c6b9ae9102cc0272e0f5523ab6d5744d86ca"
+findings: []
+checked:
+  - "Diff pinned: baseline 31f2f0b...HEAD b591c6b excluding the spec folder, 22 files, +567/-55; 41 commits since the baseline (first build T1-T4, rework 1, 5.6 change request T5-T7)."
+  - "CAP-NEW-late-backlog-writes success (1): pr-quality/SKILL.md documents '--out <path>' (Instructions and Step 3: write the report there, else return it and write no file) and a 'Recommended: fix | keep for later | drop (<reason>)' line per finding under Report Format; a case-insensitive search for feature-workflow in .agents/skills/pr-quality/SKILL.md finds nothing. Met."
+  - "Success (2): sign-off.md 5.4 runs pr-quality with '--out .../artifacts/sign-off-5.4/pr-quality.md', records each finding as a 'to ask' Discovered work entry with fix -> fold in, keep for later -> keep for later, drop -> drop; the 5.5 list question asks them; 5.9 adds kept ones; the 5.4 Done-when names the entries; assets/report.md PR quality line updated. Met in the docs; this spec's own 5.4 (design-log 2026-11-23 entries) exercised it: 13 findings recorded to ask and ruled at 5.5."
+  - "Success (3): check-write.sh calls done_spec_list_verdict (scripts/_done-backlog.sh) after the sub-agent deny, the list-name rule, the 00.26/5.9 step rule and the 0.1.4 seed rule, before the final deny; it reads status with awk from .workflow/specs/<name>/spec.md then .workflow/specs/done/<name>/spec.md, denies without --proposed, compares the kept text with the current list, requires '- [open] B<highest+1> ' and the template's line regex, and accepts a new list as template heading + blank line + B1. Met."
+  - "Success (4) and JRN-004: existing backlog verdicts unchanged; the new call sits only on the path that previously ended in the final deny and returns 0 for a non-done origin. scripts/check-write-paths (193 checks), scripts/status-transition-tasks and hooks/write-guards pass."
+  - "Success (5): tests/run-all.sh run in a scratch worktree of HEAD: 'TOTAL passed=4980 failed=0 skipped=0 xfail=0 (81 suites)'; matches artifacts/gate-3.9-w3/toolchain.txt:169 and toolchain.json status pass."
+  - "Constraint: sub-agents denied every backlog write (sub-agent deny precedes the backlog branch, check-write.sh:269-271); done-spec case checked last (check-write.sh:303). Met."
+  - "Constraint: nothing under the Done folder written; no step set on a done spec (status-transition.sh gains a header line only; the 00.26 done variant skips steps 1 and 5; after the move a duplicate match writes nothing to design-log.md). Met."
+  - "Constraint: late append only after the stakeholder rules keep in chat (D8): sign-off.md 5.8 'A leftover found during 5.8' and the discovered-work.md 'A done spec' paragraph both say so. Met (doc-only; the guard cannot see chat)."
+  - "Constraint: pr-quality names nothing in feature-workflow. Met (search above; JRN-006 check in tests/lint/pr-quality-docs.sh)."
+  - "Constraint: backlog branch runs before require_yq: require_yq is first called at check-write.sh:329 (tasks branch) and :360, after the backlog branch ends at :305; _done-backlog.sh uses awk, sed and grep only. Met."
+  - "Constraint: the seven places naming allowed backlog steps (codebase-map.md:95): check-write.sh header and BACKLOG_* comment, conventions.md table row, status-transition.sh:24, assets/work-backlog.md:5, discovered-work.md 00.26 intro and step 1, sign-off.md 5.9; plus PLAN/decision-flow-reference.md:42,117 and tests/README.md. All name the done-spec case. Met."
+  - "Constraint: check-write.sh under 300 code lines with the check in scripts/_done-backlog.sh, sourced: blank and whole-line comment lines excluded, 294 code lines. Met."
+  - "D13 eight fixes: (1) D12 size, met; (2) codex-write-guard.sh added_content helper used by the spec.md Add and the backlog Add, error-checked with deny_json (which exits), met; (3) a late line committed through commit-workflow-data.sh --cwd until the merge in discovered-work.md and sign-off.md 5.8, met; (4) data-model.md allows origin node 5.8 only, met; (5) design-log 'Supersedes: Assumed: committing a late line' entry present, met; (6) sign-off.md:3 and the 5.5 lead, PLAN/decision-flow-reference.md:42,117,489,516 name the late line and the 5.8/done-spec writes, met; (7) tests/README.md rows and the headers of tests/scripts/check-write-paths.sh, tests/hooks/codex-adapters.sh and commit-workflow-data.sh updated, met; (8) one subject 'Workflow data for NNN-slug: keep B<n> for later'; a hidden-inclusive search for the old chore(workflow) subject outside the spec folder finds only the negative check in tests/lint/done-folder-docs.sh. Met."
+  - "Non-goals: no re-opening of a done spec, no Done folder write, no change to pre-sign-off discovered-work routing (only the done variant added to 00.26), the CAP-011 5.7 wording untouched, the pr-quality base branch and 00.27 untouched. No unasked behaviour found; the conventions.md wording trims hold the ADR-0004 load budget (design-log 'Assumed: Phase 1 targets')."
+  - "End state items 1-12 compared against the diff and the tests named for them; each present."
+  - "JRN-001 to JRN-003: tests/scripts/check-write-paths.sh:228-294 (allow at 5.7; Done folder with no .step; list creation; sub-agent, no proposed, two lines, edit, remove, promote, B5, malformed denied; the message names the append rule, not 00.26/5.9). Pass in this run and in gate-3.9-w3."
+  - "JRN-005: tests/hooks/write-guards.sh:108-125, tests/hooks/codex-adapters.sh:128-142. Pass."
+  - "JRN-006: tests/lint/done-folder-docs.sh:125-135, tests/lint/pr-quality-docs.sh:113-119. Pass."
+  - "JRN-007: tests/scripts/commit-workflow-data.sh:118-141 (a Done folder spec dir on the spec branch commits the list; off the branch refused). Pass; the known-bad record shows these fail with wf_norm_folder broken."
+  - "JRN-008: tests/hooks/codex-adapters.sh:153-177 (a spec.md Add whose body cannot be built denied from the content build; existing Add verdicts; backlog Add allow and deny). Pass; the known-bad baseline shows the fail-open before T6."
+  - "JRN-009: tests/lint/done-folder-docs.sh:138-165 plus the size count above. Pass."
+  - "Artifacts read: gate-3.9-w3/toolchain.json and toolchain.txt; phase-1-known-bad/record.md; design-log.md in full; data-model.md; codebase-map.md:95."
+not_verifiable:
+  - "Success signal, first half: a 5.4 finding ruled keep for later at 5.5 becoming an open backlog line after 5.9. This spec's 5.5 kept four items (shared-status-reader, backlog-regex-copies, codex-profile-proposed, sign-off-blocking-wording) but went to a 5.6 change request, so 5.9 has not run; check .workflow/specs/work-backlog/00020-backlog-after-sign-off.md after this spec's next 5.9."
+  - "A live Codex apply_patch appending a backlog line, through codex_patch_apply against real Codex patch output (fixtures only; looser whitespace matches fail closed)."
+  - "Live Claude Edit/Write payloads to a work-backlog path (fixtures only in tests/hooks/write-guards.sh)."
+  - "A post-merge commit of a late line in the main checkout of a target project with its own branch protections or host guards; check with a dry run in such a project."
+not_checked:
+  - "Load-budget targets are the targets lens's; not re-measured here beyond the check-write.sh code-line count."

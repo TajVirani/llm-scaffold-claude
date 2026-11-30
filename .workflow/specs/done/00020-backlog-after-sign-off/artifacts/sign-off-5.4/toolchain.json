@@ -1,0 +1,61 @@
+{
+  "status": "pass",
+  "task_id": "sign-off-5.4",
+  "work_type": "test-harness",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/profiles/test-harness.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/done/00020-backlog-after-sign-off/artifacts/sign-off-5.4",
+  "tree": "476e3514fdbfde1878214fc10a1dcef4d83dbdb6",
+  "ran_at": "2026-11-30T18:33:59Z",
+  "ran": 2,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "tests": {
+        "ran": 85,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": ""
+}

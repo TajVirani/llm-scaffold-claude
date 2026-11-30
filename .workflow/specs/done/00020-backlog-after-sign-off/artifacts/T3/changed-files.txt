@@ -1,0 +1,4 @@
+.agents/hooks/_codex-patch.sh
+.agents/hooks/codex-write-guard.sh
+.agents/hooks/workflow-write-guard.sh
+tests/hooks/codex-adapters.sh

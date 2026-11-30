@@ -1,0 +1,1 @@
+tests/lint/done-folder-docs.sh

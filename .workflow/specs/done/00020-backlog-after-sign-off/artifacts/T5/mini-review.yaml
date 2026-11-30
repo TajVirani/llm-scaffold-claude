@@ -1,0 +1,70 @@
+verdict: pass
+task_id: T5
+work_type: shell-scripts
+diff: rework 2 range 00a8f291a0631f3f8b33a5285ae5f95608b8ed5e..HEAD (commit d88b3c9, PROVENANCE.md and tests/scripts/check-write-paths.sh) in the task worktree s00020_t5
+tool_output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/done/00020-backlog-after-sign-off/artifacts/T5/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: the diff adds no .workflow/ path to a script; the one test edit at tests/scripts/check-write-paths.sh:298 adds only a $SRC path to a shellcheck call
+  - n: 2
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no hook in the diff
+  - n: 3
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no error path added or changed
+  - n: 4
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no write or check inside a loop, function or command substitution added
+  - n: 5
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no exit code added or changed
+  - n: 6
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no sibling path resolution added; _done-backlog.sh is sourced by check-write.sh:75 through cd -P and BASH_SOURCE, which this diff does not touch
+  - n: 7
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no script header block changed
+  - n: 8
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no new files; the edited test line keeps its existing syntax
+  - n: 9
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no new function or shellcheck directive added
+  - n: R1
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: the diff adds no comment and no new name; _done-backlog.sh is an existing file named in the PROVENANCE row
+  - n: R2
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no comment or new name added
+  - n: R3
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: no shell comment added or changed
+  - n: R4
+    verdict: tool-covered
+    location: PROVENANCE.md:11, tests/scripts/check-write-paths.sh:298
+    note: covered by the lint key's comment lint check-comments.sh, which passed in toolchain.json; the changed PROVENANCE row is a doc table row, not a body comment, and points at no other document
+  - n: R5
+    verdict: not-applicable
+    location: no code in the diff the item applies to
+    note: the diff adds no comment; the PROVENANCE row is prose in a doc table, outside the comment and name scope of R5
+read_outside_diff:
+  - ".agents/skills/feature-workflow/scripts/check-write.sh:66-75: confirmed the sourced _done-backlog.sh that the PROVENANCE row and the test line name"
+  - ".agents/skills/feature-workflow/scripts/_done-backlog.sh: confirmed the file exists at the path the PROVENANCE row and test line name"
+  - "tests/lib/common.sh:102-107: confirmed shellcheck_files takes several file arguments and runs shellcheck -x -P SCRIPTDIR over all of them"
+  - ".agents/skills/feature-workflow/references/readable-code.md: the R1 to R5 rules and the Checking at 3.7 section"
+  - ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T5/toolchain.json and implementation.yaml: tool keys that ran and the implementer self-review"
+not_checked: []
+out_of_scope_noticed: []

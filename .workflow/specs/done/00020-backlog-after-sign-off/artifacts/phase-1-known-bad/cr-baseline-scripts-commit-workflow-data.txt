@@ -1,0 +1,5 @@
+== scripts/commit-workflow-data
+
+== summary
+PASS scripts/commit-workflow-data           passed=38   failed=0   skipped=0   xfail=0   19s
+TOTAL passed=38 failed=0 skipped=0 xfail=0 (1 suites)

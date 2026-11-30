@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/modules/discovered-work.md
+.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/scripts/commit-workflow-data.sh
+tests/lint/done-folder-docs.sh

@@ -58,7 +58,7 @@ lessons:
     retired: 2026-11-10
     enforced_by: "Nothing left to catch: the bash graph extractor was removed with the generated caches."
   - id: RL-008
-    symptom: "A rule moved into a shared reference file keeps a paraphrased copy in the step file it left, often beside the new pointer, so the rule has two homes and an edit to one misses the other."
+    symptom: "A rule moved into a shared reference file keeps a paraphrased copy in the step file it left, often beside the new pointer, so the rule has two homes and an edit to one misses the other. A doc lint can force the same copy: a check that requires the rule's text in both files, instead of the pointer in one, makes the duplicate a passing test."
     paths: [".agents/skills/*/modules/**", ".agents/skills/*/references/**", ".agents/skills/*/SKILL.md"]
     origin_spec: .workflow/specs/done/009-slim-workflow-context
     date: 2026-11-02
