@@ -31,7 +31,7 @@ Origin: initiative 001-workflow-audit-fixes, slice S2 (Test purpose and surface)
 ## Non-goals
 
 - A browser suite for this repo (`.workflow/deferred/browser-suite.md`).
-- Scripts that parse test purposes; the rules stay agent instructions.
+- Scripts that apply the purpose rules; the rules stay agent instructions (`check-task-result.sh` only checks that each `tests_added` entry names one of the three purposes, review F6).
 
 ## Success signal
 
@@ -42,6 +42,8 @@ Every new test says whether it proves new behaviour, kept behaviour or fault han
 - Purposes are changed, preserved and fault (Assumed: purpose values).
 - Purpose and Surface live in the Journeys table, `tests_added` and the task file (Assumed: where purpose and surface are declared).
 - Surface is the cheapest that crosses the journey's boundary (Assumed: surface choice).
+- A fault test that sets up its own perturbation is checked at its task's gates; the 3.11 control and perturbed runs are for fault journeys (review F3).
+- `check-task-result.sh` finds the plan two folders above the result file and requires a purpose only when that plan's Journeys table has a Purpose column (data-model M1; T1).
 
 ## Links
 

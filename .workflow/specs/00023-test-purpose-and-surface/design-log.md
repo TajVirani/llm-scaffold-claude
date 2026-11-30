@@ -147,3 +147,4 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 Failed lenses: none
 Gaps: duplicated `has_paragraph`/`section` helpers across the new lint suites (standards lens; backlog 00022 B4, the second test-trim pass); target projects that already copied the old e2e-browser example keep its blanket fault line (end-state lens; outside this repo); typecheck, format and boundary have no command in any profile (standards lens).
 Outcome: rework 1 of 5
+Patched directly: F5 (66f48e1, with the same stale "fault-injected run at 1.4" line in `.agents/hooks/claude-settings.template.md:16` that the T3 rework reported)
