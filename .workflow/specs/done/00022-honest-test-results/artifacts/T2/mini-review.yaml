@@ -1,0 +1,43 @@
+verdict: "pass"
+task_id: "T2"
+work_type: "test-harness"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/.worktrees/s00022_t2@d8e9ef2de78eea20a5980eebb7c359d3b7643303..HEAD"
+tool_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/done/00022-honest-test-results/artifacts/T2/toolchain.json"
+items:
+  - n: 1
+    verdict: "pass"
+    location: "tests/scripts/run-all-selection.sh:431-457"
+    note: ""
+  - n: 2
+    verdict: "pass"
+    location: "tests/scripts/run-all-selection.sh:467"
+    note: ""
+  - n: 3
+    verdict: "pass"
+    location: "tests/scripts/run-all-selection.sh:26-27, 415-416, 439-440, 454"
+    note: ""
+  - n: "R1"
+    verdict: "pass"
+    location: "tests/run-all.sh:240, 318-323, 357-369, 381-382, 442; tests/scripts/run-all-selection.sh:450"
+    note: ""
+  - n: "R2"
+    verdict: "pass"
+    location: "tests/run-all.sh:357-359, 363-366, 456; tests/scripts/run-all-selection.sh:439"
+    note: ""
+  - n: "R3"
+    verdict: "pass"
+    location: "tests/run-all.sh:239, 357-359, 363-366, 380, 456"
+    note: ""
+  - n: "R4"
+    verdict: "tool-covered"
+    location: ""
+    note: "Covered by the lint key (tests/*.sh through .agents/skills/feature-workflow/scripts/check-comments.sh; toolchain.json exit 0). No changed comment points at a docs path or internal URL."
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/run-all.sh:357-359, 363-366; RESULT is defined in tests/lib/common.sh:72"
+    note: ""
+read_outside_diff:
+  - "tests/lib/common.sh: finish prints the RESULT line that the new comments rely on; shellcheck_files is the suite-ending helper"
+  - "tests/run-all.sh:392-410 and 440-460: print_failures and the summary block that junit_testcase and run_exit depend on"
+not_checked: []
+out_of_scope_noticed: []

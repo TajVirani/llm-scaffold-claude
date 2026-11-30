@@ -1,0 +1,55 @@
+{
+  "status": "fail",
+  "task_id": "wording-p2",
+  "work_type": "shell-scripts",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/profiles/shell-scripts.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/done/00022-honest-test-results/artifacts/wording-p2",
+  "tree": "81cdba66082b40b51f6f1335737c7b84ba373087",
+  "ran_at": "2026-11-29T20:43:33Z",
+  "ran": 2,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh",
+      "status": "fail",
+      "exit_code": 1
+    }
+  ],
+  "digest": "Toolchain failed for task wording-p2 (1 of 2 commands). Fix these in the same context, then stop again.\nFull output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00022-honest-test-results/.workflow/specs/done/00022-honest-test-results/artifacts/wording-p2/toolchain.txt\n\n[test] tests/run-all.sh exited 1. Last 40 lines:\nPASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   41s\nPASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   8s\nPASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   153s\nPASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   19s\nPASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   52s\nPASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   11s\nPASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   38s\nPASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   18s\nPASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   26s\nPASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   17s\nPASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   18s\nPASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   28s\nPASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   193s\nPASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   74s\nPASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   3s\nPASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   2s\nPASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s\nPASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   0s\nPASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   9s\nPASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   0s\nPASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s\nPASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   12s\nPASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s\nPASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   8s\nPASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   4s\nPASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   6s\nPASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   13s\nPASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   7s\nPASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   7s\nPASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   2s\nPASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   2s\nPASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s\nPASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   28s\nPASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   16s\nPASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s\nPASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   6s\nPASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   6s\nPASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s\nTOTAL passed=5013 failed=2 skipped=0 xfail=0 (83 suites)\nFAILED suites: scripts/next-spec-number\n"
+}

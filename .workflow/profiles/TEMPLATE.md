@@ -27,11 +27,13 @@ typecheck: ""   # e.g. tsc --noEmit
 format: ""      # a check command, e.g. prettier --check .
 boundary: ""    # e.g. depcruise --config .workflow/tools/boundaries/dependency-cruiser.cjs src (config generated from .workflow/rules.md)
 test: ""        # REQUIRED (never ""); the unit/integration suite, also the 3.9 harness gate, e.g. npx vitest run --coverage
-test_scoped: "" # optional; runs in place of test while Phase 1 tests of unfinished tasks are excluded: $WF_EXCLUDE_TESTS / $WF_EXCLUDE_TESTS_FILE hold their selectors (space-separated / one per line), $WF_TASK_TESTS / $WF_TASK_TESTS_FILE this task's own, plus $WF_TASK_ID and $WF_IMPL_BASE. Without it a failing test is recorded `unscoped` (a warning, not a failure). e.g. npx vitest run $(sed "s/^/--exclude /" "$WF_EXCLUDE_TESTS_FILE")
+test_scoped: "" # optional; runs in place of test while Phase 1 tests of unfinished tasks are excluded: $WF_EXCLUDE_TESTS / $WF_EXCLUDE_TESTS_FILE hold their selectors (space-separated / one per line), $WF_TASK_TESTS / $WF_TASK_TESTS_FILE this task's own, plus $WF_TASK_ID and $WF_IMPL_BASE. Without it a failing test fails the run unless test_report lets it be told apart. e.g. npx vitest run $(sed "s/^/--exclude /" "$WF_EXCLUDE_TESTS_FILE")
 e2e: ""         # run at 3.10 by the orchestrator (run-toolchain.sh --e2e); empty outside e2e work types, e.g. npx playwright test
 # Descriptive keys (not commands; run-toolchain.sh never runs them):
 serve: ""       # start command for the built app, used by review-targets (4.3), e.g. npm run start
 serve_ready: "" # URL polled until the app answers, e.g. http://localhost:3000
+# test_report: "test-results/junit.xml"  # optional: JUnit XML report the test command writes, relative to the run directory; keep it gitignored. run-toolchain.sh reads it for the test outcomes (pass, empty, interrupted, expected, baseline, fail)
+# reuse_inert: ["README.md"]  # optional: globs whose changes cannot affect test or e2e; a change only to these reuses an earlier pass
 # e2e_report: "test-results/e2e-results.json"  # e2e work types only: path to the Playwright JSON report (json reporter outputFile), relative to the run directory; read by evidence-capture
 config:         # config file path per tool
   lint: ""

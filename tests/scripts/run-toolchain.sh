@@ -5,8 +5,7 @@
 #   runs, naming the profile and key; a skipped key is not checked), evidence in the checkout an agent worktree sits in, commands run in --cwd,
 #   the tree hash (recorded, --tree-hash, untracked files, workflow data, the Tier A files nothing reads and the model map ignored, rules and profiles counted, a gitignored data folder present, and the orchestrator and sign-off describing it so),
 #   --reuse hits and misses (whole records across profile files, single keys by command), --reuse-check, test_scoped on the own list alone,
-#   no-code reuse (a test key not run again after comment-only and doc-only edits, reused across tasks from an unscoped record, run
-#   again on a code line, a shebang, a trailing comment, a mode change or a file of another kind, and never without --reuse),
+#   reuse across trees (with no reuse_inert in the profile, comment-only and doc-only edits run the test key again),
 #   and changed-file scoping (an agent worktree off the spec branch gets its committed, uncommitted, deleted and untracked changes
 #   in WF_CHANGED_FILES, WF_CHANGED_FILES_FILE and WF_CHANGED_BASE and a `changed` count; the spec checkout, a worktree on the spec
 #   branch, a missing spec branch or a profile without test_scoped runs `test` whole). JRN-005: run from a spec worktree or its
@@ -15,17 +14,35 @@
 #   reuse hit; a failing services_up fails the run before test, with its output in the evidence. JRN-003: a link into the main
 #   checkout fails the run, naming it, before any key, and writes no evidence; a link outside the repository passes. A failing
 #   services_up skips both test and e2e after one call, and a worktree outside any spec worktree exits 2 with nothing run.
+#   Spec 00022 (honest test results): JRN-001 a record's `selection` (own, excluded, changed, scoped, e2e, services_up) is part of
+#   reuse: a gate re-run after a task is done, a task whose own selectors changed and a run without --e2e after one with it
+#   do not reuse; JRN-002 a whole-record hit carries reused_from, reused_tree, reused_at and the selection; JRN-003 a test pass
+#   crosses trees only when every changed path matches the profile's reuse_inert globs (a Markdown file outside them runs
+#   the tests; the reused result gives a reuse_inert reason); JRN-004 with `test_report`, the stub runner's JUnit report and
+#   exit give the test status pass, empty, interrupted (no report, exit 128 or more, a cut-off report), expected (failures
+#   only in unfinished tasks' test ids), baseline (the rest in artifacts/baseline/test-failures.txt) or fail, with only
+#   empty, interrupted and fail exiting 1, and `tests` lists ran, expected, baseline and failed ids (classname.name);
+#   JRN-005 without `test_report` a failing test exits 1 as fail even with unfinished tasks excluded, and `unscoped` is in
+#   neither the record, stderr nor the header; JRN-006 `--task-id baseline` writes the failing ids to
+#   artifacts/baseline/test-failures.txt, leaving out ids a task's tests selector names, and a later gate failing only those
+#   passes as baseline, naming them in the digest. A task's own red Phase 1 test and a done task's red Phase 1 test fail
+#   the run even when the baseline list names them.
+#   A run stopped by TERM exits non-zero and leaves no passing toolchain.json beside its partial toolchain.txt.
+#   Edge cases: sign-off's --reuse-check hits when every task is done; an exit of 0 with no report, a report of skipped tests
+#   only and a nonzero exit with no failing test fail the run; a baseline run without test_report writes one `#` line; a
+#   TODO: placeholder in test_report or reuse_inert is refused with exit 2, but not when the test key is skipped.
+#   Every fixture setup step stops the suite with "setup failed: <step>" when it fails.
 # shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 preflight
 
 new_workdir
-copy_agents "$WORK/scaffold"
+setup_step "copy .agents/ into the scaffold copy" copy_agents "$WORK/scaffold"
 RT="$WORK/scaffold/.agents/skills/feature-workflow/scripts/run-toolchain.sh"
 T=$WORK/fx
-git_init_repo "$T/repo"
-cd "$T/repo" || exit 1
+setup_step "create the fixture repository $T/repo" git_init_repo "$T/repo"
+cd "$T/repo" || { echo "setup failed: enter the fixture repository $T/repo"; exit 2; }
 mkdir -p .workflow/profiles .workflow/specs/001-x
 cat > .workflow/profiles/fake.md <<'P'
 # Profile: fake
@@ -79,9 +96,9 @@ t noprofile-rc 2 "$RT" --spec-dir .workflow/specs/001-x --task-id T1 --work-type
 t null-worktype-rc 2 "$RT" --spec-dir .workflow/specs/001-x --task-id T2
 t usage-rc 2 "$RT" --task-id T1
 # agent worktree: evidence goes to the checkout it sits in (kept out of git as the install block does)
-echo '.workflow/.worktrees/' >> .git/info/exclude
+setup_step "keep the agent worktree folder out of git in $T/repo" exclude_from_git "$T/repo" '.workflow/.worktrees/'
 WT=$T/repo/.workflow/.worktrees/wt
-git worktree add -q "$WT" -b wt
+setup_step "add the agent worktree $WT" git -C "$T/repo" worktree add -q "$WT" -b wt
 rm -rf .workflow/specs/001-x/artifacts
 "$RT" --spec-dir .workflow/specs/001-x --task-id T1 --cwd "$WT" >/dev/null 2>&1
 eq wt-rc "$?" 0
@@ -204,18 +221,18 @@ rm -f changed.txt
 # another profile file with the same commands is a whole-record hit
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id R6 --work-type markcopy --reuse 2>/dev/null)
 eq reuse-hit-other-profile-file "$(lines)" 3
-eq reuse-hit-other-profile-stamp "$(jq -r '.reused_from + ":" + .work_type' <<<"$out")" R1:markcopy
+eq reuse-hit-other-profile-stamp "$(jq -r '.reused_from + ":" + .work_type' <<<"$out")" R3:markcopy
 # another profile whose test command matches and lint differs: test is not run again, lint runs
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id R5 --work-type mark2 --reuse 2>/dev/null); rc=$?
 eq reuse-key-rc "$rc" 0
 eq reuse-key-test-not-run "$(lines)" 3
-eq reuse-key-test-stamp "$(jq -r '.results[] | select(.key=="test") | .status + ":" + .reused_from' <<<"$out")" pass:R1
+eq reuse-key-test-stamp "$(jq -r '.results[] | select(.key=="test") | .status + ":" + .reused_from' <<<"$out")" pass:R3
 eq reuse-key-lint-ran "$(jq -r '[.ran, (.results[] | select(.key=="lint") | .reused_from // "none")] | map(tostring) | join(":")' <<<"$out")" 1:none
 check reuse-key-no-record-stamp '[ "$(jq -r ".reused_from // \"none\"" <<<"$out")" = none ] && grep -q "^other" $EVR/R5/toolchain.txt' "$out"
-t reuse-key-txt-names-source 0 grep -q "not run: passed on this tree in .*R1/toolchain.txt" $EVR/R5/toolchain.txt
+t reuse-key-txt-names-source 0 grep -q "not run: passed on this tree in .*R3/toolchain.txt" $EVR/R5/toolchain.txt
 # --reuse-check reports a whole-record hit and writes nothing
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id post-merge --work-type mark --reuse-check 2>/dev/null); rc=$?
-eq reuse-check-hit "$rc:$out" 0:R1
+eq reuse-check-hit "$rc:$out" 0:R3
 t reuse-check-hit-no-evidence 0 test ! -e $EVR/post-merge
 out=$("$RT" --spec-dir .workflow/specs/001-x --task-id post-merge --work-type mark3 --reuse-check 2>/dev/null); rc=$?
 eq reuse-check-key-hit-is-a-miss "$rc:$out:$(lines)" 1::3
@@ -264,9 +281,9 @@ out=$("$RT" --spec-dir .workflow/specs/001-x --task-id T2 2>/dev/null)
 eq scope-none-full "$(tail -n 1 "$M")" full
 eq scope-none-no-flags "$(jq -c '.results[] | select(.key=="test") | has("scoped")' <<<"$out")" false
 
-echo "== --reuse: a test key is not run again when only comments and docs changed since a passing run"
+echo "== --reuse across trees: with no reuse_inert in the profile, a test key runs again after any change, docs and comments included"
 N=$T/nocode
-git_init_repo "$N"
+setup_step "create the no-code fixture repository $N" git_init_repo "$N"
 mkdir -p "$N/.workflow/profiles" "$N/.workflow/specs/002-n" "$N/src"
 M2=$T/marker2
 cat > "$N/.workflow/profiles/nc.md" <<P
@@ -277,67 +294,30 @@ test: "echo test >> '$M2'"
 \`\`\`
 P
 printf -- '---\ntasks:\n  - {id: N1, status: in-progress, work_type: nc}\n---\n' > "$N/.workflow/specs/002-n/tasks.md"
-printf '#!/usr/bin/env bash\n# the old reason\necho hi # trailing\n' > "$N/src/s.sh"
-printf '// the old reason\nconsole.log(1)\n' > "$N/src/t.ts"
+printf '#!/usr/bin/env bash\n# the old reason\necho hi\n' > "$N/src/s.sh"
 printf '# Title\n\nold text\n' > "$N/doc.md"
-printf 'old\n' > "$N/data.txt"
 git_commit_all "$N" init
-EVN=$N/.workflow/specs/002-n/artifacts
 # marks WORD : how many times WORD has been appended to the second marker
 marks() { if [ -f "$M2" ]; then grep -c "^$1\$" "$M2"; else echo 0; fi; }
 NC() { "$RT" --spec-dir .workflow/specs/002-n --cwd "$N" --work-type nc "$@"; }
 NC --task-id N1 --reuse >/dev/null 2>&1
 eq nocode-first-run "$(marks lint):$(marks test)" 1:1
-printf '#!/usr/bin/env bash\n# the new reason\n\necho hi # trailing\n' > "$N/src/s.sh"
-printf '// the new reason\n// and more\nconsole.log(1)\n' > "$N/src/t.ts"
-printf '# Title\n\nnew text\n' > "$N/doc.md"
-printf '# a new doc\n' > "$N/new.md"
 out=$(NC --task-id N1 --reuse 2>/dev/null); rc=$?
-eq nocode-rc "$rc" 0
-eq nocode-lint-runs-test-does-not "$(marks lint):$(marks test)" 2:1
-eq nocode-test-result "$(jq -r '.results[] | select(.key=="test") | .status + ":" + .reused_from + ":" + .reason' <<<"$out")" \
-  "pass:N1:no code changed since that run: only comments and docs differ"
-check nocode-no-record-stamp '[ "$(jq -r ".reused_from // \"none\"" <<<"$out")" = none ] && [ "$(jq -r .status <<<"$out")" = pass ]' "$out"
-t nocode-txt-names-source 0 grep -q "not run: passed in .*N1/toolchain.txt on a tree that differs only in comments and docs" "$EVN/N1/toolchain.txt"
-printf '# Title\n\nnewer text\n' > "$N/doc.md"
-out=$(NC --task-id N2 --reuse 2>/dev/null)
-eq nocode-other-task-reuses-unscoped "$(marks lint):$(marks test):$(jq -r '.results[] | select(.key=="test") | .reused_from' <<<"$out")" 3:1:N1
+eq "an unchanged tree is still a whole-record hit" "$rc:$(marks lint):$(marks test):$(jq -r '.reused_from // "none"' <<<"$out")" 0:1:1:N1
+printf '#!/usr/bin/env bash\n# the new reason\n\necho hi\n' > "$N/src/s.sh"
+printf '# Title\n\nnew text\n' > "$N/doc.md"
+out=$(NC --task-id N1 --reuse 2>/dev/null); rc=$?
+eq "a comment-only and doc-only change runs lint and test again when the profile declares no reuse_inert" \
+  "$rc:$(marks lint):$(marks test)" 0:2:2
+eq "the test result after a comment and doc change is not stamped as reused" \
+  "$(jq -r '.results[] | select(.key=="test") | .reused_from // "none"' <<<"$out")" none
 NC --task-id N1 >/dev/null 2>&1
-eq nocode-without-reuse-runs "$(marks test)" 2
-# code changes: a code line, a shebang, a trailing comment, a mode, a file of another kind; each runs the tests
-# settle : record a fresh passing run on the current content, so the next --reuse run is judged against it
-settle() { NC --task-id N1 >/dev/null 2>&1; before=$(marks test); }
-settle
-printf '#!/usr/bin/env bash\n# the new reason\n\necho bye # trailing\n' > "$N/src/s.sh"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq code-line-runs "$(marks test)" $((before + 1))
-settle
-printf '#!/bin/bash\n# the new reason\n\necho bye # trailing\n' > "$N/src/s.sh"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq shebang-runs "$(marks test)" $((before + 1))
-settle
-printf '#!/bin/bash\n# the new reason\n\necho bye # other trailing\n' > "$N/src/s.sh"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq trailing-comment-runs "$(marks test)" $((before + 1))
-settle
-chmod +x "$N/src/s.sh"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq mode-change-runs "$(marks test)" $((before + 1))
-settle
-printf 'new\n' > "$N/data.txt"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq other-kind-runs "$(marks test)" $((before + 1))
-settle
-printf '#!/bin/bash\n# commented out: echo bye\n\necho bye # other trailing\n' > "$N/src/s.sh"
-printf '// the new reason\nconsole.log(1)\n' > "$N/src/t.ts"
-rm -f "$N/new.md"
-NC --task-id N1 --reuse >/dev/null 2>&1
-eq comment-lines-and-docs-only-not-run "$(marks test)" "$before"
+eq nocode-without-reuse-runs "$(marks test)" 3
 rm -f "$M2"
 
 echo "== changed-file scoping: an agent worktree gets the files changed since its branch left the spec branch"
 C=$T/changed
-git_init_repo "$C"
+setup_step "create the changed-file fixture repository $C" git_init_repo "$C"
 mkdir -p "$C/.workflow/profiles" "$C/.workflow/specs/003-c"
 M3=$T/marker3
 cat > "$C/.workflow/profiles/chg.md" <<P
@@ -351,11 +331,11 @@ printf '## Toolchain\n```yaml\ntest: "echo plain >> %s"\n```\n' "'$M3'" > "$C/.w
 printf -- '---\ntasks:\n  - {id: T1, status: in-progress, work_type: chg}\n  - {id: T2, status: in-progress, work_type: plain}\n---\n' > "$C/.workflow/specs/003-c/tasks.md"
 printf 'a\n' > "$C/a.sh"; printf 'b\n' > "$C/b.txt"; printf 'c\n' > "$C/c.txt"
 git_commit_all "$C" init
-echo '.workflow/.worktrees/' >> "$C/.git/info/exclude"
-git -C "$C" branch -q spec/003-c
+setup_step "keep the agent worktree folder out of git in $C" exclude_from_git "$C" '.workflow/.worktrees/'
+setup_step "create the spec branch spec/003-c" git -C "$C" branch -q spec/003-c
 SPEC_TIP=$(git -C "$C" rev-parse spec/003-c)
 CW=$C/.workflow/.worktrees/s003_t1
-git -C "$C" worktree add -q "$CW" -b task/003-c/T1-x spec/003-c
+setup_step "add the agent worktree $CW" git -C "$C" worktree add -q "$CW" -b task/003-c/T1-x spec/003-c
 printf 'a changed\n' > "$CW/a.sh"
 git -C "$CW" rm -q b.txt
 git -C "$CW" commit -q -m "task work"
@@ -372,7 +352,7 @@ eq changed-env "$(cat "$T/changed-env.txt")" "[a.sh b.txt c.txt new.txt] $SPEC_T
 eq changed-evidence-copy "$(tr '\n' ' ' < "$C/.workflow/specs/003-c/artifacts/T1/changed-files.txt")" "a.sh b.txt c.txt new.txt "
 out=$(CH --task-id T1 --cwd "$C" 2>/dev/null)
 eq spec-checkout-runs-full "$(tail -n 1 "$M3"):$(jq -c '.results[] | select(.key=="test") | has("changed")' <<<"$out")" full:false
-git -C "$C" worktree add -q "$C/.workflow/.worktrees/onspec" spec/003-c
+setup_step "add a worktree on the spec branch" git -C "$C" worktree add -q "$C/.workflow/.worktrees/onspec" spec/003-c
 out=$(CH --task-id T1 --cwd "$C/.workflow/.worktrees/onspec" 2>/dev/null)
 eq worktree-on-spec-branch-runs-full "$(tail -n 1 "$M3")" full
 git -C "$C" worktree remove --force "$C/.workflow/.worktrees/onspec"
@@ -384,7 +364,7 @@ eq no-spec-branch-runs-full "$(tail -n 1 "$M3"):$(jq -c '.results[] | select(.ke
 
 echo "== JRN-003 and JRN-005: the link check, the isolation values and services_up, run from a spec worktree"
 V=$T/svc
-make_fixture_repo "$V"
+setup_step "build the services fixture repository $V" make_fixture_repo "$V"
 SVC_LOG=$T/svc.log
 # The service command reads a flag file outside the project, so a test breaks it without changing the tree the reuse check hashes.
 UP_FAILS=$T/up-fails
@@ -406,7 +386,8 @@ git_commit_all "$V" "fixture: services"
 echo 'SECRET=main' >"$V/.env"
 echo 'outside' >"$T/outside.env"
 echo '# Spec' >"$V/.workflow/specs/007-svc/spec.md"
-(cd "$V" && bash .agents/skills/feature-workflow/scripts/spec-worktree.sh create .workflow/specs/007-svc) >/dev/null 2>&1
+setup_step "create the spec worktree for 007-svc" \
+  bash -c 'cd "$1" && bash .agents/skills/feature-workflow/scripts/spec-worktree.sh create .workflow/specs/007-svc' _ "$V"
 WV=$V/.workflow/.spec-worktrees/007-svc
 # RV CWD ARGS... : run the toolchain for spec 007-svc under the svc profile from CWD, with a fresh call log.
 RV() { local cwd=$1; shift; rm -f "$SVC_LOG"; "$RT" --spec-dir .workflow/specs/007-svc --work-type svc --cwd "$cwd" "$@"; }
@@ -429,7 +410,7 @@ eq "JRN-005 no services_up when test is skipped and e2e is not asked for" "$(cal
 out=$(RV "$WV" --task-id V1 --reuse 2>/dev/null)
 check "JRN-005 no services_up on a reuse hit" '[ -n "$(jq -r ".reused_from // empty" <<<"$out")" ] && [ -z "$(calls)" ]' "$(calls) $out"
 AV=$WV/.workflow/.worktrees/s007_t1
-git -C "$WV" worktree add -q "$AV" -b task/007-svc/T1 spec/007-svc
+setup_step "add the agent worktree $AV" git -C "$WV" worktree add -q "$AV" -b task/007-svc/T1 spec/007-svc
 RV "$AV" --task-id V5 >/dev/null 2>&1
 eq "JRN-005 from an agent worktree, services_up runs in its spec worktree and the keys get the spec's values" \
   "$(calls)" "lint 1 s007 100|up $WV 1 s007 100|test 1 s007 100|"
@@ -458,11 +439,315 @@ eq "a failing services_up is a failed result and the keys that need it are skipp
   "$(jq -c '[.results[] | select(.key == "services_up" or .key == "test" or .key == "e2e") | [.key, .status]]' <<<"$out")" \
   '[["services_up","fail"],["test","skipped"],["e2e","skipped"]]'
 rm -f "$UP_FAILS"
-git -C "$V" worktree add -q "$T/svc-loose" -b loose
+setup_step "add a worktree outside any spec worktree" git -C "$V" worktree add -q "$T/svc-loose" -b loose
 out=$(RV "$T/svc-loose" --task-id V10 2>&1); rc=$?
 check "a worktree outside any spec worktree has no isolation values, so nothing runs and the exit is 2" \
   '[ $rc -eq 2 ] && [ -z "$(calls)" ]' "rc=$rc calls=$(calls) $out"
 git -C "$V" worktree remove --force "$T/svc-loose"
+
+echo "== JRN-001 to JRN-003: a reused result carries the selection that produced it, and crosses trees only for reuse_inert paths"
+REUSE_REPO=$T/honest-reuse
+SEL_MARK=$T/selection-marker
+setup_step "create the reuse fixture repository $REUSE_REPO" git_init_repo "$REUSE_REPO"
+setup_step "create the reuse fixture folders" mkdir -p "$REUSE_REPO/.workflow/profiles" "$REUSE_REPO/.workflow/specs/010-sel" \
+  "$REUSE_REPO/.workflow/specs/011-rec" "$REUSE_REPO/.workflow/specs/012-inert" "$REUSE_REPO/docs"
+cat > "$REUSE_REPO/.workflow/profiles/sel.md" <<P
+## Toolchain
+\`\`\`yaml
+test: "echo full >> '$SEL_MARK'"
+test_scoped: "echo scoped >> '$SEL_MARK'"
+e2e: "echo e2e >> '$SEL_MARK'"
+\`\`\`
+P
+cat > "$REUSE_REPO/.workflow/profiles/inert.md" <<P
+## Toolchain
+\`\`\`yaml
+test: "echo inert >> '$SEL_MARK'"
+reuse_inert: ["README.md", "notes/**"]
+\`\`\`
+P
+printf '# Readme\n\nfirst\n' > "$REUSE_REPO/README.md"
+printf '# Guide\n\nfirst\n' > "$REUSE_REPO/docs/guide.md"
+cat > "$REUSE_REPO/.workflow/specs/010-sel/tasks.md" <<'TASKS'
+---
+tasks:
+  - {id: T1, status: done, work_type: sel, tests: [sel/a]}
+  - {id: T2, status: pending, work_type: sel, tests: [sel/b]}
+  - {id: T3, status: pending, work_type: sel, tests: [sel/c]}
+---
+TASKS
+setup_step "commit the reuse fixture" git_commit_all "$REUSE_REPO" init
+# runs_of WORD : how many times a toolchain command has appended WORD to the selection marker.
+runs_of() { if [ -f "$SEL_MARK" ]; then grep -c "^$1\$" "$SEL_MARK"; else echo 0; fi; }
+# edit_tasks YQ_EXPR : change spec 010-sel's task records the way status-transition.sh would. tasks.md is workflow data,
+# which the tree hash leaves out, so the checkout's tree stays the same and only the selection changes.
+# shellcheck disable=SC2329  # called through setup_step, which shellcheck cannot see into
+edit_tasks() { yq --front-matter=process -i "$1" "$REUSE_REPO/.workflow/specs/010-sel/tasks.md"; }
+SEL() { "$RT" --spec-dir .workflow/specs/010-sel --cwd "$REUSE_REPO" --work-type sel "$@"; }
+GATE() { SEL --task-id gate-3.9-w1 --exclude-unfinished --reuse; }
+
+out=$(GATE 2>/dev/null)
+eq "JRN-001 the first gate run runs test_scoped" "$(runs_of scoped)" 1
+eq "JRN-001 the gate record's selection lists the unfinished tasks' selectors as excluded, sorted" \
+  "$(jq -c '.selection.excluded' <<<"$out")" '["sel/b","sel/c"]'
+eq "JRN-001 the gate record's selection says test_scoped ran" "$(jq -c '.selection.scoped' <<<"$out")" true
+setup_step "mark T2 done" edit_tasks '(.tasks[] | select(.id == "T2")).status = "done"'
+out=$(GATE 2>/dev/null)
+eq "JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing" \
+  "$(runs_of scoped):$(jq -r '.reused_from // "none"' <<<"$out")" 2:none
+eq "JRN-001 the new gate record excludes only the selector of the task still unfinished" \
+  "$(jq -c '.selection.excluded' <<<"$out")" '["sel/c"]'
+setup_step "mark T3 done" edit_tasks '(.tasks[] | select(.id == "T3")).status = "done"'
+out=$(GATE 2>/dev/null)
+eq "JRN-001 with every task done the gate runs the whole test command" "$(runs_of full)" 1
+eq "JRN-001 with every task done the gate record's selection lists no excluded selector" \
+  "$(jq -c '.selection.excluded' <<<"$out")" '[]'
+SEL --task-id T1 --reuse >/dev/null 2>&1
+scoped_runs=$(runs_of scoped)
+setup_step "give T1 another selector" edit_tasks '(.tasks[] | select(.id == "T1")).tests += ["sel/x"]'
+out=$(SEL --task-id T1 --reuse 2>/dev/null)
+eq "JRN-001 a task whose own selectors changed runs its tests again on the same tree" "$(runs_of scoped)" $((scoped_runs + 1))
+eq "JRN-001 the task record's selection lists its own selectors, sorted" "$(jq -c '.selection.own' <<<"$out")" '["sel/a","sel/x"]'
+SEL --task-id E1 --e2e >/dev/null 2>&1
+out=$(SEL --task-id E1 --reuse 2>/dev/null)
+eq "JRN-001 a run without --e2e does not take over the record of a run with --e2e" \
+  "$(jq -c '[.selection.e2e, ([.results[].key] | index("e2e"))]' <<<"$out")" '[false,null]'
+full_runs=$(runs_of full)
+SEL --task-id sign-off-5.4 --reuse >/dev/null 2>&1
+out=$(SEL --task-id post-merge --reuse-check 2>/dev/null); rc=$?
+check "with every task done, sign-off's run and its --reuse-check after an unchanged merge select the same tests, so neither runs them" \
+  '[ $rc -eq 0 ] && [ -n "$out" ] && [ "$(runs_of full)" = "$full_runs" ]' "rc=$rc out=$out full=$(runs_of full) before=$full_runs"
+
+REC() { "$RT" --spec-dir .workflow/specs/011-rec --cwd "$REUSE_REPO" --work-type sel "$@"; }
+REC --task-id R1 >/dev/null 2>&1
+full_runs=$(runs_of full)
+out=$(REC --task-id R2 --reuse 2>/dev/null); rc=$?
+eq "JRN-002 a run with the same tree, commands and selection runs nothing" "$rc:$(runs_of full)" "0:$full_runs"
+r1_tree=$(jq -r .tree "$REUSE_REPO/.workflow/specs/011-rec/artifacts/R1/toolchain.json" 2>/dev/null)
+eq "JRN-002 the reused record names the run that produced it and that run's tree" \
+  "$(jq -r '[.reused_from, .reused_tree] | map(. // "missing") | join(" ")' <<<"$out")" "R1 $r1_tree"
+check "JRN-002 the reused record says when the supplying run ran" \
+  'jq -e ".reused_at | type == \"string\" and test(\"^[0-9]{4}-[0-9]{2}-[0-9]{2}T\")" <<<"$out" >/dev/null' "$out"
+eq "JRN-002 the reused record carries the selection it was produced with" \
+  "$(jq -c '.selection | [.own, .excluded, .changed, .scoped, .e2e, .services_up]' <<<"$out")" '[[],[],[],false,false,""]'
+
+INERT() { "$RT" --spec-dir .workflow/specs/012-inert --cwd "$REUSE_REPO" --work-type inert --task-id I1 --reuse; }
+INERT >/dev/null 2>&1
+eq "JRN-003 the first run of the reuse_inert profile runs the tests" "$(runs_of inert)" 1
+printf '# Guide\n\nsecond\n' > "$REUSE_REPO/docs/guide.md"
+INERT >/dev/null 2>&1
+eq "JRN-003 a Markdown change outside reuse_inert runs the tests again" "$(runs_of inert)" 2
+printf '# Readme\n\nsecond\n' > "$REUSE_REPO/README.md"
+out=$(INERT 2>/dev/null)
+eq "JRN-003 a change only to a reuse_inert path runs no tests" "$(runs_of inert)" 2
+check "JRN-003 the reused test result names its source run and gives the reuse_inert reason" \
+  'jq -e ".results[] | select(.key == \"test\") | .reused_from == \"I1\" and (.reason // \"\" | test(\"reuse_inert\"))" <<<"$out" >/dev/null' "$out"
+
+echo "== JRN-004 to JRN-006: test outcomes from a JUnit report, a failure without one, and the baseline list"
+JUNIT_REPO=$T/honest-junit
+JUNIT_STUB=$T/junit-stub.sh
+setup_step "create the JUnit fixture repository $JUNIT_REPO" git_init_repo "$JUNIT_REPO"
+setup_step "create the JUnit fixture folders" mkdir -p "$JUNIT_REPO/.workflow/profiles" "$JUNIT_REPO/.workflow/specs/013-out" "$JUNIT_REPO/.workflow/specs/014-base"
+cat > "$JUNIT_REPO/.workflow/profiles/junit.md" <<P
+## Toolchain
+\`\`\`yaml
+test: "bash '$JUNIT_STUB'"
+test_report: "out/report.xml"
+\`\`\`
+P
+cat > "$JUNIT_REPO/.workflow/profiles/noreport.md" <<P
+## Toolchain
+\`\`\`yaml
+test: "bash '$JUNIT_STUB'"
+\`\`\`
+P
+printf 'out/\n' > "$JUNIT_REPO/.gitignore"
+printf -- '---\ntasks:\n  - {id: T1, status: done, work_type: junit, tests: [suite.a_test]}\n  - {id: T2, status: pending, work_type: junit, tests: [suite.b_test]}\n---\n' \
+  > "$JUNIT_REPO/.workflow/specs/013-out/tasks.md"
+printf -- '---\ntasks:\n  - {id: T1, status: pending, work_type: junit, tests: [suite.own_test]}\n---\n' > "$JUNIT_REPO/.workflow/specs/014-base/tasks.md"
+setup_step "commit the JUnit fixture" git_commit_all "$JUNIT_REPO" init
+
+# junit_report CASE... : a JUnit report with one testcase of classname "suite" per CASE: NAME passes, NAME:fail fails.
+junit_report() {
+  local case_spec name testcases="" failures=0
+  for case_spec in "$@"; do
+    name=${case_spec%:fail}
+    if [ "$name" != "$case_spec" ]; then
+      failures=$((failures + 1))
+      testcases+="<testcase classname=\"suite\" name=\"$name\"><failure message=\"boom\">boom</failure></testcase>"
+    else
+      testcases+="<testcase classname=\"suite\" name=\"$name\"/>"
+    fi
+  done
+  printf '<?xml version="1.0" encoding="UTF-8"?>\n<testsuites tests="%s" failures="%s"><testsuite name="suite" tests="%s" failures="%s">%s</testsuite></testsuites>\n' \
+    "$#" "$failures" "$#" "$failures" "$testcases"
+}
+# junit_stub EXIT [REPORT] : make the profiles' test command remove any earlier report, write REPORT to out/report.xml when
+# one is given, and exit with EXIT.
+junit_stub() {
+  {
+    printf '#!/usr/bin/env bash\nrm -f out/report.xml\n'
+    [ -z "${2:-}" ] || printf 'mkdir -p out\ncat > out/report.xml <<'"'"'XML'"'"'\n%s\nXML\n' "$2"
+    printf 'exit %s\n' "$1"
+  } > "$JUNIT_STUB"
+}
+# run_junit_case ARGS... : run the toolchain under the junit profile on the JUnit fixture; sets OUT_JSON and OUTCOME ("exit:test status").
+run_junit_case() {
+  OUT_JSON=$("$RT" --cwd "$JUNIT_REPO" --work-type junit "$@" 2>/dev/null)
+  OUTCOME="$?:$(jq -r '.results[] | select(.key == "test") | .status' <<<"$OUT_JSON" 2>/dev/null)"
+}
+# test_detail JQ_PATH : JQ_PATH read from the test result of the last run_junit_case run, as compact JSON.
+test_detail() { jq -c ".results[] | select(.key == \"test\") | $1" <<<"$OUT_JSON" 2>/dev/null; }
+OUTCOME_SPEC_DIR=.workflow/specs/013-out
+
+junit_stub 0 "$(junit_report a_test b_test)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J1
+eq "JRN-004 every test passing is the pass outcome and exit 0" "$OUTCOME" 0:pass
+eq "JRN-004 the test result counts the tests the report holds" "$(test_detail .tests.ran)" 2
+junit_stub 0 "$(junit_report)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J2
+eq "JRN-004 a report with zero tests is the empty outcome and fails the run" "$OUTCOME" 1:empty
+junit_stub 137
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J3
+eq "JRN-004 exit 137 with no report is the interrupted outcome and fails the run" "$OUTCOME" 1:interrupted
+junit_stub 130 "$(junit_report a_test)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J3
+eq "JRN-004 an exit of 128 or more is interrupted even with a passing report" "$OUTCOME" 1:interrupted
+junit_stub 1 '<testsuites><testsuite name="suite"><testcase'
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J3
+eq "JRN-004 a report cut off mid-write is the interrupted outcome" "$OUTCOME" 1:interrupted
+junit_stub 1 "$(junit_report a_test b_test:fail)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id gate-3.9-w1 --exclude-unfinished
+eq "JRN-004 failures only in an unfinished task's tests are the expected outcome and exit 0" "$OUTCOME" 0:expected
+eq "JRN-004 the expected outcome lists the unfinished task's failing test ids" "$(test_detail .tests.expected)" '["suite.b_test"]'
+junit_stub 1 "$(junit_report b_test:fail d_test:fail)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id gate-3.9-w1 --exclude-unfinished
+eq "JRN-004 a new failure beside an unfinished task's failure is the fail outcome" "$OUTCOME" 1:fail
+setup_step "write the baseline list of spec 013-out" \
+  bash -c 'mkdir -p "$1/artifacts/baseline" && printf "suite.c_test\n" > "$1/artifacts/baseline/test-failures.txt"' _ "$JUNIT_REPO/$OUTCOME_SPEC_DIR"
+junit_stub 1 "$(junit_report a_test c_test:fail)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J5
+eq "JRN-004 failures only in baseline ids are the baseline outcome and exit 0" "$OUTCOME" 0:baseline
+eq "JRN-004 the baseline outcome lists the baseline failures" "$(test_detail .tests.baseline)" '["suite.c_test"]'
+junit_stub 1 "$(junit_report b_test:fail c_test:fail)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id gate-3.9-w1 --exclude-unfinished
+eq "JRN-004 failures split between an unfinished task and the baseline are the baseline outcome" "$OUTCOME" 0:baseline
+junit_stub 1 "$(junit_report a_test d_test:fail)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J6
+eq "JRN-004 a failure that is neither expected nor baseline is the fail outcome and exit 1" "$OUTCOME" 1:fail
+eq "JRN-004 the fail outcome lists the new failure" "$(test_detail '.tests.failed | index("suite.d_test") != null')" true
+
+junit_stub 1
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type noreport --spec-dir "$OUTCOME_SPEC_DIR" --task-id gate-noreport --exclude-unfinished 2>"$T/noreport.err"); rc=$?
+eq "JRN-005 with no test_report and unfinished tasks excluded, a failing test exits 1 with the fail outcome" \
+  "$rc:$(jq -r '.results[] | select(.key == "test") | .status' <<<"$out")" 1:fail
+check "JRN-005 neither the record nor stderr mentions unscoped" \
+  '! grep -q unscoped <<<"$out" && ! grep -q unscoped "$T/noreport.err" && ! grep -q unscoped "$JUNIT_REPO/$OUTCOME_SPEC_DIR/artifacts/gate-noreport/toolchain.json"' \
+  "$out $(cat "$T/noreport.err")"
+# shellcheck disable=SC2034  # read inside the eval'd check strings below
+rt_help=$("$RT" -h)
+check "JRN-005 the run-toolchain.sh header no longer mentions unscoped" '! grep -q unscoped <<<"$rt_help"'
+check "JRN-005 the run-toolchain.sh header documents the test_report and reuse_inert profile keys" \
+  'grep -q test_report <<<"$rt_help" && grep -q reuse_inert <<<"$rt_help"'
+
+BASELINE_LIST=$JUNIT_REPO/.workflow/specs/014-base/artifacts/baseline/test-failures.txt
+junit_stub 1 "$(junit_report ok_test base_test:fail)"
+"$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir .workflow/specs/014-base --task-id baseline >/dev/null 2>&1
+eq "JRN-006 the baseline capture lists the test failing at the base" "$(cat "$BASELINE_LIST" 2>/dev/null)" suite.base_test
+run_junit_case --spec-dir .workflow/specs/014-base --task-id gate-3.9-w1 --exclude-unfinished
+eq "JRN-006 a gate where only that test fails passes with the baseline outcome" "$OUTCOME" 0:baseline
+check "JRN-006 the gate's digest names the baseline failure" 'jq -e ".digest | contains(\"suite.base_test\")" <<<"$OUT_JSON" >/dev/null' "$OUT_JSON"
+
+PHASE1_SPEC_DIR=.workflow/specs/016-phase1
+PHASE1_LIST=$JUNIT_REPO/$PHASE1_SPEC_DIR/artifacts/baseline/test-failures.txt
+setup_step "create the task records of spec 016-phase1" bash -c 'mkdir -p "$1" && printf -- "---\ntasks:\n  - {id: T1, status: done, work_type: junit, tests: [suite.done_test]}\n  - {id: T2, status: pending, work_type: junit, tests: [suite.own_test]}\n  - {id: T3, status: pending, work_type: junit, tests: [suite.other_test]}\n---\n" > "$1/tasks.md"' \
+  _ "$JUNIT_REPO/$PHASE1_SPEC_DIR"
+junit_stub 1 "$(junit_report done_test:fail own_test:fail other_test:fail base_test:fail)"
+"$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir "$PHASE1_SPEC_DIR" --task-id baseline >/dev/null 2>&1
+eq "JRN-006 the baseline capture leaves out failing tests that a task's tests selector names" "$(cat "$PHASE1_LIST" 2>/dev/null)" suite.base_test
+setup_step "list the Phase 1 tests of spec 016-phase1 in its baseline list" \
+  bash -c 'printf "suite.done_test\nsuite.own_test\nsuite.other_test\nsuite.base_test\n" > "$1"' _ "$PHASE1_LIST"
+junit_stub 1 "$(junit_report own_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id T2
+eq "JRN-004 a task's own still-red Phase 1 test fails its run even when the baseline list names it" "$OUTCOME" 1:fail
+junit_stub 1 "$(junit_report done_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id gate-3.9-w2 --exclude-unfinished
+eq "JRN-004 a done task's red Phase 1 test fails the gate even when the baseline list names it" "$OUTCOME" 1:fail
+junit_stub 1 "$(junit_report other_test:fail base_test:fail)"
+run_junit_case --spec-dir "$PHASE1_SPEC_DIR" --task-id T2
+eq "JRN-004 an unfinished task's red test is expected and an untasked listed test is baseline in another task's run" \
+  "$OUTCOME:$(test_detail '[.tests.expected, .tests.baseline]')" '0:baseline:[["suite.other_test"],["suite.base_test"]]'
+
+echo "== edge cases: a report the run cannot trust, a baseline run without a report, and placeholders in the descriptive keys"
+junit_stub 0
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J7
+eq "an exit of 0 that leaves no report at the test_report path is interrupted, so a wrong path fails visibly" "$OUTCOME" 1:interrupted
+junit_stub 0 '<testsuites><testsuite name="suite"><testcase classname="suite" name="skipped_test"><skipped/></testcase></testsuite></testsuites>'
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J8
+eq "a report whose only test was skipped is the empty outcome" "$OUTCOME" 1:empty
+junit_stub 1 "$(junit_report a_test)"
+run_junit_case --spec-dir "$OUTCOME_SPEC_DIR" --task-id J9
+eq "a nonzero exit with no failing test in the report is the fail outcome" "$OUTCOME" 1:fail
+NOREPORT_BASELINE=$JUNIT_REPO/.workflow/specs/015-noreport/artifacts/baseline/test-failures.txt
+junit_stub 1
+"$RT" --cwd "$JUNIT_REPO" --work-type noreport --spec-dir .workflow/specs/015-noreport --task-id baseline >/dev/null 2>&1
+check "a baseline run without test_report writes a single # line naming the missing key instead of test ids" \
+  '[ "$(grep -c . "$NOREPORT_BASELINE")" = 1 ] && grep -q "^# .*test_report" "$NOREPORT_BASELINE"' "$(cat "$NOREPORT_BASELINE" 2>/dev/null)"
+printf '## Toolchain\n```yaml\ntest: "true"\ntest_report: "TODO: the JUnit report path"\n```\n' > "$JUNIT_REPO/.workflow/profiles/todo-report.md"
+printf '## Toolchain\n```yaml\ntest: "true"\nreuse_inert: ["docs/**", "TODO: the paths no test reads"]\n```\n' > "$JUNIT_REPO/.workflow/profiles/todo-inert.md"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-report --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD3 2>&1); rc=$?
+check "a test_report still set to a TODO: placeholder is refused with exit 2, naming the key, before anything runs" \
+  '[ $rc -eq 2 ] && grep -qF "key '"'"'test_report'"'"'" <<<"$out" && [ ! -e "$JUNIT_REPO/$OUTCOME_SPEC_DIR/artifacts/TD3" ]' "rc=$rc $out"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-inert --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD4 2>&1); rc=$?
+check "a reuse_inert list holding a TODO: placeholder is refused with exit 2, naming the key" \
+  '[ $rc -eq 2 ] && grep -qF "key '"'"'reuse_inert'"'"'" <<<"$out"' "rc=$rc $out"
+out=$("$RT" --cwd "$JUNIT_REPO" --work-type todo-report --spec-dir "$OUTCOME_SPEC_DIR" --task-id TD5 --skip test 2>&1); rc=$?
+eq "a test_report placeholder is not refused when the test key is skipped" "$rc" 0
+
+echo "== a run stopped by a signal leaves no passing record behind"
+SIG_JSON=$JUNIT_REPO/$OUTCOME_SPEC_DIR/artifacts/SIG/toolchain.json
+SLOW_STARTED=$T/slow-started
+SLOW_PID=$T/slow-pid
+junit_stub 0 "$(junit_report a_test)"
+"$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir "$OUTCOME_SPEC_DIR" --task-id SIG >/dev/null 2>&1
+eq "the run before the signal leaves a passing record" "$(jq -r .status "$SIG_JSON" 2>/dev/null)" pass
+cat > "$JUNIT_STUB" <<STUB
+#!/usr/bin/env bash
+sleep 5 &
+echo \$! > '$SLOW_PID'
+touch '$SLOW_STARTED'
+wait
+STUB
+# wait_for_path PATH : true once PATH exists, false after about 10 seconds without it.
+wait_for_path() {
+  local tries=0
+  while [ ! -e "$1" ]; do
+    [ "$tries" -lt 100 ] || return 1
+    sleep 0.1
+    tries=$((tries + 1))
+  done
+}
+"$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir "$OUTCOME_SPEC_DIR" --task-id SIG >/dev/null 2>&1 &
+rt_pid=$!
+if ! wait_for_path "$SLOW_STARTED"; then
+  kill -KILL "$rt_pid" 2>/dev/null
+  echo "setup failed: the slow test command did not start within 10 seconds"
+  exit 2
+fi
+kill -TERM "$rt_pid" 2>/dev/null
+# A run that ignores TERM is killed after 20 seconds, so the suite never hangs on it.
+tries=0
+while kill -0 "$rt_pid" 2>/dev/null && [ "$tries" -lt 200 ]; do
+  sleep 0.1
+  tries=$((tries + 1))
+done
+kill -KILL "$rt_pid" 2>/dev/null
+wait "$rt_pid"
+sig_rc=$?
+check "a run stopped by TERM exits non-zero" '[ "$sig_rc" -ne 0 ]' "rc=$sig_rc"
+check "a run stopped by TERM leaves no passing toolchain.json beside its partial toolchain.txt" \
+  '[ ! -f "$SIG_JSON" ] || [ "$(jq -r .status "$SIG_JSON" 2>/dev/null)" != pass ]' "$(cat "$SIG_JSON" 2>/dev/null)"
+[ ! -s "$SLOW_PID" ] || kill "$(cat "$SLOW_PID")" 2>/dev/null
 
 # The modules that read `tree` describe it as the script builds it: rules.md and the profiles count, so a 5.3 edit to them re-runs.
 # shellcheck disable=SC2034  # read inside the eval'd check strings below

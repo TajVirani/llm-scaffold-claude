@@ -1,0 +1,3 @@
+.agents/hooks/post-implementation-audit.sh
+.agents/skills/feature-workflow/scripts/run-toolchain.sh
+tests/scripts/run-toolchain.sh

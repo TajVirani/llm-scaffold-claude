@@ -5,6 +5,9 @@
 #   layout (JRN-### / untagged dirs, retry suffix, name clash counter, base64 bodies decoded, report copy, index JSON), profile
 #   e2e_report key, re-run into a task dir replaces earlier output, in-flight spec choice by latest .step, a scratch worktree cwd under .workflow/.worktrees/ -> the checkout it sits in,
 #   failure event (PostToolUseFailure payload: error, no tool_response; hookEventName echoed), silence (non-Bash, unrelated command, no .workflow/specs/), notices (missing / stale report, no in-flight spec), fail-safe exit 0, shellcheck.
+# Fixture: built only inside the suite's temp dir (the worktree exclude goes to the fixture repository's own git directory,
+#   whatever directory the suite starts in); a failing setup step stops the suite with "setup failed: <step>" and exit 2.
+#   hooks/evidence-capture-fixture runs this suite from a watched checkout to prove both.
 # shellcheck disable=SC2016,SC2329  # check expressions (and the helpers they call) are single-quoted and eval'd on purpose
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -12,31 +15,32 @@ preflight
 
 new_workdir
 P=$WORK/proj
-make_fixture_repo "$P"
+setup_step "build the fixture repository $P" make_fixture_repo "$P"
 HOOK=$P/.agents/hooks/evidence-capture.sh
 EX=$P/.agents/skills/project-setup/assets/profiles/examples
 
 mkspec() { # mkspec NAME STATUS [UPDATED_AT]
-  mkdir -p "$P/.workflow/specs/$1"
-  printf -- '---\nstatus: %s\nbaseline_revision: ""\n---\n# %s\n' "$2" "$1" >"$P/.workflow/specs/$1/spec.md"
+  mkdir -p "$P/.workflow/specs/$1" &&
+    printf -- '---\nstatus: %s\nbaseline_revision: ""\n---\n# %s\n' "$2" "$1" >"$P/.workflow/specs/$1/spec.md" || return 1
   if [ -n "${3:-}" ]; then printf 'step: "3.10"\nupdated_at: "%s"\n' "$3" >"$P/.workflow/specs/$1/.step"; fi
 }
-mkspec 001-old in-progress 2026-10-01T10:00:00Z
-mkspec 002-live in-progress 2026-10-15T12:00:00Z
-mkspec 003-shipped "done" 2026-10-16T00:00:00Z
-mkdir -p "$P/.workflow/specs/work-backlog" "$P/.workflow/profiles"
-cp "$EX/e2e-browser.md" "$P/.workflow/profiles/e2e-browser.md"
-printf '.workflow/specs/*/.step\ntest-results/\n' >"$P/.gitignore"
-git_commit_all "$P" fixture
+# write_file PATH TEXT : write TEXT to PATH, creating its folder, so one setup_step covers both.
+write_file() { mkdir -p "$(dirname "$1")" && printf '%s\n' "$2" >"$1"; }
+setup_step "write spec 001-old" mkspec 001-old in-progress 2026-10-01T10:00:00Z
+setup_step "write spec 002-live" mkspec 002-live in-progress 2026-10-15T12:00:00Z
+setup_step "write spec 003-shipped" mkspec 003-shipped "done" 2026-10-16T00:00:00Z
+setup_step "create the backlog and profile folders" mkdir -p "$P/.workflow/specs/work-backlog" "$P/.workflow/profiles"
+setup_step "copy the e2e-browser example profile" cp "$EX/e2e-browser.md" "$P/.workflow/profiles/e2e-browser.md"
+setup_step "write the fixture .gitignore" write_file "$P/.gitignore" $'.workflow/specs/*/.step\ntest-results/'
+setup_step "commit the fixture" git_commit_all "$P" fixture
 
 # Playwright output files referenced by the report (absolute paths, as Playwright writes them).
 OUT=$P/test-results/e2e
-mkdir -p "$OUT/jrn1" "$OUT/jrn2" "$OUT/plain"
-echo png1 >"$OUT/jrn1/test-failed-1.png"
-echo zip1 >"$OUT/jrn1/trace.zip"
-echo png1r >"$OUT/jrn1/retry1.png"
-echo png2 >"$OUT/jrn2/test-finished-1.png"
-echo png3 >"$OUT/plain/test-failed-1.png"
+setup_step "write the Playwright output files" write_file "$OUT/jrn1/test-failed-1.png" png1
+setup_step "write the Playwright output files" write_file "$OUT/jrn1/trace.zip" zip1
+setup_step "write the Playwright output files" write_file "$OUT/jrn1/retry1.png" png1r
+setup_step "write the Playwright output files" write_file "$OUT/jrn2/test-finished-1.png" png2
+setup_step "write the Playwright output files" write_file "$OUT/plain/test-failed-1.png" png3
 b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
 CONSOLE=$(b64 'pageerror: boom')
 NET=$(b64 '500 GET http://localhost:3000/api/cards')
@@ -76,7 +80,7 @@ write_report() {
           { retry: 0, status: "passed", attachments: [
             {name: "screenshot", contentType: "image/png", path: "/nonexistent/never-copied.png"} ] } ] } ] } ] } ] }' >"$root/$rel"
 }
-write_report "$P"
+setup_step "write the Playwright JSON report in $P" write_report "$P"
 
 # hook COMMAND [CWD] [TOOL] : run the hook on a PostToolUse(Bash) payload; sets out and rc.
 hook() {
@@ -192,10 +196,12 @@ clean_art
 
 # --- scratch worktree: report in the worktree, evidence in the checkout it sits in ------------------------------------------------------------
 # A scratch worktree (the 1.4 known-bad build) under the spec checkout's agent worktree folder, kept out of git as the install block does.
-echo '.workflow/.worktrees/' >> "$(git -C "$P" rev-parse --git-common-dir)/info/exclude"
+setup_step "keep the agent worktree folder out of git in $P" exclude_from_git "$P" '.workflow/.worktrees/'
+check "the worktree folder is excluded in the fixture repository's own git directory" \
+  'grep -qxF ".workflow/.worktrees/" "$P/.git/info/exclude"'
 SCRATCH=$P/.workflow/.worktrees/scratch
-git -C "$P" worktree add -q --detach "$SCRATCH" HEAD
-write_report "$SCRATCH"
+setup_step "add the scratch worktree $SCRATCH" git -C "$P" worktree add -q --detach "$SCRATCH" HEAD
+setup_step "write the Playwright JSON report in $SCRATCH" write_report "$SCRATCH"
 mv "$P/test-results/e2e-results.json" "$WORK/main-report.json"
 hook 'npx playwright test' "$SCRATCH"
 D=$(art 002-live)
@@ -254,9 +260,9 @@ clean_art
 
 # --- no workflow ----------------------------------------------------------------------------------------------------------------
 Q=$WORK/plain
-git_init_repo "$Q"
-copy_agents "$Q"
-write_report "$Q"
+setup_step "create the plain repository $Q" git_init_repo "$Q"
+setup_step "copy .agents/ into $Q" copy_agents "$Q"
+setup_step "write the Playwright JSON report in $Q" write_report "$Q"
 pl=$(jq -cn --arg d "$Q" '{cwd:$d,hook_event_name:"PostToolUse",tool_name:"Bash",tool_input:{command:"npx playwright test"}}')
 out=$(printf '%s' "$pl" | bash "$Q/.agents/hooks/evidence-capture.sh" 2>/dev/null); rc=$?
 check "project without .workflow/specs/: silent" '[ "$rc" = 0 ] && [ -z "$out" ]'

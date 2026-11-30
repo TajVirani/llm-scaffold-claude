@@ -1,0 +1,22 @@
+== lint: git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+run-all: no suite covers test-results/harness.xml
+== scripts/check-pr-body
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/move-to-done
+== scripts/run-all-selection
+== lint/review-escalation-docs
+
+== summary
+PASS scripts/check-pr-body                  passed=47   failed=0   skipped=0   xfail=0   9s
+PASS scripts/check-review-findings          passed=134  failed=0   skipped=0   xfail=0   7s
+PASS scripts/check-task-result              passed=149  failed=0   skipped=0   xfail=0   17s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   38s
+PASS scripts/run-all-selection              passed=96   failed=0   skipped=0   xfail=0   45s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   3s
+TOTAL passed=610 failed=0 skipped=0 xfail=0 (6 suites)
+== test exit 0
+

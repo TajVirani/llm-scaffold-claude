@@ -33,3 +33,7 @@ Found by the module audit for spec 00014. No step runs these scripts on a Done s
 ## Out of scope
 
 - Allowing launches or task PRs against Done specs (see `launch-against-done-spec.md`).
+
+## Later requests
+
+- .workflow/specs/00027-resumable-close, 0.4.6: spec-worktree.sh builds the branch from the folder basename, so a Done spec renamed old_NNN-slug by tracker adoption gets spec/old_NNN-slug; same concept, rename happens after closes.
