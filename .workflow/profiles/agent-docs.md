@@ -33,7 +33,7 @@ boundary: ""    # e.g. depcruise --config .workflow/tools/boundaries/dependency-
 test: "tests/run-all.sh --junit test-results/harness.xml"
 test_scoped: 'tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml' # in place of test in an agent worktree or while Phase 1 tests of unfinished tasks are excluded: the task's own suites plus the suites covering its changed files, minus the excluded ones; the whole harness runs only at the 3.9 gate
 test_report: "test-results/harness.xml" # JUnit report test and test_scoped write (gitignored); run-toolchain.sh reads it for the test outcomes
-reuse_inert: ["README.md", "PLAN/**", "*.html"] # paths no test or lint reads; a change only to these reuses an earlier test pass
+reuse_inert: ["*.html"] # paths no test or lint reads; a change only to these reuses an earlier test pass
 e2e: ""         # run at 3.10 by the orchestrator (run-toolchain.sh --e2e); empty outside e2e work types, e.g. npx playwright test
 # Descriptive keys (not commands; run-toolchain.sh never runs them):
 serve: ""       # start command for the built app, used by review-targets (4.3), e.g. npm run start
