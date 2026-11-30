@@ -31,6 +31,10 @@ new_workdir
 fake_trackers_install "$WORK/tracker"
 P=$WORK/project
 tracker_project "$P" gitlab
+# The missing-blob case below moves one loose object file out of the store, so nothing may pack objects behind the suite's
+# back: a commit starts git's automatic maintenance in the background, which can still be running when that case starts.
+git -C "$P" config gc.auto 0
+git -C "$P" config maintenance.auto false
 NSN_REL=.agents/skills/feature-workflow/scripts/next-spec-number.sh
 
 # spec_folder DIR NAME STATUS : a spec folder NAME in DIR's specs folder, with a spec.md holding STATUS and a title.
@@ -135,6 +139,14 @@ git -C "$P" checkout -q -- .workflow/initiatives/001-ini/initiative.md
 
 # An offline partial clone or a damaged object store lists a branch's initiative.md but cannot read it; the blob is moved
 # out of the object store for one run and then put back.
+# A pack can only exist here if something outside the suite packed the store, so unpack every pack first: then the blob is
+#   a loose file whatever ran before.
+for pack in "$P"/.git/objects/pack/*.pack; do
+  [[ -e $pack ]] || continue
+  mv "$pack" "$WORK/unpack.pack"
+  rm -f "${pack%.pack}".*
+  git -C "$P" unpack-objects -q <"$WORK/unpack.pack"
+done
 BRANCH_BLOB=$(git -C "$P" rev-parse initiative/002-branchy:.workflow/initiatives/002-branchy/initiative.md)
 BRANCH_BLOB_FILE=$(git -C "$P" rev-parse --git-path "objects/${BRANCH_BLOB:0:2}/${BRANCH_BLOB:2}")
 case $BRANCH_BLOB_FILE in /*) ;; *) BRANCH_BLOB_FILE=$P/$BRANCH_BLOB_FILE ;; esac
