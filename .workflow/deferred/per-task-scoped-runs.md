@@ -41,4 +41,4 @@ On a spec with unfinished tasks, each implementation agent's 3.5 toolchain and s
 
 ## Later requests
 
-- .workflow/specs/00023-test-purpose-and-surface, 5.9: all three profiles now carry `test_scoped` (00022), so this item's premise is stale; what remains is load: four parallel task stop audits ran 26-32 suites each under load 12-17 and tripped the 600 s agent stall watchdog five times (00023 report.md); limit concurrent task toolchain runs, or refresh this item.
+- .workflow/specs/done/00023-test-purpose-and-surface, 5.9: all three profiles now carry `test_scoped` (00022), so this item's premise is stale; what remains is load: four parallel task stop audits ran 26-32 suites each under load 12-17 and tripped the 600 s agent stall watchdog five times (00023 report.md); limit concurrent task toolchain runs, or refresh this item.

@@ -1,0 +1,67 @@
+{
+  "status": "fail",
+  "task_id": "wording-p1",
+  "work_type": "shell-scripts",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/profiles/shell-scripts.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/specs/done/00023-test-purpose-and-surface/artifacts/wording-p1",
+  "tree": "b333bb193ce0748d3e2ae1ab804634b7e1cafe66",
+  "ran_at": "2026-11-30T18:43:43Z",
+  "ran": 2,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "failing tests: tests/scripts/initiative-conversion.sh tests/hooks/audit-sync-resume.sh tests/hooks/codex-shim.sh tests/lint/workflow-load-size.sh",
+      "tests": {
+        "ran": 86,
+        "failed": [
+          "tests/scripts/initiative-conversion.sh",
+          "tests/hooks/audit-sync-resume.sh",
+          "tests/hooks/codex-shim.sh",
+          "tests/lint/workflow-load-size.sh"
+        ],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": "Toolchain failed for task wording-p1 (1 of 2 commands). Fix these in the same context, then stop again.\nFull output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/specs/done/00023-test-purpose-and-surface/artifacts/wording-p1/toolchain.txt\n\n[test] tests/run-all.sh --junit test-results/harness.xml exited 1 (failing tests: tests/scripts/initiative-conversion.sh tests/hooks/audit-sync-resume.sh tests/hooks/codex-shim.sh tests/lint/workflow-load-size.sh). Last 40 lines:\nPASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   36s\nPASS hooks/codex-adapters                   passed=97   failed=0   skipped=0   xfail=0   210s\nPASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   46s\nFAIL hooks/codex-shim                       passed=32   failed=2   skipped=0   xfail=0   145s\nPASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   70s\nPASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   85s\nPASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   111s\nPASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   94s\nPASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   111s\nPASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   846s\nPASS hooks/write-guards                     passed=90   failed=0   skipped=0   xfail=0   297s\nPASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   10s\nPASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   4s\nPASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s\nPASS lint/done-folder-docs                  passed=16   failed=0   skipped=0   xfail=0   2s\nPASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   24s\nPASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   5s\nPASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s\nPASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   15s\nPASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   5s\nPASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   63s\nPASS lint/pr-quality-docs                   passed=31   failed=0   skipped=0   xfail=0   7s\nPASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   26s\nPASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   39s\nPASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   10s\nPASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   10s\nPASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s\nPASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   6s\nPASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   4s\nPASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   103s\nPASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   17s\nPASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s\nPASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   2s\nPASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   2s\nPASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   6s\nPASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s\nFAIL lint/workflow-load-size                passed=13   failed=1   skipped=0   xfail=0   18s\nPASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s\nTOTAL passed=5060 failed=8 skipped=0 xfail=0 (86 suites)\nFAILED suites: scripts/initiative-conversion hooks/audit-sync-resume hooks/codex-shim lint/workflow-load-size\n"
+}

@@ -1,0 +1,34 @@
+status: done
+summary: "The verification-plan template's Journeys table now has Purpose (changed, preserved, fault) and Surface (harness, cli, api, browser, existing) columns, with rules for fault rows and for linking an existing check. Discovery 0.5.2 asks for purpose and surface, picks the cheapest surface that crosses the journey's boundary and links an existing check instead of a new test. Task-breakdown 2.5 step 3 and the task template carry each journey's id, purpose and surface into the acceptance criteria."
+task_id: "T2"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00023-test-purpose-and-surface/.workflow/.worktrees/s00023_t2"
+branch: "task/00023-test-purpose-and-surface/T02-plan-carries-purpose-and-surface"
+base_commit: "74cdd0190ccbd471a7345ee06cb4046246e93515"
+head_commit: "bfd2eb29c3b42356aced7572051a10ad1392a8f7"
+files_changed:
+  - ".agents/skills/feature-workflow/assets/verification-plan.md"
+  - ".agents/skills/feature-workflow/modules/discovery-impact.md"
+  - ".agents/skills/feature-workflow/modules/task-breakdown.md"
+  - ".agents/skills/feature-workflow/assets/task.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/test-purpose-plan-docs; FAIL lint/test-purpose-plan-docs passed=3 failed=8 (e.g. FAIL JRN-001 the 0.5.2 Journeys step asks for a Purpose and a Surface)"
+  green: "tests/run-all.sh --suite lint/test-purpose-plan-docs; PASS passed=11 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00023-test-purpose-and-surface --task-id T2 --cwd <worktree>; exit 0, lint pass, scoped test pass (26 suites ran, 0 failed, lint/workflow-load-size passed)"
+  toolchain: ".workflow/specs/done/00023-test-purpose-and-surface/artifacts/T2/toolchain.txt (pass)"
+considered_not_built:
+  - "Rewording the Journeys section comment 'End-to-end paths through the running application': harness-surface journeys fit it loosely, but changing it was not needed for the task"
+  - "Changing verification-setup 1.3 to build a browser suite only for browser journeys: that is a build-step rule outside this task's predicted files; the template rule now says the browser suite is built from the browser-surface journeys"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description is added or changed; only module, asset and template bodies"}
+  - {item: 2, verdict: not-applicable, note: "no agent definition is added or changed"}
+  - {item: R1, verdict: not-applicable, note: "markdown only; no code names added"}
+  - {item: R2, verdict: not-applicable, note: "no code workaround or trade-off added"}
+  - {item: R3, verdict: not-applicable, note: "no code comments added"}
+  - {item: R4, verdict: pass, note: "verification-plan.md template comment names steps and columns, no decision ids or spec paths"}
+  - {item: R5, verdict: pass, note: "template rules define harness as unit or integration test and each purpose in plain words"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exited 0"}
