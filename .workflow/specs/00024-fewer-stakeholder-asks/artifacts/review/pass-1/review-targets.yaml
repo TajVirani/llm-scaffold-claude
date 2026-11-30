@@ -1,0 +1,51 @@
+lens: review-targets
+status: "done"
+blocked_reason: ""
+baseline_revision: "fce72b6741a21209308fec5ad969992aa3215fa0"
+head: "707e71fde44cae7acb63103f16c38b605773af41"
+measurements:
+  - target: "Script lint clean"
+    kind: "errors"
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "lint key of .workflow/profiles/shell-scripts.md (resolved from the profile; the Targets row names the key, not a literal command)"
+    measured: "exit 0, no shellcheck or comment-lint findings"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: ""
+  - target: "Test lint clean"
+    kind: "errors"
+    threshold: "exit 0"
+    command: "lint key of .workflow/profiles/test-harness.md (resolved from the profile; the Targets row names the key, not a literal command)"
+    measured: "exit 0, no shellcheck or comment-lint findings"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: ""
+  - target: "Doc lints clean"
+    kind: "errors"
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "exit 0; all four suites PASS: lint/frontmatter 39 passed, lint/step-list 36 passed, lint/symlinks 41 passed, lint/upstream-lineage 13 passed; 0 failed in each"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Load budget kept"
+    kind: "performance"
+    threshold: "exit 0: new-feature start at most 45000 bytes, implementation resume at most 55000"
+    command: "tests/run-all.sh --suite lint/workflow-load-size"
+    measured: "new-feature start 41371 bytes (limit 45000); implementation resume 54947 bytes (limit 55000)"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/review/pass-1/targets/load-budget-kept-verbose.txt"
+    reason: "The byte totals are printed to the suite log, which the runner deletes on exit without -v. The exact command was run first (load-budget-kept.txt, exit 0, totals not shown); the same suite was rerun once with -v (load-budget-kept-verbose.txt, exit 0) to read the totals."
+findings: []
+checked:
+  - "Script lint clean"
+  - "Test lint clean"
+  - "Doc lints clean"
+  - "Load budget kept"
+not_checked:
+  - "serve: no serve/serve_ready pair in .workflow/profiles/agent-docs.md (both empty); no build started, so no build measurements were taken"
+  - "Lint key commands (Script lint clean, Test lint clean) were run with the isolation values exported inline, not sourced from isolation.env: the sandbox refused sourcing. Neither lint reads WF_* values."

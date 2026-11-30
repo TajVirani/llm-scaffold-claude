@@ -138,3 +138,18 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Answer: "Approve (Recommended)"
 - 2.2: every slice specifiable from spec.md, design-log.md and verification-plan.md.
 - Size: 5 of 10 tasks, about 10 of 30 non-test files predicted; within.
+
+## 2026-11-30 Triage, review pass 1
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F1 | RE-1, RS-3 | 2.1 and 1.2 now log a Breakdown entry, but `assets/design-log.md` still has only the "Breakdown quiz" shape, whose lines (Asked at, Slices approved, Decision as approved) record an approval that no longer happens. | medium | `assets/design-log.md:178` vs task-breakdown 2.1 and verification-setup 1.2 after T2; data-model promised the Breakdown entry. Agents logging a breakdown follow a shape for a quiz. | patch (rework, T1) |
+| F2 | RS-2 | The `Shown:` line is added to an Assumed entry written earlier, against the template's "Append only. Never edit or delete an earlier entry."; following the template instead leaves no assumption marked shown. | medium | `assets/design-log.md` header rule vs the Assumed comment (line 88). Smallest fix in the spec's intent: the update that shows assumptions appends one Shown entry naming them, and the Assumed shape points to that entry instead of gaining a line later. | patch (rework, T1) |
+| F3 | RE-2, RS-4 | Text naming the removed breakdown quiz and stakeholder-approved parallel_with remains in files no task predicted: `assets/spec.md:12,36`, `assets/work-backlog.md:5,11`, `assets/tasks.md:17,91`, `modules/discovered-work.md:19,128,155`, `modules/implementation-waves.md:99`, `project-setup/assets/docs/rules.md:54`, and the headers and labels of `scripts/task-waves.sh` and `scripts/budget-check.sh`; repeats retrospective 00023 L4 and RL-003. | medium | The end-state lens's search at HEAD lists each line; verification-plan End state: "breakdown quiz" no longer names an ask. | patch (rework, T2, for the Markdown; the two script headers applied directly, F5) |
+| F4 | RS-1 | The one-goal merge rule is restated in questioning-loop Entry and in deeper-prompt SKILL.md besides 0.3.19, and the new lints require the copies; repeats RL-008. | medium | Quoted lines; RL-008 (one home per rule). Graded medium: today the copies agree; a later edit to one would drift. Fix: Entry and the skill point to 0.3.19 by name, and the two lints check the pointer instead of the copy. | patch (rework, T3 for the loop and one-goal-docs; T4 for the skill and deeper-prompt-goal-docs) |
+| F5 | RE-2 | The headers of `scripts/task-waves.sh` and `scripts/budget-check.sh` describe the breakdown quiz and approved parallel_with. | low | Quoted header lines. Comment and label wording only. | patch (comment, applied directly) |
+| F6 | RE-2 | GLOSSARY.md:210 and :218 (Size budget) say a split is offered "in the breakdown quiz". | low | Quoted lines; the split is still asked (spec constraint), only the quiz is gone. The glossary is Tier A. | proposal P2 |
+
+Failed lenses: none
+Gaps: the lenses' not_checked and not_verifiable lines (whether agents follow the new asking rule in a live run, end-state lens; the review-lesson sweep beyond the changed files, standards lens).
+Outcome: rework 1 of 5

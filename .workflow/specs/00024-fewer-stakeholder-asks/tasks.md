@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Assumptions shown and standing"
-    status: done
+    status: in-progress
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
@@ -19,7 +19,7 @@ tasks:
     pr: null
   - id: T2
     title: "Breakdown shown, not quizzed"
-    status: done
+    status: in-progress
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
@@ -36,7 +36,7 @@ tasks:
     pr: null
   - id: T3
     title: "One goal, one question"
-    status: done
+    status: in-progress
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
@@ -53,7 +53,7 @@ tasks:
     pr: null
   - id: T4
     title: "Deeper prompt rides the one question"
-    status: done
+    status: in-progress
     capability: CAP-NEW-standing-assumptions
     depends_on: []
     touches_core: false
