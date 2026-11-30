@@ -48,7 +48,7 @@ Tool audit (3.5) per task:
 
 ## Journeys
 
-<!-- One row per JRN-### in verification-plan.md. Result: the journey's outcome in the run's evidence-index.json. Evidence: its folder path as plain text, never a link. -->
+<!-- One row per journey in the spec verification plan. Result: the journey outcome in the run evidence index. Evidence: its folder path as plain text, never a link, because that evidence is gitignored. -->
 
 | Journey | Result | Evidence (local path) |
 | --- | --- | --- |
