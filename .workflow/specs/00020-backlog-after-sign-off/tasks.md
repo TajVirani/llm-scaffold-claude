@@ -132,7 +132,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T5]
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "check-write.sh --cwd --path --proposed, driven by tests/scripts/check-write-paths.sh (00020 JRN-001 to JRN-004)"
     file: tasks/T08-done-spec-check-args.md
@@ -148,7 +148,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "hooks"
     seam: "shell-scripts lint (check-comments.sh reads the header); tests/hooks/codex-adapters.sh still passes"
     file: tasks/T09-codex-patch-purpose.md
@@ -164,7 +164,7 @@ tasks:
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T7]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "step-file text read by tests/lint/done-folder-docs.sh (00020 JRN-006, JRN-009)"
     file: tasks/T10-late-line-ask-docs.md
