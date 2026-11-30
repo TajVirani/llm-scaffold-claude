@@ -1,2 +1,1 @@
-tests/hooks/codex-adapters.sh
 tests/lint/done-folder-docs.sh

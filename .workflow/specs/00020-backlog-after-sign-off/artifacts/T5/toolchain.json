@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t5/.workflow/profiles/shell-scripts.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t5",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/00020-backlog-after-sign-off/artifacts/T5",
-  "tree": "b65b9137b73c194214eaa7919ea728461b9f3734",
-  "ran": 1,
+  "tree": "0ebdf009d65ab9dce4ceeed8f87272d521667523",
+  "ran": 2,
   "results": [
     {
       "key": "lint",
@@ -42,11 +42,10 @@
       "exit_code": 0,
       "scoped": true,
       "own": 1,
-      "excluded": 2,
-      "changed": 4,
-      "reused_from": "T5",
-      "reason": "no code changed since that run: only comments and docs differ"
+      "excluded": 1,
+      "changed": 2
     }
   ],
-  "digest": ""
+  "digest": "",
+  "reused_from": "T5"
 }

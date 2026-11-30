@@ -1,0 +1,37 @@
+status: done
+summary: "Rework 2: the late-line logging and commit rule now lives only in discovered-work 00.26's done spec variant (design-log entry before the move, Evidence suffix after it, both commit-workflow-data.sh commands with --cwd, the after-merge git commit and the 'until the merge' meaning), and it no longer defers to 5.8. Sign-off 5.8 keeps the chat ruling plus one pointer sentence ('Keep makes it one well-formed - [open] line, kept by the stakeholder at 5.8: add, log and commit it through 00.26's done spec variant'), so the existing JRN-006 'kept by the stakeholder at' and 'one well-formed' checks hold unchanged. The JRN-009 checks in done-folder-docs.sh that read 5.8's copied command and subject now check 5.8's pointer and that 5.8 holds no copy of the commit command; the commit-workflow-data.sh header's Called by line, made stale by the move, now names 00.26's done spec variant (outside the predicted files)."
+task_id: T7
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t7"
+branch: task/00020-backlog-after-sign-off/T07-late-line-docs
+base_commit: 00a8f291a0631f3f8b33a5285ae5f95608b8ed5e
+head_commit: 0c98c9719d4c6cb764f40fc62df72a224854a672
+files_changed:
+  - .agents/skills/feature-workflow/modules/discovered-work.md
+  - .agents/skills/feature-workflow/modules/sign-off.md
+  - .agents/skills/feature-workflow/scripts/commit-workflow-data.sh
+  - tests/lint/done-folder-docs.sh
+tests_added:
+  - {file: tests/lint/done-folder-docs.sh, test: "00020 JRN-009 sign-off 5.8 points to 00.26's done spec variant for keeping a late line", kind: behaviour}
+  - {file: tests/lint/done-folder-docs.sh, test: "00020 JRN-009 sign-off 5.8 leaves the late-line commit command to 00.26's done spec variant", kind: negative}
+  - {file: tests/lint/done-folder-docs.sh, test: "00020 JRN-009 discovered-work 00.26 uses the subject Workflow data for NNN-slug: keep B<n> for later", kind: behaviour}
+evidence:
+  red: "bash tests/lint/done-folder-docs.sh; FAIL 00020 JRN-009 sign-off 5.8 leaves the late-line commit command to 00.26's done spec variant (RESULT passed=27 failed=1)"
+  green: "bash tests/lint/done-folder-docs.sh; RESULT passed=28 failed=0; tests/run-all.sh --suite lint/stakeholder-asks-docs 100/100, lint/review-escalation-docs 88/88, lint/step-list 36/36; bash tests/lint/workflow-load-size.sh 14/14"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00020-backlog-after-sign-off --task-id T7 --cwd \"$PWD\"; test pass, TOTAL passed=1114 failed=0 (27 suites)"
+  toolchain: ".workflow/specs/00020-backlog-after-sign-off/artifacts/T7/toolchain.txt (pass)"
+considered_not_built:
+  - "sign-off.md 5.9 line 'once the spec is done, only as 5.8 says': a pointer to 5.8's ruling, not a copy of the rule; outside this patch"
+  - "Keeping 5.8's guard sentence ('the write guard admits that one appended line'): 00.26 already states the guard's done-spec rule, so it was a second home and was cut"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "No skill description added or changed"}
+  - {item: 2, verdict: not-applicable, note: "No agent added"}
+  - {item: R1, verdict: pass, note: "Lint check names state the behaviour (5.8 points to / leaves the command to 00.26's done spec variant)"}
+  - {item: R2, verdict: pass, note: "The one comment added in done-folder-docs.sh gives the why (a copy in 5.8 drifts)"}
+  - {item: R3, verdict: pass, note: "No comment cites a decision record, task id or document path"}
+  - {item: R4, verdict: pass, note: "Doc text in plain sentences; the duplicated 'before running the move' phrase was removed in discovered-work.md 00.26"}
+  - {item: R5, verdict: pass, note: "No dead code; the replaced 5.8 checks were removed, not left beside the new ones"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exits 0"}

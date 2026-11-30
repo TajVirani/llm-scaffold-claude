@@ -1,2 +1,1 @@
 tests/scripts/commit-workflow-data.sh
-tests/hooks/codex-adapters.sh

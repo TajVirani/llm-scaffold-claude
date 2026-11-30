@@ -74,7 +74,7 @@ tasks:
     issue: null
   - id: T5
     title: "Done-spec backlog check in its own sourced file"
-    status: in-progress
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T1]
     touches_core: false
@@ -110,7 +110,7 @@ tasks:
     issue: null
   - id: T7
     title: "Late-line commit route and wording in the step files"
-    status: in-progress
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T2]
     touches_core: false

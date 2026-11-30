@@ -1,4 +1,2 @@
-.agents/skills/feature-workflow/scripts/_done-backlog.sh
-.agents/skills/feature-workflow/scripts/check-write.sh
-.agents/skills/feature-workflow/scripts/commit-workflow-data.sh
+PROVENANCE.md
 tests/scripts/check-write-paths.sh
