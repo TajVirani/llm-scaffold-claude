@@ -1,0 +1,2 @@
+.agents/skills/feature-workflow/scripts/_done-backlog.sh
+.agents/skills/feature-workflow/scripts/check-write.sh

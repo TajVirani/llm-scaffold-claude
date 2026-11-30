@@ -1,0 +1,10 @@
+== hooks/codex-adapters
+FAIL 00020 JRN-008 spec.md Add whose content cannot be built -> deny (fail closed)
+       rc=0 out=
+FAIL 00020 JRN-008 the spec.md Add deny comes from the content build, not the patch parse
+       reason: 
+
+== summary
+FAIL hooks/codex-adapters                   passed=108  failed=2   skipped=0   xfail=0   80s
+TOTAL passed=108 failed=2 skipped=0 xfail=0 (1 suites)
+FAILED suites: hooks/codex-adapters

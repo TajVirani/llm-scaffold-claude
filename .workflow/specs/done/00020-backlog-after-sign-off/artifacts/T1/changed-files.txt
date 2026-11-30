@@ -1,0 +1,2 @@
+.agents/skills/feature-workflow/scripts/check-write.sh
+.agents/skills/feature-workflow/scripts/status-transition.sh

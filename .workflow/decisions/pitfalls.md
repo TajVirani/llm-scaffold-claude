@@ -14,6 +14,12 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Call a fail-closed deny outside any `>file` redirect
+- What happened: under bash 3.2, the Codex guard's fail-closed EXIT trap printed its deny JSON while a `cmd >"$TMP/body"` redirect was still open, so the deny went into the file, the hook exited 0 with empty stdout, and a spec.md Add or Update whose content could not be built was allowed.
+- Where: `.agents/hooks/codex-write-guard.sh` (spec.md Add and Update paths)
+- Spec: .workflow/specs/done/00020-backlog-after-sign-off
+- Prevented by: the helper checks its own errors and calls `deny_json` outside any redirect; "00020 JRN-008" in `tests/hooks/codex-adapters.sh`
+
 ## Run an implementation task's own tests in the foreground, and commit before waiting
 - What happened: T1, T2 and T3 backgrounded their own toolchain or suite runs, then stalled until the host killed them ("no progress for 600s"); T1 and T2 left their edits uncommitted and no result file, so each needed a resume and T2's audit had to be run by the orchestrator.
 - Where: Phase 3 implementation launches (3.3), on a machine loaded by other specs' harness runs

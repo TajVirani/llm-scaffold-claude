@@ -8,14 +8,21 @@
 #     --agent     pass it when the payload carries agent_id (only sub-agent calls do; verified on Claude Code 2.1.300). Its value is used in the message only.
 #     --proposed  file holding the full content the write would produce: for spec.md, denied if it changes `status`
 #                 or `blocked_condition`, which only status-transition.sh may change; for a profile edited at 3.3-3.5, denied
-#                 if it changes anything outside the `## Toolchain` section.
+#                 if it changes anything outside the `## Toolchain` section; for the backlog list of a done spec, allowed
+#                 only if it appends one well-formed open line (see the rules below).
 # Rules, in order (path classes compared case-insensitively, repo-relative to the worktree that holds the path):
 #   spec     .workflow/specs/done/** (the Done folder)  deny always, any writer, any file. A finished spec is a closed record; this rule
 #                                                   comes before the spec-file and glossary rules, so done/spec.md, done/.step and a
 #                                                   glossary inside a moved spec are not read as a spec named `done` or as Tier A.
 #   spec     .workflow/specs/work-backlog/**                  deny sub-agents. Main session: allow only when the origin spec's .step names 00.26
 #                                                   (add a line) or 5.9 (the sign-off rulings), or when the newest .step of
-#                                                   any spec names 0.1.4 (a new spec seeded from the item marks it promoted). The origin
+#                                                   any spec names 0.1.4 (a new spec seeded from the item marks it promoted), or, checked
+#                                                   last, when the origin spec's spec.md status is done (read with awk from
+#                                                   .workflow/specs/<name>/spec.md, then .workflow/specs/done/<name>/spec.md) and
+#                                                   --proposed is the current list plus one appended line that matches the line check
+#                                                   in assets/work-backlog.md, is open and is numbered one above the highest B<n> on the
+#                                                   list (no list yet: the template's first line with <NNN-slug> filled in, a blank
+#                                                   line, then the B1 line). A done spec's write without --proposed is denied. The origin
 #                                                   spec comes from the file name, the spec's backlog list <NNN-slug>.md; any other
 #                                                   name is denied. A name old_<NNN-slug> names the Done folder spec renamed so at
 #                                                   tracker adoption.
@@ -56,13 +63,16 @@
 #   Host adapters translate this to their decision format.
 # Called by: hooks/workflow-write-guard.sh (Claude) and hooks/codex-write-guard.sh (Codex), once per path, every class;
 #   phase modules call it directly before writing on hosts without write hooks (advisory there).
-# Notes: Accident prevention only. Bash writes bypass Write/Edit hooks; hard limits come from the permission deny rules Edit(.workflow/specs/*/.step) and Edit(.workflow/initiatives/*/.step).
+# Notes: The done-spec rule for a backlog list lives in the sourced _done-backlog.sh beside this script. Accident prevention only. Bash writes bypass Write/Edit hooks; hard limits come from the permission deny rules Edit(.workflow/specs/*/.step) and Edit(.workflow/initiatives/*/.step).
 # Sources: first-party.
 
 set -euo pipefail
 
 # shellcheck source=../../../lib/workflow-paths.sh
 . "$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../../lib/workflow-paths.sh"
+# The backlog rule for a done spec; functions only, so it can be sourced before die, allow and deny are defined.
+# shellcheck source=_done-backlog.sh
+. "$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_done-backlog.sh"
 
 PROG=check-write.sh
 # spec.md writers by step: 0.1.6/0.3.19/0.5.1/5.1 (the core spec steps), 0.1.4 (creation), 0.3.17 (deferred[]),
@@ -288,6 +298,7 @@ if [[ "$KIND" == "backlog" ]]; then
   if [[ "$NEW_STEP" == "$BACKLOG_SEED_STEP" ]]; then
     allow "$REL: work-backlog item, main session seeding $NEW_SPEC at step 0.1.4"
   fi
+  done_spec_list_verdict "$ROOT" "$ORIGIN" "$ABS" "$REL" "$PROPOSED"
   deny "$REL: origin spec $ORIGIN_DIR is at step ${STEP:-<none>}; work-backlog lists are written only at 00.26 (a kept item's line) or 5.9 (the sign-off rulings) of the origin spec, or at 0.1.4 of a new spec seeded from the item. Set the step with status-transition.sh step $ORIGIN_DIR 00.26 | 5.9."
 fi
 

@@ -1,0 +1,35 @@
+verdict: "pass"
+task_id: "T2"
+work_type: "agent-docs"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t2@e639f678397fb2b2657014835495dc1e1c7e4ab3..HEAD"
+tool_output: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T2/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: "no code in the diff the item applies to"
+    note: "No SKILL.md is touched and no added or changed line carries a description: key; the seven changed files are modules, references, assets and tests."
+  - n: 2
+    verdict: "not-applicable"
+    location: "no code in the diff the item applies to"
+    note: "git diff --name-status shows only M entries; no agent file is added."
+  - n: "R1"
+    verdict: "pass"
+    location: "tests/lint/pr-quality-docs.sh:176-177"
+  - n: "R2"
+    verdict: "pass"
+    location: "tests/lint/pr-quality-docs.sh:9-14, .agents/skills/feature-workflow/assets/work-backlog.md:20-32"
+  - n: "R3"
+    verdict: "pass"
+    location: "tests/lint/pr-quality-docs.sh:9-14, .agents/skills/feature-workflow/assets/work-backlog.md:23-31"
+  - n: "R4"
+    verdict: "pass"
+    location: "tests/lint/pr-quality-docs.sh:9-14, .agents/skills/feature-workflow/assets/work-backlog.md:23"
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/lint/pr-quality-docs.sh:9-10, tests/lint/pr-quality-docs.sh:176-177, .agents/skills/feature-workflow/assets/work-backlog.md:23-31"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: rules R1 to R5, the Checking section and the header-block exemption"
+  - "git show e639f678397fb2b2657014835495dc1e1c7e4ab3:tests/lint/pr-quality-docs.sh: showed the 00020 JRN-006 header wording predates this task, so it is not a changed comment"
+  - "tests/lint/agent-worktree-docs.sh:6 and tests/lint/affected-area.sh:3: suite headers already cite JRN ids in Covers lines, the convention the changed header follows"
+not_checked: []
+out_of_scope_noticed: []

@@ -1,0 +1,7 @@
+== lint: git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh
+(not run: passed in /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/done/00020-backlog-after-sign-off/artifacts/gate-3.9-w2/toolchain.txt on a tree that differs only in comments and docs)
+== test exit 0
+

@@ -1,0 +1,60 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "31f2f0b15e6e4c5914e1c3008fd5928ac3b88268"
+head: "e32c2182c182eb3ff69411e937a9725f597e391f"
+measurements:
+  - target: "Implementation resume load"
+    kind: performance
+    threshold: "at most 55,000 bytes (baseline 54,993)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^implementation resume:'"
+    measured: "54983 bytes (limit 55000)"
+    result: pass
+    exit_code: 0
+    raw_output: "$S/artifacts/review/pass-1/targets/implementation-resume-load.txt"
+    reason: ""
+  - target: "New-feature start load"
+    kind: performance
+    threshold: "at most 45,000 bytes (baseline 41,392)"
+    command: "bash tests/lint/workflow-load-size.sh | grep '^new-feature start:'"
+    measured: "41390 bytes (limit 45000)"
+    result: pass
+    exit_code: 0
+    raw_output: "$S/artifacts/review/pass-1/targets/new-feature-start-load.txt"
+    reason: ""
+  - target: "check-write.sh size"
+    kind: maintainability
+    threshold: "under 300 code lines, blank and whole-line comment lines excluded (baseline 350)"
+    command: "grep -v '^[[:space:]]*$' .agents/skills/feature-workflow/scripts/check-write.sh | grep -vc '^[[:space:]]*#'"
+    measured: "293 code lines"
+    result: pass
+    exit_code: 0
+    raw_output: "$S/artifacts/review/pass-1/targets/check-write-size.txt"
+    reason: ""
+  - target: "Errors"
+    kind: error
+    threshold: "the guard fails closed: every done-spec case without proposed content denies"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Not measurable as a number: asserted per case by JRN-003 and JRN-005"
+  - target: "Coverage"
+    kind: coverage
+    threshold: "none set"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Not measurable: no bash line-coverage tool is installed (.workflow/deferred/bash-line-coverage.md)"
+findings: []
+checked:
+  - "Implementation resume load: 54983 bytes, limit 55000, pass"
+  - "New-feature start load: 41390 bytes, limit 45000, pass"
+  - "check-write.sh size: 293 code lines, limit under 300, pass"
+not_checked:
+  - "Errors: not measurable: Not measurable as a number: asserted per case by JRN-003 and JRN-005"
+  - "Coverage: not measurable: no bash line-coverage tool is installed"
+  - "serve: no serve pair in the profiles for shell-scripts, agent-docs; no build started, so no build-backed target was run"

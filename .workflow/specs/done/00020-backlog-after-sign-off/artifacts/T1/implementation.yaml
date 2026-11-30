@@ -1,0 +1,39 @@
+status: "done"
+summary: "check-write.sh now allows, as the last backlog rule, a main-session write to the list of a spec whose spec.md status is done (top level or Done folder, read with awk) when --proposed is the current list plus one appended open line that matches the template's line check with the next B<n>, or creates a missing list as the template heading, a blank line and a B1 line; any other done-spec write, including one without --proposed, is denied with a message naming the append rule. The line check is read from assets/work-backlog.md at run time, so no third copy exists; headers of check-write.sh and status-transition.sh name the case."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t1"
+branch: "task/00020-backlog-after-sign-off/T01-done-spec-append-rule"
+base_commit: "e639f678397fb2b2657014835495dc1e1c7e4ab3"
+head_commit: "515a6d76612b4de1f2d1950249591f43825bddf3"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/check-write.sh"
+  - ".agents/skills/feature-workflow/scripts/status-transition.sh"
+tests_added: []
+evidence:
+  red: "bash tests/scripts/check-write-paths.sh; FAIL 00020 JRN-001 a done spec at 5.7: appending one well-formed open line B3 is allowed (rc=2 want=0), plus FAIL on the JRN-003 message check and both JRN-002 checks; RESULT passed=189 failed=4"
+  green: "bash tests/scripts/check-write-paths.sh; RESULT passed=193 failed=0 (also 193/193 with TEST_BASH=/bin/bash, bash 3.2.57)"
+  suite: "bash ../../../.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00020-backlog-after-sign-off --task-id T1 --cwd $PWD; lint exit 0, test TOTAL passed=1509 failed=0 (16 suites, including check-write-paths, status-transition-tasks, tracker-adoption)"
+  toolchain: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "Extra negative and edge tests in tests/scripts/check-write-paths.sh (unchanged proposal, empty proposal, promoted appended line, two-digit B10, quoted status with a trailing comment, non-done spec): tests/** is the tests module, outside this task; I checked these cases with a throwaway probe instead (all gave the expected verdicts) and deleted it."
+  - "Moving the line pattern into .agents/lib/ for move-to-done.sh to share: that is shared core; the guard reads the template's check at run time instead, so no new copy exists."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "pass", note: "check-write.sh builds every new .workflow path from WF_SPECS and WF_SPECS_DONE (origin spec.md lookup loop)"}
+  - {item: 2, verdict: "not-applicable", note: "no hook changed"}
+  - {item: 3, verdict: "pass", note: "template missing, unreadable or without a check, a status read error, a read error of the list or the proposal, and a grep error (exit 2) all reach die; no-proposed denies"}
+  - {item: 4, verdict: "pass", note: "every read inside done_list_append_problem and frontmatter_status's caller carries its own || die, as the caller adds || die"}
+  - {item: 5, verdict: "not-applicable", note: "no exit code added or changed: allow 0, deny 2, die 1 as documented"}
+  - {item: 6, verdict: "pass", note: "BACKLOG_TEMPLATE resolves from BASH_SOURCE with cd -P"}
+  - {item: 7, verdict: "pass", note: "header shape unchanged; added lines name paths only, no decision or task id"}
+  - {item: 8, verdict: "pass", note: "edited files only; check-write.sh already uses [[ ]], kept"}
+  - {item: 9, verdict: "pass", note: "frontmatter_status, backlog_line_pattern and done_list_append_problem each have a '# name ARGS : what' line; no new shellcheck directive"}
+  - {item: R1, verdict: "fixed", note: "renamed late_append_problem to done_list_append_problem; other names say what they hold (appended_line, kept_text, highest_number)"}
+  - {item: R2, verdict: "pass", note: "10# arithmetic carries its reason; awk-not-yq and the two spec.md lookup paths carry theirs"}
+  - {item: R3, verdict: "pass", note: "new comments give reasons, none restates a line"}
+  - {item: R4, verdict: "pass", note: "tool-covered by check-comments.sh (exit 0); no changed comment points at another document"}
+  - {item: R5, verdict: "pass", note: "plain wording; dropped 'late' shorthand from the function name"}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over check-write.sh and status-transition.sh exits 0"}
