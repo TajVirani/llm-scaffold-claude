@@ -446,3 +446,27 @@ Report: [artifacts/sign-off-5.4/pr-quality.md](artifacts/sign-off-5.4/pr-quality
 - `next-backlog-number-copies` (refactor): the highest-`B<n>` lookup in `_done-backlog.sh:42` repeats `install.sh:798-799`, which lacks the `10#` guard and errors on `B08`/`B09`. to ask (out of scope), recommended keep for later.
 - `codex-spec-md-nesting` (refactor): `codex-write-guard.sh:171-211` spec.md branch now nests 4 levels. to ask (out of scope), recommended keep for later.
 - `pr-quality-drops-2` (refactor): the test copy of the line pattern, the `PLAN` 5.8 route sentence, two frontmatter/template readers in `_done-backlog.sh`, stale T02/T07 task text, the verification-plan deny wording, the `done-folder-docs.sh` header, the `decision-flow.mermaid` edge, `CHANGELOG.md`, and two commit types. to ask (out of scope), recommended drop.
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5, change request cycle)
+
+- Offered for veto: Assumed: edges from the change-request tasks to done tasks; vetoed: none
+- Approval: yes: "Approve both (Recommended)"
+- PR description: approved as shown
+- Proposals: all approved: "Approve all (Recommended)"
+- Ruling: done-spec-check-args: fold in. Asked at 5.5.
+- Ruling: late-line-ask-wording: fold in. Asked at 5.5.
+- Ruling: codex-patch-purpose: fold in. Asked at 5.5.
+- Ruling: done-backlog-source-order: fold in. Asked at 5.5.
+- Ruling: tests-readme-journeys: fold in. Asked at 5.5.
+- Ruling: next-backlog-number-copies: keep for later. Asked at 5.5.
+- Ruling: codex-spec-md-nesting: keep for later. Asked at 5.5.
+- Ruling: pr-quality-drops-2: dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted: "Record as drafted (Recommended)"
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-11-30 Change request (5.6)
+
+- Request: the five items ruled fold in at 5.5, as one change request: "As recommended (Recommended)" — done-spec-check-args, late-line-ask-wording, codex-patch-purpose, done-backlog-source-order, tests-readme-journeys (problems and evidence in "Discovered work: pr-quality findings at sign-off (5.4, change request cycle)").
+- Nothing else from 5.5 is applied yet: P1 stays `proposed`; the keep-for-later rulings of both sign-offs (shared-status-reader, backlog-regex-copies, codex-profile-proposed, sign-off-blocking-wording, next-backlog-number-copies, codex-spec-md-nesting) and the lessons L1-L6 wait for the next 5.5, where these answers are the recommended ones.
+Outcome: loop back (5.6 change request)
