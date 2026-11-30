@@ -1,0 +1,74 @@
+lens: review-standards
+status: done
+blocked_reason: ""
+baseline_revision: "c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9"
+head: "afbd200e6b9ed072362622367b2e99cc12c03a9a"
+findings:
+  - id: RS-1
+    category: lesson
+    severity: high
+    lesson: "RL-003"
+    confidence: 85
+    location: .agents/skills/feature-workflow/modules/sign-off.md:43
+    claim: "The 5.4 Tests and CI line still says the sign-off toolchain run 'runs the harness again only when code changed'. That was the old no-code reuse rule, which this change removed. run-toolchain.sh now runs test again after any change outside the profile's reuse_inert globs, docs and comments included. This change edited lines 49, 52 and 68 of the same step file but left line 43."
+    consequence: "The orchestrator at 5.4 is told that a docs-only or comment-only edit after the last passing run (for example a 4.4 wording patch to a step file) reuses the harness. In fact it starts a full harness run. In a target project with no reuse_inert, every edit does. The step file describes a contract the script no longer has, which is the mistake RL-003 records. Triage accepted the same stale wording as F2 (high) and F5 in cycle 1."
+    evidence:
+      basis: "RL-003 symptom: 'A change alters what a script accepts, prints or exits with, but the module or SKILL.md prose that tells agents how to call it or read its result still describes the old behaviour.' run-toolchain.sh header, Reuse across trees: 'Without `reuse_inert`, or when a path outside it changed or ... no longer holds the candidate's tree, the key runs.' tests/scripts/run-toolchain.sh asserts 'a comment-only and doc-only change runs lint and test again when the profile declares no reuse_inert' and 'JRN-003 a Markdown change outside reuse_inert runs the tests again'."
+      diff: "sign-off.md:43 (unchanged by this diff): 'which reuses the newest passing full run on the same tree (workflow-data commits do not change it) and runs the harness again only when code changed:'"
+    suggested_fix: "Rewrite the clause to match the script, e.g. 'and runs the harness again after any change except to paths the profile's `reuse_inert` names'. Optionally widen the stale-skip check in tests/lint/honest-results-docs.sh to catch 'only when code changed'."
+  - id: RS-2
+    category: profile
+    severity: high
+    confidence: 90
+    location: .workflow/profiles/shell-scripts.md:42; .workflow/profiles/test-harness.md:31; .workflow/profiles/agent-docs.md:36
+    claim: "All three profiles set reuse_inert: [\"README.md\", \"PLAN/**\", \"*.html\"] with the comment 'paths no test or lint reads'. The harness does read README.md and PLAN/: lint/install-matcher-docs, lint/review-escalation-docs and lint/review-lessons read the root README.md, and lint/step-list reads PLAN/decision-flow-reference.md and PLAN/decision-flow.mermaid. The key's documented contract is paths 'whose changes cannot affect test or e2e', and these do affect it."
+    consequence: "Take a README-only or PLAN-only edit made after a passing run in the spec checkout: a 4.4 wording patch, the 3.9 gate, 5.4 sign-off or the 5.8 reuse check. The test key is reused as a pass even when the edit turns those suites red. The orchestrator reports a green harness that never ran, which is the dishonest pass this spec exists to remove. Then the next spec's 3.1 capture lists the red suite as `baseline`, so later gates pass over it too. The D4 premise ('Markdown under .agents/ is what this repo's tests check') missed these readers."
+    evidence:
+      basis: ".agents/skills/project-setup/modules/profiles.md: '`reuse_inert` ... glob pathspecs ... whose changes cannot affect `test` or `e2e`'. Profile comment: '# paths no test or lint reads'. Readers: tests/lint/install-matcher-docs.sh:34 reads the 'Install and upgrade' section of $REPO_ROOT/README.md; tests/lint/review-escalation-docs.sh:185 and tests/lint/review-lessons.sh:79 grep $REPO_ROOT/README.md; tests/lint/step-list.sh:22-23 'REF=$REPO_ROOT/PLAN/decision-flow-reference.md', 'MMD=$REPO_ROOT/PLAN/decision-flow.mermaid'."
+      diff: "+reuse_inert: [\"README.md\", \"PLAN/**\", \"*.html\"] # paths no test or lint reads; a change only to these reuses an earlier test pass"
+      reproduction: "Scratch worktree of HEAD. (1) bash tests/lint/review-escalation-docs.sh gives 'RESULT passed=88 failed=0'; after sed 's/review-combined/review-joint/g' README.md it gives 'FAIL README.md names review-combined' and 'RESULT passed=87 failed=1'. (2) The pathspec diff only_inert_paths_differ runs (diff --name-only between the two trees with ':(top)' ':(top,exclude,glob)README.md' ':(top,exclude,glob)PLAN/**' ':(top,exclude,glob)*.html') prints nothing, so the change counts as inert. (3) Fixture repo (nested in the scratch worktree) with profile test 'grep -q review-combined README.md' and the same reuse_inert. run-toolchain.sh --task-id gate-1 --reuse gives test status pass, exit_code 0. After the README edit the command run directly exits 1, but run-toolchain.sh --task-id gate-2 --reuse gives record status pass, test status pass, reused_from gate-1, reason 'only paths matching the profile's reuse_inert globs changed since that run'."
+    suggested_fix: "Keep only paths no suite reads (e.g. [\"*.html\"]), or drop README.md and PLAN/** from reuse_inert in the three profiles (a 5.3 Tier A edit). Correct the comment to match."
+  - id: RS-3
+    category: standard
+    severity: low
+    confidence: 80
+    location: tests/run-all.sh:391
+    claim: "write_junit loops over ${junit_testcases[@]+\"${junit_testcases[@]}\"}, a bash 3.2 empty-array workaround, and gives no reason. The same file explains the identical guard on the summary loop."
+    consequence: "A reader who drops the guard as noise breaks `--junit` with an empty selection under bash 3.2 and set -u. An uncovered --covering-file selects no suite, so junit_testcases is empty, and the runner would die with 'unbound variable' instead of writing the report."
+    evidence:
+      basis: "readable-code.md R2: 'A workaround or trade-off a later reader would likely undo gets that comment.' Same file, line before the summary loop: '# The guard keeps `set -u` from failing on an empty array in bash 3.2, which happens when no suite is selected.'"
+      diff: "+    for testcase in ${junit_testcases[@]+\"${junit_testcases[@]}\"}; do printf '%s\\n' \"$testcase\"; done"
+      reproduction: "Scratch worktree: /bin/bash 3.2.57 -uc with an empty junit_testcases array looped unguarded prints '/bin/bash: junit_testcases[@]: unbound variable'. /bin/bash tests/run-all.sh --covering-file (a file naming no/such/path.zzz) --junit r.xml prints 'TOTAL passed=0 failed=0 skipped=0 xfail=0 (0 suites)' and r.xml holds an empty testsuite, so the guarded loop is reached with an empty array."
+    suggested_fix: "Insert above the loop in write_junit: '# The guard keeps `set -u` from failing on an empty array in bash 3.2, which happens when no suite is selected.'"
+  - id: RS-4
+    category: naming
+    severity: low
+    confidence: 80
+    location: tests/lint/honest-results-docs.sh:86,90
+    claim: "The section echo and the check name call a feature-workflow step file a 'feature-workflow module'. The glossary lists Module as an _Avoid_ alias for Step file, and the suite's own header says 'step files'."
+    consequence: "When this check fails, its name points the reader at a code module (the rules.md Ownership sense) rather than a step file. This repeats the ambiguity the glossary settled."
+    evidence:
+      basis: ".workflow/GLOSSARY.md Step file: '_Avoid_: Module, phase module, stage file'; Flagged ambiguities: 'bare \"module\" means the code module; a file of workflow steps is a **Step file**.'"
+      diff: "+echo \"== no feature-workflow module says --reuse skips test when only comments and docs changed\" / +eq \"no feature-workflow module says test is not run when only comments and docs changed\" ..."
+    suggested_fix: "Replace 'feature-workflow module' with 'feature-workflow step file' in both strings (lines 86 and 90)."
+checked:
+  - ".workflow/specs/00022-honest-test-results/spec.md: baseline_revision, Assumptions, Non-goals, Known gaps (no accepted gap covers RS-1 to RS-4)"
+  - ".workflow/specs/00022-honest-test-results/tasks.md frontmatter: T1 shell-scripts, T2 test-harness, T3 agent-docs, T4 agent-docs, T5 test-harness"
+  - "AGENTS.md (CLAUDE.md imports it); no CODING_STANDARDS.md or CONTRIBUTING.md in the repo"
+  - ".workflow/rules.md, all sections (ownership, shared core, cross-cutting policy, required versions); every subject in baseline..HEAD is Conventional or a workflow-data subject, with no attribution trailer or assistant mention"
+  - ".workflow/profiles/shell-scripts.md, .workflow/profiles/test-harness.md, .workflow/profiles/agent-docs.md (checklists re-run over the whole diff: function usage lines, die paths, exit-code docs, suite shape, README suite rows, shellcheck_files endings)"
+  - "Placement: design-log.md 'Assumed: placement' (no ADR): every changed file stays in its owning module; .agents/ gains no dependency on tests/"
+  - ".workflow/GLOSSARY.md (the only .workflow/GLOSSARY.md; no GLOSSARY-MAP.md)"
+  - ".agents/skills/feature-workflow/references/readable-code.md (comments and names added in run-toolchain.sh, run-all.sh, common.sh and the new or changed suites)"
+  - "Tool output read: artifacts/T1..T5/toolchain.json (all status pass; lint and test pass)"
+  - ".workflow/review-lessons.md: RL-001 to RL-006, RL-008, RL-009 live, RL-007 retired. RL-003 repeated (RS-1). RL-001, RL-004, RL-005, RL-006, RL-008 and RL-009 have matching files in the diff, but none repeats the mistake. RL-002 has no matching file."
+  - ".workflow/decisions/pitfalls.md: no repeat found. 'Lint a task's tests with the test-harness profile too': T1 ran check-comments on its test file and its suites end in shellcheck_files, and the gates linted clean. 'Check the deferred shelf by concept': work-backlog B1/B2 match no shelved or open item. 'Grep the modules for the old behaviour' is covered by RL-003."
+  - ".workflow/decisions/retrospectives/*.md Process lessons (00010-00019, 002-009): all process or launch habits with no matching mistake in the diff"
+  - "Prior cycle pass files artifacts/review/cycle-1/pass-1 and pass-2 and design-log triage F1 to F6, read so their fixed findings are not reported again"
+not_checked:
+  - "T1-T5 and the gates: typecheck, format and boundary skipped ('no command') in every profile; no tool covers those concerns"
+  - "yq version: tests/scripts/run-all-selection.sh junit_cases/junit_ids read '+@classname' and '+content' with yq's default XML attribute prefix, while run-toolchain.sh pins --xml-attribute-prefix='+@'. rules.md allows any mikefarah v4, so an older v4 with a different default may fail JRN-007. Running the suite under an early v4 release would settle it."
+  - "Possible Duplicated Code (under 80): run-toolchain.sh splits newline lists into filtered arrays three ways (jq def sorted_lines in the selection, def listed in classify_test_run, inline split in write_baseline_list). No harm reproduced."
+  - "run-toolchain.sh holds both test_detail (set by classify_test_run) and tests_detail (the loop copy). The near-identical names are confusing but not misleading (under 80)."
+  - "tests/hooks/evidence-capture.sh: five setup_step calls share the label 'write the Playwright output files', so a failure does not say which file. Cosmetic, under 80."
+  - "tests/hooks/evidence-capture-fixture.sh is not named after a hook as test-harness § File locations describes. Left as precedent (tests/scripts/run-all-selection.sh tests tests/run-all.sh), under 80."

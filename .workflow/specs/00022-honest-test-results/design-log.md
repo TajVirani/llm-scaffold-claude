@@ -294,3 +294,19 @@ Phase 1: tests in tasks (no new capability or suite): CAP-018 now exists, so the
 - Question: How is D7 cut?
 - Answer taken: one task T5 (tests module, test-harness work type, after T2 by its file overlap), its test written in the task.
 - Why safe to assume: the stakeholder named the fix; one file and its suite.
+
+## 2026-11-29 Triage, review pass 1
+
+Review cycle 2, after change request D7 (T5). The first cycle's pass files moved to `artifacts/review/cycle-1/` so this cycle's pass 1 does not overwrite them.
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F7 | RS-1 | sign-off.md:43 (5.4) says the toolchain runs the harness again only when code changed, the no-code reuse rule this change removed; repeats RL-003. | low | Quoted line vs run-toolchain.sh cross-tree reuse (reuse_inert only). Graded low: wording only, the 5.4 command is the same and the script decides the reuse. | patch (wording, applied directly) |
+| F8 | RS-2, RE-1 | This repo's profiles mark README.md and PLAN/** as `reuse_inert` ("paths no test or lint reads"), but lint/install-matcher-docs, lint/review-escalation-docs, lint/review-lessons and lint/step-list read them; a README-only or PLAN-only edit that breaks those suites reuses a test pass. | medium | Both lenses reproduced it (fixture repo; a README-only change failing lint/review-escalation-docs; JRN-003 shows the reuse). D4's premise (only Markdown under `.agents/` is read by tests) does not hold. No test reads the `.html` files' contents (search of tests/: only install-payload's never-installed name check). | proposal P4 |
+| F9 | RS-3 | tests/run-all.sh:391, the bash 3.2 empty-array guard in write_junit has no reason comment (R2). | low | Same guard at run-all.sh:443 carries the reason. | patch (comment, applied directly) |
+| F10 | RS-4 | tests/lint/honest-results-docs.sh:86,90 call a step file a "feature-workflow module", an _Avoid_ alias in the glossary (R1). | low | GLOSSARY.md **Step file**: _Avoid_: Module. | patch (rename, applied directly) |
+
+Failed lenses: none
+Gaps: with `test_report` declared, a task whose changed files no suite covers and which owns no tests gets `empty` and fails its gate, which the spec intends (end-state lens; the stakeholder may confirm at 5.5); agents following the new 3.1, 3.5, 3.9 and 5.4 wording is not observed in a live run (end-state lens; settled by the next spec's 3.1 baseline capture); JRN-007's yq reads use yq's default XML attribute prefix, so an early v4 release with another default is untested (standards lens; settled by running the suite under that release); report classification time is not measurable as a stable number (targets lens; JRN-004 proves the behaviour).
+Outcome: open items, to sign-off
+Patched directly: F7, F9, F10 (74646be)

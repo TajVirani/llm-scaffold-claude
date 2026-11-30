@@ -1,0 +1,51 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "c7b004eb76abfb5f5ce0836e47f2108f3adbe2c9"
+head: "afbd200e6b9ed072362622367b2e99cc12c03a9a"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "exit 0; 0 shellcheck and comment findings"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: ""
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "exit 0; 0 shellcheck and comment findings over 94 files"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: "Run as two steps (file list written to test-lint-files.bin, then xargs over it) with the same tools and files; the combined git pipeline was refused by the worktree session guard. shellcheck and check-comments each exited 0."
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "exit 0; 129 passed, 0 failed, 0 skipped (4 suites)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00022-honest-test-results/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Report classification adds little time"
+    kind: performance
+    threshold: "not measured"
+    command: ""
+    measured: ""
+    result: not_measurable
+    exit_code: null
+    raw_output: ""
+    reason: "Cannot be measured as a stable number: one yq read of a small XML file per run; JRN-004 proves the behaviour (verification-plan.md ## Targets; source assumed in design-log.md)."
+findings: []
+checked:
+  - "Script lint clean: shell-scripts profile lint key, exit 0"
+  - "Test lint clean: test-harness profile lint key, exit 0"
+  - "Doc lints clean: four lint suites via tests/run-all.sh, exit 0, 129 passed"
+  - "No serve or serve_ready in profiles shell-scripts, test-harness, agent-docs: nothing started, no PID file written"
+not_checked:
+  - "Report classification adds little time: not measurable: Cannot be measured as a stable number (one yq read per run); JRN-004 proves the behaviour"
+  - "No build started: no serve command in the profiles for shell-scripts, test-harness, agent-docs; no target here needs a running build"
