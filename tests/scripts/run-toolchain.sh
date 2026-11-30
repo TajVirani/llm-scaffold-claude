@@ -732,11 +732,11 @@ echo \$! > '$SLOW_PID'
 touch '$SLOW_STARTED'
 wait
 STUB
-  # wait_for_path PATH : true once PATH exists, false after about 10 seconds without it.
+  # wait_for_path PATH : true once PATH exists, false after about 30 seconds without it (a loaded machine is slow to start the run).
   wait_for_path() {
     local tries=0
     while [ ! -e "$1" ]; do
-      [ "$tries" -lt 100 ] || return 1
+      [ "$tries" -lt 300 ] || return 1
       sleep 0.1
       tries=$((tries + 1))
     done
@@ -745,7 +745,7 @@ STUB
   rt_pid=$!
   if ! wait_for_path "$SLOW_STARTED"; then
     kill -KILL "$rt_pid" 2>/dev/null
-    echo "setup failed: the slow test command did not start within 10 seconds"
+    echo "setup failed: the slow test command did not start within 30 seconds"
     exit 2
   fi
   kill -TERM "$rt_pid" 2>/dev/null
