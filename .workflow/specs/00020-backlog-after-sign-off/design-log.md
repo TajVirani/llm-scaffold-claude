@@ -526,3 +526,7 @@ Facts looked up instead of asked (0.3.10): none needed; every item's file and li
 - 2.2 specifiable: yes, every slice from D15.
 - Size: within the project defaults: 10 tasks (T1-T7 done), about 24 predicted non-test files
 - Decision: **D16** three tasks T8-T10 as shown. Answer: "Approve (Recommended)"
+
+- 2026-11-30 Resume check: the full harness at resume failed 8 tests in `scripts/initiative-conversion`, `scripts/run-all-selection`, `hooks/audit-sync-resume` and `hooks/codex-shim` while worktrees were being set up; the four suites run alone serially passed 228/0. Load flakes, as the handoff warned.
+- 2026-11-30 3.5 T10: the agent stalled during its own toolchain run (SIGTERM). The orchestrator's run failed one `lint/workflow-load-size` check ("the hook offers the one in-flight draft spec", 20s under 31 parallel suites); alone it passed 14/14 twice (3-4s), and the re-run toolchain passed. Load flake, not a T10 fault.
+- 2026-11-30 3.16 wave 4: task PRs skipped (`gh` not installed), as in earlier waves; T8-T10 merged locally with `pr: null`.

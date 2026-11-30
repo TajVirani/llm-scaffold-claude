@@ -128,7 +128,7 @@ tasks:
     issue: null
   - id: T8
     title: "Done-spec check takes its inputs as arguments"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T5]
     touches_core: false
@@ -144,7 +144,7 @@ tasks:
     pr: null
   - id: T9
     title: "_codex-patch.sh Purpose names everything it does"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: []
     touches_core: false
@@ -160,7 +160,7 @@ tasks:
     pr: null
   - id: T10
     title: "Late-line ask wording and the journey rows"
-    status: pending
+    status: done
     capability: CAP-NEW-late-backlog-writes
     depends_on: [T7]
     touches_core: false
