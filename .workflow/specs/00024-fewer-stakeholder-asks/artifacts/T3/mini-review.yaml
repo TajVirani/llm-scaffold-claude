@@ -1,0 +1,40 @@
+verdict: "pass"
+task_id: "T3"
+work_type: "agent-docs"
+diff: "task worktree s00024_t3, 4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc to f59ff7cf2d6bdf5e9d43cadce54117110c6c44c9 (one file)"
+tool_output: ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T3/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:7-10 (hunks start at line 7; frontmatter lines 1-5 unchanged)"
+    note: "The diff changes only module body text, not a skill description; no code in the diff the item applies to."
+  - n: 2
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md (changed file; no agent file added)"
+    note: "No new agent in the diff."
+  - n: R1
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10,81-84 (changed file)"
+    note: "Markdown instruction prose only; the diff adds no code, variable or function names."
+  - n: R2
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10,81-84 (changed file)"
+    note: "The diff adds no code comment and no workaround or trade-off in code."
+  - n: R3
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10,81-84 (changed file)"
+    note: "The diff adds no code comment; the added lines are procedure steps for the agent, not comments."
+  - n: R4
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10 (link to the 0.3.19 section of the same module)"
+    note: "The only reference added is to a step section in the same module (the same anchor the file already uses at line 75); no decision ID, ADR, spec or task ID, or external doc path. Instruction text, not a code comment."
+  - n: R5
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10,84 (added sentences)"
+    note: "The added sentences are short and plain; frontier is workflow vocabulary the file already uses at line 3 and defines there in bold. Instruction text, not a code comment."
+read_outside_diff:
+  - ".agents/skills/feature-workflow/modules/questioning-loop.md: confirmed the frontmatter is untouched, the 0.3.19 heading anchor settle-the-goal is already used at lines 32 and 75, and frontier is defined at line 3"
+  - ".agents/skills/feature-workflow/references/readable-code.md: read the rules, the Checking table and the 3.7 list"
+not_checked:
+  - "toolchain.json is not present in artifacts/T3 yet and toolchain.txt is 0 bytes, so the tool output was not read; the launch says a rerun is in progress and lint passed on the same text. The verdicts here do not depend on it: both checklist items are vacuous for this diff."
+out_of_scope_noticed: []

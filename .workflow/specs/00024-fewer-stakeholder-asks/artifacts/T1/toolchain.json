@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "task_id": "T1",
+  "work_type": "agent-docs",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t1/.workflow/profiles/agent-docs.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t1",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T1",
+  "tree": "1f1e06bc407cda11a7ef62d9a548f6eb434152f9",
+  "ran_at": "2026-11-30T22:44:19Z",
+  "ran": 2,
+  "selection": {
+    "own": [
+      "tests/lint/assumptions-rule-docs.sh"
+    ],
+    "excluded": [
+      "tests/lint/breakdown-shown-docs.sh"
+    ],
+    "changed": [
+      ".agents/skills/feature-workflow/assets/design-log.md",
+      ".agents/skills/feature-workflow/references/conventions.md"
+    ],
+    "scoped": true,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --only-file \"$WF_TASK_TESTS_FILE\" --covering-file \"$WF_CHANGED_FILES_FILE\" --exclude-file \"$WF_EXCLUDE_TESTS_FILE\" --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "scoped": true,
+      "own": 1,
+      "excluded": 1,
+      "changed": 2,
+      "tests": {
+        "ran": 41,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": ""
+}

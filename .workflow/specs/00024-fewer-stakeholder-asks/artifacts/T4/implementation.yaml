@@ -1,0 +1,30 @@
+status: "done"
+summary: "The deeper-prompt skill's step 3 now names the case of one unambiguous goal inside the workflow (the loop's first round would hold no decision question): the agreement rides in the one question the loop asks, merged with its settled-design summary. Standalone use is unchanged; the one added bullet sits between the existing inside-the-workflow and standalone bullets."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t4"
+branch: "task/00024-fewer-stakeholder-asks/T04-deeper-prompt-one-question"
+base_commit: "4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc"
+head_commit: "8953544fc7b7f54e34b826bba99a56c790e135ca"
+files_changed:
+  - ".agents/skills/deeper-prompt/SKILL.md"
+tests_added: []
+evidence:
+  red: "bash tests/lint/deeper-prompt-goal-docs.sh at base: FAIL JRN-004 inside the workflow, deeper-prompt names the case of one unambiguous goal; FAIL JRN-004 with one unambiguous goal, the agreement rides in the single question the loop asks (passed=1 failed=2)"
+  green: "bash tests/lint/deeper-prompt-goal-docs.sh: passed=3 failed=0; tests/run-all.sh --suite lint/stakeholder-asks-docs: 89/89 passed; tests/run-all.sh --suite lint/workflow-load-size: 14/14 passed"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00024-fewer-stakeholder-asks --task-id T4 --cwd <worktree>; test (scoped) pass, 37 ran, 0 failed, exit 0"
+  toolchain: ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T4/toolchain.txt (pass)"
+considered_not_built:
+  - "Rewording step 4 Hand off and the Done list: both still hold, since the entry is logged with agreement pending either way and the questioning loop owns which ask carries it"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The skill description in the frontmatter is unchanged"}
+  - {item: 2, verdict: "not-applicable", note: "No agent added"}
+  - {item: R1, verdict: "not-applicable", note: "Markdown only; no code names added"}
+  - {item: R2, verdict: "not-applicable", note: "No code comments added"}
+  - {item: R3, verdict: "not-applicable", note: "No code comments added"}
+  - {item: R4, verdict: "pass", note: "The new bullet at SKILL.md:49 cites no decision id, task id or workflow path"}
+  - {item: R5, verdict: "pass", note: "SKILL.md:49 uses the skill's own terms (questioning loop, decision question, settled-design summary) in plain sentences"}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over .agents/skills/deeper-prompt/SKILL.md exit 0 (markdown is skipped)"}

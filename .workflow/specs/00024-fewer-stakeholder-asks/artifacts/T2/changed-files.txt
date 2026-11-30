@@ -1,0 +1,5 @@
+.agents/skills/feature-workflow/assets/tasks.md
+.agents/skills/feature-workflow/modules/task-breakdown.md
+.agents/skills/feature-workflow/modules/verification-setup.md
+tests/README.md
+tests/lint/size-budget-docs.sh

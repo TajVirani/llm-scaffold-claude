@@ -1,0 +1,1 @@
+tests/lint/one-goal-docs.sh

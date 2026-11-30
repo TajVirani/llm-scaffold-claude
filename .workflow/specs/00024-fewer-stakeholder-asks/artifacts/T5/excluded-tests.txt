@@ -1,0 +1,4 @@
+tests/lint/assumptions-rule-docs.sh
+tests/lint/breakdown-shown-docs.sh
+tests/lint/one-goal-docs.sh
+tests/lint/deeper-prompt-goal-docs.sh

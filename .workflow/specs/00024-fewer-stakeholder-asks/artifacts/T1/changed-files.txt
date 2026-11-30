@@ -1,0 +1,2 @@
+.agents/skills/feature-workflow/assets/design-log.md
+.agents/skills/feature-workflow/references/conventions.md

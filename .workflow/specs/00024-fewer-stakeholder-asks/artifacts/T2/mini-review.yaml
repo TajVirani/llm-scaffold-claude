@@ -1,0 +1,35 @@
+verdict: pass
+task_id: T2
+work_type: agent-docs
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.worktrees/s00024_t2@4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc..f8afa528860c5cc922c62f423946e2c1405105e5"
+tool_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T2/toolchain.txt (toolchain.json is absent; toolchain.txt records the lint keys only)"
+items:
+  - n: 1
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/modules/task-breakdown.md, .agents/skills/feature-workflow/modules/verification-setup.md, .agents/skills/feature-workflow/assets/tasks.md, tests/README.md, tests/lint/size-budget-docs.sh"
+  - n: 2
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/modules/task-breakdown.md, .agents/skills/feature-workflow/modules/verification-setup.md, .agents/skills/feature-workflow/assets/tasks.md, tests/README.md, tests/lint/size-budget-docs.sh"
+  - n: R1
+    verdict: pass
+    location: "tests/lint/size-budget-docs.sh:33-36"
+  - n: R2
+    verdict: pass
+    location: "tests/lint/size-budget-docs.sh:32"
+  - n: R3
+    verdict: pass
+    location: "tests/lint/size-budget-docs.sh:32"
+  - n: R4
+    verdict: pass
+    location: "tests/lint/size-budget-docs.sh:32"
+  - n: R5
+    verdict: pass
+    location: "tests/lint/size-budget-docs.sh:32"
+read_outside_diff:
+  - ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T2/implementation.yaml: the implementer's self_review, used as the starting point and confirmed against the diff"
+  - ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T2/toolchain.txt: the lint keys that ran and passed"
+  - ".workflow/specs/00024-fewer-stakeholder-asks/tasks/T02-breakdown-shown-not-quizzed.md: the task's seam and acceptance criteria"
+  - ".agents/skills/feature-workflow/references/readable-code.md: the R1 to R5 rules and the Checking at 3.7 lines"
+not_checked:
+  - "toolchain.json named in the launch prompt is not in artifacts/T2; only toolchain.txt exists, and it covers the lint keys (exit 0). The test results (implementation.yaml reports 8 failures in lint/deeper-prompt-goal-docs and lint/signoff-assumptions-docs on the base) were not re-read here; the rerun on the merged branch would settle them."
+out_of_scope_noticed: []

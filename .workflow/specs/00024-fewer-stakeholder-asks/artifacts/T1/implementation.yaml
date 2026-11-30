@@ -1,0 +1,32 @@
+status: "done"
+summary: "conventions.md now says a question blocks only when its answer changes observable behaviour, acceptance criteria, scope or publication, or gates a hard-to-reverse action. Every other choice is assumed, logged and shown with its reason in the next stakeholder update, where it stands unless the stakeholder objects, and no Keep these assumptions? question remains. In design-log.md the Assumed shape gains a Shown line and the Breakdown quiz and Sign-off shapes lose their Offered for veto lines."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t1"
+branch: "task/00024-fewer-stakeholder-asks/T01-assumptions-shown-and-standing"
+base_commit: "4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc"
+head_commit: "e44fde58d0e90acbb7438c5870be4b93ffb716d0"
+files_changed:
+  - ".agents/skills/feature-workflow/references/conventions.md"
+  - ".agents/skills/feature-workflow/assets/design-log.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/assumptions-rule-docs at base 4fbd4bb: FAIL lint/assumptions-rule-docs passed=4 failed=9, e.g. 'FAIL JRN-002 the blocking rule names observable behaviour, acceptance criteria, scope and publication' and 'FAIL JRN-001 the Assumed shape has a Shown line naming what was objected'"
+  green: "tests/run-all.sh --suite lint/assumptions-rule-docs: PASS passed=13 failed=0; stakeholder-asks-docs 89/89, workflow-load-size 14/14, size-budget-docs 45/45, shared-rule-homes 24/24, step-list 36/36"
+  suite: "bash run-toolchain.sh --spec-dir .workflow/specs/00024-fewer-stakeholder-asks --task-id T1 --cwd <worktree>: exit 0; lint 4 suites pass; scoped test TOTAL passed=1375 failed=0 (38 suites)"
+  toolchain: ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "Renaming the design-log 'Breakdown quiz' shape to 'Breakdown': the task only removes its Offered for veto line, and tests/lint/size-budget-docs.sh (a T2 file) still finds the shape by the old heading, so a rename here would fail that lint until T2 lands."
+  - "Rewording the design-log header comment's 'verification-setup (1.2, a Breakdown quiz asked while Phase 1 builds)': it describes the breakdown step that T2 changes, and it goes together with the heading rename."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff adds or changes no skill description frontmatter."}
+  - {item: 2, verdict: "not-applicable", note: "The diff adds no agent."}
+  - {item: R1, verdict: "not-applicable", note: "No code names; markdown only."}
+  - {item: R2, verdict: "not-applicable", note: "No code workaround; markdown only."}
+  - {item: R3, verdict: "pass", note: "The changed template comments in design-log.md (Assumed and Sign-off shapes) say when to write a line and what it means, not what the line below already says."}
+  - {item: R4, verdict: "pass", note: "The Assumed shape comment still points to references/conventions.md as it did before; it is template guidance an agent follows, not a code comment, and the change adds no decision or task id."}
+  - {item: R5, verdict: "pass", note: "The new conventions bullet and the Shown line use plain words: update, reason, stands, objects."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh on both changed files exited 0; they are markdown, which the lint skips."}

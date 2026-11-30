@@ -1,0 +1,366 @@
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/check-write-paths
+== scripts/move-to-done
+== scripts/run-toolchain
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/browser-suite-evidence-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/signoff-assumptions-docs
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/check-write-paths              passed=193  failed=0   skipped=0   xfail=0   65s
+PASS scripts/move-to-done                   passed=96   failed=0   skipped=0   xfail=0   99s
+PASS scripts/run-toolchain                  passed=177  failed=0   skipped=0   xfail=0   108s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   17s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   75s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   9s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   11s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   3s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   5s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   18s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   2s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   5s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   19s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   4s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   25s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   9s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   23s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   26s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   23s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   15s
+PASS lint/signoff-assumptions-docs          passed=8    failed=0   skipped=0   xfail=0   3s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   8s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   16s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   56s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   40s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   3s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   2s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   21s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   10s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   3s
+TOTAL passed=1390 failed=0 skipped=0 xfail=0 (34 suites)
+== test exit 0
+
+== lint: tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage
+== lint/frontmatter
+
+== summary
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   7s
+TOTAL passed=39 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/step-list
+
+== summary
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   21s
+TOTAL passed=36 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/symlinks
+
+== summary
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+TOTAL passed=41 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/upstream-lineage
+
+== summary
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   3s
+TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/check-write-paths
+== scripts/move-to-done
+FAIL an unreadable folder inside the spec exits 2, rolls back and commits nothing
+       rc=127: bash: /private/var/folders/10/9wl4khq91mzfnffng9cntk4c0000gp/T/scaffold-test.ZroCqO/read-find/.agents/skills/feature-workflow/scripts/move-to-done.sh: No such file or directory
+FAIL a search list that cannot be written exits 2, rolls back and commits nothing
+       rc=127: bash: /private/var/folders/10/9wl4khq91mzfnffng9cntk4c0000gp/T/scaffold-test.ZroCqO/scratch-matches/.agents/skills/feature-workflow/scripts/move-to-done.sh: No such file or directory
+FAIL a failing commit after the move exits 2
+       got=127 want=2
+FAIL a failing commit after the move leaves the spec, its step marker, every rewritten file and the index as they were
+       bash: /private/var/folders/10/9wl4khq91mzfnffng9cntk4c0000gp/T/scaffold-test.ZroCqO/rollback-commit/.agents/skills/feature-workflow/scripts/move-to-done.sh: No such file or directory
+FAIL shellcheck: move-to-done.sh, its suite and fixture
+       /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t5/.agents/skills/feature-workflow/scripts/move-to-done.sh: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t5/.agents/skills/feature-workflow/scripts/move-to-done.sh: openBinaryFile: does not exist (No such file or directory)
+== scripts/run-toolchain
+FAIL the run before the signal leaves a passing record
+       got= want=pass
+   ok   allpass-rc
+   ok   allpass-status
+   ok   skipped
+   ok   ran
+   ok   order
+   ok   test-key-ran
+   ok   serve-never-run
+   ok   evidence
+   ok   e2e-ran
+   ok   e2e-last
+   ok   serve-never-run-e2e
+   ok   fail-rc
+   ok   fail-status
+   ok   fail-others-ran
+   ok   digest-tail
+   ok   stderr-digest
+   ok   digest-file
+   ok   missing-key
+   ok   noprofile-rc
+   ok   null-worktype-rc
+   ok   usage-rc
+   ok   wt-rc
+   ok   wt-evidence-main
+   ok   wt-no-local
+   ok   runs-in-cwd
+   ok   missing-test-skipped
+   ok   skip-ran
+   ok   skip-keys
+   ok   skip-reason
+   ok   skip-not-run
+   ok   skip-test-absent
+   ok   skip-e2e
+   ok   skip-unknown-rc
+   ok   skip-novalue-rc
+   ok   tree-recorded
+   ok   tree-hash-stable
+   ok   tree-hash-matches-record
+   ok   tree-hash-ignores-specs
+   ok   tree-hash-ignores-tier-a
+   ok   tree-hash-counts-rules
+   ok   tree-hash-counts-profiles
+   ok   tree-hash-counts-other-workflow-files
+   ok   tree-hash-untracked
+   ok   tree-hash-worktree
+   ok   tree-hash-ignored-data-folder
+   ok   tree-hash-no-repo-rc
+   ok   run-no-repo-rc
+   ok   todo-rc
+   ok   todo-names-profile-and-key
+   ok   todo-runs-nothing
+   ok   todo-key-skipped-runs
+   ok   reuse-first-runs
+   ok   reuse-first-no-reused-from
+   ok   reuse-hit-rc
+   ok   reuse-hit-ran-nothing
+   ok   reuse-hit-self
+   ok   reuse-hit-stdout
+   ok   reuse-copy-rc
+   ok   reuse-copy-ran-nothing
+   ok   reuse-copy-files
+   ok   reuse-off-runs
+   ok   reuse-miss-tree
+   ok   reuse-miss-tree-no-stamp
+   ok   reuse-hit-other-profile-file
+   ok   reuse-hit-other-profile-stamp
+   ok   reuse-key-rc
+   ok   reuse-key-test-not-run
+   ok   reuse-key-test-stamp
+   ok   reuse-key-lint-ran
+   ok   reuse-key-no-record-stamp
+   ok   reuse-key-txt-names-source
+   ok   reuse-check-hit
+   ok   reuse-check-hit-no-evidence
+   ok   reuse-check-key-hit-is-a-miss
+   ok   reuse-check-miss
+   ok   reuse-check-miss-no-evidence
+   ok   reuse-check-with-reuse-rc
+   ok   reuse-fail-first
+   ok   reuse-miss-failing
+   ok   reuse-miss-failing-digest
+   ok   reuse-skip-first
+   ok   reuse-miss-skipped
+   ok   reuse-skipped-key-not-needed
+   ok   reuse-miss-scoped-other-task
+   ok   scope-own-only-scoped
+   ok   scope-own-only-flags
+   ok   scope-own-file
+   ok   scope-none-full
+   ok   scope-none-no-flags
+   == --reuse across trees: with no reuse_inert in the profile, a test key runs again after any change, docs and comments included
+   ok   nocode-first-run
+   ok   an unchanged tree is still a whole-record hit
+   ok   a comment-only and doc-only change runs lint and test again when the profile declares no reuse_inert
+   ok   the test result after a comment and doc change is not stamped as reused
+   ok   nocode-without-reuse-runs
+   == changed-file scoping: an agent worktree gets the files changed since its branch left the spec branch
+   ok   changed-rc
+   ok   changed-scoped
+   ok   changed-flags
+   ok   changed-file
+   ok   changed-env
+   ok   changed-evidence-copy
+   ok   spec-checkout-runs-full
+   ok   worktree-on-spec-branch-runs-full
+   ok   changed-no-test-scoped-runs-test
+   ok   no-spec-branch-runs-full
+   == JRN-003 and JRN-005: the link check, the isolation values and services_up, run from a spec worktree
+   ok   the main checkout's keys get slot 0, instance main and offset 0
+   ok   JRN-005 services_up runs once, in the spec worktree, after lint and before test, and every key gets the isolation values
+   ok   JRN-005 the services_up run is in the evidence
+   ok   JRN-005 services_up runs before e2e when test is skipped
+   ok   JRN-005 one services_up call serves both test and e2e
+   ok   JRN-005 no services_up when test is skipped and e2e is not asked for
+   ok   JRN-005 no services_up on a reuse hit
+   ok   JRN-005 from an agent worktree, services_up runs in its spec worktree and the keys get the spec's values
+   ok   JRN-005 a failing services_up fails the run and the test key does not run
+   ok   JRN-005 the failing services_up output is in the evidence
+   ok   JRN-003 a link into the main checkout fails the run, naming the link, before any key runs
+   ok   JRN-003 a link to a file outside the repository passes
+   ok   a refused link check writes no evidence
+   ok   a failing services_up is tried once and neither test nor e2e runs
+   ok   a failing services_up is a failed result and the keys that need it are skipped
+   ok   a worktree outside any spec worktree has no isolation values, so nothing runs and the exit is 2
+   == JRN-001 to JRN-003: a reused result carries the selection that produced it, and crosses trees only for reuse_inert paths
+   ok   JRN-001 the first gate run runs test_scoped
+   ok   JRN-001 the gate record's selection lists the unfinished tasks' selectors as excluded, sorted
+   ok   JRN-001 the gate record's selection says test_scoped ran
+   ok   JRN-001 after T2 is done the same gate on the same tree runs its tests again instead of reusing
+   ok   JRN-001 the new gate record excludes only the selector of the task still unfinished
+   ok   JRN-001 with every task done the gate runs the whole test command
+   ok   JRN-001 with every task done the gate record's selection lists no excluded selector
+   ok   JRN-001 a task whose own selectors changed runs its tests again on the same tree
+   ok   JRN-001 the task record's selection lists its own selectors, sorted
+   ok   JRN-001 a run without --e2e does not take over the record of a run with --e2e
+   ok   with every task done, sign-off's run and its --reuse-check after an unchanged merge select the same tests, so neither runs them
+   ok   JRN-002 a run with the same tree, commands and selection runs nothing
+   ok   JRN-002 the reused record names the run that produced it and that run's tree
+   ok   JRN-002 the reused record says when the supplying run ran
+   ok   JRN-002 the reused record carries the selection it was produced with
+   ok   JRN-003 the first run of the reuse_inert profile runs the tests
+   ok   JRN-003 a Markdown change outside reuse_inert runs the tests again
+   ok   JRN-003 a change only to a reuse_inert path runs no tests
+   ok   JRN-003 the reused test result names its source run and gives the reuse_inert reason
+   == JRN-004 to JRN-006: test outcomes from a JUnit report, a failure without one, and the baseline list
+   ok   JRN-004 every test passing is the pass outcome and exit 0
+   ok   JRN-004 the test result counts the tests the report holds
+   ok   JRN-004 a report with zero tests is the empty outcome and fails the run
+   ok   JRN-004 exit 137 with no report is the interrupted outcome and fails the run
+   ok   JRN-004 an exit of 128 or more is interrupted even with a passing report
+   ok   JRN-004 a report cut off mid-write is the interrupted outcome
+   ok   JRN-004 failures only in an unfinished task's tests are the expected outcome and exit 0
+   ok   JRN-004 the expected outcome lists the unfinished task's failing test ids
+   ok   JRN-004 a new failure beside an unfinished task's failure is the fail outcome
+   ok   JRN-004 failures only in baseline ids are the baseline outcome and exit 0
+   ok   JRN-004 the baseline outcome lists the baseline failures
+   ok   JRN-004 failures split between an unfinished task and the baseline are the baseline outcome
+   ok   JRN-004 a failure that is neither expected nor baseline is the fail outcome and exit 1
+   ok   JRN-004 the fail outcome lists the new failure
+   ok   JRN-005 with no test_report and unfinished tasks excluded, a failing test exits 1 with the fail outcome
+   ok   JRN-005 neither the record nor stderr mentions unscoped
+   ok   JRN-005 the run-toolchain.sh header no longer mentions unscoped
+   ok   JRN-005 the run-toolchain.sh header documents the test_report and reuse_inert profile keys
+   ok   JRN-006 the baseline capture lists the test failing at the base
+   ok   JRN-006 a gate where only that test fails passes with the baseline outcome
+   ok   JRN-006 the gate's digest names the baseline failure
+   ok   JRN-006 the baseline capture leaves out failing tests that a task's tests selector names
+   ok   JRN-004 a task's own still-red Phase 1 test fails its run even when the baseline list names it
+   ok   JRN-004 a done task's red Phase 1 test fails the gate even when the baseline list names it
+   ok   JRN-004 an unfinished task's red test is expected and an untasked listed test is baseline in another task's run
+   == edge cases: a report the run cannot trust, a baseline run without a report, and placeholders in the descriptive keys
+   ok   an exit of 0 that leaves no report at the test_report path is interrupted, so a wrong path fails visibly
+   ok   a report whose only test was skipped is the empty outcome
+   ok   a nonzero exit with no failing test in the report is the fail outcome
+   ok   a baseline run without test_report writes a single # line naming the missing key instead of test ids
+   ok   a test_report still set to a TODO: placeholder is refused with exit 2, naming the key, before anything runs
+   ok   a reuse_inert list holding a TODO: placeholder is refused with exit 2, naming the key
+   ok   a test_report placeholder is not refused when the test key is skipped
+   == a run stopped by a signal leaves no passing record behind
+   FAIL the run before the signal leaves a passing record
+          got= want=pass
+   setup failed: the slow test command did not start within 30 seconds
+== scripts/sign-off-pr
+== scripts/spec-worktree
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/browser-suite-evidence-docs
+== lint/comments
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/pr-quality-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/signoff-assumptions-docs
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/check-write-paths              passed=193  failed=0   skipped=0   xfail=0   115s
+FAIL scripts/move-to-done                   passed=91   failed=5   skipped=0   xfail=0   149s
+FAIL scripts/run-toolchain                  passed=0    failed=1   skipped=0   xfail=0   176s
+PASS scripts/sign-off-pr                    passed=38   failed=0   skipped=0   xfail=0   24s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   122s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   15s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   22s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   5s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   13s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   31s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   3s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   10s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   23s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   7s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   59s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   15s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   40s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   45s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   52s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   32s
+PASS lint/signoff-assumptions-docs          passed=8    failed=0   skipped=0   xfail=0   6s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   22s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   32s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   98s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   78s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   3s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   43s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   13s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   4s
+TOTAL passed=1208 failed=6 skipped=0 xfail=0 (34 suites)
+FAILED suites: scripts/move-to-done scripts/run-toolchain
+run-all: cannot write the JUnit report to test-results/harness.xml
+== test exit 2
+

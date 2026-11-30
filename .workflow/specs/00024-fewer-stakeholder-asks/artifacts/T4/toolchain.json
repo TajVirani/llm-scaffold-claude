@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "task_id": "T4",
+  "work_type": "agent-docs",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t4/.workflow/profiles/agent-docs.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t4",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/00024-fewer-stakeholder-asks/artifacts/T4",
+  "tree": "1c909a85bd9345f081b829d1da8bc6391b2e876e",
+  "ran_at": "2026-11-30T22:30:08Z",
+  "ran": 2,
+  "selection": {
+    "own": [
+      "tests/lint/deeper-prompt-goal-docs.sh"
+    ],
+    "excluded": [
+      "tests/lint/assumptions-rule-docs.sh",
+      "tests/lint/breakdown-shown-docs.sh",
+      "tests/lint/one-goal-docs.sh",
+      "tests/lint/signoff-assumptions-docs.sh"
+    ],
+    "changed": [
+      ".agents/skills/deeper-prompt/SKILL.md"
+    ],
+    "scoped": true,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --only-file \"$WF_TASK_TESTS_FILE\" --covering-file \"$WF_CHANGED_FILES_FILE\" --exclude-file \"$WF_EXCLUDE_TESTS_FILE\" --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "scoped": true,
+      "own": 1,
+      "excluded": 4,
+      "changed": 1,
+      "tests": {
+        "ran": 37,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": "",
+  "reused_from": "T4",
+  "reused_tree": "1c909a85bd9345f081b829d1da8bc6391b2e876e",
+  "reused_at": "2026-11-30T22:30:08Z"
+}
