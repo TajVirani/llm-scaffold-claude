@@ -40,18 +40,13 @@ LIST_TEMPLATE=$FW_SKILL/assets/work-backlog.md
 COMBINED=$AGENTS/review-combined.md
 MANIFEST=$AGENTS_SRC/install-manifest.txt
 
-# section FILE HEADING : print the `## HEADING...` section of FILE up to the next `## ` heading.
-section() {
-  awk -v h="## $2" 'index($0, h) == 1 { on = 1; next } on && /^## / { exit } on' "$1"
-}
-
 echo "== lenses prove their findings and may run code outside the checkout"
 for lens in review-end-state review-standards review-combined; do
   f=$AGENTS/$lens.md
   check "$lens has a Running code section that makes its scratch worktree with worktree-setup.sh scratch" \
-    'section "$f" "Running code" | grep -q "worktree-setup\.sh scratch s<NNN>_scratch_${lens//-/_}" && ! section "$f" "Running code" | grep -q "mktemp"' "$f"
+    'md_section "$f" "Running code" | grep -q "worktree-setup\.sh scratch s<NNN>_scratch_${lens//-/_}" && ! md_section "$f" "Running code" | grep -q "mktemp"' "$f"
   check "$lens removes its scratch worktree with worktree-setup.sh remove --force" \
-    'section "$f" "Running code" | grep -q "worktree-setup\.sh remove s<NNN>_scratch_${lens//-/_} --force"'
+    'md_section "$f" "Running code" | grep -q "worktree-setup\.sh remove s<NNN>_scratch_${lens//-/_} --force"'
   check "$lens keeps no read-only-only rule" '! grep -q "Run only read-only commands" "$f"'
   check "$lens keeps no plain 80 drop rule" '! grep -q "Drop every finding under 80" "$f"'
   check "$lens finding evidence has a reproduction field" 'grep -q "^      reproduction: " "$f"'
@@ -75,7 +70,7 @@ check "profile-mini-review marks a proven problem on the task's own lines blocks
   'grep -q "blocks-this-task.*lines or files this diff changes" "$MINI"'
 
 echo "== discovered work: proven first, the worker fixes current work, the stakeholder gets one batched ask"
-ASSESS=$(section "$DW" "Assess each report first")
+ASSESS=$(md_section "$DW" "Assess each report first")
 pos() { grep -n "$1" <<<"$ASSESS" | head -n 1 | cut -d: -f1; }
 p_unproven=$(pos "Unproven?") p_current=$(pos "Current work?") p_blocker=$(pos "Blocker?") p_ask=$(pos "For the stakeholder")
 check "the assessment asks unproven, current work, blocker, then for the stakeholder, in that order" \
@@ -85,23 +80,23 @@ check "the stakeholder classes are convoluted, scope-expanding and out of scope"
   'grep -q "\*\*convoluted\*\*" <<<"$ASSESS" && grep -q "\*\*scope-expanding\*\*" <<<"$ASSESS" && grep -q "\*\*out of scope\*\*" <<<"$ASSESS"'
 check "a waiting item is asked at the next blocking ask or at the sign-off ask (5.5) at the latest" 'grep -q "next blocking ask" "$DW" && grep -q "at the sign-off ask (5.5) at the latest" "$DW"'
 check "discovered-work has one batched ask with fold in, keep for later and drop" \
-  'section "$DW" "00.25 Batched ask" | grep -q "fold in" && section "$DW" "00.25 Batched ask" | grep -qi "keep for later" && section "$DW" "00.25 Batched ask" | grep -q "Drop"'
+  'md_section "$DW" "00.25 Batched ask" | grep -q "fold in" && md_section "$DW" "00.25 Batched ask" | grep -qi "keep for later" && md_section "$DW" "00.25 Batched ask" | grep -q "Drop"'
 check "nothing is filed without a ruling" \
   '! grep -qi "filed without a ruling" "$DW" "$SETUP" "$WAVES" "$GATES" "$SHARED_CORE" "$FINISH" "$TRIAGE" "$SIGN_OFF"'
 check "00.26 appends one line to the spec's backlog list" \
-  'section "$DW" "00.26 Add the backlog line" | grep -q "\.workflow/specs/work-backlog/NNN-slug\.md"'
-check "00.26 writes no per-item file" '! section "$DW" "00.26 Add the backlog line" | grep -q "disc-<###>"'
+  'md_section "$DW" "00.26 Add the backlog line" | grep -q "\.workflow/specs/work-backlog/NNN-slug\.md"'
+check "00.26 writes no per-item file" '! md_section "$DW" "00.26 Add the backlog line" | grep -q "disc-<###>"'
 check "a shelf match is appended without asking" 'grep -q "without asking" "$HANDOFF" && ! grep -q "Same item?" "$HANDOFF"'
 check "the wave loop routes current work back to the task" \
-  'section "$WAVES" "Discovered work (00.21)" | grep -q "\*\*Current work\.\*\*"'
+  'md_section "$WAVES" "Discovered work (00.21)" | grep -q "\*\*Current work\.\*\*"'
 
 echo "== triage: no defer route, no maybe-false, 4.8 writes no shelf file"
 check "triage routes have no defer bucket" '! grep -qE "^- \*\*defer" "$TRIAGE"'
 check "triage verdicts have no maybe-false" '! grep -q "maybe-false" "$TRIAGE"'
 check "triage verdicts include unproven" 'grep -q "\`unproven\`: no reproduction" "$TRIAGE"'
-check "triage step 7 loads no deferred-handoff" '! section "$TRIAGE" "7. " | grep -q "deferred-handoff"'
-check "triage step 7 writes the Gaps line" 'section "$TRIAGE" "7. " | grep -q "Gaps:"'
-handoff_uses=$(section "$HANDOFF" "Write" | grep '^Used at ')
+check "triage step 7 loads no deferred-handoff" '! md_section "$TRIAGE" "7. " | grep -q "deferred-handoff"'
+check "triage step 7 writes the Gaps line" 'md_section "$TRIAGE" "7. " | grep -q "Gaps:"'
+handoff_uses=$(md_section "$HANDOFF" "Write" | grep '^Used at ')
 check "deferred-handoff's Write names no 4.8 among the steps it is used at" \
   '[ -n "$handoff_uses" ] && ! grep -q "4\.8" <<<"$handoff_uses"' "$handoff_uses"
 
@@ -141,11 +136,11 @@ check "triage applies readable-code entries itself even at the rework ceiling" \
   'awk "/^### 6.4 /{on=1;next} on&&/^### /{exit} on" "$TRIAGE" | grep -q "a readable-code breach is never left open as a gap"'
 
 echo "== sign-off: one question over the list"
-S55=$(section "$SIGN_OFF" "5.5 ")
+S55=$(md_section "$SIGN_OFF" "5.5 ")
 check "5.5 asks one question over the whole list" 'grep -q "One question over the whole list" <<<"$S55"'
 check "5.5 asks no question per backlog item" '! grep -qi "one question per open backlog item" <<<"$S55"'
 check "5.5 sends a folded-in item to 5.6 as a change request" 'grep -q "fold in" <<<"$S55" && grep -q "5.6" <<<"$S55"'
-check "5.9 writes a shelf file only on the stakeholder's request" 'section "$SIGN_OFF" "5.9 " | grep -q "only when the stakeholder asked"'
+check "5.9 writes a shelf file only on the stakeholder's request" 'md_section "$SIGN_OFF" "5.9 " | grep -q "only when the stakeholder asked"'
 
 echo "== the backlog list template and its line check"
 check "assets/work-backlog.md exists" '[ -f "$LIST_TEMPLATE" ]'

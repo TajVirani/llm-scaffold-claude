@@ -136,7 +136,7 @@ next_spec_number() {
 
 resume_offer() {
   jq -cn --arg c "$1" '{session_id:"s",transcript_path:"/x",cwd:$c,hook_event_name:"SessionStart",source:"startup"}' \
-    | bash "$1/.agents/hooks/session-start-resume.sh" 2>/dev/null \
+    | SECONDS=$SESSION_START_CLOCK bash "$1/.agents/hooks/session-start-resume.sh" 2>/dev/null \
     | jq -r '.hookSpecificOutput.additionalContext // empty' 2>/dev/null
 }
 

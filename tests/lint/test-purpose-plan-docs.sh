@@ -14,18 +14,6 @@ preflight
 PLAN_TEMPLATE=$FW_SKILL/assets/verification-plan.md
 IMPACT=$FW_SKILL/modules/discovery-impact.md
 
-# section FILE TITLE_PREFIX : the lines of FILE from the heading whose title starts with TITLE_PREFIX up to the next
-# heading of the same or a higher level.
-section() {
-  awk -v prefix="$2" '
-    /^#+ / {
-      match($0, /^#+/); level = RLENGTH; title = substr($0, level + 2)
-      if (inside && level <= start_level) exit
-      if (!inside && index(title, prefix) == 1) { inside = 1; start_level = level }
-    }
-    inside { print }' "$1"
-}
-
 # has_paragraph TEXT NEEDLE... : true when one line of TEXT holds every NEEDLE. A markdown paragraph or list item is one
 # line in these files, so a line is the unit a statement lives in.
 has_paragraph() {
@@ -45,8 +33,8 @@ has_paragraph() {
 lowercase() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
 TEMPLATE_TEXT=$(cat "$PLAN_TEMPLATE")
-JOURNEYS_HEADER=$(section "$PLAN_TEMPLATE" "Journeys" | grep '^| Id |')
-IMPACT_0_5=$(lowercase "$(section "$IMPACT" "0.5 ")")
+JOURNEYS_HEADER=$(md_section "$PLAN_TEMPLATE" "Journeys" | grep '^| Id |')
+IMPACT_0_5=$(lowercase "$(md_section "$IMPACT" "0.5 ")")
 
 echo "== JRN-001 the Journeys table carries Purpose and Surface"
 check "JRN-001 the template's Journeys section has a header row" '[ -n "$JOURNEYS_HEADER" ]' "${PLAN_TEMPLATE#"$REPO_ROOT"/}"

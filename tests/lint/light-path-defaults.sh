@@ -27,21 +27,8 @@ LAUNCHING=$FW_SKILL/references/launching.md
 TEMPLATE=$FW_SKILL/assets/spec.md
 TSV=$FW_SKILL/references/steps.tsv
 
-# section FILE NAME : the text of the `## <NAME>` section (heading alone or followed by more words, with or without a
-#   leading section number such as "2. "), to the next `## `. Empty when FILE does not exist.
-section() {
-  [ -f "$1" ] || return 0
-  awk -v id="$2" '
-    /^## / {
-      if (on) exit
-      t = $0; sub(/^## /, "", t); bare = t; sub(/^[0-9]+\. /, "", bare)
-      if (t == id || index(t, id " ") == 1 || bare == id || index(bare, id " ") == 1) { on = 1; next }
-    }
-    on' "$1"
-}
-
 echo "== the small path is gone"
-size=$(section "$SKILL" "2. Size the request")
+size=$(md_section "$SKILL" "2. Size the request")
 check "0.0.1 No loads discovery" 'grep -E "^- \*\*No:\*\*" <<<"$size" | grep -q "modules/discovery.md"' "$size"
 check "the router asks no 0.0.3" '! grep -q "0\.0\.3" "$SKILL"'
 names=$(grep -rliE "small[ -]path|small_path" "$AGENTS_SRC" 2>/dev/null || true) # no match is the passing case
@@ -80,11 +67,11 @@ done
 eq "the short report is five lines under its title" "$(grep -cE '^[[:space:]]*- \*\*[A-Za-z ]+:\*\*' <<<"$report")" "5"
 
 echo "== review-triage: the combined review on the light path"
-launch=$(section "$TRIAGE" "2. Launch the three lenses")
+launch=$(md_section "$TRIAGE" "2. Launch the three lenses")
 check "the launch section names 4.10" 'grep -q "4\.10" <<<"$launch"'
 check "the light path launches review-combined" 'grep -i "light path" <<<"$launch" | grep -q "task_type: review-combined"'
 check "launching.md gives the combined review its Codex name" \
-  'section "$LAUNCHING" "Codex" | grep -F "\`review-combined\`" | grep -qF "\`s<NNN>_review_combined\`"'
+  'md_section "$LAUNCHING" "Codex" | grep -F "\`review-combined\`" | grep -qF "\`s<NNN>_review_combined\`"'
 check "the full path keeps the three lenses" \
   'grep -q "Launch .review-standards., .review-end-state. and .review-targets. together" <<<"$launch"'
 

@@ -43,20 +43,8 @@ QLOOP=$MODULES/questioning-loop.md
 LARGE_PATH=$MODULES/large-path.md
 QUESTIONS=$FW_SKILL/assets/questions.md
 
-# section FILE TITLE : the text under the `## TITLE...` or `### TITLE...` heading whose title starts with TITLE, up to the
-#   next heading of the same or a higher level. Empty when there is none.
-section() {
-  awk -v id="$2" '
-    /^#+ / {
-      level = length($1); t = $0; sub(/^#+ /, "", t)
-      if (on && level <= on) exit
-      if (!on && index(t, id) == 1) { on = level; next }
-    }
-    on' "$1"
-}
-
 # sign_off_step ID : the text of sign-off step ID (its `## ID ` section).
-sign_off_step() { section "$SIGN_OFF" "$1 "; }
+sign_off_step() { md_section "$SIGN_OFF" "$1 "; }
 
 # item_position PATTERN : the position, counting from 1, of the first top-level numbered item on stdin whose opening line
 #   matches the awk regex PATTERN, compared with the line in lower case. Empty when none does.
@@ -75,7 +63,7 @@ item_text() {
 phrase_count() { grep -oiF -- "$2" "$1" | wc -l | tr -d ' '; }
 
 echo "== conventions: asking the stakeholder"
-ASKING=$(section "$CONVENTIONS" "Asking the stakeholder")
+ASKING=$(md_section "$CONVENTIONS" "Asking the stakeholder")
 check "conventions has an Asking the stakeholder section" '[ -n "$ASKING" ]'
 check "a question blocks when its answer changes scope or intent" 'grep -q "changes the scope or intent" <<<"$ASKING"'
 check "a question blocks when the action it gates is hard to reverse, naming merge, publish, delete, migration and outside the repo" \
@@ -107,12 +95,12 @@ check "the conventions heading gives the linked anchor" 'grep -qx "## Asking the
 
 echo "== design-log shapes"
 check "the Assumed shape has its step, question, answer taken and why safe" \
-  'section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Question:" && section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Answer taken:" && section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Why safe to assume:" && section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Step:"'
-check "the Breakdown quiz shape exists" 'section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Asked at:"'
+  'md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Question:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Answer taken:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Why safe to assume:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Step:"'
+check "the Breakdown quiz shape exists" 'md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Asked at:"'
 check "the Breakdown quiz shape offers the assumed seams for veto" \
-  'section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep "^- Offered for veto:" | grep -q "2.3 seams"'
-check "the Breakdown quiz shape asks no seam question of its own" '! section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Seams"'
-SIGN_SHAPE=$(section "$DESIGN_LOG" "YYYY-MM-DD Sign-off")
+  'md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep "^- Offered for veto:" | grep -q "2.3 seams"'
+check "the Breakdown quiz shape asks no seam question of its own" '! md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Seams"'
+SIGN_SHAPE=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Sign-off")
 for line in "Offered for veto" Approval "PR description" Proposals Ruling "Retrospective lessons" "Concerns for the retrospective"; do
   check "the Sign-off shape has a $line line" 'grep -q "^- $line:" <<<"$SIGN_SHAPE"'
 done
@@ -170,43 +158,43 @@ check "the retrospective's description names the draft before the 5.5 ask" \
 
 echo "== assume and log in the step files"
 check "the term gate assumes a clear term and asks an open one" \
-  'section "$DOMAIN" "Term gates" | grep "Clear:" | grep -q "assume and log"'
+  'md_section "$DOMAIN" "Term gates" | grep "Clear:" | grep -q "assume and log"'
 check "the shelf match at 0.2.6 assumes a clear match" 'grep "Shelf match" "$MODULES/discovery.md" | grep -q "assume and log"'
 check "2.1 logs the seams as one Assumed entry before the quiz is sent" \
-  'section "$MODULES/task-breakdown.md" "2.1 " | grep "Before you send it, pick each slice.s seam by the \[2.3\]" | grep -q "one \*\*Assumed\*\* entry"'
+  'md_section "$MODULES/task-breakdown.md" "2.1 " | grep "Before you send it, pick each slice.s seam by the \[2.3\]" | grep -q "one \*\*Assumed\*\* entry"'
 check "2.3 asks nothing and logs again only for a seam Phase 1 changed" \
-  'section "$MODULES/task-breakdown.md" "2.3 " | grep "Do not ask: 2.1 picked the seams" | grep -q "only for a seam Phase 1 changed"'
+  'md_section "$MODULES/task-breakdown.md" "2.3 " | grep "Do not ask: 2.1 picked the seams" | grep -q "only for a seam Phase 1 changed"'
 check "verification-setup 1.2 logs the seams before its quiz is sent" \
-  'section "$MODULES/verification-setup.md" "1.2 " | grep -q "the 2.3 seams logged as assumptions before it is sent"'
+  'md_section "$MODULES/verification-setup.md" "1.2 " | grep -q "the 2.3 seams logged as assumptions before it is sent"'
 check "a seam that needs an interface change still loops back at 2.3" \
-  'section "$MODULES/task-breakdown.md" "2.3 " | grep -q "draft --step 2.3"'
+  'md_section "$MODULES/task-breakdown.md" "2.3 " | grep -q "draft --step 2.3"'
 check "the 2.1 quiz carries the seams as assumptions, not a question" \
-  'section "$MODULES/task-breakdown.md" "2.1 " | grep -q "the 2.3 seams come only as those assumptions"'
+  'md_section "$MODULES/task-breakdown.md" "2.1 " | grep -q "the 2.3 seams come only as those assumptions"'
 check "1.4 runs the browser suite through the toolchain, which starts the services, and never asks who starts the build" \
-  'section "$MODULES/verification-setup.md" "1.4 " | grep "run-toolchain\.sh" | grep -- "--e2e" | grep "services_up" | grep -q "never ask who starts the build"'
+  'md_section "$MODULES/verification-setup.md" "1.4 " | grep "run-toolchain\.sh" | grep -- "--e2e" | grep "services_up" | grep -q "never ask who starts the build"'
 check "1.4 starts no serve command by hand" \
-  '! section "$MODULES/verification-setup.md" "1.4 " | grep -qE "start .serve. yourself|poll .serve_ready."'
+  '! md_section "$MODULES/verification-setup.md" "1.4 " | grep -qE "start .serve. yourself|poll .serve_ready."'
 check "Targets thresholds are assumed and logged at 1.1" \
-  'section "$MODULES/verification-setup.md" "1.1 " | grep "threshold" | grep -q "assume and log"'
+  'md_section "$MODULES/verification-setup.md" "1.1 " | grep "threshold" | grep -q "assume and log"'
 check "an agent blocked on a decision that changes neither scope nor intent is resumed with an assumption" \
   'grep "blocked. on a decision" "$MODULES/implementation-waves.md" | grep -q "assume and log"'
 
 echo "== launch before asking in the step files"
 check "the first questioning round carries the deeper prompt's questions" \
-  'section "$MODULES/questioning-loop.md" "Entry" | grep -q "asked in the first questioning ask"'
+  'md_section "$MODULES/questioning-loop.md" "Entry" | grep -q "asked in the first questioning ask"'
 check "deeper-prompt leaves its questions to the first questioning ask inside the workflow" \
-  'section "$DEEPER" "2. " | grep -q "ride on the questioning loop.s first ask"'
+  'md_section "$DEEPER" "2. " | grep -q "ride on the questioning loop.s first ask"'
 check "the first questioning round may launch module-audit before it is sent" \
   'grep "0.3.11" "$MODULES/questioning-loop.md" | grep "Before you send the round" | grep -q "module-audit"'
 check "0.4.6 reuses an early module-audit return" 'grep "0.4.6 Launch" "$MODULES/discovery-impact.md" | grep -q "first questioning round"'
 check "Phase 1 asks the breakdown quiz while the build runs" \
-  'section "$MODULES/verification-setup.md" "1.2 " | grep -q "Ask the breakdown quiz while the build runs"'
+  'md_section "$MODULES/verification-setup.md" "1.2 " | grep -q "Ask the breakdown quiz while the build runs"'
 check "task breakdown takes the quiz answers logged during Phase 1" 'grep -q "Breakdown quiz" "$MODULES/task-breakdown.md"'
 check "the hitl pause launches the rest of the wave first" \
   'grep "Pause before a .hitl. task" "$MODULES/implementation-waves.md" | grep -q "Launch the wave.s other tasks first"'
 
 echo "== spec 00019: the deep dive is held at once and ends in an agreed statement"
-ROUND=$(section "$QLOOP" "The round")
+ROUND=$(md_section "$QLOOP" "The round")
 LOG_POS=$(item_position "log the round" <<<"$ROUND")
 DEEP_DIVE_POS=$(item_position "0[.]3[.]12" <<<"$ROUND")
 TERM_GATE_POS=$(item_position "0[.]3[.]14" <<<"$ROUND")
@@ -220,7 +208,7 @@ done
 check "00019 JRN-001: the round no longer holds deep dives until after the round closes" \
   '! grep -qiF "after the round closes" <<<"$ROUND"' "$(grep -iF "after the round closes" <<<"$ROUND")"
 
-ENTRY=$(section "$QLOOP" "Entry")
+ENTRY=$(md_section "$QLOOP" "Entry")
 check "00019 JRN-002: Entry names a logged answer marked deep dive under way" 'grep -qiF "deep dive under way" <<<"$ENTRY"'
 check "00019 JRN-002: Entry resumes the unfinished deep dive before computing a new frontier" \
   'grep -qiF "before computing a new frontier" <<<"$ENTRY"'
@@ -235,21 +223,21 @@ LABEL_IN_LARGE_PATH=$(phrase_count "$LARGE_PATH" "Talk it through (deep dive)")
 check "00019 JRN-003: large-path.md names Talk it through (deep dive)" '[ "$LABEL_IN_LARGE_PATH" -ge 1 ]' \
   "found $LABEL_IN_LARGE_PATH times, want at least 1"
 
-DEEP_DIVE_SHAPE=$(section "$DESIGN_LOG" "YYYY-MM-DD Deep dive:")
+DEEP_DIVE_SHAPE=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Deep dive:")
 MISSING_SHAPE_LINES=""
 for line in From Restated "Where it was wrong" Explored Exchanges "Agreed statement" Answer Decision "Round check"; do
   grep -q "^- $line:" <<<"$DEEP_DIVE_SHAPE" || MISSING_SHAPE_LINES="$MISSING_SHAPE_LINES [- $line:]"
 done
 check "00019 JRN-004: the Deep dive shape has the From, Restated, Where it was wrong, Explored, Exchanges, Agreed statement, Answer, Decision and Round check lines" \
   '[ -n "$DEEP_DIVE_SHAPE" ] && [ -z "$MISSING_SHAPE_LINES" ]' "missing:$MISSING_SHAPE_LINES"
-INITIATIVE_ROUND_SHAPE=$(section "$DESIGN_LOG" "YYYY-MM-DD Initiative round")
+INITIATIVE_ROUND_SHAPE=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Initiative round")
 check "00019 JRN-004: the Initiative round shape records a deep dive's agreed statement" \
   'grep -qiF "agreed statement" <<<"$INITIATIVE_ROUND_SHAPE"'
 check "00019 JRN-004: the Initiative round shape records a deep dive's round check" 'grep -qiF "round check" <<<"$INITIATIVE_ROUND_SHAPE"'
 check "00019 JRN-004: the questions.md template documents an agreed statement settled with (confirmed:" \
   'grep -qF "(confirmed:" "$QUESTIONS"'
 
-ASK_THE_ROUND=$(section "$LARGE_PATH" "6.5 ")
+ASK_THE_ROUND=$(md_section "$LARGE_PATH" "6.5 ")
 for phrase in "Talk it through (deep dive)" "agreed statement" "explicit yes"; do
   check "00019 JRN-005: large-path 6.5 says \"$phrase\"" 'grep -qiF -- "$phrase" <<<"$ASK_THE_ROUND"'
 done

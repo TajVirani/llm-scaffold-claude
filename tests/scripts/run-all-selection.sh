@@ -309,11 +309,12 @@ eq "a suite reading stdin gets end of file while the runner's stdin is a pipe wi
   printf 'wait\n'
 } >"$FIXTURE_TESTS/lint/sleeper.sh"
 
-# wait_for_file FILE : true once FILE exists and is not empty, false after about 10 seconds without it.
+# wait_for_file FILE : true once FILE exists and is not empty, false after about 30 seconds without it. Starting the runner
+# and its suite takes several seconds on a machine loaded by a full parallel run.
 wait_for_file() {
   local tries=0
   while [ ! -s "$1" ]; do
-    [ "$tries" -lt 100 ] || return 1
+    [ "$tries" -lt 300 ] || return 1
     sleep 0.1
     tries=$((tries + 1))
   done

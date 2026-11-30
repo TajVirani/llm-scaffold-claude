@@ -11,13 +11,18 @@
 #   eq "name" "$got" "$want"       # assert equality
 #   check "name" 'shell expr'      # assert an eval'd expression is true
 #   setup_step "what" cmd args...  # run one fixture setup command; on failure print "setup failed: what" and exit 2
-#   finish                         # prints "RESULT passed=N failed=M skipped=K xfail=X", exits non-zero on failure
+#   md_section FILE "Title"        # the lines of a markdown section, up to the next heading of the same or a higher level
+#   bg_start cmd args...           # run a command in the background, BG_JOBS at a time, keeping its output and exit code
+#   bg_collect judge_fn            # wait for them all, then call judge_fn INDEX for each in start order (BG_OUT, BG_RC set)
+#   sections_run fn1 fn2 ...       # run independent sections side by side; their output is printed in the order given
+#   finish                      # prints "RESULT passed=N failed=M skipped=K xfail=X", exits non-zero on failure
 
 set -uo pipefail
 
-TESTS_LIB_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-TESTS_DIR=$(dirname "$TESTS_LIB_DIR")
-REPO_ROOT=$(dirname "$TESTS_DIR")
+# Parameter expansion instead of dirname: every suite sources this file, and each process start is slow on a loaded machine.
+TESTS_LIB_DIR=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
+TESTS_DIR=${TESTS_LIB_DIR%/*}
+REPO_ROOT=${TESTS_DIR%/*}
 AGENTS_SRC="$REPO_ROOT/.agents"
 export REPO_ROOT TESTS_DIR AGENTS_SRC
 
@@ -162,6 +167,115 @@ exclude_from_git() {
   common_dir=$(git -C "$1" rev-parse --path-format=absolute --git-common-dir) &&
     mkdir -p "$common_dir/info" &&
     printf '%s\n' "$2" >>"$common_dir/info/exclude"
+}
+
+# md_section FILE TITLE_PREFIX : the lines of markdown FILE ("-" for stdin) under the first heading whose title starts with
+#   TITLE_PREFIX, up to the next heading of the same or a higher level; the heading line itself is left out. Lines inside
+#   fenced code blocks are never headings, so a `# comment` in a shell block does not end the section. Prints nothing when
+#   FILE does not exist or holds no such heading.
+md_section() {
+  [ "$1" = - ] || [ -f "$1" ] || return 0
+  awk -v prefix="$2" '
+    /^(```|~~~)/ { fenced = !fenced }
+    !fenced && /^#+ / {
+      match($0, /^#+/); level = RLENGTH; title = substr($0, level + 2)
+      if (start_level && level <= start_level) exit
+      if (!start_level && index(title, prefix) == 1) { start_level = level; next }
+    }
+    start_level { print }' "$1"
+}
+
+# SESSION_START_CLOCK : the SECONDS value suites start session-start-resume.sh with (SECONDS=$SESSION_START_CLOCK bash ...).
+#   bash takes SECONDS from the environment, so the hook's time budget, which stops it reading specs after a few seconds,
+#   is never reached, and what a check sees listed does not depend on how loaded the machine is.
+SESSION_START_CLOCK=-1000000
+export SESSION_START_CLOCK
+
+# Background runs. A suite that judges many runs of a command against a fixture none of them changes waits mostly on
+#   process starts, so running several at once shortens it without changing a verdict. bg_collect judges in start order,
+#   so the output reads as a serial run's would.
+BG_COUNT=0
+BG_RUNNING=0
+BG_JOBS=${BG_JOBS:-8}
+
+# bg_start INPUT CMD... : run CMD in a background subshell with INPUT on its stdin, keeping its stdout, stderr and exit
+#   code. CMD may be a shell function. At most BG_JOBS run at once; the next start waits for the running batch to end.
+bg_start() {
+  local input=$1 dir=${WORK:?bg_start needs new_workdir}/bg index=$BG_COUNT
+  shift
+  [ -d "$dir" ] || mkdir -p "$dir"
+  printf '%s' "$input" >"$dir/$index.in"
+  ("$@" <"$dir/$index.in" >"$dir/$index.out" 2>"$dir/$index.err"; echo "$?" >"$dir/$index.rc") &
+  BG_COUNT=$((index + 1))
+  BG_RUNNING=$((BG_RUNNING + 1))
+  if [ "$BG_RUNNING" -ge "$BG_JOBS" ]; then
+    wait
+    BG_RUNNING=0
+  fi
+}
+
+# bg_collect JUDGE_FN : wait for every run bg_start began, then call JUDGE_FN INDEX for each, in start order, with BG_OUT,
+#   BG_ERR and BG_RC holding that run's stdout, stderr and exit code (as $(...) would give them). Starts the next batch at 0.
+bg_collect() {
+  local judge=$1 dir=$WORK/bg index
+  wait
+  BG_RUNNING=0
+  # shellcheck disable=SC2034  # BG_OUT, BG_ERR and BG_RC are read by the judge function
+  for ((index = 0; index < BG_COUNT; index++)); do
+    BG_OUT=$(<"$dir/$index.out")
+    BG_ERR=$(<"$dir/$index.err")
+    BG_RC=$(<"$dir/$index.rc")
+    "$judge" "$index"
+  done
+  BG_COUNT=0
+}
+
+# sections_run FN... : run each section function at once, each in its own background subshell, then print each one's output
+#   in the order given and add its counts to the suite's. Each section must build or copy its own fixture, since they run
+#   side by side. A section stopped by setup_step stops the suite with exit 2 once the outputs are printed; a section that
+#   ends any other way before its last check, or runs no check at all, counts as one failure.
+sections_run() {
+  local dir=${WORK:?sections_run needs new_workdir}/sections fn index=0 line counts rc setup_failed=0 p f s x
+  mkdir -p "$dir"
+  for fn in "$@"; do
+    declare -F "$fn" >/dev/null || { printf 'sections_run: %s is not a function\n' "$fn" >&2; exit 2; }
+  done
+  for fn in "$@"; do
+    # shellcheck disable=SC2030  # each section counts from zero in its subshell; the totals come back through its log
+    (
+      (
+        PASS=0 FAIL=0 SKIP=0 XFAIL=0
+        "$fn"
+        printf 'SECTION-COUNTS %s %s %s %s\n' "$PASS" "$FAIL" "$SKIP" "$XFAIL"
+      ) >"$dir/$index.log" 2>&1
+      echo "$?" >"$dir/$index.rc"
+    ) &
+    index=$((index + 1))
+  done
+  wait
+  index=0
+  for fn in "$@"; do
+    counts=""
+    while IFS= read -r line; do
+      case "$line" in
+        "SECTION-COUNTS "*) counts=${line#SECTION-COUNTS } ;;
+        *) printf '%s\n' "$line" ;;
+      esac
+    done <"$dir/$index.log"
+    rc=$(<"$dir/$index.rc")
+    if [ -n "$counts" ]; then
+      read -r p f s x <<<"$counts"
+      # shellcheck disable=SC2031  # these are the suite's own counts, not the subshell's
+      PASS=$((PASS + p)) FAIL=$((FAIL + f)) SKIP=$((SKIP + s)) XFAIL=$((XFAIL + x))
+      [ $((p + f + s + x)) -gt 0 ] || ko "section $fn ran no check"
+    elif [ "$rc" = 2 ]; then
+      setup_failed=1
+    else
+      ko "section $fn ended before its last check (exit $rc)"
+    fi
+    index=$((index + 1))
+  done
+  [ "$setup_failed" -eq 0 ] || exit 2
 }
 
 # install_gitignore_lines : print the lines install.sh writes into a target project's .gitignore, read from install.sh itself,

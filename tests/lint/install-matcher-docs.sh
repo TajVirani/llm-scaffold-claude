@@ -19,21 +19,14 @@ mentions_words() {
   shift
   for w in "$@"; do printf '%s\n' "$text" | grep -qiw -- "$w" || return 1; done
 }
-# section LEVEL HEADING : the lines of stdin under the first heading of LEVEL ("##" or "###") that starts with HEADING,
-#   up to the next heading of that level.
-section() {
-  awk -v level="$1 " -v want="$1 $2" '
-    index($0, level) == 1 { if (inside) exit; if (index($0, want) == 1) { inside = 1; next } }
-    inside'
-}
 
 header=$(awk 'NR > 1 && !/^#/ { exit } NR > 1 { print }' "$REPO_ROOT/install.sh")
 copy_agents "$WORK/scaffold"
 cp "$REPO_ROOT/install.sh" "$WORK/scaffold/install.sh"
 help_text=$(bash "$WORK/scaffold/install.sh" --help </dev/null 2>&1)
-readme=$(section "##" "Install and upgrade" <"$REPO_ROOT/README.md")
-merge_rules=$(section "##" "Merge rules" <"$AGENTS_SRC/hooks/claude-settings.template.md")
-migration=$(section "##" "[2.0.0]" <"$REPO_ROOT/CHANGELOG.md" | section "###" "Migration")
+readme=$(md_section "$REPO_ROOT/README.md" "Install and upgrade")
+merge_rules=$(md_section "$AGENTS_SRC/hooks/claude-settings.template.md" "Merge rules")
+migration=$(md_section "$REPO_ROOT/CHANGELOG.md" "[2.0.0]" | md_section - "Migration")
 
 check_doc() {
   local name=$1 text=$2

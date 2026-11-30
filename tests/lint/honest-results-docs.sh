@@ -22,18 +22,6 @@ SETUP_SKILL=$AGENTS_SRC/skills/project-setup
 STANDARDS_SKILL=$AGENTS_SRC/skills/project-standards
 PROFILE_TEMPLATE=$SETUP_SKILL/assets/profiles/TEMPLATE.md
 
-# section FILE TITLE_PREFIX : the lines of FILE from the heading whose title starts with TITLE_PREFIX up to the next
-# heading of the same or a higher level.
-section() {
-  awk -v prefix="$2" '
-    /^#+ / {
-      match($0, /^#+/); level = RLENGTH; title = substr($0, level + 2)
-      if (inside && level <= start_level) exit
-      if (!inside && index(title, prefix) == 1) { inside = 1; start_level = level }
-    }
-    inside { print }' "$1"
-}
-
 # has_paragraph TEXT NEEDLE... : true when one line of TEXT holds every NEEDLE. A markdown paragraph or list item is one
 # line in these step files, so a line is the unit a statement lives in.
 has_paragraph() {
@@ -50,9 +38,9 @@ has_paragraph() {
 }
 
 SETUP_TEXT=$(cat "$SETUP")
-GATES_TEXT=$(section "$GATES" "Per-task gates")
-WAVES_3_9=$(section "$WAVES" "3.9 ")
-SIGN_OFF_5_4=$(section "$SIGN_OFF" "5.4 ")
+GATES_TEXT=$(md_section "$GATES" "Per-task gates")
+WAVES_3_9=$(md_section "$WAVES" "3.9 ")
+SIGN_OFF_5_4=$(md_section "$SIGN_OFF" "5.4 ")
 
 echo "== 3.1 captures the tests already failing at the implementation base"
 check "JRN-009 3.1 runs run-toolchain.sh with --task-id baseline" \
