@@ -15,7 +15,7 @@ Contract: hooks/evidence-capture.sh matches Bash commands that start with the `e
 - Page objects, when two journeys drive the same screen: `e2e/pages/<screen>.ts`. Never a page object for a screen only one journey uses.
 - Test data seeded through the app's API or a seed script: `e2e/data/`. Never hand-edited database rows.
 - Playwright config: `playwright.config.ts` at the project root (shape below). TypeScript: `tsconfig.json` includes `e2e/**/*.ts`.
-- Run output: `test-results/e2e/` (`outputDir`, cleaned at the start of every run), the JSON report at `test-results/e2e-results.json` (outside `outputDir`, so the cleanup cannot delete it) and the HTML report in `playwright-report/`. All three are gitignored. Evidence is filed from the JSON report into `.workflow/specs/NNN-slug/artifacts/` by the evidence-capture hook (3.12); never copy run output into `.workflow/specs/` by hand.
+- Run output: `test-results/e2e/` (`outputDir`, cleaned at the start of every run), the JSON report at `test-results/e2e-results.json` (outside `outputDir`, so the cleanup cannot delete it) and the HTML report in `playwright-report/`. The `.gitignore` block that `install.sh` writes ignores `test-results/` and `playwright-report/`, so none of the three is committed. Evidence is filed from the JSON report into `.workflow/specs/NNN-slug/artifacts/` by the evidence-capture hook (3.12); never copy run output into `.workflow/specs/` by hand. The hook writes a `.gitignore` into each evidence folder it files, so the evidence stays on disk in the spec checkout and out of git.
 
 ## Approved libraries per concern
 

@@ -1,0 +1,3 @@
+tests/hooks/evidence-capture.sh
+tests/scripts/commit-workflow-data.sh
+tests/scripts/install-payload.sh

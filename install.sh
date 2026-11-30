@@ -33,8 +33,9 @@
 #      default-permissions and permissions-workflow blocks older runs wrote are removed.
 #   5. <target>/.gitignore: .workflow/specs/*/.step, .workflow/initiatives/*/.step, .workflow/.worktrees/,
 #      .workflow/.spec-worktrees/ (the worktrees specs run in), .workflow/.handoff/, .workflow/.standards-staging/ and
-#      .workflow/.slot (the slot number a spec worktree records) in a marker block, since they hold local, in-progress state.
-#      Paths come from .agents/lib/workflow-paths.sh. With --host claude|all, when the project's own ignore rules hide
+#      .workflow/.slot (the slot number a spec worktree records), since they hold local, in-progress state, plus
+#      test-results/ and playwright-report/, the run output a browser-suite run leaves in the project, all in a marker block.
+#      The workflow paths come from .agents/lib/workflow-paths.sh. With --host claude|all, when the project's own ignore rules hide
 #      .claude/ or a shim path, the block also re-includes the shim (.claude/settings.json and the symlinks) so a clone
 #      gets it; the rest of .claude/ stays ignored. A shim the rules still hide after the write is a warning.
 #   6. Older workflow data: .workflow/ is project-owned (GLOSSARY.md, rules.md, model-map.yaml, profiles/, decisions/, deferred/,
@@ -137,7 +138,7 @@ RETIRED_PATHS="$WF_DIR/cache/ $WF_DIR/.cache-staging/ $WF_DIR/model-map/ $WF_DIR
 .agents/hooks/_guard-common.sh .agents/hooks/spec-single-writer-guard.sh .agents/hooks/tier-a-write-guard.sh
 .agents/hooks/tier-b-write-guard.sh .agents/skills/feature-workflow/assets/work-item.md
 .agents/skills/project-setup/assets/agent-overrides.yaml .agents/skills/project-setup/assets/model-map/"
-GI_ENTRIES=("$WF_SPECS/*/.step" "$WF_INITIATIVES/*/.step" "$WF_WORKTREES/" "$WF_SPEC_WORKTREES/" "$WF_HANDOFF/" "$WF_STANDARDS_STAGING/" "$WF_SLOT_FILE")
+GI_ENTRIES=("$WF_SPECS/*/.step" "$WF_INITIATIVES/*/.step" "$WF_WORKTREES/" "$WF_SPEC_WORKTREES/" "$WF_HANDOFF/" "$WF_STANDARDS_STAGING/" "$WF_SLOT_FILE" test-results/ playwright-report/)
 SHIM_DIRS="skills agents output-styles"
 SHIM_PATHS="settings.json $SHIM_DIRS"
 
