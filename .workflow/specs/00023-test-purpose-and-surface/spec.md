@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 baseline_revision: 0fb8032c7b45c602076274e22c61faaacbc9f9ca
 spec_branch: spec/00023-test-purpose-and-surface
 impl_base_revision: ae28e60bfb924319afecf313d617651fb85ef15c

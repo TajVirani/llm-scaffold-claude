@@ -162,3 +162,7 @@ Patched directly: F5 (66f48e1, with the same stale "fault-injected run at 1.4" l
 - Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
 - Concerns for the retrospective: none
 - Follow-up: none
+
+## 2026-11-30 Retrospective notes
+
+- The implementation-resume load point is at 54,977 of 55,000 bytes (`artifacts/review/pass-1/targets/load-budget-kept-verbose.txt`); T3 kept its implementation-waves 3.13 edit byte-neutral and its rework made the file 9 bytes smaller (`artifacts/T3/implementation.yaml`), so the next spec that adds text to an implementation step file must trim first, see .workflow/decisions/retrospectives/00023-test-purpose-and-surface.md
