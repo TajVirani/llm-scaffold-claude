@@ -1,0 +1,125 @@
+# Design log: Fewer stakeholder asks
+
+Spec: [spec.md](spec.md)
+
+## 2026-11-29 Origin: initiative 001-workflow-audit-fixes, slice S3
+
+- Initiative: .workflow/initiatives/001-workflow-audit-fixes
+- Slice: S3 Fewer stakeholder asks
+- Binding decisions:
+  - IQ1: Yes, these 6 (Recommended). (Question: "Split the audit into six slices, one spec each, built in order in one session: S1 honest test results (items 2, 3, 9), S2 test purpose and surface (items 4, 10), S3 fewer stakeholder asks (item 1), S4 runnable targets at verification setup (item 5), S5 evidence tied to its run (items 6, 7), S6 resumable close through publication (item 8)?")
+  - IQ2: Shelve it (Recommended). (Audit item 12 is shelved as .workflow/deferred/agent-behaviour-evals.md.)
+
+## 2026-11-29 Deeper prompt
+
+**Ask:** Spend the stakeholder's time only on decisions that change what they will see: routine assumptions are shown with reasons and stand unless they object, and one clear goal is confirmed once.
+
+**Goals:**
+- No "Keep these assumptions?" question: new assumptions are listed with reasons in the next update and stand unless the stakeholder objects.
+- Test-to-task assignment, test file placement and shared test files are always the agent's call.
+- When discovery yields one unambiguous goal, deeper-prompt agreement and goal confirmation are one decision.
+- Questions remain whenever an answer changes observable behaviour, acceptance criteria, scope or publication.
+- The new-feature start path stays within the 45,000-byte load budget (ADR-0004).
+
+**Downstream:** none known (initiative 001, D2)
+
+**Tools and technologies:** no preference beyond the shell-scripts profile (initiative 001, D2)
+
+**Gotchas:** none known beyond audit.md (initiative 001, D2)
+
+**Not asked for:** Agent behaviour evals (shelved in .workflow/deferred/agent-behaviour-evals.md).
+
+**Original request:** "Use this as the basis for a journey, write out all the specs and run our implementation."
+
+Revisions: first restatement.
+
+Agreement: pending, asked in the first questioning ask
+
+## 2026-11-29 Assumed: placement
+
+- Step: 0.3.4
+- Question: Which module owns the change?
+- Answer taken: feature-workflow (conventions and step files) with the deeper-prompt skill's riding rule; no placement ADR.
+- Why safe to assume: No new module or boundary.
+
+## 2026-11-29 Assumed: blocking test wording
+
+- Step: 0.3.8
+- Question: What still blocks?
+- Answer taken: An answer that changes observable behaviour, acceptance criteria, scope or publication, or gates a hard-to-reverse action.
+- Why safe to assume: The audit's list; it only adds named cases to the existing rule.
+
+## 2026-11-29 Assumed: one-goal merge
+
+- Step: 0.3.8
+- Question: When are the deeper-prompt agreement and goal confirmation merged?
+- Answer taken: When the first round's frontier holds no decision question (every answer assumable), the deeper prompt and the settled-design summary are one question.
+- Why safe to assume: Saves one ask; any decision question keeps today's separate summary.
+
+## 2026-11-29 Assumed: test ownership rule
+
+- Step: 0.3.8
+- Question: Is test-to-task assignment ever asked?
+- Answer taken: Never: test-to-task assignment, test file placement and shared test files are the agent's call, written as such in task-breakdown.
+- Why safe to assume: Already the practice at 2.5; this makes it explicit.
+
+## 2026-11-29 Questioning round 1
+
+Asked in one combined chat round with the five other specs of initiative 001. Stakeholder's whole answer: "yes to all".
+
+**Q0. Keep these assumptions?**
+
+- Options: Keep them all · name a veto
+- Recommended: Keep them all
+- Answer: "yes to all"
+- Offered for veto: placement; blocking test wording; one-goal merge; test ownership rule; vetoed: none
+
+**Q1. Pass this deeper prompt on as written?**
+
+- Options: Yes · Change it
+- Recommended: Yes
+- Answer: "yes to all"
+- Decision: D1. The 2026-11-29 Deeper prompt is agreed.
+
+**Q2. Drop the breakdown quiz?**
+
+- Options: A: show the breakdown with its choices in the update and let it stand; ask only an over-budget split or a hitl task · B: keep the quiz
+- Recommended: A
+- Answer: "yes to all"
+- Decision: D2. A.
+
+**Last round. If you take every recommendation, this is the settled design. Right?**
+
+- Answer: "yes to all"
+- Decision: D3. Settled design confirmed as one feature; written to spec.md at 0.3.19.
+
+## 2026-11-29 Impact classification
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| asking rule (conventions.md) | refactor | shown-and-stand replaces the veto ask; blocking list extended |
+| Assumed entry shape | extend | Shown line replaces Offered for veto |
+| breakdown quiz (2.1, 1.2) | refactor | becomes a shown breakdown; asks only split or hitl |
+| questioning loop first round / 0.3.19 | extend | one-goal merge |
+| sign-off 5.5 and discovered-work 00.25 | refactor | drop the veto question; list assumptions in the report |
+| deeper-prompt skill | extend | riding rule mentions the one-goal merge |
+| doc lints (stakeholder-asks-docs, light-path-defaults) | refactor | pin the new rules |
+
+## 2026-11-29 Assumed: parallel_with approval
+
+- Step: 0.4.6
+- Question: Module audit: parallel_with is listed only after the stakeholder approves it. With the quiz gone, who decides?
+- Answer taken: The agent decides parallel_with from predicted-file overlap and shows it in the breakdown; a shared test file is not an overlap that needs approval when the tasks touch disjoint cases.
+- Why safe to assume: Reversible scheduling choice; shown in the update so the stakeholder can object.
+
+## 2026-11-29 Assumed: one store for assumptions at sign-off
+
+- Step: 0.4.6
+- Question: Assumptions live in spec.md (0.3.19) and design-log Assumed entries (later). What does 5.4 list?
+- Answer taken: report.md gets an Assumptions section built from every design-log Assumed entry, each with its reason.
+- Why safe to assume: The log is the complete store; additive report section.
+
+## 2026-11-29 Exit gate (0.6)
+
+- 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
+- Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
