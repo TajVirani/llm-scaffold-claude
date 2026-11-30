@@ -1,0 +1,34 @@
+status: done
+summary: "00.26's done spec variant and 5.8 now commit a late line in the spec checkout with commit-workflow-data.sh --cwd <spec checkout> under the subject Workflow data for NNN-slug: keep B<n> for later until the spec branch is merged, then with git commit in the main checkout, and explain that the script checks the branch name only. Sign-off's opening paragraph and 5.5's lead name the late line ruled in chat; PLAN/decision-flow-reference.md and tests/README.md name the done spec backlog write and what _codex-patch.sh does."
+task_id: "T7"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/.worktrees/s00020_t7"
+branch: "task/00020-backlog-after-sign-off/T07-late-line-docs"
+base_commit: "8717c1a2f112e6e0af07a79aa7f456e277c4c7c4"
+head_commit: "3abbf007a30e2290c57857f265129f68bdecb906"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/discovered-work.md"
+  - ".agents/skills/feature-workflow/modules/sign-off.md"
+  - "PLAN/decision-flow-reference.md"
+  - "tests/README.md"
+tests_added: []
+evidence:
+  red: "bash tests/lint/done-folder-docs.sh; 7 FAIL lines, e.g. 'FAIL 00020 JRN-009 sign-off 5.8 commits a late line with commit-workflow-data.sh --cwd'; RESULT passed=20 failed=7"
+  green: "bash tests/lint/done-folder-docs.sh; RESULT passed=27 failed=0. Also stakeholder-asks-docs 100/100, review-escalation-docs 88/88, step-list 36/36, workflow-load-size 14/14"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00020-backlog-after-sign-off --task-id T7 --cwd \"$PWD\"; lint pass, test (scoped) pass: TOTAL passed=1667 failed=0 (32 suites)"
+  toolchain: ".workflow/specs/done/00020-backlog-after-sign-off/artifacts/T7/toolchain.txt (pass)"
+considered_not_built:
+  - "Renaming the 5.8 heading 'A leftover found during 5.8' to 'late line': the JRN-006 checks and other docs use 'leftover'; the paragraph now defines a late line in its first sentence instead."
+  - "A glossary entry for 'late line': Tier A is written by the orchestrator, and each paragraph defines it inline as discovered work found after 5.5."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "The diff changes no skill description frontmatter."}
+  - {item: 2, verdict: not-applicable, note: "No new agent."}
+  - {item: R1, verdict: not-applicable, note: "Markdown docs only; no code names added."}
+  - {item: R2, verdict: not-applicable, note: "No code or comments added."}
+  - {item: R3, verdict: not-applicable, note: "No code comments added."}
+  - {item: R4, verdict: not-applicable, note: "No code comments added; decision ids appear only in the existing PLAN design record prose."}
+  - {item: R5, verdict: pass, note: "New prose defines 'late line' in plain words where it first appears in sign-off.md:3, the 5.5 lead and decision-flow-reference Phase 5."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the four changed files exited 0."}

@@ -1,5 +1,5 @@
 ---
-spec: .workflow/specs/00020-backlog-after-sign-off
+spec: .workflow/specs/done/00020-backlog-after-sign-off
 date: 2026-11-30
 verdict: accepted-with-open-items
 ---
@@ -8,8 +8,8 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00020-backlog-after-sign-off/spec.md` (capabilities: CAP-019)
-- Report: `.workflow/specs/00020-backlog-after-sign-off/report.md`
+- Spec: `.workflow/specs/done/00020-backlog-after-sign-off/spec.md` (capabilities: CAP-019)
+- Report: `.workflow/specs/done/00020-backlog-after-sign-off/report.md`
 - Tasks: 10 done (T1-T4 first build, T5-T7 the first 5.6 change request, T8-T10 the second), 0 split out
 - Evidence available: spec.md, verification-plan.md, report.md, tasks.md, design-log.md (three review cycles, three 5.4 pr-quality entries, three 5.5 sign-off entries, two 5.6 change requests, rounds 3 and 4, two "Main moved" entries), proposals.md, artifacts/ (phase-1 rounds 1-2, T1-T10, gates w1-w4, r1, r2, review-cycle-1, review-cycle-2, review/pass-1, sign-off-5.4 with pr-quality.md, pr-quality-r1.md, pr-quality-r2.md), git `31f2f0b^..HEAD`, previous retrospective 00022
 - Evidence missing: session logs (not read); browser evidence (no browser suite)

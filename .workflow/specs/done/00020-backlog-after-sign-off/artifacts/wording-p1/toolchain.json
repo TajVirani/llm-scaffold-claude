@@ -1,0 +1,65 @@
+{
+  "status": "fail",
+  "task_id": "wording-p1",
+  "work_type": "agent-docs",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/profiles/agent-docs.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/done/00020-backlog-after-sign-off/artifacts/wording-p1",
+  "tree": "5463238487abec974b944c3859809c38a0e700b6",
+  "ran_at": "2026-11-30T18:03:05Z",
+  "ran": 2,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "failing tests: tests/scripts/install-upgrade.sh tests/hooks/audit-sync-resume.sh",
+      "tests": {
+        "ran": 83,
+        "failed": [
+          "tests/scripts/install-upgrade.sh",
+          "tests/hooks/audit-sync-resume.sh"
+        ],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": "Toolchain failed for task wording-p1 (1 of 2 commands). Fix these in the same context, then stop again.\nFull output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00020-backlog-after-sign-off/.workflow/specs/done/00020-backlog-after-sign-off/artifacts/wording-p1/toolchain.txt\n\n[test] tests/run-all.sh --junit test-results/harness.xml exited 1 (failing tests: tests/scripts/install-upgrade.sh tests/hooks/audit-sync-resume.sh). Last 40 lines:\nPASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   83s\nPASS hooks/audit-agent-worktrees            passed=23   failed=0   skipped=0   xfail=0   33s\nFAIL hooks/audit-sync-resume                passed=68   failed=2   skipped=0   xfail=0   553s\nPASS hooks/block-destructive-git            passed=145  failed=0   skipped=0   xfail=0   62s\nPASS hooks/codex-adapters                   passed=111  failed=0   skipped=0   xfail=0   201s\nPASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   31s\nPASS hooks/codex-shim                       passed=34   failed=0   skipped=0   xfail=0   125s\nPASS hooks/evidence-capture-fixture         passed=6    failed=0   skipped=0   xfail=0   40s\nPASS hooks/evidence-capture                 passed=51   failed=0   skipped=0   xfail=0   65s\nPASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   48s\nPASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   92s\nPASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   68s\nPASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   610s\nPASS hooks/write-guards                     passed=92   failed=0   skipped=0   xfail=0   226s\nPASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   6s\nPASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   3s\nPASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   3s\nPASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   2s\nPASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   17s\nPASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s\nPASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   4s\nPASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   16s\nPASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   3s\nPASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   34s\nPASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   21s\nPASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   14s\nPASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   32s\nPASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   19s\nPASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   13s\nPASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   4s\nPASS lint/stakeholder-asks-docs             passed=100  failed=0   skipped=0   xfail=0   6s\nPASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   2s\nPASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   89s\nPASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   33s\nPASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   3s\nPASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   12s\nPASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   13s\nPASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   4s\nTOTAL passed=5061 failed=4 skipped=0 xfail=0 (83 suites)\nFAILED suites: scripts/install-upgrade hooks/audit-sync-resume\n"
+}
