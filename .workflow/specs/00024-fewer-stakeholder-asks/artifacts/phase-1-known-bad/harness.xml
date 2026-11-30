@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="94" failures="5">
+  <testsuite name="run-all" tests="94" failures="5">
+    <testcase name="tests/scripts/budget-check.sh" time="54"/>
+    <testcase name="tests/scripts/check-comments.sh" time="3"/>
+    <testcase name="tests/scripts/check-merge-artifacts.sh" time="10"/>
+    <testcase name="tests/scripts/check-pr-body.sh" time="23"/>
+    <testcase name="tests/scripts/check-review-findings.sh" time="23"/>
+    <testcase name="tests/scripts/check-task-result.sh" time="77"/>
+    <testcase name="tests/scripts/check-write-paths.sh" time="60"/>
+    <testcase name="tests/scripts/check-write-tier-a.sh" time="63"/>
+    <testcase name="tests/scripts/commit-workflow-data.sh" time="18"/>
+    <testcase name="tests/scripts/generate-boundary-config.sh" time="14"/>
+    <testcase name="tests/scripts/generate-codex-agents.sh" time="35"/>
+    <testcase name="tests/scripts/handoff-skill.sh" time="4"/>
+    <testcase name="tests/scripts/initiative-conversion.sh" time="9"/>
+    <testcase name="tests/scripts/initiative-emission.sh" time="8"/>
+    <testcase name="tests/scripts/initiative-merge.sh" time="33"/>
+    <testcase name="tests/scripts/initiative-transition.sh" time="23"/>
+    <testcase name="tests/scripts/install-claude-settings.sh" time="120"/>
+    <testcase name="tests/scripts/install-codex-config.sh" time="88"/>
+    <testcase name="tests/scripts/install-codex-tui.sh" time="50"/>
+    <testcase name="tests/scripts/install-hosts.sh" time="84"/>
+    <testcase name="tests/scripts/install-old-format.sh" time="119"/>
+    <testcase name="tests/scripts/install-payload.sh" time="119"/>
+    <testcase name="tests/scripts/install-upgrade-groups.sh" time="136"/>
+    <testcase name="tests/scripts/install-upgrade-matchers.sh" time="147"/>
+    <testcase name="tests/scripts/install-upgrade.sh" time="103"/>
+    <testcase name="tests/scripts/install-workflow-data.sh" time="62"/>
+    <testcase name="tests/scripts/issue-tracking-setup.sh" time="18"/>
+    <testcase name="tests/scripts/issue-tracking.sh" time="50"/>
+    <testcase name="tests/scripts/lib-test-paths.sh" time="10"/>
+    <testcase name="tests/scripts/lib-workflow-paths.sh" time="35"/>
+    <testcase name="tests/scripts/move-to-done.sh" time="99"/>
+    <testcase name="tests/scripts/next-spec-number.sh" time="16"/>
+    <testcase name="tests/scripts/resolve-launch-initiative.sh" time="9"/>
+    <testcase name="tests/scripts/resolve-launch.sh" time="50"/>
+    <testcase name="tests/scripts/retrospective-evidence.sh" time="1"/>
+    <testcase name="tests/scripts/review-lessons.sh" time="19"/>
+    <testcase name="tests/scripts/run-all-selection.sh" time="112"/>
+    <testcase name="tests/scripts/run-toolchain.sh" time="126"/>
+    <testcase name="tests/scripts/sign-off-pr.sh" time="7"/>
+    <testcase name="tests/scripts/spec-worktree.sh" time="60"/>
+    <testcase name="tests/scripts/status-transition-specs.sh" time="93"/>
+    <testcase name="tests/scripts/status-transition-tasks.sh" time="94"/>
+    <testcase name="tests/scripts/step-progress.sh" time="10"/>
+    <testcase name="tests/scripts/task-breakdown.sh" time="77"/>
+    <testcase name="tests/scripts/term-list.sh" time="15"/>
+    <testcase name="tests/scripts/tracker-adoption.sh" time="122"/>
+    <testcase name="tests/scripts/upstream-diff.sh" time="8"/>
+    <testcase name="tests/scripts/worktree-setup.sh" time="49"/>
+    <testcase name="tests/hooks/audit-agent-worktrees.sh" time="8"/>
+    <testcase name="tests/hooks/audit-sync-resume.sh" time="87"/>
+    <testcase name="tests/hooks/block-destructive-git.sh" time="20"/>
+    <testcase name="tests/hooks/codex-adapters.sh" time="72"/>
+    <testcase name="tests/hooks/codex-pre-spawn-initiative.sh" time="15"/>
+    <testcase name="tests/hooks/codex-shim.sh" time="42"/>
+    <testcase name="tests/hooks/evidence-capture-fixture.sh" time="27"/>
+    <testcase name="tests/hooks/evidence-capture.sh" time="55"/>
+    <testcase name="tests/hooks/initiative-write-guards.sh" time="19"/>
+    <testcase name="tests/hooks/pre-launch.sh" time="27"/>
+    <testcase name="tests/hooks/session-start-initiatives.sh" time="26"/>
+    <testcase name="tests/hooks/worktree-guard.sh" time="98"/>
+    <testcase name="tests/hooks/write-guards.sh" time="66"/>
+    <testcase name="tests/lint/affected-area.sh" time="7"/>
+    <testcase name="tests/lint/agent-worktree-docs.sh" time="2"/>
+    <testcase name="tests/lint/assumptions-rule-docs.sh" time="1">
+      <failure message="suite exited 1">FAIL JRN-001 conventions: a new assumption is shown with its reason in the next stakeholder update
+FAIL JRN-001 conventions: a shown assumption stands unless the stakeholder objects
+FAIL JRN-001 conventions asks no Keep these assumptions? question and logs no Offered for veto line
+       41:- **Offer every assumption for veto.** Open the next blocking ask with each **Assumed** entry no `Offered for veto:` line names yet, one line each, as its first question: &quot;Keep these assumptions?&quot;,
+FAIL JRN-001 the Assumed shape has a Shown line naming what was objected
+FAIL JRN-001 the Assumed shape no longer says the next blocking ask offers it for veto
+       &lt;!-- Any step. A question that changes neither scope nor intent and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, &quot;Asking the stakeholder&quot;). The next blocking ask offers it for veto and logs the `Offered for veto:` line in its own entry. --&gt;
+FAIL JRN-001 the Breakdown shape names no Offered for veto
+       - Offered for veto: &lt;Assumed entry titles, the 2.3 seams among them; vetoed: &lt;titles&gt; | none&gt;
+FAIL JRN-001 the Sign-off shape names no Offered for veto
+       &lt;!-- 5.5. One entry for the one sign-off ask: the assumptions offered for veto, the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per
+FAIL JRN-002 the blocking rule names observable behaviour, acceptance criteria, scope and publication
+FAIL JRN-002 the same blocking rule still names hard-to-reverse actions
+</failure>
+    </testcase>
+    <testcase name="tests/lint/breakdown-shown-docs.sh" time="2">
+      <failure message="suite exited 1">FAIL JRN-003 2.1 shows the breakdown with a reason for each choice
+FAIL JRN-003 the shown breakdown stands unless the stakeholder objects
+FAIL JRN-003 2.1 no longer asks about granularity, edges, merges or parallel_with
+       granularity is right
+FAIL JRN-003 the opening and 2.1 to 2.3 name no quiz
+       You cut the spec into **tracer-bullet** tasks and write them as the `tasks.md` index plus one task file each, every task with its seam, module, predicted files, size, mode and blocking edges. You are 
+FAIL JRN-003 task breakdown no longer waits for the stakeholder to approve the breakdown
+       stakeholder has approved
+FAIL JRN-003 verification-setup 1.2 asks no breakdown quiz
+       **Ask the breakdown quiz while the build runs.** Once the 1.2 launch is out, draft the task breakdown and ask its quiz as [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices) says, th
+FAIL JRN-001 task-breakdown.md and verification-setup.md offer nothing for veto
+       .agents/skills/feature-workflow/modules/task-breakdown.md:**Quiz the stakeholder.** Verification setup asks this quiz while the Phase 1 builds run ([1.2](verification-setup.md#12-harness-and-ci-checks
+FAIL JRN-005 2.5 states test-to-task assignment, test file placement and shared test files are the agent's call
+FAIL JRN-005 the agent decides parallel_with from predicted-file overlap
+FAIL JRN-005 no parallel_with waits for the stakeholder's approval
+       approved `parallel_with
+</failure>
+    </testcase>
+    <testcase name="tests/lint/browser-suite-evidence-docs.sh" time="2"/>
+    <testcase name="tests/lint/comments.sh" time="1"/>
+    <testcase name="tests/lint/deeper-prompt-goal-docs.sh" time="1">
+      <failure message="suite exited 1">FAIL JRN-004 inside the workflow, deeper-prompt names the case of one unambiguous goal
+FAIL JRN-004 with one unambiguous goal, the agreement rides in the single question the loop asks
+</failure>
+    </testcase>
+    <testcase name="tests/lint/done-folder-docs.sh" time="1"/>
+    <testcase name="tests/lint/frontmatter.sh" time="8"/>
+    <testcase name="tests/lint/honest-results-docs.sh" time="1"/>
+    <testcase name="tests/lint/install-matcher-docs.sh" time="2"/>
+    <testcase name="tests/lint/issue-tracking-docs.sh" time="11"/>
+    <testcase name="tests/lint/light-path-defaults.sh" time="2"/>
+    <testcase name="tests/lint/md-links.sh" time="7"/>
+    <testcase name="tests/lint/one-goal-docs.sh" time="1">
+      <failure message="suite exited 1">FAIL JRN-004 Entry states the merge condition: a first round with no decision question
+FAIL JRN-004 Entry then asks the deeper prompt and the settled-design summary as one question
+FAIL JRN-004 0.3.19 states the merge condition: a first round with no decision question
+FAIL JRN-004 0.3.19 then asks the deeper prompt and the settled-design summary as one question
+FAIL JRN-001 questioning-loop.md offers nothing for veto
+       52:4. **0.3.11 Ask the whole frontier in one round.** Each question carries options, your recommended answer with its reason (cite the `codebase-map.md` row it rests on), and a **Talk it through (deep
+</failure>
+    </testcase>
+    <testcase name="tests/lint/pr-quality-docs.sh" time="5"/>
+    <testcase name="tests/lint/review-escalation-docs.sh" time="9"/>
+    <testcase name="tests/lint/review-lessons.sh" time="18"/>
+    <testcase name="tests/lint/shared-rule-homes.sh" time="11"/>
+    <testcase name="tests/lint/shared-tracker-logic.sh" time="17"/>
+    <testcase name="tests/lint/signoff-assumptions-docs.sh" time="1">
+      <failure message="suite exited 1">FAIL JRN-006 5.5 asks no veto question
+       4. **Ask, in this order.** First the assumptions not yet offered for veto, as [conventions](../references/conventions.md#asking-the-stakeholder) says, when there are any. Then:
+FAIL JRN-006 00.22 opens with no assumptions for veto
+       This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting, and opens with the assumptions not yet offered for veto ([conventions](../references/conventions
+FAIL JRN-003 00.25 no longer names the breakdown quiz among the blocking asks
+       Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign
+FAIL JRN-006 5.4 writes an Assumptions section from every design-log Assumed entry with its reason
+FAIL JRN-006 report.md has an Assumptions section
+FAIL JRN-006 the report's Assumptions section gives each assumption with its reason
+</failure>
+    </testcase>
+    <testcase name="tests/lint/size-budget-docs.sh" time="2"/>
+    <testcase name="tests/lint/stakeholder-asks-docs.sh" time="3"/>
+    <testcase name="tests/lint/standards-coverage-docs.sh" time="1"/>
+    <testcase name="tests/lint/step-list.sh" time="36"/>
+    <testcase name="tests/lint/step-routing.sh" time="23"/>
+    <testcase name="tests/lint/symlinks.sh" time="1"/>
+    <testcase name="tests/lint/test-purpose-agents-docs.sh" time="0"/>
+    <testcase name="tests/lint/test-purpose-plan-docs.sh" time="0"/>
+    <testcase name="tests/lint/test-purpose-rules-docs.sh" time="2"/>
+    <testcase name="tests/lint/upstream-lineage.sh" time="7"/>
+    <testcase name="tests/lint/workflow-load-size.sh" time="5"/>
+    <testcase name="tests/lint/worktree-setup-docs.sh" time="1"/>
+  </testsuite>
+</testsuites>

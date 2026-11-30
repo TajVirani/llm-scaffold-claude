@@ -123,3 +123,18 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 
 - 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
 - Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
+
+## 2026-11-30 Assumed: interfaces under test
+
+- Step: 2.3 (picked before the breakdown quiz, during 1.2)
+- Question: Which seam does each slice's tests drive?
+- Answer taken: the shipped Markdown each slice changes, driven by one doc lint suite per slice (T1 assumptions-rule-docs, T2 breakdown-shown-docs, T3 one-goal-docs, T4 deeper-prompt-goal-docs, T5 signoff-assumptions-docs); catches a missing or reworded rule, misses whether agents follow it (review-end-state judges that).
+- Why safe to assume: existing seam; the doc-lint pattern of 00022 and 00023.
+
+## 2026-11-30 Breakdown quiz
+
+- Draft: T1 assumptions shown and standing (conventions.md, assets/design-log.md; JRN-001, JRN-002); T2 breakdown shown, not quizzed, and test ownership (task-breakdown.md, verification-setup.md, and tests/lint/size-budget-docs.sh, which pins the old quiz wording; JRN-003, JRN-005); T3 one goal, one question (questioning-loop.md; JRN-004); T4 deeper-prompt skill (JRN-004); T5 no veto at sign-off and discovered work, Assumptions list in the report (sign-off.md, discovered-work.md, assets/report.md; JRN-006). All wave 1, no overlaps.
+- Offered for veto: Assumed: interfaces under test; vetoed: none ("Keep them (Recommended)")
+- Answer: "Approve (Recommended)"
+- 2.2: every slice specifiable from spec.md, design-log.md and verification-plan.md.
+- Size: 5 of 10 tasks, about 10 of 30 non-test files predicted; within.

@@ -1,0 +1,85 @@
+status: done
+summary: "Five new lint suites, one per planned task (T1 assumptions-rule-docs, T2 breakdown-shown-docs, T3 one-goal-docs, T4 deeper-prompt-goal-docs, T5 signoff-assumptions-docs), check JRN-001 to JRN-006. Each suite fails today on assertions, not on errors. stakeholder-asks-docs.sh loses the 10 checks that pinned the veto ask and the breakdown quiz, and still passes 89/89. Harness command: tests/run-all.sh. No CI: run-all.sh by hand is the gate."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_phase_1_test_harness"
+branch: "wf/00024-fewer-stakeholder-asks/s00024_phase_1_test_harness"
+base_commit: "fce72b6741a21209308fec5ad969992aa3215fa0"
+head_commit: "f13285d48dad31ad7961f440fadff1de196e37dd"
+files_changed:
+  - "tests/lint/assumptions-rule-docs.sh"
+  - "tests/lint/breakdown-shown-docs.sh"
+  - "tests/lint/one-goal-docs.sh"
+  - "tests/lint/deeper-prompt-goal-docs.sh"
+  - "tests/lint/signoff-assumptions-docs.sh"
+  - "tests/lint/stakeholder-asks-docs.sh"
+  - "tests/lib/common.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 conventions: a new assumption is shown with its reason in the next stakeholder update", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 conventions: a shown assumption stands unless the stakeholder objects", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 conventions asks no Keep these assumptions? question and logs no Offered for veto line", kind: negative, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Assumed shape has a Shown line naming what was objected", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Assumed shape no longer says the next blocking ask offers it for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Breakdown shape keeps the Size line 2.5 and 2.6 read", kind: edge, purpose: preserved}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Breakdown shape names no Offered for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Sign-off shape names no Offered for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 design-log.md holds no Keep these assumptions? question", kind: negative, purpose: preserved}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-002 the blocking rule names observable behaviour, acceptance criteria, scope and publication", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-002 the same blocking rule still names hard-to-reverse actions", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 2.1 shows the breakdown with a reason for each choice", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 the shown breakdown stands unless the stakeholder objects", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 2.1 asks only an over-budget split and a hitl task", kind: behaviour, purpose: preserved}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 2.1 no longer asks about granularity, edges, merges or parallel_with", kind: negative, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 the opening and 2.1 to 2.3 name no quiz", kind: negative, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 task breakdown no longer waits for the stakeholder to approve the breakdown", kind: negative, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 verification-setup 1.2 asks no breakdown quiz", kind: negative, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-003 1.2 still drafts the breakdown while the build runs", kind: edge, purpose: preserved}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-001 task-breakdown.md and verification-setup.md offer nothing for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-005 2.5 states test-to-task assignment, test file placement and shared test files are the agent's call", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-005 the agent decides parallel_with from predicted-file overlap", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/breakdown-shown-docs.sh", test: "JRN-005 no parallel_with waits for the stakeholder's approval", kind: negative, purpose: changed}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 Entry states the merge condition: a first round with no decision question", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 Entry then asks the deeper prompt and the settled-design summary as one question", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 0.3.19 states the merge condition: a first round with no decision question", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 0.3.19 then asks the deeper prompt and the settled-design summary as one question", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-004 0.3.19 still lets a correction reopen the frontier", kind: edge, purpose: preserved}
+  - {file: "tests/lint/one-goal-docs.sh", test: "JRN-001 questioning-loop.md offers nothing for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/deeper-prompt-goal-docs.sh", test: "JRN-004 inside the workflow, deeper-prompt names the case of one unambiguous goal", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/deeper-prompt-goal-docs.sh", test: "JRN-004 with one unambiguous goal, the agreement rides in the single question the loop asks", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 5.5 asks no veto question", kind: negative, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 00.22 opens with no assumptions for veto", kind: negative, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 00.25 asks no veto question", kind: negative, purpose: preserved}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-003 00.25 no longer names the breakdown quiz among the blocking asks", kind: negative, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 5.4 writes an Assumptions section from every design-log Assumed entry with its reason", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 report.md has an Assumptions section", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/signoff-assumptions-docs.sh", test: "JRN-006 the report's Assumptions section gives each assumption with its reason", kind: behaviour, purpose: changed}
+evidence:
+  red: "tests/run-all.sh --suite lint/assumptions-rule-docs --suite lint/breakdown-shown-docs --suite lint/one-goal-docs --suite lint/deeper-prompt-goal-docs --suite lint/signoff-assumptions-docs; FAIL lint/assumptions-rule-docs passed=4 failed=9; FAIL lint/breakdown-shown-docs passed=3 failed=10; FAIL lint/deeper-prompt-goal-docs passed=1 failed=2; FAIL lint/one-goal-docs passed=2 failed=5; FAIL lint/signoff-assumptions-docs passed=2 failed=6; TOTAL passed=12 failed=32. Every failure is an assertion, for example 'FAIL JRN-001 conventions asks no Keep these assumptions? question and logs no Offered for veto line' with conventions.md line 41 printed, and 'FAIL JRN-006 report.md has an Assumptions section'. The 12 passes are the shellcheck assertions plus the preserved guards (Breakdown Size line, 1.2 still drafts the breakdown, a correction reopens the frontier, 00.25 holds no veto, design-log.md holds no Keep these assumptions?, 2.1 asks only split and hitl)."
+  green: "tests/run-all.sh --suite lint/stakeholder-asks-docs; PASS lint/stakeholder-asks-docs passed=89 failed=0 skipped=0 xfail=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00024-fewer-stakeholder-asks --task-id phase-1-test-harness --work-type test-harness --skip test --cwd <worktree>; exit 0, lint pass, test skipped by the caller (Phase 1)"
+  toolchain: ".workflow/specs/00024-fewer-stakeholder-asks/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built:
+  - "Removed stakeholder-asks-docs checks and what replaces each: (1) 'a question blocks when its answer changes scope or intent' is replaced by assumptions-rule-docs JRN-002 (blocking rule names observable behaviour, acceptance criteria, scope, publication). (2) 'the next blocking ask offers every assumption for veto' is replaced by assumptions-rule-docs JRN-001 (shown with its reason in the next update; stands unless the stakeholder objects; no Keep these assumptions?). (3) 'the Breakdown quiz shape exists (Asked at)' is replaced by assumptions-rule-docs JRN-001 'the Breakdown shape keeps the Size line'. (4) 'the Breakdown quiz shape offers the assumed seams for veto' is replaced by assumptions-rule-docs JRN-001 'the Breakdown shape names no Offered for veto'. (5) The 'Offered for veto' item in the Sign-off shape line loop is replaced by assumptions-rule-docs JRN-001 'the Sign-off shape names no Offered for veto'. (6) '5.5 opens with the assumptions for veto' is replaced by signoff-assumptions-docs JRN-006 '5.5 asks no veto question'. (7) '2.1 logs the seams as one Assumed entry before the quiz is sent' and (8) 'the 2.1 quiz carries the seams as assumptions, not a question' are replaced by breakdown-shown-docs JRN-003 (2.1 shows the breakdown with reasons; asks only split and hitl; names no quiz). (9) 'verification-setup 1.2 logs the seams before its quiz is sent', (10) 'Phase 1 asks the breakdown quiz while the build runs' and 'task breakdown takes the quiz answers logged during Phase 1' are replaced by breakdown-shown-docs JRN-003 '1.2 asks no breakdown quiz' and '1.2 still drafts the breakdown while the build runs'. That makes 11 check lines, counting the loop item as one."
+  - "Changed but kept: 'the Breakdown quiz shape asks no seam question of its own' now reads the shape by the prefix 'YYYY-MM-DD Breakdown', so it keeps working after the shape is renamed. The suite header and README row now describe the trimmed suite."
+  - "Kept as is: '2.3 asks nothing and logs again only for a seam Phase 1 changed' still needs the phrases 'Do not ask: 2.1 picked the seams' and 'only for a seam Phase 1 changed' in 2.3. T2 must keep both phrases when it rewrites that line."
+  - "has_line helper put in tests/lib/common.sh instead of a copy in each of the five suites: one shared helper is easier to maintain than five copies."
+  - "No check that scans every file under .agents/ for a veto question: each suite only checks the files its own task owns, so every Phase 1 test belongs to exactly one task."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work:
+  - kind: bug
+    summary: "tests/lint/size-budget-docs.sh pins breakdown-quiz wording that T1 and T2 are expected to remove. When that wording changes, this suite will fail at the 3.9 gate unless someone updates it. Its checks read the 'YYYY-MM-DD Breakdown quiz' shape by name, the 'quiz offers Split as proposed' wording, '2.6 exit 2 returns to the 2.1 quiz', and the 1.2/2.1 quiz wording."
+    evidence: "tests/lint/size-budget-docs.sh:32-35 (QUIZ=$(md_section \"$DESIGN_LOG\" \"YYYY-MM-DD Breakdown quiz\"); check '^- Size:' line), :38, :42, :49, :52-53 ('2.1 quiz', 'Otherwise take the figures back to the', 'origin node the step you are at (1.2, 2.1 or 2.6)'). The brief limited this build to stakeholder-asks-docs.sh, so these lines were left unchanged."
+    blocker_assessment: can-wait
+    reason: "Nothing is red today. It only breaks once T1 renames the Breakdown quiz shape or T2 rewrites the 2.1 split question. The task that changes that text can update the suite alongside the change, or a small follow-up can."
+self_review:
+  - {item: 1, verdict: not-applicable, note: "The new suites only grep repo markdown. They call no external tool besides shellcheck and make no network call."}
+  - {item: 2, verdict: pass, note: "No .agents script changed. Each new suite still ends with shellcheck_files over itself, as its sibling suites do (e.g. tests/lint/one-goal-docs.sh:37)."}
+  - {item: 3, verdict: not-applicable, note: "No fixtures. Every suite only reads the repo through $FW_SKILL and $AGENTS_SRC, with no absolute or home path."}
+  - {item: R1, verdict: pass, note: "Names say what they hold: ASKING, ASSUMED_SHAPE, BREAKDOWN_SHAPE, VETO_ASK, OLD_QUIZ_QUESTIONS, APPROVED_PARALLEL, has_line."}
+  - {item: R2, verdict: pass, note: "Comments give only the reason, e.g. why the Breakdown prefix also matches the old name (assumptions-rule-docs.sh), and why has_line works one line at a time (common.sh)."}
+  - {item: R3, verdict: pass, note: "Every check is one has_line or grep test, and its failure detail prints the offending lines."}
+  - {item: R4, verdict: pass, note: "Covered by the toolchain: check-comments.sh exits 0 on all eight changed files. No comment points to another document."}
+  - {item: R5, verdict: pass, note: "No shorthand beyond journey ids, which are allowed in suite headers. Step ids such as 2.1 and 0.3.19 are the step names the files use."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh on the eight changed files: rc=0, nothing listed."}

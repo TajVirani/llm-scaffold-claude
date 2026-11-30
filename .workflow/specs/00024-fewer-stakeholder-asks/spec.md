@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: fce72b6741a21209308fec5ad969992aa3215fa0
+spec_branch: spec/00024-fewer-stakeholder-asks
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false
