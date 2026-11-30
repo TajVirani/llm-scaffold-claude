@@ -3,7 +3,7 @@ tasks:
   - id: T1
     title: "Checker validates purpose"
     status: done
-    capability: CAP-020
+    capability: CAP-021
     depends_on: []
     touches_core: false
     work_type: shell-scripts
@@ -20,7 +20,7 @@ tasks:
   - id: T2
     title: "Plan carries purpose and surface"
     status: done
-    capability: CAP-020
+    capability: CAP-021
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -37,7 +37,7 @@ tasks:
   - id: T3
     title: "Purpose rules in the build steps"
     status: done
-    capability: CAP-020
+    capability: CAP-021
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -54,7 +54,7 @@ tasks:
   - id: T4
     title: "Agents know the rules"
     status: done
-    capability: CAP-020
+    capability: CAP-021
     depends_on: []
     touches_core: false
     work_type: agent-docs
