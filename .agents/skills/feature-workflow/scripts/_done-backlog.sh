@@ -4,14 +4,17 @@
 #   let a late line onto its list. This file holds the check that does: the list takes one appended, well-formed open line
 #   numbered one above the highest B<n>, or is created as the template's first line, a blank line and one B1 line.
 #   Kept apart from check-write.sh so that script stays short; the verdicts and messages are check-write.sh's own.
-# Usage: source it from check-write.sh after die, allow and deny exist, then
-#   done_spec_list_verdict             when the origin spec's spec.md status is done, allow or deny the write (both exit);
-#                                      return 0 when it is not done, so the caller's own rules decide. Run it in the current
-#                                      shell, never in $(...). Reads check-write.sh's globals ROOT, WF_SPECS, WF_SPECS_DONE,
-#                                      ORIGIN, PROPOSED, ABS, REL and BACKLOG_TEMPLATE (assets/work-backlog.md).
+# Usage: source it from check-write.sh; die, allow and deny must exist before done_spec_list_verdict runs. Then
+#   done_spec_list_verdict ROOT ORIGIN ABS REL PROPOSED
+#                                      when origin spec ORIGIN's spec.md status is done, allow or deny the write of the list
+#                                      at ABS (shown as REL) with the proposed content in file PROPOSED (both exit); return 0
+#                                      when it is not done, so the caller's own rules decide. ROOT is the spec checkout. Run it
+#                                      in the current shell, never in $(...). Reads WF_SPECS and WF_SPECS_DONE from
+#                                      lib/workflow-paths.sh, which check-write.sh sources first, and finds the template
+#                                      ../assets/work-backlog.md from this file's own folder.
 #   frontmatter_status SPEC_MD         stdout the unquoted `status:` value of SPEC_MD's frontmatter, or nothing.
-#   backlog_line_pattern               stdout the template's line check as an ERE for one bare line.
-#   done_list_append_problem LIST PROPOSED HEADING LINE_PATTERN
+#   backlog_line_pattern TEMPLATE      stdout TEMPLATE's line check as an ERE for one bare line.
+#   done_list_append_problem LIST PROPOSED HEADING LINE_PATTERN TEMPLATE
 #                                      stdout why PROPOSED is not LIST plus one valid appended line; nothing when it is.
 # Exit: the functions use check-write.sh's codes: allow exits 0, deny exits 2, die exits 1 on a read error.
 # Sources: first-party.
@@ -25,17 +28,17 @@ frontmatter_status() {
     /^status:/ { sub(/^status:[[:space:]]*/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]#].*$/, ""); print; exit }' "$1"
 }
 
-# backlog_line_pattern : print the template's well-formed backlog line check as an ERE for one bare line. The template's own
-# check runs on grep -n output, so its leading line-number match is dropped.
+# backlog_line_pattern TEMPLATE : print TEMPLATE's well-formed backlog line check as an ERE for one bare line. The template's
+# own check runs on grep -n output, so its leading line-number match is dropped.
 backlog_line_pattern() {
-  sed -n "s/.*grep -vE '\(.*\)'\$/\1/p" "$BACKLOG_TEMPLATE" | sed 's/^\^\[0-9\]+:/^/'
+  sed -n "s/.*grep -vE '\(.*\)'\$/\1/p" "$1" | sed 's/^\^\[0-9\]+:/^/'
 }
 
-# done_list_append_problem LIST PROPOSED HEADING LINE_PATTERN : print why PROPOSED is not LIST plus one appended open line that
-# matches LINE_PATTERN and is numbered one above the highest B<n> on LIST; print nothing when it is. With LIST absent the
-# expected start is HEADING and a blank line, and the line is B1.
+# done_list_append_problem LIST PROPOSED HEADING LINE_PATTERN TEMPLATE : print why PROPOSED is not LIST plus one appended open
+# line that matches LINE_PATTERN, read from TEMPLATE, and is numbered one above the highest B<n> on LIST; print nothing when
+# it is. With LIST absent the expected start is HEADING and a blank line, and the line is B1.
 done_list_append_problem() {
-  local list=$1 proposed=$2 heading=$3 line_pattern=$4
+  local list=$1 proposed=$2 heading=$3 line_pattern=$4 template=$5
   local current_text highest_number proposed_text kept_text appended_line next_number grep_status
   if [[ -f "$list" ]]; then
     current_text=$(cat "$list") || die "cannot read $list"
@@ -64,16 +67,17 @@ done_list_append_problem() {
   else
     grep_status=$?
   fi
-  [[ $grep_status -eq 1 ]] || die "cannot apply the line check from $BACKLOG_TEMPLATE"
+  [[ $grep_status -eq 1 ]] || die "cannot apply the line check from $template"
   printf 'the appended line does not match the line check in the template\n'
 }
 
-# done_spec_list_verdict : allow or deny a write to the backlog list of origin spec ORIGIN when that spec is done; return
-# when it is not, so the step rules decide.
+# done_spec_list_verdict ROOT ORIGIN ABS REL PROPOSED : allow or deny a write to the backlog list ABS of origin spec ORIGIN
+# when that spec is done; return when it is not, so the step rules decide.
 done_spec_list_verdict() {
-  local origin_status="" origin_spec_md append_rule line_pattern list_heading append_problem
+  local root=$1 origin=$2 list_path=$3 list_rel=$4 proposed=$5
+  local origin_status="" origin_spec_md append_rule scripts_dir backlog_template line_pattern list_heading append_problem
   # A done spec sits at the top level until the merge and close moves it into the Done folder.
-  for origin_spec_md in "$ROOT/$WF_SPECS/$ORIGIN/spec.md" "$ROOT/$WF_SPECS_DONE/$ORIGIN/spec.md"; do
+  for origin_spec_md in "$root/$WF_SPECS/$origin/spec.md" "$root/$WF_SPECS_DONE/$origin/spec.md"; do
     if [[ -f "$origin_spec_md" ]]; then
       origin_status=$(frontmatter_status "$origin_spec_md") || die "cannot read the status of $origin_spec_md"
       break
@@ -81,13 +85,16 @@ done_spec_list_verdict() {
   done
   [[ "$origin_status" == "done" ]] || return 0
   append_rule="the list of a done spec takes only a main-session write that appends one well-formed open line numbered one above the highest B<n> on the list, or creates the list as the template's first line with the spec name, a blank line and one B1 line"
-  [[ -n "$PROPOSED" ]] || deny "$REL: origin spec $ORIGIN is done and the write carries no proposed content to check; $append_rule."
-  [[ -f "$BACKLOG_TEMPLATE" ]] || die "backlog template not found: $BACKLOG_TEMPLATE"
-  line_pattern=$(backlog_line_pattern) || die "cannot read the line check in $BACKLOG_TEMPLATE"
-  [[ -n "$line_pattern" ]] || die "no line check found in $BACKLOG_TEMPLATE"
-  list_heading=$(head -1 "$BACKLOG_TEMPLATE") || die "cannot read the first line of $BACKLOG_TEMPLATE"
-  list_heading=${list_heading/<NNN-slug>/$ORIGIN}
-  append_problem=$(done_list_append_problem "$ABS" "$PROPOSED" "$list_heading" "$line_pattern") || die "cannot check the proposed list for $REL"
-  [[ -n "$append_problem" ]] || allow "$REL: one open line appended to the list of done spec $ORIGIN, main session"
-  deny "$REL: origin spec $ORIGIN is done and $append_problem; $append_rule."
+  [[ -n "$proposed" ]] || deny "$list_rel: origin spec $origin is done and the write carries no proposed content to check; $append_rule."
+  # cd -P follows the .claude/ symlinks into .agents/, where the template sits beside this skill's scripts.
+  scripts_dir=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd) || die "cannot locate the folder of ${BASH_SOURCE[0]}"
+  backlog_template=$scripts_dir/../assets/work-backlog.md
+  [[ -f "$backlog_template" ]] || die "backlog template not found: $backlog_template"
+  line_pattern=$(backlog_line_pattern "$backlog_template") || die "cannot read the line check in $backlog_template"
+  [[ -n "$line_pattern" ]] || die "no line check found in $backlog_template"
+  list_heading=$(head -1 "$backlog_template") || die "cannot read the first line of $backlog_template"
+  list_heading=${list_heading/<NNN-slug>/$origin}
+  append_problem=$(done_list_append_problem "$list_path" "$proposed" "$list_heading" "$line_pattern" "$backlog_template") || die "cannot check the proposed list for $list_rel"
+  [[ -n "$append_problem" ]] || allow "$list_rel: one open line appended to the list of done spec $origin, main session"
+  deny "$list_rel: origin spec $origin is done and $append_problem; $append_rule."
 }
