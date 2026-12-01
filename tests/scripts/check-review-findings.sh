@@ -12,7 +12,8 @@
 #   and JRN-003 (spec 00025): a preflight file under artifacts/targets-preflight/ with no pass number and the results runnable,
 #   baseline, depends and not_runnable is accepted; a depends or not_runnable row without a reason, or an unknown result, is
 #   refused in one line naming the field; a review pass file still refuses a preflight result;
-#   a preflight reason of spaces only and a preflight file with no status are refused in one line, and a file in
+#   a preflight reason of spaces only and a preflight file with no status are refused in one line, while a review pass file
+#   still accepts a not_measurable reason of spaces only; a file in
 #   targets-preflight under another name than review-targets.yaml still needs a pass number.
 # shellcheck disable=SC2016,SC2329  # check expressions are single-quoted and eval'd on purpose, and call helpers shellcheck cannot see
 # shellcheck source=../lib/common.sh
@@ -308,6 +309,10 @@ eq "JRN-003 preflight: a review pass file still refuses a preflight result" "$OU
 run_crf "$(preflight_file depends-blank-reason '.measurements[2].reason = "   "')"
 check "preflight: a depends row whose reason is only spaces, exit 1 with one line naming measurements[2].reason" \
   'refused_in_one_line "measurements[2].reason"' "rc=$RC: $OUT"
+mkdir -p "$WORK/ok/pass-file-blank-reason/pass-1"
+yq '.measurements[2].reason = "   "' "$P_BASE/review-targets.yaml" >"$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+run_crf "$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+eq "a review pass file still accepts a not_measurable reason of spaces only, exit 0" "$RC" 0
 run_crf "$(preflight_file no-status 'del(.status)')"
 eq "preflight: a file with no status is refused on status alone" "$RC:$OUT" "1:status: '' is not done or blocked"
 mkdir -p "$WORK/preflight/other-name/spec/artifacts/targets-preflight"

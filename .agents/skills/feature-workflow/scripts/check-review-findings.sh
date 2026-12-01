@@ -27,9 +27,9 @@
 #     (a run) or evidence.basis (a quoted rule, spec or lesson line).
 #   - checked, not_checked and not_verifiable, when present, are lists.
 #   - review-targets only: measurements is a list; each row has a non-empty target, a result of pass, fail or not_measurable,
-#     a non-empty measured unless not_measurable, and a reason that is not empty or blank when not_measurable.
+#     a non-empty measured unless not_measurable, and a non-empty reason when not_measurable.
 #     In a preflight file the result is runnable, baseline, depends or not_runnable, measured is needed for runnable and
-#     baseline, and reason for depends and not_runnable.
+#     baseline, and a reason that is not empty or only spaces for depends and not_runnable.
 # stdout on exit 0, the header line then tab-separated rows:
 #   lens: <name>  pass: <n or preflight>  findings: <t> (high <h>, medium <m>, low <l>)  discovered_work: <k>  checked: <c>  not_checked: <nc>  not_verifiable: <nv>
 #   id  category  severity  confidence  location  claim          (column names, then one row per finding, in file order)
@@ -167,6 +167,9 @@ def measurement_rules:
   if $preflight then {results: ["runnable", "baseline", "depends", "not_runnable"], needs_reason: ["depends", "not_runnable"]}
   else {results: ["pass", "fail", "not_measurable"], needs_reason: ["not_measurable"]} end;
 
+# A preflight reason of spaces only counts as missing; review pass files keep accepting any non-empty reason.
+def reason_given: if $preflight then has_words else filled end;
+
 def check_measurement($i; $rules):
   "measurements[\($i)]" as $at
   | if type != "object" then "\($at): not a mapping"
@@ -175,7 +178,7 @@ def check_measurement($i; $rules):
       (if (.result | one_of($rules.results)) then empty
        else "\($at).result: '\(.result | text)' is not \($rules.results | or_list)" end),
       (if (.result | one_of($rules.needs_reason)) then
-         (if (.reason | has_words) then empty else "\($at).reason: missing or empty, required when \(.result)" end)
+         (if (.reason | reason_given) then empty else "\($at).reason: missing or empty, required when \(.result)" end)
        elif (.measured | filled) then empty
        else "\($at).measured: missing or empty" end)
     end;
