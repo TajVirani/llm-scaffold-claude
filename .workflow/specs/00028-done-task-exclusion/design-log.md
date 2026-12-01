@@ -76,3 +76,15 @@ Agreement: pending, asked in the first questioning ask
 
 - Answer: "Yes (Recommended)"
 - Decision: D3. Settled design confirmed as one feature; written to spec.md at 0.3.19.
+
+## 2026-11-30 Triage, review pass 1
+
+| Finding | Source lens | Claim | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- |
+| F1 | RC-1 | `project-setup/modules/profiles.md:24,27` say only unfinished tasks' tests are scoped out and reported `expected`; run-toolchain.sh now does the same for a done task whose head commit is not in the tested branch; repeats RL-003. | low | Quoted lines vs `cwd_holds_task_head` in run-toolchain.sh. Graded low: wording only; the script decides the outcome either way. | patch (wording, applied directly) |
+| F2 | RC not_checked | The jq def `owned_by_unfinished_task` (run-toolchain.sh:676) now also matches a done-but-unmerged task's tests, so the name misstates its job (readable-code R1). | low | Quoted def and its three uses. | patch (rename, applied directly) |
+
+Failed lenses: none
+Gaps: the success signal in a live parallel wave (this spec has one task; the done_task_merge fixture stands in; the next multi-task wave confirms it, combined lens); run-toolchain.sh:49 and implementation-waves.md:169 still say "not yet done", accurate on the spec branch except for a done task with no usable head commit (combined lens, below the floor).
+Outcome: clean, to sign-off
+Patched directly: F1, F2 (3e0c52c)

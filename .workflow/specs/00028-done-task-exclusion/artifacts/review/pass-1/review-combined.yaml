@@ -1,0 +1,44 @@
+lens: review-combined
+status: done
+blocked_reason: ""
+baseline_revision: "ab694973ff2c45852c3c09738cb3d48d6feb146e"
+head: "52340e3b2c8ce27fa4c202f32edce5972851626e"
+findings:
+  - id: RC-1
+    category: lesson
+    severity: high
+    lesson: "RL-003"
+    confidence: 80
+    location: ".agents/skills/project-setup/modules/profiles.md:27"
+    claim: "run-toolchain.sh now reports a done-but-unmerged task's failing Phase 1 tests as `expected`, but the project-setup module that explains `test_report` and `test_scoped` still says only unfinished tasks' failing tests are told apart and reported as `expected`."
+    consequence: "Whoever writes or reviews a project's profile from project-setup reads an outdated account of what `expected` covers at 3.5. A task-worktree run that marks a done sibling's failing tests `expected` then looks like a bug. This is the stale-prose miss that retrospectives 00022 L1, 00023 L4 and 00024 L4/L5 recorded."
+    evidence:
+      basis: "RL-003 (paths include .agents/skills/*/modules/**): \"A change alters what a script accepts, prints or exits with, but the module or SKILL.md prose that tells agents how to call it or read its result still describes the old behaviour.\" profiles.md:27: \"it counts the tests that ran and reports failing tests of unfinished tasks as `expected`\"; profiles.md:24: \"unless `test_report` lets `run-toolchain.sh` tell the red Phase 1 tests of unfinished tasks apart.\" The implementer's considered_not_built (artifacts/T1/implementation.yaml) rejects the rewording because those lines \"stay true on the spec branch\", but profiles.md:27 is not limited to the spec branch, and 3.5 runs happen in task worktrees."
+      diff: "+  eq \"a done task's failing test is expected in a sibling worktree cut before its merge\" \"$DM_OUTCOME\" 0:expected   (tests/scripts/run-toolchain.sh:274); +#     expected     every failing test belongs to an excluded task: its id or its classname equals an excluded selector (run-toolchain.sh:73)"
+    suggested_fix: "In profiles.md:24 and :27, say 'tasks whose change the tested checkout does not hold' (unfinished, or done but not merged into it) instead of 'unfinished tasks'. Make the same change in the same sweep: project-setup/assets/profiles/TEMPLATE.md:31,37, feature-workflow/assets/tasks.md:41, agents/integration.md:69, and the jq def name `owned_by_unfinished_task` at run-toolchain.sh:676."
+checked:
+  - ".workflow/specs/00028-done-task-exclusion/spec.md (Why, CAP-018, Constraints, Non-goals, Success signal, Assumptions; deferred: [])"
+  - ".workflow/specs/00028-done-task-exclusion/tasks.md (T1, work_type shell-scripts, CAP-018)"
+  - "verification-plan.md: none (light path)"
+  - "artifacts/T1/implementation.yaml, toolchain.json (pass; lint pass, test scoped 46 suites), mini-review.yaml (pass); artifacts/gate-3.9-w1/toolchain.json (test-harness profile: lint pass over tests/*.sh, full harness 94 suites pass)"
+  - "Diff ab69497...52340e3 excluding the spec dir: 5 files (run-toolchain.sh, its suite, task-breakdown suite, implementation-gates.md, post-implementation-audit.sh header); 6 commits"
+  - "CAP-018 success: a done task whose head_commit is not an ancestor of --cwd HEAD stays excluded and reports expected (cwd_holds_task_head, run-toolchain.sh:282-297, 309-317; test lines 272-277); it runs once merged (279-282); unknown head (no file, unresolvable commit, no head_commit) stays excluded (284-287); spec-checkout gate runs merged done tasks (289-293); unreadable result file exits 2 (295-299). Delivered."
+  - "Constraint bash 3.2/git/jq/yq only: no other tools; the scripts/run-toolchain suite run with /bin/bash 3.2.57 first on PATH in a scratch worktree of HEAD: 'PASS scripts/run-toolchain passed=186 failed=0'"
+  - "Constraint no new task-record field: the head commit is read from the existing result file (implementation.yaml head_commit), and tasks.md is unchanged"
+  - "Constraint toolchain.json backward-readable: no new outcome; the exclusion appears in selection.excluded (test lines 276-277, 292-293)"
+  - "Non-goals (limiting concurrent runs; keeping an earlier pass after interruption): the diff touches neither"
+  - "Accepted gap: an unknown head commit counts as not held, so its tests stay excluded even in the spec checkout. The CAP-018 success line says 'or is unknown'; set aside"
+  - "Assumption 'spec-branch gates unchanged': 3.16 merges task branches with a no-ff merge (implementation-waves.md:118), so each done task's head_commit is in the spec branch's history"
+  - ".workflow/rules.md; .workflow/profiles/shell-scripts.md; .workflow/profiles/test-harness.md (tests/ changed); .workflow/profiles/agent-docs.md (implementation-gates.md changed); AGENTS.md; .workflow/GLOSSARY.md ('Result file' used as defined)"
+  - ".agents/skills/feature-workflow/references/readable-code.md: added comments are function usage lines the profile requires, or give reasons (the fixture result-file comments); no R1/R3 breach in added names or comments"
+  - ".agents/agents/review-standards.md Smell baseline: the inline result-file writes in three fixtures are explained in considered_not_built (a common.sh helper would make every suite cover the task); no smell kept"
+  - "Shell profile checklist: die on the yq read, explicit return codes inside cwd_holds_task_head (called left of &&), each command substitution carries its own || die, exit 2 documented in # Exit:, no .workflow/ path spelled in code, file keeps [ ] syntax"
+  - ".workflow/review-lessons.md (10 lessons, RL-007 retired): RL-003 matched (RC-1); RL-004 (no .workflow/ path added to modules), RL-006, RL-008, RL-009, RL-010 checked, no match"
+  - ".workflow/decisions/pitfalls.md: 'Lint a task's tests with the test-harness profile too' was not repeated (the gate-3.9-w1 test-harness lint passed); 'Keep a scratch-worktree probe's toolchain evidence inside the scratch worktree' was respected (the probe ran the suite, whose fixtures are temp dirs)"
+  - ".workflow/decisions/retrospectives/*.md Process lessons: 00023 L1 and 00024 L1 are the origin this change fixes; 00022 L1, 00023 L4 and 00024 L4/L5 are the RL-003 pattern (RC-1)"
+not_verifiable:
+  - "Success signal in a live parallel wave: this spec has a single task, so no sibling gate ran against a merged done task. The fixture in tests/scripts/run-toolchain.sh done_task_merge stands in. The orchestrator can confirm on the next multi-task wave that a sibling's stop audit passes without merging the spec branch."
+not_checked:
+  - "CODING_STANDARDS.md, CONTRIBUTING.md: not present at the repo root"
+  - "run-toolchain.sh:676 jq def `owned_by_unfinished_task` now also matches done-but-unmerged tasks' tests, so its name misstates its job (readable-code R1). The line is unchanged by this diff, so it scores below the floor; it is listed in RC-1's fix sweep"
+  - "run-toolchain.sh:49 header example 'a gate run with nothing unfinished' and implementation-waves.md:169 ('tests of every task not yet `done` excluded' at 3.9) are still accurate on the spec branch, except for a done task with no usable head commit. Below the floor"
