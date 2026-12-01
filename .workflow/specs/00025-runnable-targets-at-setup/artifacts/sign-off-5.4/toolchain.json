@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/sign-off-5.4",
-  "tree": "24281d8414ec6b43c009c50f260c09b40e2405ba",
-  "ran_at": "2026-12-01T21:24:45Z",
+  "tree": "f6450610be2b92e2d4e85ea4ea904aa7528ab018",
+  "ran_at": "2026-12-01T22:11:32Z",
   "ran": 1,
   "selection": {
     "own": [],
@@ -50,14 +50,14 @@
       "status": "pass",
       "exit_code": 0,
       "tests": {
-        "ran": 100,
+        "ran": 101,
         "failed": [],
         "expected": [],
         "baseline": []
       },
-      "reused_from": "wording-c2p1",
-      "reused_tree": "24281d8414ec6b43c009c50f260c09b40e2405ba",
-      "reused_at": "2026-12-01T21:18:01Z"
+      "reused_from": "wording-c3p1",
+      "reused_tree": "f6450610be2b92e2d4e85ea4ea904aa7528ab018",
+      "reused_at": "2026-12-01T22:04:25Z"
     }
   ],
   "digest": ""

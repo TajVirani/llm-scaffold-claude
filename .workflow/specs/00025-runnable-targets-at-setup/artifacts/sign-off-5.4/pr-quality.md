@@ -1,19 +1,17 @@
 ## PR Quality Review
 
-Review phase settled: spec 00025-runnable-targets-at-setup is in-review with its last triage outcome "clean, to sign-off"; skipped Duplicate Code, Seam Conformance, Documentation Conformance and the covered project check Commit hygiene. Base: local `main` (`eeba3ad`); `origin/main` is behind it because 00022-00024 were merged locally and not pushed. The first sign-off's report is kept at `artifacts/sign-off-5.4-cycle-1/pr-quality.md`.
+Review phase settled: spec 00025-runnable-targets-at-setup is in-review with its last triage outcome "clean, to sign-off"; skipped Duplicate Code, Seam Conformance, Documentation Conformance and the covered project check Commit hygiene. Base: local `main` (`eeba3ad`). Earlier sign-offs' reports: `artifacts/sign-off-5.4-cycle-1/`, `artifacts/sign-off-5.4-cycle-2/`.
 
 ### Duplicate Code
 Skipped: spec 00025-runnable-targets-at-setup is in-review, sent to sign-off; the Phase 4 review settled this.
 
 ### Orphaned Code
-No issues found. Every definition, column, path and flag the branch adds has a reader; the cycle-1 findings (Baseline unread, a 2.5 criterion an implementer could not run) are fixed (`modules/sign-off.md:50`, `assets/report.md:43-47`, `modules/task-breakdown.md:82`).
-- `.agents/agents/review-targets.md` preflight file `checked` / `not_checked` lists and the summary's `results` map — no step routes on them — keep them.
-  Recommended: drop (they keep the preflight file in the 4.3 pass-file shape, and check-review-findings.sh prints their counts)
+No issues found. The new suite `tests/lint/preflight-services-route-docs.sh` and its variables are all read; the other changes are wording.
 
 ### Complexity Issues
-The cycle-1 step-numbering finding is fixed (Preflight steps P1-P6, `review-targets.md:233-245`).
-- `.agents/agents/review-targets.md:238` (with `:49`, `:233`) — in a preflight, a `services_up` failure has two routes: the setup (`:49`) sends it to step 6, which `:233` maps to P6, skipping P1 and P2; P3 (`:238`) handles the same failure after P1 and P2 by marking every row not yet `depends` as `not_runnable`. The two routes give different result files — add one clause to `:233`: in a preflight, a `services_up` failure in the setup still runs P1 and P2, then is handled at P3.
-  Recommended: fix (the agent cannot tell which route is meant)
+The cycle-2 services-failure finding is fixed (`review-targets.md:233`: one route, P1 and P2 then P3).
+- `.agents/agents/review-targets.md:238` (with P1 at `:235`) — on a rerun whose task line names some rows, P1 copies every other row's entry unchanged, but P3 then marks "every row not yet `depends`" `not_runnable` with the `services_up` reason, overwriting the copied rows' baselines and reasons; the next rerun copies the overwritten entries forward — narrow P3 to the rows this run checks: "every row this run checks that is not yet `depends` is then `not_runnable` with it; copied rows keep their entries".
+  Recommended: fix (one phrase; otherwise a blocked rerun loses recorded baselines)
 
 ### Seam Conformance
 Skipped: spec 00025-runnable-targets-at-setup is in-review, sent to sign-off; the Phase 4 review settled this.
@@ -25,11 +23,11 @@ Skipped: spec 00025-runnable-targets-at-setup is in-review, sent to sign-off; th
 Skipped: spec 00025-runnable-targets-at-setup is in-review, sent to sign-off; the Phase 4 review settled this.
 
 ### Payload bookkeeping
-No issues found (checks A and B skipped: every one of the 17 changed files under `.agents/` is an edit; check C ran, `lint/upstream-lineage` 13/13).
+No issues found (checks A and B skipped: all 17 changed files under `.agents/` are edits; check C ran, `lint/upstream-lineage` 13/13).
 
 ### Summary
 - Duplicate code: skipped
-- 0 orphaned exports (1 note, drop)
+- 0 orphaned exports
 - 1 complexity issue (fix)
 - Seam conformance: skipped
 - Doc conformance: skipped

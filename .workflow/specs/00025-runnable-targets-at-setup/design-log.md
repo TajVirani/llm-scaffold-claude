@@ -449,3 +449,9 @@ Failed lenses: none
 Gaps: no live target preflight has run yet (end-state; settled by the first real 1.1 preflight on a later spec); the targets lens ran its lint rows without sourcing isolation.env (the rows read no isolation value).
 Outcome: clean, to sign-off
 - Patched directly: F5, F6, F7 (efa1b74)
+
+## 2026-12-01 Discovered work: preflight-blocked-rerun-overwrites
+
+- Found at: step 5.4 by pr-quality (complexity, cycle 3). Kind: bug
+- Problem and evidence: `.agents/agents/review-targets.md:238` (P3) marks "every row not yet `depends`" `not_runnable` on a blocked start; on a rerun whose task line names some rows, P1 has copied every other row unchanged, so a blocked rerun overwrites those rows' baselines and reasons, and the next rerun copies the overwritten entries forward. The P3 wording dates from the first build (T3); T9's single route makes it reachable for a `services_up` failure too.
+- Assessment and ruling: to ask (convoluted), recommended fold in because it is this change's own agent text and the fix is one phrase in P3 (only the rows this run checks become `not_runnable`; copied rows keep their entries).

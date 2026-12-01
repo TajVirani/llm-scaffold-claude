@@ -10,7 +10,7 @@ verdict: accepted-with-open-items
 
 - Spec: `.workflow/specs/00025-runnable-targets-at-setup/spec.md` (capabilities: CAP-NEW-target-preflight, proposed as CAP-023)
 - Report: `.workflow/specs/00025-runnable-targets-at-setup/report.md`
-- Tasks: 8 done, 0 split out (T5-T8 from the 5.6 change request)
+- Tasks: 9 done, 0 split out (T5-T9 from two 5.6 change requests)
 - Evidence available: report.md, verification-plan.md, tasks.md, design-log.md (triage pass 1, the 5.4 discovered-work entries), proposals.md, artifacts/ (T1-T4, phase-1-known-bad, gate-3.9-w1, gate-3.9-r1, review/pass-1, sign-off-5.4 including pr-quality.md), git `cacc148..HEAD`
 - Evidence missing: session logs (process lessons come from design-log.md and the orchestrator's record); no work-backlog list or deferred file for this spec yet (written at 5.9)
 
@@ -34,7 +34,7 @@ verdict: accepted-with-open-items
 | Constraint: the 4.3 final measurement stays independent | yes | review-targets.md Preflight writes only targets-preflight/; lint/target-preflight-docs (1.1 and 3.16 never let review reuse the preflight result) |
 | Constraint: a preflight never blocks the spec | yes | verification-setup.md:61-63; lint/target-preflight-docs |
 | Success signal: every target command ran once before feature code, with a baseline or a named dependency | yes | JRN-001, JRN-006; Baseline shown in the report (D5, JRN-007) |
-| JRN-001 to JRN-009 | yes | report.md Journeys; gate-3.9-w2 (5245 passed) |
+| JRN-001 to JRN-010 | yes | report.md Journeys; gate-3.9-w3 (5248 passed) |
 | Targets: script lint, test lint, doc lints, load budget | yes | report.md Targets vs measured (all PASS; resume 54,884 of 55,000 B) |
 
 Built but not asked for: None.
@@ -49,7 +49,8 @@ Exercised by the harness only: the launch header (resolve-launch.sh), the result
 | --- | --- | --- | --- |
 | Depends on never filled before the preflight reads it | pr-quality doc conformance, first sign-off | fixed (folded in at 5.6: T5) | - |
 | Preflight doc gaps and docs this change left incomplete | pr-quality, first sign-off | fixed (folded in at 5.6: T5-T8) | - |
-| In a preflight, a `services_up` failure has two routes (review-targets.md:49 via :233, and :238) | pr-quality complexity, second sign-off | fix now (recommended fold in at 5.5) | - |
+| In a preflight, a `services_up` failure had two routes | pr-quality complexity, second sign-off | fixed (folded in at 5.6: T9) | - |
+| A blocked rerun that names some rows overwrites the copied rows (review-targets.md:238) | pr-quality complexity, third sign-off | fix now (recommended fold in at 5.5) | - |
 | services_up start logic in three places | pr-quality duplicate, complexity, seam | kept (recommended) | backlog line written at 5.9 |
 | Live preflight not exercised | review-end-state not_verifiable | accept: settled by the first real 1.1 preflight on a later spec | - |
 
@@ -91,7 +92,7 @@ None.
 
 ## Acceptance verdict
 
-Machine verdict: `accepted-with-open-items`. After the 5.6 fold-in every spec item, journey and target is met and every task is done (gate-3.9-w2: 5245 passed). One finding is open: the preflight's services-failure route conflicts in review-targets.md (recommended fold in).
+Machine verdict: `accepted-with-open-items`. After the 5.6 fold-in every spec item, journey and target is met and every task is done (gate-3.9-w2: 5245 passed). One finding is open: a blocked preflight rerun overwrites copied rows (review-targets.md:238; recommended fold in).
 
 ## Open questions
 

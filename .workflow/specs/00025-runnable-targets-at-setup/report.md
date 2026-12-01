@@ -4,19 +4,19 @@ Spec: [spec.md](spec.md) · Design log: [design-log.md](design-log.md) · Propos
 
 ## Summary
 
-Verification setup now proves every Targets command before any feature code exists. At 1.1 each Targets row is written with its Depends on (or `none`), then the main session launches review-targets with `mode: preflight`: it runs each command once in the spec worktree (starting services through `services_up`), records a Baseline value, or marks a row `depends` and keeps its command, and writes `artifacts/targets-preflight/review-targets.yaml`, which `check-review-findings.sh` validates. 1.2 and 3.16 rerun it for rows whose dependency has just been built; the sign-off report shows each Baseline beside the measured value; the 4.3 measurement stays independent. Eight tasks in two builds (T5-T8 from the 5.6 change request), one rework, `cacc148`..`15b54c3`.
+Verification setup now proves every Targets command before any feature code exists. At 1.1 each Targets row is written with its Depends on (or `none`), then the main session launches review-targets with `mode: preflight`: it runs each command once in the spec worktree (starting services through `services_up`), records a Baseline value, or marks a row `depends` and keeps its command, and writes `artifacts/targets-preflight/review-targets.yaml`, which `check-review-findings.sh` validates. 1.2 and 3.16 rerun it for rows whose dependency has just been built; the sign-off report shows each Baseline beside the measured value; the 4.3 measurement stays independent. Nine tasks in three builds (T5-T8 and T9 from two 5.6 change requests), one rework, `cacc148`..`efa1b74`.
 
 ## Capabilities
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| CAP-NEW-target-preflight Target commands proven at verification setup | PASS (JRN-001 to JRN-009); one wording defect open in the preflight's services-failure route (Open items) | [E1] [E2] |
+| CAP-NEW-target-preflight Target commands proven at verification setup | PASS (JRN-001 to JRN-010); one defect open in the preflight's blocked-rerun handling (Open items) | [E1] [E2] |
 
 ## Tests and CI
 
 | Suite | Command | Result | Evidence |
 | --- | --- | --- | --- |
-| Unit and integration (3.9) | `tests/run-all.sh --junit test-results/harness.xml` | 5245 passed / 0 failed / 5245 total (100 suites), exit 0 | [E1] |
+| Unit and integration (3.9) | `tests/run-all.sh --junit test-results/harness.xml` | 5248 passed / 0 failed / 5248 total (101 suites), exit 0 | [E1] |
 | CI | none: this repo has no CI | not run | |
 
 | Task | Result | Output |
@@ -29,6 +29,7 @@ Verification setup now proves every Targets command before any feature code exis
 | T6 | clean | [artifacts/T6/](artifacts/T6/) |
 | T7 | clean | [artifacts/T7/](artifacts/T7/) |
 | T8 | clean (mini-review R5 wording patched) | [artifacts/T8/](artifacts/T8/) |
+| T9 | clean | [artifacts/T9/](artifacts/T9/) |
 
 ## Targets vs measured
 
@@ -53,13 +54,14 @@ This spec's own Targets table predates the Baseline column; the Baseline values 
 | JRN-006 Depends on written with the row | PASS | `artifacts/gate-3.9-w2/` (lint/preflight-depends-docs, lint/review-targets-preflight-steps-docs) |
 | JRN-007 Report shows Baseline | PASS | `artifacts/gate-3.9-w2/` (lint/preflight-depends-docs) |
 | JRN-008 Preflight doc gaps closed | PASS | `artifacts/gate-3.9-w2/` (lint/preflight-depends-docs, lint/review-targets-preflight-steps-docs) |
-| JRN-009 Preflight named where it runs | PASS | `artifacts/gate-3.9-w2/` (lint/preflight-mentions-docs, lint/setup-preflight-docs) |
+| JRN-009 Preflight named where it runs | PASS | `artifacts/gate-3.9-w3/` (lint/preflight-mentions-docs, lint/setup-preflight-docs) |
+| JRN-010 Preflight services failure has one route | PASS | `artifacts/gate-3.9-w3/` (lint/preflight-services-route-docs) |
 
 All journeys have Surface `harness`, red on the baseline at 1.4 ([E4]) and green at 3.9.
 
 ## Review outcome
 
-Two review cycles, no failed lens. Cycle 1: F1 (medium) fixed in rework 1 of 5, F2 (low) patched directly. Cycle 2 (after the 5.6 change request): F4 (low, wording) patched directly; outcome clean, to sign-off. `followup_review_recommended: false`.
+Three review cycles, no failed lens. Cycle 1: F1 (medium) fixed in rework 1 of 5, F2 (low) patched directly. Cycle 2: F4 (low, wording) patched directly. Cycle 3: F5, F6 (low, wording) and F7 (R3 comment) patched directly; outcome clean, to sign-off. `followup_review_recommended: false`.
 
 ## Known gaps
 
@@ -81,10 +83,11 @@ Two review cycles, no failed lens. Cycle 1: F1 (medium) fixed in rework 1 of 5, 
 - Dependencies Phase 1 supplies: 1.2 reruns the preflight for rows its harness supplies.
 - A service in Depends on: `depends` until a rerun that names the row runs its command.
 - A Baseline read at 3.16: kept, labelled with where it was read.
+- D7 (not asked again): the stakeholder's ruling named the one-clause services-failure fix.
 
 ## Open items
 
-- preflight-services-failure-path (convoluted, found at 5.4): in a preflight, a `services_up` failure has two routes in review-targets.md (`:49` via `:233` to P6, and P3 at `:238`), giving different result files. Recommended: fold in (one clause in `:233`).
+- preflight-blocked-rerun-overwrites (convoluted, found at 5.4): on a blocked rerun that names some rows, P3 in review-targets.md (`:238`) marks the copied rows `not_runnable` too, overwriting their baselines. Recommended: fold in (one phrase in P3).
 
 ## Deferred
 
@@ -99,15 +102,15 @@ tests/run-all.sh -v --suite lint/workflow-load-size
 
 ## Size budget
 
-8 of 10 tasks, 18 of 30 changed files (excluding tests and the spec folder): within. Files: `.agents/agents/review-targets.md`; feature-workflow `assets/report.md`, `assets/verification-plan.md`, `modules/implementation-waves.md`, `modules/sign-off.md`, `modules/task-breakdown.md`, `modules/verification-setup.md`, `references/launching.md`, `scripts/check-review-findings.sh`, `scripts/resolve-launch.sh`, `scripts/rules-setting.sh`, `scripts/run-toolchain.sh`; project-setup `assets/docs/rules.md`, `assets/profiles/TEMPLATE.md`, `assets/profiles/examples/e2e-browser.md`, `modules/files.md`, `modules/profiles.md`; `README.md`.
+9 of 10 tasks, 18 of 30 changed files (excluding tests and the spec folder): within. Files: `.agents/agents/review-targets.md`; feature-workflow `assets/report.md`, `assets/verification-plan.md`, `modules/implementation-waves.md`, `modules/sign-off.md`, `modules/task-breakdown.md`, `modules/verification-setup.md`, `references/launching.md`, `scripts/check-review-findings.sh`, `scripts/resolve-launch.sh`, `scripts/rules-setting.sh`, `scripts/run-toolchain.sh`; project-setup `assets/docs/rules.md`, `assets/profiles/TEMPLATE.md`, `assets/profiles/examples/e2e-browser.md`, `modules/files.md`, `modules/profiles.md`; `README.md`.
 
 ## PR quality
 
-Duplicate, seam, doc and commit-hygiene checks skipped (settled by the review); 0 orphans (1 drop note), 1 complexity finding (fix), 0 payload findings ([pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)).
+Duplicate, seam, doc and commit-hygiene checks skipped (settled by the review); 0 orphans, 1 complexity finding (fix), 0 payload findings ([pr-quality.md](artifacts/sign-off-5.4/pr-quality.md)).
 
 ## Evidence
 
-- [E1] [artifacts/gate-3.9-w2/toolchain.txt](artifacts/gate-3.9-w2/toolchain.txt); [artifacts/sign-off-5.4/toolchain.json](artifacts/sign-off-5.4/toolchain.json) (reused)
+- [E1] [artifacts/gate-3.9-w3/toolchain.txt](artifacts/gate-3.9-w3/toolchain.txt); [artifacts/sign-off-5.4/toolchain.json](artifacts/sign-off-5.4/toolchain.json) (reused)
 - [E2] [artifacts/review/pass-1/review-end-state.yaml](artifacts/review/pass-1/review-end-state.yaml)
 - [E3] [artifacts/review/pass-1/review-targets.yaml](artifacts/review/pass-1/review-targets.yaml)
 - [E4] [artifacts/phase-1-known-bad/record.md](artifacts/phase-1-known-bad/record.md)
