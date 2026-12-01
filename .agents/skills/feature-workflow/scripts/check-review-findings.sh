@@ -167,7 +167,7 @@ def measurement_rules:
   if $preflight then {results: ["runnable", "baseline", "depends", "not_runnable"], needs_reason: ["depends", "not_runnable"]}
   else {results: ["pass", "fail", "not_measurable"], needs_reason: ["not_measurable"]} end;
 
-# A preflight reason of spaces only counts as missing; review pass files keep accepting any non-empty reason.
+# 1.1 copies a preflight reason into the Targets table, so blank text would leave that cell empty; pass files keep the older test so files it accepted still pass.
 def reason_given: if $preflight then has_words else filled end;
 
 def check_measurement($i; $rules):
