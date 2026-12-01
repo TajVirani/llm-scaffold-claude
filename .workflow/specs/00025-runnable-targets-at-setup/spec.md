@@ -20,7 +20,7 @@ Origin: initiative 001-workflow-audit-fixes, slice S4 (Runnable targets at verif
 
 - **CAP-NEW-target-preflight** Target commands proven at verification setup
   - **intent:** Every Targets command is exercised in the spec worktree while the verification plan is written, so an unusable measurement is found before any build.
-  - **success:** 1.1 launches review-targets in preflight mode, which checks each row's prerequisites, inputs, services and output format, records a baseline value or the dependency on a task, and writes artifacts/targets-preflight/; a dependent row gets its first check after its task merges; the lens and preflight start services themselves; doc lints and the launch checks prove it.
+  - **success:** 1.1 launches review-targets in preflight mode, which checks each row's prerequisites, inputs, services and output format, records a baseline value, or marks the row `depends` when its Depends on cell names something the feature has not built yet, and writes artifacts/targets-preflight/review-targets.yaml; 2.5 gives the task that supplies a row's dependency the criterion to run the preflight for it, and 3.16 reruns the preflight for exactly those rows once it merges; the lens and preflight start services themselves through services_up; doc lints and the launch and checker tests prove it.
 
 ## Constraints
 
@@ -37,8 +37,8 @@ Every target command has run once in the spec worktree before any feature code i
 
 ## Assumptions
 
-- Failing preflight is fixed or marked unmeasurable at 1.1 (Assumed: failing preflight).
-- Baseline column in Targets (Assumed: baseline column).
+- Confirmed as built: a failing preflight row is fixed and rerun once at 1.1, then gets its reason in place of the command; a preflight never blocks the spec (Assumed: failing preflight).
+- Confirmed as built: the Targets table has Baseline and Depends on columns (Assumed: baseline column).
 
 ## Links
 

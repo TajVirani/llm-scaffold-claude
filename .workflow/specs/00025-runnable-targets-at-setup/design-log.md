@@ -181,7 +181,7 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Problem: T2 made check-review-findings.sh refuse a whitespace-only `reason` on every measurement row, review pass files included; T2's task file says a review pass file keeps its current rules.
 - Evidence: a pass-1 review-targets.yaml with one not_measurable row whose reason is three spaces gives rc=0 at c61e04b and rc=1 ("measurements[0].reason: missing or empty, required when not_measurable") at c750b10; check-review-findings.sh:178.
 - Ruling: current work. T2 limits the whitespace check to the preflight file in a 3.8 fix round.
-- The underlying gap (a review pass file accepts a whitespace-only reason on a not_measurable row, at the baseline too) is out of scope: to ask (out of scope). Recommendation: keep for later, as a work-backlog item; it predates this spec and changes how review pass files are judged.
+- The underlying gap (a review pass file accepts a whitespace-only reason on a not_measurable row, at the baseline too) is out of scope: to ask (out of scope). Recommendation: drop; it predates this spec and no lens writes a blank reason.
 
 ## 2026-12-01 Merge route
 
@@ -199,3 +199,47 @@ Failed lenses: none
 Gaps: whether a live review-targets agent follows the Preflight section (end-state, not_verifiable; settled by the first real 1.1 preflight on a later spec); review-targets ran its lint rows without sourcing isolation.env because this session's worktree isolation refused it (targets, not_checked; the same sourcing exists at the baseline, review-targets.md:91; the rows read no isolation value).
 - Patched directly: F2 (7649485)
 Outcome: rework 1 of 5
+
+## 2026-12-01 Discovered work: depends-on-never-filled
+
+- Found at: step 5.4 by pr-quality (doc conformance, Tier 1; orphan check). Kind: bug
+- Problem and evidence: Depends on is never written before the preflight that reads it. `verification-setup.md:34` (1.1 step 2) does not ask for it, `assets/verification-plan.md:44` says "Baseline and Depends on come from the 1.1 preflight", and `review-targets.md:236` marks a row `depends` only "when the Depends on cell names something absent"; with the cell empty, a missing script fails the prerequisite check (`review-targets.md:239`) as `not_runnable`, `verification-setup.md:59` fixes and reruns once, then replaces the command with the reason. A dependent target loses its command and never reaches 2.5 or 3.16, contrary to the spec's success line.
+- Assessment and ruling: to ask (convoluted), recommended fold in because the capability's dependent-target path rests on it; the fix is in this spec's own step file, template and agent (1.1 step 2 writes each row's Depends on or `none` with the row; the template says only Baseline comes from the preflight; the `depends` bullet keeps the cell; optionally a missing prerequisite the feature will supply is `depends`).
+
+## 2026-12-01 Discovered work: preflight-doc-gaps
+
+- Found at: step 5.4 by pr-quality (complexity, seam, orphan and doc-drift checks). Kind: bug
+- Problem and evidence: wording gaps in this change's preflight docs, each with its anchor in `artifacts/sign-off-5.4/pr-quality.md`: the Preflight steps in `review-targets.md:229-244` reuse Method step numbers, so "go to step 6" is ambiguous on a blocked run; `implementation-waves.md:127` never says the 3.16 relaunch carries `mode: preflight`; `task-breakdown.md:82` asks an implementer to "run the preflight", a launch it cannot make; the Baseline column is read by nothing (`review-targets.md:28,235`); `assets/verification-plan.md:3,11` does not mention the new columns; the list of what Depends on may name differs (`verification-setup.md:58`, `assets/verification-plan.md:48` vs `review-targets.md:235`); `rules-setting.sh:29-30,43-44` and `README.md:121` do not name review-targets as a direct `services_up` caller.
+- Assessment and ruling: to ask (convoluted), recommended fold in because each is a small edit in a file this spec already changes, and two (the 3.16 header, the step numbering) can send an agent down the wrong procedure.
+
+## 2026-12-01 Discovered work: services-start-entry-point
+
+- Found at: step 5.4 by pr-quality (duplicate, complexity and seam checks). Kind: refactor
+- Problem and evidence: starting services through `services_up` now lives in three places that already differ: `review-targets.md:46` (from `$PWD`, saved isolation.env), `run-toolchain.sh:399-402,717-721` and `spec-worktree.sh:87` (`stop_services`).
+- Assessment and ruling: to ask (scope-expanding), recommended keep for later because a shared entry point changes run-toolchain.sh and spec-worktree.sh, which this spec does not otherwise touch.
+
+## 2026-12-01 Discovered work: resolve-launch-header-tidy
+
+- Found at: step 5.4 by pr-quality (seam and complexity checks). Kind: refactor
+- Problem and evidence: `resolve-launch.sh:87` adds a per-shape `values` key a `FORMATS` entry could replace; `--mode` (`:14,129,154`) clashes with the script's own modes and with tasks.md `mode`; each header flag is handled in five places (`:117,129,154,156,257-259`).
+- Assessment and ruling: to ask (scope-expanding), recommended drop because it works and is tested; this is a style note, not a defect.
+
+## 2026-12-01 Discovered work: review-targets-preflight-split
+
+- Found at: step 5.4 by pr-quality (complexity check). Kind: refactor
+- Problem and evidence: `.agents/agents/review-targets.md` is 286 lines, the largest agent definition (next 197); every 4.3 run loads ~60 lines of preflight it never uses.
+- Assessment and ruling: to ask (scope-expanding), recommended drop because the file is under the 300-line threshold and the load lint passes.
+
+## 2026-12-01 Discovered work: preflight-mentions-elsewhere
+
+- Found at: step 5.4 by pr-quality (orphan and doc-drift checks). Kind: bug
+- Problem and evidence: docs outside this change's core still describe the preflight or services incompletely: `references/launching.md:40,68`, `resolve-launch.sh:87`, `rules-setting.sh:29`, `check-review-findings.sh:11,43` name 1.1 but not 3.16; `project-setup/modules/profiles.md:25`, `assets/profiles/TEMPLATE.md:34`, `assets/profiles/examples/e2e-browser.md:103`, `run-toolchain.sh:127` say `serve` is used at 4.3 only; `project-setup/modules/files.md:44`, `assets/docs/rules.md:80-82` describe `services_up` as for test and e2e only; `README.md:39` lists review-targets only as a Phase 4 lens.
+- Assessment and ruling: to ask (scope-expanding), recommended fold in because this change made each of these docs incomplete; each is a one-clause edit.
+
+## 2026-12-01 Discovered work: stale-lineage-reason
+
+- Found at: step 5.4 by pr-quality (payload bookkeeping). Kind: bug
+- Problem and evidence: `upstream-lineage.json:114` says tech-leads-club/agent-skills is named in review-targets.md; no file names it, on main or this branch.
+- Assessment and ruling: to ask (out of scope), recommended drop because it predates this change and misleads no agent.
+
+Dropped at 5.4 (pr-quality `Recommended: drop`): `has_words` near `filled` (deliberate split), `JQ_DEFS` placement of two helpers, the `test:` types on `c750b10` and `909f45f`. Not re-recorded: the workflow-data commit subjects, already open as work-backlog 00014-tracker-issue-spec-ids.md#B2.

@@ -17,7 +17,7 @@ Spec: [spec.md](spec.md) · Placement: feature-workflow
 | Field | Type | Required | Validation rule | Change |
 | --- | --- | --- | --- | --- |
 | Baseline | str | no | value read at 1.1, or `n/a (<why>)` (CAP-NEW-target-preflight) | create |
-| Depends on | str | no | `T<n>` or the thing the feature supplies; first check after it merges | create |
+| Depends on | str | no | what the feature supplies that the command needs (a command, script, file or service), never a task id, or `none`; first check at 3.16 after the supplying task merges | create |
 
 ### Preflight result (create)
 
