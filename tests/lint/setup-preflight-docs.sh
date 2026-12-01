@@ -49,5 +49,17 @@ check "JRN-009 README lists review-targets as also running the target preflight"
 check "JRN-009 README names review-targets among the services_up runners" \
   'has_line "$README_SERVICES_UP" "review-targets"' "$README_SERVICES_UP"
 
+echo "== JRN-009 the services_up descriptions add review-targets without losing what was there"
+# A line of the settings template's services_up entry without its leading '#' would turn into a live setting in every
+# new project's rules file, so every line of the entry must stay a comment.
+SERVICES_UP_UNCOMMENTED=$(awk '/^# services_up:/{ in_entry = 1 } /^# services_down:/{ in_entry = 0 } in_entry' "$RULES_TEMPLATE" \
+  | grep -vE '^ *#' || true)
+check "JRN-009 every line of the rules.md template's services_up entry stays a comment" \
+  '[ -z "$SERVICES_UP_UNCOMMENTED" ]' "$SERVICES_UP_UNCOMMENTED"
+check "JRN-009 the rules.md template still says the toolchain run starts services_up" \
+  'grep -qiE "before a test or e2e toolchain key" <<<"$SERVICES_UP_SETTING"' "$SERVICES_UP_SETTING"
+check "JRN-009 README still names the toolchain run as a services_up runner" \
+  'has_line "$README_SERVICES_UP" "run-toolchain\.sh"' "$README_SERVICES_UP"
+
 shellcheck_files "shellcheck: this suite" "${BASH_SOURCE[0]}"
 finish
