@@ -39,7 +39,7 @@
 #   checkout at --cwd does not hold; with --exclude-unfinished it is the same over every record. A record's change is missing when its status
 #   is not done (pending, in-progress, blocked, split-out), or when it is done but its head commit (`head_commit` in
 #   <spec-dir>/artifacts/<id>/implementation.yaml, the result file) is not an ancestor of --cwd's HEAD: no result file, no head_commit in it,
-#   or a commit the repository cannot resolve counts as not an ancestor. So a task branch cut before a sibling's merge does not judge that
+#   or a commit the repository cannot resolve counts as not an ancestor; a result file yq cannot read exits 2. So a task branch cut before a sibling's merge does not judge that
 #   sibling's tests, and the gate judges this task's own tests, the tests of done tasks merged into --cwd and every pre-existing test
 #   (regressions since impl_base_revision) together. In the spec checkout, which holds every merge, every done task's tests run.
 #   Changed files: in an agent worktree (--cwd is not the spec checkout, its HEAD is not the spec branch spec/<NNN-slug> and that branch
@@ -139,7 +139,7 @@
 #   empty or interrupted (services_up included), the run was stopped by INT or TERM, the link check refused --cwd (no JSON), or
 #   --reuse-check found no hit;
 #   2 usage or config error, including --cwd outside a git repository, --cwd with no isolation values, an unreadable services_up
-#   setting, and a key that would run (or the test_report or reuse_inert key of a planned test or e2e key) whose value still starts
+#   setting, a done task's result file yq cannot read, and a key that would run (or the test_report or reuse_inert key of a planned test or e2e key) whose value still starts
 #   with `TODO:` (the message names the profile file and the key; nothing runs) (message on stderr, no JSON).
 # Requires: bash, jq, mikefarah yq v4, git; worktree-setup.sh and rules-setting.sh beside this script.
 
@@ -280,12 +280,11 @@ block=$(awk '
 printf '%s\n' "$block" | yq '.' >/dev/null 2>&1 || die "Toolchain yaml block does not parse in $profile"
 
 # cwd_holds_task_head TASK_ID : true when TASK_ID's result file records a head commit that is in the history of --cwd's HEAD.
-#   No result file, no head_commit in it or a commit this repository does not hold is false.
+#   No result file, no head_commit in it or a commit this repository does not hold is false; a result file yq cannot read dies.
 cwd_holds_task_head() {
   local result_file=$spec_abs/artifacts/$1/implementation.yaml head rc=0
   [ -f "$result_file" ] || return 1
-  # An unreadable result file records no head commit we can trust, so the task's tests stay out like a task with no file.
-  head=$(yq '.head_commit // "" | select(tag == "!!str")' "$result_file" 2>/dev/null || true)
+  head=$(yq '.head_commit // "" | select(tag == "!!str")' "$result_file" 2>/dev/null) || die "cannot read the result file of task $1: $result_file"
   [ -n "$head" ] || return 1
   git -C "$cwd" rev-parse -q --verify "$head^{commit}" >/dev/null 2>&1 || return 1
   git -C "$cwd" merge-base --is-ancestor "$head" HEAD 2>/dev/null || rc=$?

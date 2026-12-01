@@ -777,6 +777,7 @@ STUB
     '[ ! -f "$SIG_JSON" ] || [ "$(jq -r .status "$SIG_JSON" 2>/dev/null)" != pass ]' "$(cat "$SIG_JSON" 2>/dev/null)"
   [ ! -s "$SLOW_PID" ] || kill "$(cat "$SLOW_PID")" 2>/dev/null
 }
+# done_task_merge : run the done-task scenarios in a fixture repository and check which of their failing tests the toolchain expects or fails.
 done_task_merge() {
   echo "== a done task's Phase 1 tests stay excluded until the tested checkout holds its head commit"
   DM=$T/done-merge
@@ -869,6 +870,12 @@ head_commit: "0123456789abcdef0123456789abcdef01234567"'
   eq "the spec checkout's gate runs a merged done task's tests, so its failing test fails the gate" "$DM_OUTCOME" 1:fail
   eq "the gate excludes the unfinished task and the done tasks with no usable head commit, not the merged one" \
     "$(jq -c '.selection.excluded' <<<"$DM_JSON")" '["suite.t2_test","suite.t3_test","suite.t4_test","suite.t5_test"]'
+
+  setup_step "write a result file yq cannot parse for T3" write_result_file T3 'head_commit: ['
+  dm_stub t3_test
+  dm_err=$("$RT" --spec-dir "$DM_SPEC" --work-type dm --task-id gate-3.9-w2 --cwd "$DM" --exclude-unfinished 2>&1 >/dev/null); rc=$?
+  check "a done task's unreadable result file stops the gate with exit 2, naming the file, instead of excluding its tests" \
+    '[ $rc -eq 2 ] && grep -qF "artifacts/T3/implementation.yaml" <<<"$dm_err"' "rc=$rc $dm_err"
 }
 
 sections_run main_repo nocode_reuse changed_files services selection_reuse junit_outcomes done_task_merge
