@@ -36,5 +36,16 @@ echo "== JRN-006 a depends row keeps its command"
 check "JRN-006 the Preflight section says a depends row keeps its command" \
   'has_line "$PREFLIGHT" "\`depends\`" "$KEEPS_COMMAND"'
 
+echo "== edge cases: the Preflight's own step numbers, its jumps and a service it waits for"
+PREFLIGHT_STEP_NUMBERS=$(grep -oE '^ *- \*\*P[0-9]+\.' <<<"$PREFLIGHT" | grep -oE 'P[0-9]+' | tr '\n' ' ')
+check "the Preflight numbers its own steps P1 to P6, in order, each once" \
+  '[ "$PREFLIGHT_STEP_NUMBERS" = "P1 P2 P3 P4 P5 P6 " ]' "found: $PREFLIGHT_STEP_NUMBERS"
+check "a jump to Method step 6 from the setup or a reused Method step goes to the Preflight's own result-file step P6" \
+  'has_line "$PREFLIGHT" "Method step 6" "P6"'
+check "a Depends on that names a service keeps the row depends until a rerun that names the row runs its command" \
+  'has_line "$PREFLIGHT" "service" "\`depends\`" "rerun" "names (the|this|that) row"'
+check "the Preflight's Depends on list reads a command, script, file or service" \
+  'has_line "$PREFLIGHT" "Depends on" "command, script, file,? or service" && ! has_line "$PREFLIGHT" "command, script,? or service"'
+
 shellcheck_files "shellcheck: this suite" "${BASH_SOURCE[0]}"
 finish
