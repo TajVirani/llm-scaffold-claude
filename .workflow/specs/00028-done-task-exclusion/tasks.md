@@ -6,7 +6,7 @@ tasks:
     capability: CAP-018
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "run-toolchain.sh CLI and the toolchain.json selection it records"
     file: tasks/T01-done-task-exclusion.md

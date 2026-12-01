@@ -1,7 +1,7 @@
 ---
-status: draft
+status: in-progress
 baseline_revision: ""
-spec_branch: ""
+spec_branch: spec/00028-done-task-exclusion
 impl_base_revision: ""
 light_path: true
 followup_review_recommended: false
