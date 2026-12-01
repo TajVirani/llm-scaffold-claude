@@ -144,6 +144,24 @@ tasks:
     tests: ["tests/lint/setup-preflight-docs.sh"]
     pr: null
     issue: null
+  - id: T9
+    title: "Preflight services failure has one route"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: [T6]
+    touches_core: false
+    work_type: null
+    module: "agents"
+    seam: "doc lint over the review-targets Preflight section"
+    file: tasks/T09-preflight-services-failure-route.md
+    branch: task/00025-runnable-targets-at-setup/T09-preflight-services-failure-route
+    predicted_files: [".agents/agents/review-targets.md"]
+    size: {files: 1, est_lines: 3, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/preflight-services-route-docs.sh"]
+    pr: null
+    issue: null
 ---
 
 # Tasks: Runnable targets at verification setup
@@ -164,6 +182,7 @@ T1-T4 are the first build (done). T5-T8 come from the 5.6 change request; each o
 | 2 | [T5](tasks/T05-depends-on-and-report-baseline.md) | Depends on with the row, Baseline in the report, 3.16 header and 2.5 wording | M (6 files, ~80 lines) | afk | T4, edge |
 | 2 | [T6](tasks/T06-review-targets-preflight-steps.md) | review-targets Preflight steps | S (1 file, ~30 lines) | afk | T3, edge |
 | 2 | [T7](tasks/T07-preflight-named-in-scripts.md) | Preflight named in scripts and references | S (5 files, ~20 lines) | afk | T1, T2, edges |
+| 3 | [T9](tasks/T09-preflight-services-failure-route.md) | Preflight services failure has one route | S (1 file, ~3 lines) | afk | T3, T6: review-targets.md, edge to T6 (second 5.6 change request) |
 
 ## Dependency graph
 
@@ -171,6 +190,7 @@ T1-T4 are the first build (done). T5-T8 come from the 5.6 change request; each o
 graph LR
   T4 --> T5
   T3 --> T6
+  T6 --> T9
   T1 --> T7
   T2 --> T7
   T8

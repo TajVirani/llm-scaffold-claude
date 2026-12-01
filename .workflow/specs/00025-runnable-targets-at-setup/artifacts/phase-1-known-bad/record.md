@@ -31,3 +31,9 @@
 - lint/setup-preflight-docs: 7 failed (JRN-009 project-setup and README part); 1 passed (shellcheck).
 - lint/target-preflight-docs (its old 2.5 check removed): 11 passed, as a preserved suite must.
 - No failure is a setup error. Pass.
+
+## JRN-010 suite after the second 5.6 change request (1.4, fourth run)
+
+- Build: spec branch after the 1.2 merge of 05eb41c, in scratch worktree s00025_known_bad.
+- Command: `tests/run-all.sh -v --suite lint/preflight-services-route-docs --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness-r4.xml`, exit 1. Output: `harness-r4.txt`, `harness-r4.xml`.
+- lint/preflight-services-route-docs: 2 failed (JRN-010), each on an assertion (the line and the exception are missing); 1 passed (shellcheck). Pass.

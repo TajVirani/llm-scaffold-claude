@@ -1,0 +1,23 @@
+== lint/preflight-services-route-docs
+== JRN-010 a services_up failure in a preflight still runs P1 and P2, then P3
+FAIL JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row n
+status: done                    # done | blocked (services_up failed, the build did not become ready, or something else already answered)
+== JRN-010 no Preflight line sends a services_up failure straight to P6
+FAIL JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception
+       The setup and the Method steps send a stopped run to Method step 5 or Method step 6; in a preflight, go to P5 instead of Method step 5 and to P6 instead of Method step 6, so a blocked run still writes
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=2 skipped=0 xfail=0
+
+== summary
+FAIL lint/preflight-services-route-docs     passed=1    failed=2   skipped=0   xfail=0   0s
+TOTAL passed=1 failed=2 skipped=0 xfail=0 (1 suites)
+FAILED suites: lint/preflight-services-route-docs
+
+== failures
+-- lint/preflight-services-route-docs
+FAIL JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row n
+FAIL JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception
+       The setup and the Method steps send a stopped run to Method step 5 or Method step 6; in a preflight, go to P5 instead of Method step 5 and to P6 instead of Method step 6, so a blocked run still writes

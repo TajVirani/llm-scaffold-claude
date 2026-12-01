@@ -430,3 +430,4 @@ No data-model change. No second module audit: the part is one sentence in a file
 - System impact: codebase-map.md "Module audit (5.6 change request)" covers review-targets.md; no stale extract.
 - Data changes: none.
 - Testable objectives: one new End state line and JRN-010.
+- Phase 1 and breakdown (second 5.6 change request): lint/preflight-services-route-docs merged (05eb41c), 1.4 red on assertions; T9 added, blocked by T6; task-waves exit 0, no warnings; validator true; tracker skipped.
