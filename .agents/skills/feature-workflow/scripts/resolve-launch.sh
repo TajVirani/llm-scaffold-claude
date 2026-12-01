@@ -11,7 +11,7 @@
 #   resolve-launch.sh --host claude|codex --task-type <type> [--project-dir <dir>] [--prompt-file <path>|-]
 #       Resolve mode (default). Reads the launch prompt (stdin by default). Pre-launch passes tool_input.subagent_type as --task-type;
 #       a header task_type that disagrees is denied.
-#   resolve-launch.sh --host claude|codex --task-type <type> [--spec-dir <d>] [--task-id <id>] [--work-type <wt>] [--no-header] [--project-dir <dir>]
+#   resolve-launch.sh --host claude|codex --task-type <type> [--spec-dir <d>] [--task-id <id>] [--work-type <wt>] [--mode <m>] [--no-header] [--project-dir <dir>]
 #       Orchestrator mode (Codex). Builds the header from the flags (task_type = --task-type) instead of reading it; stdin, when it is not a
 #       terminal, is the task body (it must not carry its own header). --no-header (header-optional types only: standards-discovery) builds no header.
 #       Prints the same JSON; .prompt is the complete launch prompt to send.
@@ -49,7 +49,8 @@ usage_err() { echo "resolve-launch.sh: $*" >&2; exit 1; }
 deny() { echo "resolve-launch.sh: $*" >&2; exit 2; }
 
 # ── Requirements table (single source of truth; pre-launch.sh and post-implementation-audit.sh reuse it through this script) ──
-# Per type: d31_fields = the header fields this type requires; shapes = header key sets accepted (keys other than task_type; first match wins);
+# Per type: d31_fields = the header fields this type requires; shapes = header key sets accepted (keys other than task_type; first match wins),
+#   a shape's values = the one value a field must hold for that shape to match;
 # header_optional = a header-less prompt is accepted; profile = whole | checklist | none;
 # initiative_launch = spec_dir may also name an initiative folder (launches made while exploring an initiative).
 D31_TABLE=$(cat <<'JSON'
@@ -79,7 +80,14 @@ D31_TABLE=$(cat <<'JSON'
   "module-audit":       {"d31_fields": ["spec_dir"], "shapes": [{"when": "Phase 0", "required": ["spec_dir"], "optional": []}], "header_optional": false, "profile": "none"},
   "review-standards":   {"d31_fields": ["spec_dir"], "shapes": [{"when": "Phase 4 lens", "required": ["spec_dir"], "optional": []}], "header_optional": false, "profile": "none"},
   "review-end-state":   {"d31_fields": ["spec_dir"], "shapes": [{"when": "Phase 4 lens", "required": ["spec_dir"], "optional": []}], "header_optional": false, "profile": "none"},
-  "review-targets":     {"d31_fields": ["spec_dir"], "shapes": [{"when": "Phase 4 lens", "required": ["spec_dir"], "optional": []}], "header_optional": false, "profile": "none"},
+  "review-targets": {
+    "d31_fields": ["spec_dir"],
+    "shapes": [
+      {"when": "Phase 4 lens", "required": ["spec_dir"], "optional": []},
+      {"when": "target preflight at verification setup (1.1)", "required": ["spec_dir", "mode"], "optional": [], "values": {"mode": "preflight"}}
+    ],
+    "header_optional": false, "profile": "none"
+  },
   "review-combined":    {"d31_fields": ["spec_dir"], "shapes": [{"when": "Phase 4, light path: one lens in place of standards and end-state", "required": ["spec_dir"], "optional": []}], "header_optional": false, "profile": "none"},
   "standards-discovery": {
     "d31_fields": [],
@@ -97,10 +105,16 @@ FORMATS='{"spec_dir": "^'"$SPECS_RE"'/[0-9]+-[A-Za-z0-9._-]+/?$", "task_id": "^T
 # Accepted for spec_dir in place of a spec folder by the types marked initiative_launch.
 INITIATIVE_DIR_FORMAT='^'"$INITIATIVES_RE"'/[0-9]+-[A-Za-z0-9._-]+/?$'
 FENCE_OPEN='```yaml launch-header'
+# jq definition shared by the shape check and the shape lookup in validate_header, so both pick the same shape.
+# shellcheck disable=SC2016 # $header, $given_keys and $field are jq variables, not shell ones
+SHAPE_MATCHES_JQ='def shape_matches($header):
+  ($header | del(.task_type) | keys) as $given_keys
+  | ((.required - $given_keys) | length) == 0 and (($given_keys - (.required + .optional)) | length) == 0
+    and ((.values // {}) | to_entries | all(.key as $field | $header[$field] == .value));'
 
 # ── Arguments ──
 mode=resolve host="" task_type="" project_dir="" prompt_file="-"
-f_spec="" f_task="" f_wt="" f_none=0 flag_mode=0
+f_spec="" f_task="" f_wt="" f_mode="" f_none=0 flag_mode=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --parse-header) mode=parse; shift ;;
@@ -112,6 +126,7 @@ while [ $# -gt 0 ]; do
     --spec-dir) [ $# -ge 2 ] || usage_err "--spec-dir needs a value"; f_spec=$2; flag_mode=1; shift 2 ;;
     --task-id) [ $# -ge 2 ] || usage_err "--task-id needs a value"; f_task=$2; flag_mode=1; shift 2 ;;
     --work-type) [ $# -ge 2 ] || usage_err "--work-type needs a value"; f_wt=$2; flag_mode=1; shift 2 ;;
+    --mode) [ $# -ge 2 ] || usage_err "--mode needs a value"; f_mode=$2; flag_mode=1; shift 2 ;;
     --no-header) f_none=1; flag_mode=1; shift ;;
     -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d'; exit 0 ;;
     *) usage_err "unknown argument: $1" ;;
@@ -136,9 +151,9 @@ if [ "$mode" = resolve ]; then
   case "$host" in claude|codex) ;; '') usage_err "missing --host (claude|codex)" ;; *) usage_err "--host must be claude or codex, got '$host'" ;; esac
   [ -n "$task_type" ] || usage_err "missing --task-type"
 else
-  [ "$flag_mode" = 0 ] || usage_err "--spec-dir/--task-id/--work-type/--no-header apply to resolve mode only"
+  [ "$flag_mode" = 0 ] || usage_err "--spec-dir/--task-id/--work-type/--mode/--no-header apply to resolve mode only"
 fi
-if [ "$flag_mode" = 1 ] && [ "$f_none" = 1 ] && [ -n "$f_spec$f_task$f_wt" ]; then
+if [ "$flag_mode" = 1 ] && [ "$f_none" = 1 ] && [ -n "$f_spec$f_task$f_wt$f_mode" ]; then
   usage_err "--no-header cannot be combined with header fields"
 fi
 
@@ -196,8 +211,9 @@ validate_header() {
     fi
     deny "no launch header: task type '$expected' requires a \`\`\`yaml launch-header block first in the prompt with $(jq -r --arg t "$expected" '.[$t].d31_fields | join(", ")' <<<"$D31_TABLE")"
   fi
-  err=$(jq -r --argjson tbl "$D31_TABLE" --argjson base_fmt "$FORMATS" --arg ini_fmt "$INITIATIVE_DIR_FORMAT" --arg exp "$expected" '
-    def shape_text: "{" + ((.required + (.optional | map(. + "?"))) | join(", ")) + "}";
+  err=$(jq -r --argjson tbl "$D31_TABLE" --argjson base_fmt "$FORMATS" --arg ini_fmt "$INITIATIVE_DIR_FORMAT" --arg exp "$expected" "$SHAPE_MATCHES_JQ"'
+    def shape_text: (.values // {}) as $values
+      | "{" + ((.required | map(. as $field | if $values | has($field) then $field + ": " + $values[$field] else $field end)) + (.optional | map(. + "?")) | join(", ")) + "}";
     . as $h
     | (if ($h.task_type | type) == "string" and ($tbl[$h.task_type] // {}).initiative_launch then $base_fmt + {spec_dir: "(\($base_fmt.spec_dir))|(\($ini_fmt))"} else $base_fmt end) as $fmt
     | if ($h.task_type | type) != "string" or $h.task_type == "" then "header has no task_type"
@@ -207,7 +223,7 @@ validate_header() {
         ($h | del(.task_type)) as $f
         | ($f | keys) as $k
         | ($tbl[$h.task_type]) as $e
-        | ([$e.shapes[] | select(((.required - $k) | length) == 0 and (($k - (.required + .optional)) | length) == 0)] | first) as $m
+        | ([$e.shapes[] | select(shape_matches($h))] | first) as $m
         | ([$f | to_entries[] | select((.value | type) != "string" or .value == "") | .key]) as $bad
         | ([$f | to_entries[] | .key as $kk | select(($fmt | has($kk)) and (.value | type) == "string" and (.value | test($fmt[$kk]) | not))
             | "\(.key)=\(.value) (expected \($fmt[.key]))"]) as $badfmt
@@ -218,9 +234,8 @@ validate_header() {
           else "" end
       end' <<<"$header_json")
   [ -z "$err" ] || deny "$err"
-  jq -r --argjson tbl "$D31_TABLE" '
-    (del(.task_type) | keys) as $k | $tbl[.task_type].shapes[]
-    | select(((.required - $k) | length) == 0 and (($k - (.required + .optional)) | length) == 0) | .when' <<<"$header_json" | head -n1
+  jq -r --argjson tbl "$D31_TABLE" "$SHAPE_MATCHES_JQ"'
+    . as $header | $tbl[.task_type].shapes[] | select(shape_matches($header)) | .when' <<<"$header_json" | head -n1
 }
 
 # ── Parse-header mode ──
@@ -239,8 +254,9 @@ if [ "$flag_mode" = 1 ]; then
   if [ "$f_none" = 1 ]; then
     header_json=null
   else
-    header_json=$(jq -cn --arg t "$task_type" --arg s "$f_spec" --arg i "$f_task" --arg w "$f_wt" \
-      '{task_type: $t} + (if $s != "" then {spec_dir: $s} else {} end) + (if $i != "" then {task_id: $i} else {} end) + (if $w != "" then {work_type: $w} else {} end)')
+    header_json=$(jq -cn --arg t "$task_type" --arg s "$f_spec" --arg i "$f_task" --arg w "$f_wt" --arg m "$f_mode" \
+      '{task_type: $t} + (if $s != "" then {spec_dir: $s} else {} end) + (if $i != "" then {task_id: $i} else {} end) + (if $w != "" then {work_type: $w} else {} end)
+       + (if $m != "" then {mode: $m} else {} end)')
     header_block=$FENCE_OPEN$'\n'$(jq -r 'to_entries[] | "\(.key): \(.value)"' <<<"$header_json")$'\n''```'
   fi
   rest=$input

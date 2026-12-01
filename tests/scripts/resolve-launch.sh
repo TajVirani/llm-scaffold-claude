@@ -198,6 +198,11 @@ IN=$(hdr task_type=review-targets spec_dir=.workflow/specs/007-checkout mode=pre
 run "JRN-002 review-targets: mode preflight accepted" 0 '.task_type=="review-targets" and .header.mode=="preflight" and .header.spec_dir==".workflow/specs/007-checkout"' "" -- --host claude --task-type review-targets "${P[@]}"
 IN=$(hdr task_type=implementation spec_dir=.workflow/specs/007-checkout task_id=T1 mode=preflight)
 run "JRN-002 implementation: mode preflight denied" 2 "" "do not match task type 'implementation'" -- --host claude --task-type implementation "${P[@]}"
+IN=$(hdr task_type=review-targets spec_dir=.workflow/specs/007-checkout mode=final)
+run "review-targets: a mode other than preflight is denied, naming both accepted shapes" 2 "" \
+  "accepted: \{spec_dir\} \(Phase 4 lens\); \{spec_dir, mode: preflight\}" -- --host claude --task-type review-targets "${P[@]}"
+IN=$(hdr task_type=retrieval spec_dir=.workflow/specs/007-checkout mode=preflight)
+run "retrieval: mode preflight denied" 2 "" "do not match task type 'retrieval'" -- --host claude --task-type retrieval "${P[@]}"
 
 # ── Mismatch and malformed headers ──
 IN=$(hdr task_type=retrieval spec_dir=.workflow/specs/007-checkout)
@@ -250,6 +255,10 @@ IN=$(hdr task_type=retrieval spec_dir=.workflow/specs/007-checkout)
 run "flags: body carrying its own header denied" 2 "" "must not carry" -- --host claude --task-type retrieval --spec-dir .workflow/specs/007-checkout "${P[@]}"
 IN=""
 run "flags: no stdin body -> header-only prompt" 0 '.prompt==.header_block' "" -- --host claude --task-type retrieval --spec-dir .workflow/specs/007-checkout "${P[@]}" 
+IN=$'Check the targets.\n'
+run "flags: --mode preflight builds the review-targets preflight header" 0 '.header=={task_type:"review-targets",spec_dir:".workflow/specs/007-checkout",mode:"preflight"} and .header_block=="```yaml launch-header\ntask_type: review-targets\nspec_dir: .workflow/specs/007-checkout\nmode: preflight\n```"' "" -- --host claude --task-type review-targets --spec-dir .workflow/specs/007-checkout --mode preflight "${P[@]}"
+run "flags: --mode final for review-targets denied" 2 "" "do not match task type 'review-targets'" -- --host claude --task-type review-targets --spec-dir .workflow/specs/007-checkout --mode final "${P[@]}"
+run "flags: --mode with --no-header is a usage error" 1 "" "cannot be combined with header fields" -- --host claude --task-type standards-discovery --mode preflight --no-header "${P[@]}"
 
 # ── Project root resolution ──
 git -C "$FX" worktree add -q "$B2B/wt" -b wt-branch 2>/dev/null
