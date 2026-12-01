@@ -10,6 +10,10 @@ Spec: [spec.md](spec.md)
 - [ ] CAP-NEW-target-preflight: check-review-findings.sh validates the preflight file (result runnable, baseline, depends, not_runnable; reason required for the last two).
 - [ ] CAP-NEW-target-preflight: the Targets template has Baseline and Depends on columns, and 3.16 runs the first check of a row whose dependency task just merged.
 - [ ] CAP-NEW-target-preflight: review-targets starts services through services_up itself; the claim that 3.9 already started them is gone.
+- [ ] CAP-NEW-target-preflight (D4): 1.1 writes each Targets row with its Depends on (or `none`) before the preflight; a `depends` row keeps its command; only Baseline comes from the preflight; 1.2 reruns the preflight for rows its harness supplies; every doc gives one Depends on list (command, script, file or service).
+- [ ] CAP-NEW-target-preflight (D5): sign-off 5.4 copies each row's Baseline into a Baseline column of report.md "Targets vs measured", and its copy list names every column of that table.
+- [ ] CAP-NEW-target-preflight: the Preflight section refers to its own steps and the Method steps unambiguously and reads no Baseline; the 3.16 relaunch names the `mode: preflight` header; the 2.5 criterion is to run the row's command against what the task builds.
+- [ ] CAP-NEW-target-preflight: every doc that names the preflight or `services_up`'s callers names 3.16 beside 1.1 and review-targets as a direct `services_up` caller, and the `serve` descriptions name the preflight.
 
 ## Journeys
 
@@ -20,6 +24,10 @@ Spec: [spec.md](spec.md)
 | JRN-003 | Preflight result checked | CAP-NEW-target-preflight | changed | harness | 1. check-review-findings.sh on valid and invalid preflight files. | Valid exits 0; missing reason or unknown result exits 1. | `tests/scripts/check-review-findings.sh`, cases titled JRN-003 |
 | JRN-004 | Agent knows preflight | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md. | Preflight procedure, services_up start, output path; no stale 3.9 claim. | `tests/lint/review-targets-preflight-docs.sh`, cases titled JRN-004 |
 | JRN-005 | Template and wave merge | CAP-NEW-target-preflight | changed | harness | 1. Read assets/verification-plan.md and implementation-waves 3.16. | Baseline and Depends on columns; dependent-target check at 3.16. | `tests/lint/target-preflight-docs.sh`, cases titled JRN-005 |
+| JRN-006 | Depends on written with the row | CAP-NEW-target-preflight | changed | harness | 1. Read verification-setup 1.1 and 1.2, assets/verification-plan.md, review-targets.md Preflight. | 1.1 step 2 asks for Depends on (or `none`); the template says only Baseline comes from the preflight; `depends` keeps the command; 1.2 reruns the preflight for rows its harness supplies; one Depends on list with "file" in all three. | MISSING |
+| JRN-007 | Report shows Baseline | CAP-NEW-target-preflight | changed | harness | 1. Read sign-off 5.4 and assets/report.md. | "Targets vs measured" has a Baseline column; 5.4 copies Baseline and Command. | MISSING |
+| JRN-008 | Preflight doc gaps closed | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight, implementation-waves 3.16, task-breakdown 2.5. | Preflight steps are not confused with Method steps and read no Baseline; 3.16 names `mode: preflight`; 2.5 says to run the row's command, not the preflight. | MISSING |
+| JRN-009 | Preflight named where it runs | CAP-NEW-target-preflight | changed | harness | 1. Read rules-setting.sh, resolve-launch.sh, check-review-findings.sh, launching.md, run-toolchain.sh, the project-setup serve and services_up lines, README. | 3.16 named beside 1.1; review-targets named as a direct services_up caller; serve described as used by the preflight too. | MISSING |
 
 ## Fixtures and oracles
 

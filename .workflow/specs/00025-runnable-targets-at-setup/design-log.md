@@ -243,3 +243,98 @@ Outcome: rework 1 of 5
 - Assessment and ruling: to ask (out of scope), recommended drop because it predates this change and misleads no agent.
 
 Dropped at 5.4 (pr-quality `Recommended: drop`): `has_words` near `filled` (deliberate split), `JQ_DEFS` placement of two helpers, the `test:` types on `c750b10` and `909f45f`. Not re-recorded: the workflow-data commit subjects, already open as work-backlog 00014-tracker-issue-spec-ids.md#B2.
+
+## 2026-12-01 Sign-off: stakeholder approval (5.5)
+
+- Approval: yes ("Approve both (Recommended)")
+- PR description: approved as shown ("Approve both (Recommended)")
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: depends-on-never-filled: fold in. Asked at 5.5.
+- Ruling: preflight-doc-gaps: fold in. Asked at 5.5.
+- Ruling: preflight-mentions-elsewhere: fold in. Asked at 5.5.
+- Ruling: services-start-entry-point: keep for later. Asked at 5.5.
+- Ruling: resolve-launch-header-tidy: dropped. Asked at 5.5.
+- Ruling: review-targets-preflight-split: dropped. Asked at 5.5.
+- Ruling: stale-lineage-reason: dropped. Asked at 5.5.
+- Ruling: blank-reason-in-pass-files (Discovered work: blank reason in review pass files): dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-12-01 Change request (5.6)
+
+- Request: the stakeholder's 5.5 ruling "As recommended (Recommended)" folds in three items found at 5.4, as one change request: depends-on-never-filled (Depends on is never written before the preflight reads it, so a dependent target loses its command at 1.1), preflight-doc-gaps (Preflight step numbering in review-targets.md, 3.16 relaunch header `mode: preflight`, the 2.5 criterion wording, the unread Baseline column, the verification-plan template header and rule line, the Depends on list, the services_up caller lists in rules-setting.sh and README.md:121), and preflight-mentions-elsewhere (1.1-only mentions in launching.md, resolve-launch.sh, rules-setting.sh and check-review-findings.sh; `serve` and `services_up` descriptions in project-setup and run-toolchain.sh; README.md:39). Evidence for each is in its Discovered work entry above and in artifacts/sign-off-5.4/pr-quality.md.
+- Kept from the ask, offered again as the recommended answers when the spec returns to 5.5: approval of the work and PR description, proposals P1-P3 approved, the other rulings above, lessons L1-L4 recorded as drafted.
+- Nothing was applied: no proposal written, no ruling carried out, no lesson recorded.
+
+Outcome: loop back (5.6 change request)
+
+## 2026-12-01 Questioning round 2 (5.6 change request)
+
+Seeded by the 5.6 change request above. The other folded-in fixes (Preflight step numbering, 3.16 header, 2.5 wording, template header and rule line, one Depends on list, services_up caller lists, 3.16 mentions, `serve` and `services_up` descriptions, README) are unambiguous edits and were not asked.
+
+**Q1. Who fills the Depends on cell?**
+
+- Options: Written with the row at 1.1 (Recommended) · Preflight infers it from a missing input · Talk it through
+- Recommended: written with the row, because the writer of the row knows what the feature supplies, and inferring would mistake a typo for future work (review-targets.md:236,239)
+- Answer: "Written with the row (Recommended)"
+- Decision: D4. At 1.1 each Targets row is written with its Depends on (what the feature supplies that the command needs: a command, script, file or service; or `none`); the preflight marks such a row `depends`, runs nothing for it and keeps its command; the template says only Baseline comes from the preflight.
+
+**Q2. Should the sign-off report show Baseline?**
+
+- Options: Show it in the report (Recommended) · Record it only · Talk it through
+- Recommended: show it, because capturing a baseline is for comparing with the final measurement (spec.md Why)
+- Answer: "Show it in the report (Recommended)"
+- Decision: D5. Sign-off 5.4 copies each row's Baseline from verification-plan.md into a Baseline column of report.md "Targets vs measured"; the preflight no longer claims to read Baseline.
+
+**Last round. If you take every recommendation, this is the settled design. Right?**
+
+- Answer: "Yes (Recommended)"
+- Decision: D6. The settled design: D4, D5, the doc-gap fixes and the doc-drift fixes; everything else stays as built.
+
+Facts looked up instead of asked: none.
+
+## 2026-12-01 Impact classification (5.6 change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| 1.1 Targets rule (verification-setup.md step 2 and the `depends` bullet) | extend | Depends on written with each row (D4); `depends` keeps the command |
+| Targets template (assets/verification-plan.md) | extend | header comment and rule line: only Baseline comes from the preflight; one Depends on list |
+| review-targets Preflight section | extend | step numbering, no Baseline read, Depends on list |
+| 3.16 relaunch (implementation-waves.md) | extend | names the `mode: preflight` header; load budget holds |
+| 2.5 criterion (task-breakdown.md) | extend | names running the row's command, not a launch |
+| Sign-off report "Targets vs measured" (sign-off.md 5.4, assets/report.md) | extend | Baseline column (D5) |
+| services_up caller docs (rules-setting.sh, README.md) | extend | review-targets named as a direct caller |
+| 3.16 and serve/services_up mentions (launching.md, resolve-launch.sh, check-review-findings.sh, project-setup docs, run-toolchain.sh, README.md) | extend | wording only |
+
+## 2026-12-01 Assumed: dependencies Phase 1 supplies
+
+- Step: 0.4.6
+- Question: Module audit: a Depends on that 1.2 supplies (the harness builds a coverage command after the preflight) is never rechecked before 4.3. Recheck it?
+- Answer taken: After the 1.2 merge, 1.2 reruns the preflight for the rows whose Depends on the harness now supplies, as 3.16 does for a wave.
+- Why safe to assume: It is the goal's own rule ("first check as soon as it exists") applied to the one supplier 3.16 does not cover; verification-setup.md is outside the load budget.
+
+## 2026-12-01 Assumed: a service in Depends on
+
+- Step: 0.4.6
+- Question: The agent checks Depends on by file existence and `command -v`; how is a service checked?
+- Answer taken: A row whose Depends on names a service is `depends` at 1.1; the 3.16 (or 1.2) rerun that names it checks it by running its command.
+- Why safe to assume: The command run is the check the preflight already does; no new probe.
+
+## 2026-12-01 Assumed: a Baseline read at 3.16
+
+- Step: 0.4.6
+- Question: A row checked at 3.16 takes a value measured after feature code merged into Baseline. Keep it?
+- Answer taken: Yes; it is the first value the row can have. Its Baseline cell names where it was read, e.g. `<value> (3.16)`.
+- Why safe to assume: A dependent target has no pre-feature value; labelling it keeps the comparison honest.
+
+## 2026-12-01 Conflict check (0.4.7, 5.6 change request)
+
+- No conflict with the goal or the placement. Out of scope noticed: the Preflight step numbering is already a folded-in fix; the 5.4 copy list missing Command is fixed in the same edit as the Baseline column (current work).
+
+## 2026-12-01 Exit gate (0.6, 5.6 change request)
+
+- Scope: Open Questions empty; nothing deferred (services-start-entry-point is kept for the backlog at 5.9).
+- System impact: codebase-map.md has the 5.6 module audit; the five stale extracts are replaced by what the code says.
+- Data changes: data-model.md classifies the Targets row (Baseline, Depends on) and the report row.
+- Testable objectives: four new End state lines, each with a journey (JRN-006 to JRN-009).
