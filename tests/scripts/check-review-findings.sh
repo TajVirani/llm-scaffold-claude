@@ -11,7 +11,10 @@
 #   the exit-2 cases: no argument, two arguments, missing file, YAML that does not parse,
 #   and JRN-003 (spec 00025): a preflight file under artifacts/targets-preflight/ with no pass number and the results runnable,
 #   baseline, depends and not_runnable is accepted; a depends or not_runnable row without a reason, or an unknown result, is
-#   refused in one line naming the field; a review pass file still refuses a preflight result.
+#   refused in one line naming the field; a review pass file still refuses a preflight result;
+#   a preflight reason of spaces only and a preflight file with no status are refused in one line, while a review pass file
+#   still accepts a not_measurable reason of spaces only; a file in
+#   targets-preflight under another name than review-targets.yaml still needs a pass number.
 # shellcheck disable=SC2016,SC2329  # check expressions are single-quoted and eval'd on purpose, and call helpers shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -303,6 +306,20 @@ mkdir -p "$WORK/bad/pass-file-preflight-result/pass-1"
 yq '.measurements[0].result = "runnable"' "$P_BASE/review-targets.yaml" >"$WORK/bad/pass-file-preflight-result/pass-1/review-targets.yaml"
 run_crf "$WORK/bad/pass-file-preflight-result/pass-1/review-targets.yaml"
 eq "JRN-003 preflight: a review pass file still refuses a preflight result" "$OUT" "measurements[0].result: 'runnable' is not pass, fail or not_measurable"
+run_crf "$(preflight_file depends-blank-reason '.measurements[2].reason = "   "')"
+check "preflight: a depends row whose reason is only spaces, exit 1 with one line naming measurements[2].reason" \
+  'refused_in_one_line "measurements[2].reason"' "rc=$RC: $OUT"
+mkdir -p "$WORK/ok/pass-file-blank-reason/pass-1"
+yq '.measurements[2].reason = "   "' "$P_BASE/review-targets.yaml" >"$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+run_crf "$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+eq "a review pass file still accepts a not_measurable reason of spaces only, exit 0" "$RC" 0
+run_crf "$(preflight_file no-status 'del(.status)')"
+eq "preflight: a file with no status is refused on status alone" "$RC:$OUT" "1:status: '' is not done or blocked"
+mkdir -p "$WORK/preflight/other-name/spec/artifacts/targets-preflight"
+cp "$PF_BASE" "$WORK/preflight/other-name/spec/artifacts/targets-preflight/coverage.yaml"
+run_crf "$WORK/preflight/other-name/spec/artifacts/targets-preflight/coverage.yaml"
+check "preflight: only review-targets.yaml in targets-preflight is the preflight file; another name still needs a pass number" \
+  '[ "$RC" = 1 ] && [[ $OUT == *"pass: no pass field and the file is not in a pass-<n> directory"* ]]' "rc=$RC: $OUT"
 
 # --- The review-standards file the lens writes for a change that repeats lesson RL-001
 PL="$WORK/lessons-spec/artifacts/review/pass-1"
