@@ -45,7 +45,7 @@ If the stakeholder changes scope before 1.1 starts, do not start it: set `draft`
    Preflight the Targets of .workflow/specs/NNN-slug. Write your result file and return the summary block.
    ````
 
-   It runs each row's command in the spec worktree, starting the services the command needs itself, and writes `artifacts/targets-preflight/review-targets.yaml`: one `measurements` row per `## Targets` row, in table order, each with a `result` of `runnable`, `baseline`, `depends` or `not_runnable`. Check it:
+   The task line names no rows, so every row is checked. It runs each row's command in the spec worktree, starting the services the command needs itself, and writes `artifacts/targets-preflight/review-targets.yaml`: one `measurements` row per `## Targets` row, in table order, each with a `result` of `runnable`, `baseline`, `depends` or `not_runnable`. Check it:
 
    ```bash
    .agents/skills/feature-workflow/scripts/check-review-findings.sh .workflow/specs/NNN-slug/artifacts/targets-preflight/review-targets.yaml
@@ -53,10 +53,12 @@ If the stakeholder changes scope before 1.1 starts, do not start it: set `draft`
 
    Exit 1, a missing file, or a `measurements` count (`yq '.measurements | length' <file>`) that differs from the number of `## Targets` rows: relaunch once with the checker's lines or the two counts. Exit 2 for a usage or environment error: fix the cause and run it again. Then fill each row from its result:
 
-   - `baseline`: copy the value it read into the row's Baseline cell, and `none` into Depends on.
-   - `runnable`: the command runs but gave no value to keep; Baseline `n/a (no value read)`, Depends on `none`.
+   - `baseline`: the threshold is a number; copy its `measured` value into the row's Baseline cell, and `none` into Depends on.
+   - `runnable`: the threshold is a pass condition, such as exit 0, and the command can run; Baseline `n/a (pass condition)`, Depends on `none`.
    - `depends`: the command needs something the feature supplies; write what its reason names (a command, script or service, never a task id: tasks exist only from 2.5) in Depends on, and `n/a (depends)` as the Baseline. 2.5 puts the row into the acceptance criteria of the task that supplies it, and 3.16 runs the first check once that task merges.
-   - `not_runnable`: fix the command (its path, its inputs, the service it needs, the output format it reads) and run the preflight again; one rerun covers every fix. A row that still cannot run after the rerun gets its reason in place of the command, Baseline `n/a (cannot run)`; it stays in the table as a known gap.
+   - `not_runnable`: fix the command (its path, its inputs, the service it needs, the output format it reads) and run the preflight again with the same task line, naming no rows; one rerun covers every fix. A row that still cannot run after the rerun gets its reason in place of the command, Baseline `n/a (cannot run)`; it stays in the table as a known gap.
+
+   A file with `status: blocked` (its services did not start, or the build was not ready) is handled like its `not_runnable` rows: fix the cause, rerun once, then give each row that still cannot run that reason.
 
    Before every rerun, here or at 3.16, rename the earlier file to `review-targets-r<k>.yaml` as [keep earlier rounds](implementation-waves.md#evidence-and-the-ledger) says. A preflight never blocks the spec: when the file still fails the check after the relaunch, write `n/a (preflight failed)` as each row's Baseline, add one line to `design-log.md` with the checker's first error, and go on to 1.2.
 

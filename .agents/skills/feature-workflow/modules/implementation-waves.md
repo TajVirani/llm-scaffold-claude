@@ -124,7 +124,7 @@ When every task of the wave has passed 3.8 (or is blocked), take the passing tas
 
    Merge only on gate exit 0. Exit 1 prints each path under `artifacts/` that the task adds, changes or deletes: resume the implementer with those lines to drop that change from its commits (its result file belongs in the spec checkout only), then run the gate again; the tasks after it in id order wait. Exit 2 is a usage or environment error: fix the cause and run it again.
 3. **Clean up.** With `pr` or `pr-blocking`, push the spec branch so the PR/MR shows as merged. Then, on both paths, `.agents/skills/feature-workflow/scripts/worktree-setup.sh remove <task_name>` and `git branch -d <branch>` (the safe delete: the branch is merged). The next wave forks from the new spec-branch tip.
-4. **First check of dependent targets.** Once the wave's merges are done, when a `## Targets` row's Depends on names something the wave supplied, launch the target preflight again and fill its rows as [1.1](verification-setup.md#11-measurable-targets-and-the-baseline) says.
+4. **First check of dependent targets.** Once the wave's merges are done, when a `## Targets` row's Depends on names something the wave supplied, launch the target preflight again with the task line `Preflight targets <row>, <row> of .workflow/specs/NNN-slug.`, naming those rows, and fill them as [1.1](verification-setup.md#11-measurable-targets-and-the-baseline) says.
 5. **Commit the workflow data.** Once the wave's merges are done, commit what the wave wrote under `.workflow/` (task records, gate evidence under `artifacts/`, `design-log.md`, deferred items, decisions) on the spec branch, so it sits beside the merged code:
 
    ```bash

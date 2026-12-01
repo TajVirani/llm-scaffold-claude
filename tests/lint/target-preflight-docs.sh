@@ -4,7 +4,9 @@
 # Covers: Spec 00025: JRN-001 the 1.1 section launches review-targets with `mode: preflight`, fixes a failing target command
 #   and runs the preflight again, and gives a row that still cannot run its reason, all before 1.2; JRN-005 the Targets
 #   template header has Baseline and Depends on columns, and 3.16 runs the first check of a target whose dependency now
-#   exists. Reads the repo only.
+#   exists. Also: 1.1 says a preflight never blocks the spec and blocks it nowhere, 1.1 and 3.16 never let review reuse
+#   the preflight result in place of the 4.3 measurement, and 2.5 names a target row by its Depends on, not a task id.
+#   Reads the repo only.
 # shellcheck disable=SC2016,SC2034  # check expressions are single-quoted and eval'd on purpose, and read variables shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -17,6 +19,7 @@ WAVES=$FW_SKILL/modules/implementation-waves.md
 SETUP_11=$(md_section "$VSETUP" "1.1 ")
 TARGETS_HEADER=$(md_section "$PLAN_TEMPLATE" "Targets" | grep -m 1 '^| *Target')
 MERGE_316=$(md_section "$WAVES" "3.16 ")
+BREAKDOWN_25=$(md_section "$FW_SKILL/modules/task-breakdown.md" "2.5 ")
 
 CANNOT_RUN="(cannot|can't|does not|doesn't|will not|won't) (yet )?run|not_runnable"
 RERUN='again|re-?run|relaunch'
@@ -33,6 +36,15 @@ check "JRN-005 the Targets table header has a Baseline column" 'grep -qE "\| *Ba
 check "JRN-005 the Targets table header has a Depends on column" 'grep -qE "\| *Depends on[^|]*\|" <<<"$TARGETS_HEADER"' "$TARGETS_HEADER"
 check "JRN-005 3.16 runs the first check of a target whose dependency now exists" \
   'has_line "$MERGE_316" "depend" "target|preflight"'
+
+echo "== the preflight never blocks the spec and never stands in for the 4.3 measurement"
+check "1.1 says a preflight never blocks the spec" 'has_line "$SETUP_11" "preflight" "never blocks"'
+check "1.1 blocks the spec nowhere" '! has_line "$SETUP_11" "status-transition\.sh status" "blocked"'
+check "1.1 and 3.16 never let review reuse the preflight result" \
+  '! has_line "$SETUP_11" "4\.3|review-triage|review triage|targets lens" "reuse|skip" &&
+   ! has_line "$MERGE_316" "4\.3|review-triage|review triage|targets lens" "reuse|skip"'
+check "2.5 names the target row by its Depends on, never by a task id" \
+  'has_line "$BREAKDOWN_25" "preflight for target <row>" "Depends on" && ! has_line "$BREAKDOWN_25" "preflight for target T"'
 
 shellcheck_files "shellcheck: this suite" "${BASH_SOURCE[0]}"
 finish
