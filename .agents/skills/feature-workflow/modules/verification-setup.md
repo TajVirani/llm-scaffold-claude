@@ -60,7 +60,7 @@ If the stakeholder changes scope before 1.1 starts, do not start it: set `draft`
 
    A file with `status: blocked` (its services did not start, or the build was not ready) is handled like its `not_runnable` rows: fix the cause, rerun once, then give each row that still cannot run that reason.
 
-   Before every rerun, here or at 3.16, rename the earlier file to `review-targets-r<k>.yaml` as [keep earlier rounds](implementation-waves.md#evidence-and-the-ledger) says. A preflight never blocks the spec: when the file still fails the check after the relaunch, write `n/a (preflight failed)` as each row's Baseline, add one line to `design-log.md` with the checker's first error, and go on to 1.2.
+   Before every rerun, here or at 3.16, copy the earlier file to `review-targets-r<k>.yaml`, numbered as [keep earlier rounds](implementation-waves.md#evidence-and-the-ledger) says. Copy it, do not rename it: a rerun that names rows copies every other row from the plain file, then overwrites it. A preflight never blocks the spec: when the file still fails the check after the relaunch, write `n/a (preflight failed)` as each row's Baseline, add one line to `design-log.md` with the checker's first error, and go on to 1.2.
 
 **Done when:** the session is in the spec worktree on `spec/NNN-slug`, `spec_branch` names it, `baseline_revision` is the full SHA of its first commit, every row of `## Targets` has threshold, command (or the reason it cannot be measured or run), source, Baseline and Depends on, and `artifacts/targets-preflight/review-targets.yaml` passed `check-review-findings.sh` (or its failure is logged in `design-log.md`: a preflight never blocks the spec).
 

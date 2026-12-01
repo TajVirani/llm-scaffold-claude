@@ -5,7 +5,8 @@
 #   and runs the preflight again, and gives a row that still cannot run its reason, all before 1.2; JRN-005 the Targets
 #   template header has Baseline and Depends on columns, and 3.16 runs the first check of a target whose dependency now
 #   exists. Also: 1.1 says a preflight never blocks the spec and blocks it nowhere, 1.1 and 3.16 never let review reuse
-#   the preflight result in place of the 4.3 measurement, and 2.5 names a target row by its Depends on, not a task id.
+#   the preflight result in place of the 4.3 measurement, 1.1 copies rather than renames the earlier preflight file before
+#   a rerun, and 2.5 names a target row by its Depends on, not a task id.
 #   Reads the repo only.
 # shellcheck disable=SC2016,SC2034  # check expressions are single-quoted and eval'd on purpose, and read variables shellcheck cannot see
 # shellcheck source=../lib/common.sh
@@ -30,6 +31,9 @@ check "JRN-001 1.1 launches review-targets with mode: preflight" \
 check "JRN-001 1.1 fixes a failing target command and runs the preflight again" \
   'has_line "$SETUP_11" "preflight" "fix" "$RERUN"'
 check "JRN-001 1.1 gives a target that still cannot run its reason" 'has_line "$SETUP_11" "$CANNOT_RUN" "reason"'
+check "1.1 copies, never renames, the earlier preflight file before a rerun, so a rerun naming rows can copy the rest" \
+  'has_line "$SETUP_11" "$RERUN" "cop(y|ies)" "review-targets-r<k>" &&
+   ! has_line "$SETUP_11" "renam(e|es|ing) the earlier (preflight )?file"'
 
 echo "== JRN-005 Targets template and the wave merge"
 check "JRN-005 the Targets table header has a Baseline column" 'grep -qE "\| *Baseline[^|]*\|" <<<"$TARGETS_HEADER"' "$TARGETS_HEADER"
