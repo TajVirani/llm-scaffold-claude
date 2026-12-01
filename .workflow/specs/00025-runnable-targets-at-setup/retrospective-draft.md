@@ -1,7 +1,7 @@
 ---
 spec: .workflow/specs/00025-runnable-targets-at-setup
 date: 2026-12-01
-verdict: rejected
+verdict: accepted-with-open-items
 ---
 
 # Retrospective: Runnable targets at verification setup
@@ -10,7 +10,7 @@ verdict: rejected
 
 - Spec: `.workflow/specs/00025-runnable-targets-at-setup/spec.md` (capabilities: CAP-NEW-target-preflight, proposed as CAP-023)
 - Report: `.workflow/specs/00025-runnable-targets-at-setup/report.md`
-- Tasks: 4 done, 0 split out
+- Tasks: 8 done, 0 split out (T5-T8 from the 5.6 change request)
 - Evidence available: report.md, verification-plan.md, tasks.md, design-log.md (triage pass 1, the 5.4 discovered-work entries), proposals.md, artifacts/ (T1-T4, phase-1-known-bad, gate-3.9-w1, gate-3.9-r1, review/pass-1, sign-off-5.4 including pr-quality.md), git `cacc148..HEAD`
 - Evidence missing: session logs (process lessons come from design-log.md and the orchestrator's record); no work-backlog list or deferred file for this spec yet (written at 5.9)
 
@@ -29,12 +29,12 @@ verdict: rejected
 | Spec item (end state, acceptance, target) | Met | Evidence |
 | --- | --- | --- |
 | CAP-NEW-target-preflight: 1.1 launches the preflight, which checks prerequisites, inputs, services and output format and records a baseline | yes | report.md Capabilities; JRN-001, JRN-004 |
-| CAP-NEW-target-preflight: a row that needs what the feature supplies is marked `depends` and checked after its task merges | partly | Depends on is never written before the preflight reads it (design-log, Discovered work: depends-on-never-filled; verification-setup.md:34, review-targets.md:236,239) |
+| CAP-NEW-target-preflight: a row that needs what the feature supplies is marked `depends` and checked after its task merges | yes | After the 5.6 fold-in: Depends on is written with the row at 1.1 (D4); 1.2 and 3.16 rerun the preflight; JRN-006 |
 | CAP-NEW-target-preflight: the lens and preflight start services themselves | yes | review-targets.md:43-47; JRN-004 |
 | Constraint: the 4.3 final measurement stays independent | yes | review-targets.md Preflight writes only targets-preflight/; lint/target-preflight-docs (1.1 and 3.16 never let review reuse the preflight result) |
 | Constraint: a preflight never blocks the spec | yes | verification-setup.md:61-63; lint/target-preflight-docs |
-| Success signal: every target command ran once before feature code, with a baseline or a named dependency | partly | 1.1 runs every command; the named-dependency half fails as above |
-| JRN-001 to JRN-005 | yes | report.md Journeys; gate-3.9-r1 (5196 passed) |
+| Success signal: every target command ran once before feature code, with a baseline or a named dependency | yes | JRN-001, JRN-006; Baseline shown in the report (D5, JRN-007) |
+| JRN-001 to JRN-009 | yes | report.md Journeys; gate-3.9-w2 (5245 passed) |
 | Targets: script lint, test lint, doc lints, load budget | yes | report.md Targets vs measured (all PASS; resume 54,884 of 55,000 B) |
 
 Built but not asked for: None.
@@ -47,9 +47,9 @@ Exercised by the harness only: the launch header (resolve-launch.sh), the result
 
 | Finding | Source | Disposition | Link |
 | --- | --- | --- | --- |
-| Depends on never filled before the preflight reads it; a dependent target loses its command at 1.1 | pr-quality doc conformance, 5.4; verification-setup.md:34,58-59 | fix now (recommended fold in at 5.5) | - |
-| Preflight doc gaps: step numbering, 3.16 header, 2.5 criterion, unread Baseline, template header, Depends on list, services_up callers | pr-quality, 5.4 | fix now (recommended fold in at 5.5) | - |
-| Docs this change left incomplete (1.1-only mentions, serve and services_up descriptions, README) | pr-quality doc drift, 5.4 | fix now (recommended fold in at 5.5) | - |
+| Depends on never filled before the preflight reads it | pr-quality doc conformance, first sign-off | fixed (folded in at 5.6: T5) | - |
+| Preflight doc gaps and docs this change left incomplete | pr-quality, first sign-off | fixed (folded in at 5.6: T5-T8) | - |
+| In a preflight, a `services_up` failure has two routes (review-targets.md:49 via :233, and :238) | pr-quality complexity, second sign-off | fix now (recommended fold in at 5.5) | - |
 | services_up start logic in three places | pr-quality duplicate, complexity, seam | kept (recommended) | backlog line written at 5.9 |
 | Live preflight not exercised | review-end-state not_verifiable | accept: settled by the first real 1.1 preflight on a later spec | - |
 
@@ -91,7 +91,7 @@ None.
 
 ## Acceptance verdict
 
-Machine verdict: `rejected`. One spec item is only partly met: the dependent-target half of CAP-NEW-target-preflight cannot trigger, because Depends on is never written before the preflight reads it. Every task is done and every other item, journey and target is met. Folding in the three recommended items would meet it.
+Machine verdict: `accepted-with-open-items`. After the 5.6 fold-in every spec item, journey and target is met and every task is done (gate-3.9-w2: 5245 passed). One finding is open: the preflight's services-failure route conflicts in review-targets.md (recommended fold in).
 
 ## Open questions
 

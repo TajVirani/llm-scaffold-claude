@@ -4,9 +4,10 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 
 ## What changed
 
-- Verification setup (1.1) now runs a target preflight: it launches review-targets with `mode: preflight`, which runs each Targets command once in the spec worktree, reads a baseline value or marks the row as waiting on feature work, and writes `artifacts/targets-preflight/review-targets.yaml`. A failing row is fixed and rerun once, then given its reason; a preflight never blocks the spec.
-- The Targets table in the verification plan has two new columns, Baseline and Depends on.
-- The wave merge (3.16) reruns the preflight for the rows whose dependency a merged task supplied, and 2.5 adds that check to the supplying task's acceptance criteria.
+- Verification setup (1.1) now runs a target preflight. Each Targets row is written with what it depends on (or `none`); then review-targets, launched with `mode: preflight`, runs each command once in the spec worktree, reads a baseline value or marks the row as waiting on feature work (keeping its command), and writes `artifacts/targets-preflight/review-targets.yaml`. A failing row is fixed and rerun once, then given its reason; a preflight never blocks the spec.
+- The Targets table in the verification plan has two new columns, Baseline and Depends on, and the sign-off report shows each Baseline beside the measured value.
+- The preflight reruns for rows whose dependency has just been built: after the Phase 1 harness merges (1.2) and after a wave merges (3.16); 2.5 tells the supplying task to run that row's command.
+- The project-setup docs and the README say the preflight runs `serve` and `services_up` too.
 - `resolve-launch.sh` accepts the `mode: preflight` header for review-targets only (and a `--mode` flag for the Codex build); `check-review-findings.sh` validates the preflight file.
 - The review-targets agent starts the services it needs through `services_up` itself, in both modes; the claim that the 3.9 gate had already started them is gone.
 
@@ -25,27 +26,29 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 ## Special things to note
 
 - Report: [report.md](report.md). No task PRs: `gh` is not installed, so tasks merged locally (design log, Merge route).
-- One rework (F1: a preflight rerun renamed the file it copies rows from) and one direct patch (F2, a comment).
-- pr-quality at sign-off found a defect in the dependent-target path: Depends on is never written before the preflight reads it, so a target whose script the feature supplies is "fixed" at 1.1 and loses its command. It and the related doc gaps are recommended to be folded in before merge.
-- Whether a live review-targets agent follows the new Preflight section is proven only by doc lints; the first real preflight on a later spec settles it.
+- Built twice: the first sign-off found that Depends on was never filled before the preflight read it; the stakeholder folded that and related doc fixes in (T5-T8).
+- One rework (F1: a preflight rerun renamed the file it copies rows from) and two direct wording patches (F2, F4).
+- Open at sign-off: in a preflight, a `services_up` failure has two routes in review-targets.md (`:49` and `:238`); recommended to fold in.
+- Whether a live review-targets agent follows the Preflight section is proven only by doc lints; the first real preflight on a later spec settles it.
 
 ## How to test
 
-1. `tests/run-all.sh --suite lint/target-preflight-docs --suite lint/review-targets-preflight-docs` passes: the 1.1 step, the 3.16 rerun, the template columns and the agent's preflight procedure are in place.
+1. `tests/run-all.sh --suite lint/target-preflight-docs --suite lint/review-targets-preflight-docs --suite lint/preflight-depends-docs --suite lint/review-targets-preflight-steps-docs --suite lint/preflight-mentions-docs --suite lint/setup-preflight-docs` passes: the 1.1 and 3.16 steps, Depends on, the template columns, the report's Baseline column and the agent's preflight steps are in place.
 2. `tests/run-all.sh --suite scripts/resolve-launch --suite scripts/check-review-findings` passes: the preflight header is accepted only for review-targets, and the preflight file is validated.
-3. `tests/run-all.sh -v --suite lint/workflow-load-size` passes with the implementation resume at most 55,000 bytes.
-4. `tests/run-all.sh` passes in full (5196 passed, 0 failed at sign-off).
+3. `tests/run-all.sh -v --suite lint/workflow-load-size` passes with the implementation resume at most 55,000 bytes (54,904 at sign-off).
+4. `tests/run-all.sh` passes in full (5245 passed, 0 failed at sign-off).
 
 ## Blast radius
 
 - The verification setup, task breakdown and wave merge steps of feature-workflow (`modules/verification-setup.md`, `modules/task-breakdown.md`, `modules/implementation-waves.md`) and the verification-plan template: every new spec's 1.1 now launches one more agent.
 - `.agents/agents/review-targets.md`: the 4.3 lens now starts services itself; its measurement is otherwise unchanged.
-- `scripts/resolve-launch.sh`, called by the pre-launch hooks for every launch; `scripts/check-review-findings.sh`, called at Phase 4; `scripts/rules-setting.sh` (comment only); `references/launching.md`.
-- Untouched: the other review lenses, run-toolchain.sh, the installer and every other module.
+- `scripts/resolve-launch.sh`, called by the pre-launch hooks for every launch; `scripts/check-review-findings.sh`, called at Phase 4; `scripts/rules-setting.sh` and `scripts/run-toolchain.sh` (comments only); `references/launching.md`.
+- Sign-off 5.4 and the report template (a Baseline column); the project-setup profile and settings docs and the README (wording).
+- Untouched: the other review lenses, the toolchain's behaviour, the installer and every other module.
 
 ## Risk and reversibility
 
-Risk: Medium - the dependent-target path is defective as written (Depends on is never filled before the preflight reads it); every other part is covered by the harness and passes.
+Risk: Low - every part is covered by the harness and passes; the one open item is a wording conflict in the preflight's services-failure route, which a later preflight would show.
 Reversibility: Easy - revert the merge commit; no data, settings or installed copies change.
 
 ## Areas, concepts and seams changed

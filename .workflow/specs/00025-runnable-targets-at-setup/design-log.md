@@ -380,3 +380,9 @@ Failed lenses: none
 Gaps: no live target preflight has run yet (end-state, not_verifiable; settled by the first real 1.1 preflight on a later spec); load budget as a number is the targets lens's row (Load budget kept: pass); the targets lens ran its lint rows without sourcing isolation.env (as in cycle 1; the rows read no isolation value).
 Outcome: clean, to sign-off
 - Patched directly: F4 (15b54c3)
+
+## 2026-12-01 Discovered work: preflight-services-failure-path
+
+- Found at: step 5.4 by pr-quality (complexity, cycle 2). Kind: bug
+- Problem and evidence: in a preflight, a `services_up` failure has two routes. `.agents/agents/review-targets.md:49` (setup) sends it to step 6, which `:233` maps to P6, skipping P1 and P2 (no Targets read, no row marked `depends`); `:238` (P3) handles the same failure by marking every row not yet `depends` as `not_runnable`, which assumes P1 and P2 ran. The two routes give different result files, and P6 (`:245`) needs one entry per row.
+- Assessment and ruling: to ask (convoluted), recommended fold in because it is a defect in this change's own agent text and the fix is one clause in `:233` (in a preflight, a `services_up` failure in the setup runs P1 and P2, then is handled at P3).
