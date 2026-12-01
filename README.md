@@ -36,7 +36,7 @@ Agents (`.agents/agents/`, one line each):
 - `implementation` — test-first coding for one task in a worktree
 - `integration` — single owner of shared-core changes
 - `profile-mini-review` — reviews one task's diff against the profile checklist
-- `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets)
+- `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets); `review-targets` also runs the target preflight at verification setup, which checks each target's command can run before any feature code exists
 - `review-combined` — one review lens for the light path, covering standards, spec conformance and review lessons
 - `standards-discovery` — read-only brownfield standards scan for `project-standards`
 
@@ -118,7 +118,7 @@ A project declares what it needs. `project-setup` asks when it creates `.workflo
 
 - `.worktreeinclude`, at the repository root: gitignore-style patterns for the gitignored files a worktree needs, such as `.env`. Each matching file the main checkout's git ignores is copied in as a regular file, never as a link. A tracked file is never copied, and a file the worktree already has is kept.
 - `worktree_setup`, in the `## Workflow settings` block of `.workflow/rules.md`: one shell command that makes a new worktree ready, such as a dependency install. It runs in each new spec, agent and scratch worktree, after the copy. A non-zero exit fails the setup.
-- `services_up`, in the same block: starts the services the test and e2e commands need. The toolchain run (`run-toolchain.sh`) runs it itself, once, in the spec worktree, just before the first test or e2e command it will really run. It must be safe to run when the services are already up. When it fails, the run fails and the tests are skipped.
+- `services_up`, in the same block: starts the services the test and e2e commands need. The toolchain run (`run-toolchain.sh`) runs it itself, once, in the spec worktree, just before the first test or e2e command it will really run. It must be safe to run when the services are already up. When it fails, the run fails and the tests are skipped. `review-targets` also runs it, before it starts the build to measure targets or to run the target preflight.
 - `services_down`, in the same block: stops what `services_up` started. It runs when the spec worktree is removed. A failure is reported and the removal goes on.
 
 Each of these commands, and every toolchain command, receives five isolation values. The project's own commands turn them into ports, container names and database names, so two specs and the main checkout never share them. The workflow sets nothing project-specific.
