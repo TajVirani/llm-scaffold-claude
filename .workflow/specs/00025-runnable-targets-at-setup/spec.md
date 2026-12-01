@@ -6,6 +6,7 @@ impl_base_revision: ""
 light_path: false
 followup_review_recommended: false
 deferred: []
+budget: {max_tasks: 10, max_changed_files: 30}
 tracker_issue: ""
 initiative: 001-workflow-audit-fixes
 ---

@@ -1,0 +1,100 @@
+---
+tasks:
+  - id: T1
+    title: "Preflight launch header"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "resolve-launch.sh: --requirements output and the Agent-tool payload check"
+    file: tasks/T01-preflight-launch-header.md
+    branch: task/00025-runnable-targets-at-setup/T01-preflight-launch-header
+    predicted_files: [".agents/skills/feature-workflow/scripts/resolve-launch.sh", ".agents/skills/feature-workflow/references/launching.md"]
+    size: {files: 2, est_lines: 60, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/scripts/resolve-launch.sh"]
+    pr: null
+    issue: null
+  - id: T2
+    title: "Preflight result file checked"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "check-review-findings.sh <file> on inline YAML fixtures"
+    file: tasks/T02-preflight-result-checked.md
+    branch: task/00025-runnable-targets-at-setup/T02-preflight-result-checked
+    predicted_files: [".agents/skills/feature-workflow/scripts/check-review-findings.sh", ".agents/skills/feature-workflow/scripts/rules-setting.sh"]
+    size: {files: 2, est_lines: 70, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/scripts/check-review-findings.sh"]
+    pr: null
+    issue: null
+  - id: T3
+    title: "review-targets knows preflight"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "agents"
+    seam: "doc lint over .agents/agents/review-targets.md"
+    file: tasks/T03-review-targets-knows-preflight.md
+    branch: task/00025-runnable-targets-at-setup/T03-review-targets-knows-preflight
+    predicted_files: [".agents/agents/review-targets.md", "tests/lint/review-escalation-docs.sh", "tests/README.md"]
+    size: {files: 3, est_lines: 80, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/review-targets-preflight-docs.sh"]
+    pr: null
+    issue: null
+  - id: T4
+    title: "1.1 preflight step, Targets columns and 3.16 check"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "doc lint over the step files and the Targets template"
+    file: tasks/T04-preflight-step-template-and-wave-check.md
+    branch: task/00025-runnable-targets-at-setup/T04-preflight-step-template-and-wave-check
+    predicted_files: [".agents/skills/feature-workflow/modules/verification-setup.md", ".agents/skills/feature-workflow/assets/verification-plan.md", ".agents/skills/feature-workflow/modules/implementation-waves.md", ".agents/skills/feature-workflow/modules/task-breakdown.md"]
+    size: {files: 4, est_lines: 100, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/target-preflight-docs.sh"]
+    pr: null
+    issue: null
+---
+
+# Tasks: Runnable targets at verification setup
+
+Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task files: [tasks/](tasks/)
+
+## Waves
+
+All four tasks start at once: no edges, and no predicted-file overlap.
+
+| Wave | Task | Title | Size | Mode | Overlaps |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [T1](tasks/T01-preflight-launch-header.md) | Preflight launch header | S (2 files, ~60 lines) | afk | none |
+| 1 | [T2](tasks/T02-preflight-result-checked.md) | Preflight result file checked | S (2 files, ~70 lines) | afk | none |
+| 1 | [T3](tasks/T03-review-targets-knows-preflight.md) | review-targets knows preflight | S (3 files, ~80 lines) | afk | none |
+| 1 | [T4](tasks/T04-preflight-step-template-and-wave-check.md) | 1.1 preflight step, Targets columns and 3.16 check | S (4 files, ~100 lines) | afk | none |
+
+## Dependency graph
+
+```mermaid
+graph LR
+  T1
+  T2
+  T3
+  T4
+```

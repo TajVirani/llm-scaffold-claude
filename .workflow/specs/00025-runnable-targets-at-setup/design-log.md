@@ -168,3 +168,9 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Answer taken: Split JRN-004 into its own suite, tests/lint/review-targets-preflight-docs.sh, in a second round of the 1.2 build; 1.4 is re-run for the two doc suites.
 - Why safe to assume: Same checks, moved between files; S3 split JRN-004 the same way for the same reason.
 - 1.2 round 2 merged (b9725f1): JRN-004 moved into lint/review-targets-preflight-docs; 1.4 re-run on both doc suites passes (record.md).
+
+## 2026-12-01 Breakdown written (2.5-2.6)
+
+- Phase 1 changed the breakdown: T3 also updates tests/README.md; T4 needs no review-triage.md change, so it is S (4 files, about 100 lines). Each task owns one Phase 1 suite: T1 scripts/resolve-launch, T2 scripts/check-review-findings, T3 lint/review-targets-preflight-docs, T4 lint/target-preflight-docs.
+- task-waves.sh: one wave, no overlaps, no warnings. budget-check.sh --predicted: 4 of 10 tasks, 9 of 30 files; within. Tracker: skipped, no tracker.
+- Proposal for 5.3: a glossary term "Target preflight" (review-targets run at 1.1 with mode: preflight).
