@@ -386,3 +386,26 @@ Outcome: clean, to sign-off
 - Found at: step 5.4 by pr-quality (complexity, cycle 2). Kind: bug
 - Problem and evidence: in a preflight, a `services_up` failure has two routes. `.agents/agents/review-targets.md:49` (setup) sends it to step 6, which `:233` maps to P6, skipping P1 and P2 (no Targets read, no row marked `depends`); `:238` (P3) handles the same failure by marking every row not yet `depends` as `not_runnable`, which assumes P1 and P2 ran. The two routes give different result files, and P6 (`:245`) needs one entry per row.
 - Assessment and ruling: to ask (convoluted), recommended fold in because it is a defect in this change's own agent text and the fix is one clause in `:233` (in a preflight, a `services_up` failure in the setup runs P1 and P2, then is handled at P3).
+
+## 2026-12-01 Sign-off: stakeholder approval (5.5)
+
+- Approval: yes ("Approve both (Recommended)")
+- PR description: approved as shown ("Approve both (Recommended)")
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: preflight-services-failure-path: fold in. Asked at 5.5.
+- Ruling: services-start-entry-point: keep for later. Asked at 5.5.
+- Ruling: resolve-launch-header-tidy: dropped. Asked at 5.5.
+- Ruling: review-targets-preflight-split: dropped. Asked at 5.5.
+- Ruling: stale-lineage-reason: dropped. Asked at 5.5.
+- Ruling: blank-reason-in-pass-files (Discovered work: blank reason in review pass files): dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-12-01 Change request (5.6)
+
+- Request: the stakeholder's 5.5 ruling "As recommended (Recommended)" folds in preflight-services-failure-path: in a preflight, a `services_up` failure has two routes in `.agents/agents/review-targets.md` (`:49` sends it to step 6, which `:233` maps to P6, skipping P1 and P2; `:238` handles it at P3 after P1 and P2). Fix: one clause in `:233` so a preflight's setup failure still runs P1 and P2 and is handled at P3. Evidence in its Discovered work entry above and in artifacts/sign-off-5.4/pr-quality.md.
+- Kept from the ask, offered again as the recommended answers when the spec returns to 5.5: approval, P1-P3, the other rulings, L1-L4 as drafted.
+- Nothing was applied.
+
+Outcome: loop back (5.6 change request)
