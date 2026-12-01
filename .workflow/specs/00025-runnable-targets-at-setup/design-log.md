@@ -409,3 +409,24 @@ Outcome: clean, to sign-off
 - Nothing was applied.
 
 Outcome: loop back (5.6 change request)
+
+## 2026-12-01 Questioning round 3 (5.6 change request)
+
+Seeded by the 5.6 change request above. The frontier holds no decision: the stakeholder's ruling names the fix (one clause in review-targets.md:233).
+
+- Decision: D7. In a preflight, a `services_up` failure during the setup does not jump to P6: the agent runs P1 and P2 (read the targets, mark `depends` rows), then handles the failure at P3 (every row not yet `depends` is `not_runnable` with the reason), then P5 and P6. Confirmed by the stakeholder's 5.5 ruling "As recommended (Recommended)", which named this fix; not asked again.
+
+## 2026-12-01 Impact classification (second 5.6 change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| review-targets Preflight intro (`.agents/agents/review-targets.md:233`) | extend | a setup `services_up` failure runs P1 and P2, then P3 (D7) |
+
+No data-model change. No second module audit: the part is one sentence in a file the 5.6 audit already covered.
+
+## 2026-12-01 Exit gate (0.6, second 5.6 change request)
+
+- Scope: Open Questions empty; nothing deferred.
+- System impact: codebase-map.md "Module audit (5.6 change request)" covers review-targets.md; no stale extract.
+- Data changes: none.
+- Testable objectives: one new End state line and JRN-010.
