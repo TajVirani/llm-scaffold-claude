@@ -8,3 +8,71 @@ Spec: [spec.md](spec.md)
 - Origin spec and step: .workflow/specs/done/00023-test-purpose-and-surface, step 3.5
 - Problem: `run-toolchain.sh` stops excluding a task's Phase 1 tests once that task is done, even on a sibling task branch cut before its merge, so the sibling's gate fails on tests whose fix it does not have (T3 and T4 failed on T2's suite in 00023; T1, T2 and T3 failed on T4's and T5's suites in 00024; each was worked around by merging the spec branch into the task branch and rerunning the toolchain).
 - Evidence: report.md (the T3 and T4 gate failures) in .workflow/specs/done/00023-test-purpose-and-surface; `.agents/skills/feature-workflow/scripts/run-toolchain.sh:284`; report.md and retrospective-draft.md L1 in .workflow/specs/done/00024-fewer-stakeholder-asks.
+
+## 2026-11-30 Capability reframe (0.3.2)
+
+- The goal changes CAP-018 (Honest toolchain results: a gate's test result describes exactly what ran), so this spec keeps `CAP-018` instead of a new capability.
+- Placement (0.3.3): every path falls under feature-workflow (`run-toolchain.sh`, the gate step files) with its tests in the tests module; no placement ADR.
+
+## 2026-11-30 Deeper prompt
+
+**What this changes:** a task's gate stops running another task's Phase 1 tests when that task is marked done but its merge is not in the branch being tested.
+
+**Why:** in a parallel wave, the first task to merge makes every sibling's gate fail on tests whose fix the sibling branch does not hold, and each sibling then needs a manual merge and rerun (00023: T3, T4; 00024: T1, T2, T3).
+
+**Ask:** make a gate's excluded tests follow what the tested branch actually contains, not only the status in `tasks.md`.
+
+**Goals:**
+- A sibling task's gate passes when its only failures are a done task's Phase 1 tests whose merge is not in the sibling branch, and records them as `expected`.
+- Once the sibling branch does hold that merge, the done task's tests run and count.
+- The 3.9 gate on the spec branch, where every done task's merge is present, runs every done task's tests as today.
+- The harness proves each case.
+
+**Downstream:** asked in the first questioning ask
+
+**Tools and technologies:** asked in the first questioning ask
+
+**Gotchas:** asked in the first questioning ask
+
+**Not asked for:** limiting how many toolchain runs go at once (shelf item per-task-scoped-runs); keeping an earlier pass when a run is interrupted (retrospective 00024 L2).
+
+**Original request:** "Start 00028" (the fix the stakeholder chose at 00024's sign-off: "Keep (1); start B1 next (Recommended)")
+
+Agreement: pending, asked in the first questioning ask
+
+## 2026-11-30 Assumed: report as expected
+
+- Step: 0.3.8
+- Question: How is a done task's skipped test reported on a branch that lacks its merge?
+- Answer taken: as `expected`, the outcome an unfinished task's Phase 1 tests already get; no new outcome.
+- Why safe to assume: reuses the existing TestOutcome; nothing new for readers of toolchain.json.
+
+## 2026-11-30 Assumed: spec-branch gates unchanged
+
+- Step: 0.3.8
+- Question: Do the 3.9 and 5.4 gates on the spec branch change?
+- Answer taken: no; every done task's head commit is in the spec branch's history after its merge, so its tests run as today.
+- Why safe to assume: follows from the rule; the spec branch holds every merge.
+
+## 2026-11-30 Shown: assumptions in Questioning round 1
+
+- Shown in: the first questioning ask (report as expected; spec-branch gates unchanged), each with its reason; no objection.
+
+## 2026-11-30 Questioning round 1
+
+**Q1. Pass this deeper prompt on as written?**
+
+- Answer: "Yes (Recommended)"
+- Decision: D1. The 2026-11-30 Deeper prompt is agreed; Downstream "None", Tools and technologies "None", Gotchas "None".
+
+**Q2. How should a gate tell whether a done task's change is already in the branch it tests?**
+
+- Options: A: head commit ancestry (the done task's result-file `head_commit` must be in the tested branch's history, else its tests stay excluded; unknown head means excluded) · B: record the merge commit in the task record at 3.16 and check its ancestry · C: in a task branch, never run another task's Phase 1 tests
+- Recommended: A, because it needs no new field and keeps a sibling's tests running once its merge is present
+- Answer: "Head commit ancestry (Recommended)"
+- Decision: D2. A.
+
+**Last round. If you take every recommendation, this is the settled design. Right?**
+
+- Answer: "Yes (Recommended)"
+- Decision: D3. Settled design confirmed as one feature; written to spec.md at 0.3.19.

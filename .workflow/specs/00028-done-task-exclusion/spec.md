@@ -3,10 +3,11 @@ status: draft
 baseline_revision: ""
 spec_branch: ""
 impl_base_revision: ""
-light_path: false
+light_path: true
 followup_review_recommended: false
 deferred: []
 tracker_issue: ""
+budget: {max_tasks: 10, max_changed_files: 30}
 origin: 00023-test-purpose-and-surface.md#B1
 ---
 
@@ -14,37 +15,38 @@ origin: 00023-test-purpose-and-surface.md#B1
 
 ## Why
 
-Origin: 00023-test-purpose-and-surface.md#B1, done tasks' tests run on branches without their change. `run-toolchain.sh` builds a gate's excluded tests from the spec checkout's `tasks.md`: the Phase 1 tests of every other task that is not `done`. When one task of a parallel wave is merged and marked done, the gates of its sibling tasks start running its tests, but the sibling branches were cut before that merge and do not hold its change, so they fail on tests whose fix they lack. It hit T3 and T4 in spec 00023 and T1, T2 and T3 in spec 00024, each worked around by merging the spec branch into the task branch and rerunning the toolchain by hand. The goal: a task branch's gate keeps a done task's tests excluded until that task's merge is part of the branch.
+Origin: 00023-test-purpose-and-surface.md#B1, done tasks' tests run on branches without their change. `run-toolchain.sh` builds a gate's excluded tests from the spec checkout's `tasks.md`: the Phase 1 tests of every other task that is not `done`. In a parallel wave, the first task to merge is marked done, and every sibling's gate then runs its tests although the sibling branch, cut before that merge, does not hold its change; each sibling fails and needs a manual merge and rerun (00023: T3, T4; 00024: T1, T2, T3). The goal: a gate's excluded tests follow what the tested branch actually contains, not only the status in `tasks.md`.
 
 ## Capabilities
 
-- **CAP-NEW-done-task-exclusion** <short name>
-  - **intent:** <settled at 0.3.19>
-  - **success:** <settled at 0.3.19>
+- **CAP-018** Honest toolchain results (changed)
+  - **intent:** A gate's test result describes exactly what ran: a reused result carries the selection and settings that produced it, an unexplained failure is never recorded as expected, and a done task's Phase 1 tests count only on a branch that holds that task's change.
+  - **success:** run-toolchain.sh keeps a done task's Phase 1 tests in the excluded set, reported as `expected` when they fail, whenever that task's recorded head commit (`artifacts/T<n>/implementation.yaml` `head_commit`) is not an ancestor of the tested branch's HEAD or is unknown, and runs them once it is; the spec-branch gates run every done task's tests as before; the harness proves each case.
 
 ## Constraints
 
-- <settled at 0.3.19>
+- bash 3.2, git, jq and mikefarah yq v4 only (shell-scripts profile).
+- No new task-record field (D2).
+- toolchain.json stays backward-readable: no new outcome; the exclusion shows in the existing selection record.
 
 ## Non-goals
 
-- <settled at 0.3.19>
+- Limiting how many toolchain runs go at once (`.workflow/deferred/per-task-scoped-runs.md`).
+- Keeping an earlier pass when a later run is interrupted (retrospective 00024 L2).
 
 ## Success signal
 
-<settled at 0.3.19>
+In a parallel wave, a task whose sibling has already merged passes its gate without merging the spec branch first; once it does hold the sibling's merge, the sibling's tests run and count.
 
 ## Assumptions
 
-- <none yet>
+- A done task's skipped test is reported as `expected`, the outcome an unfinished task's Phase 1 tests already get (Assumed: report as expected).
+- The 3.9 and 5.4 gates on the spec branch are unchanged: every done task's head commit is in the spec branch's history (Assumed: spec-branch gates unchanged).
 
 ## Open Questions
-
-- <none yet>
 
 ## Links
 
 - Codebase map: [codebase-map.md](codebase-map.md)
 - Design log: [design-log.md](design-log.md)
-- Data model: [data-model.md](data-model.md)
-- Verification plan: [verification-plan.md](verification-plan.md)
+- Tasks: [tasks.md](tasks.md)
