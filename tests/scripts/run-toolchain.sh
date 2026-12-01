@@ -279,6 +279,10 @@ test_scoped: "echo scoped >> '$M'; cat \"\$WF_TASK_TESTS_FILE\" > '$T/own.txt'"
 \`\`\`
 P
   printf -- '---\ntasks:\n  - {id: T1, status: done, work_type: scope, tests: [tests/scripts/a.sh, tests/scripts/b.sh]}\n  - {id: T2, status: in-progress, work_type: scope}\n  - {id: T3, status: done, work_type: scope, tests: [tests/scripts/c.sh]}\n---\n' > .workflow/specs/001-x/tasks.md
+  # A done task's tests run only where its recorded head commit is in the checkout's history, so each done task records the fixture's commit.
+  setup_step "record the done tasks' head commits in their result files" bash -c 'for id in T1 T3; do
+      mkdir -p "$1/$id" && printf "head_commit: \"%s\"\n" "$2" > "$1/$id/implementation.yaml" || exit 1
+    done' _ "$EVR" "$(git rev-parse HEAD)"
   : > "$M"
   out=$("$RT" --spec-dir .workflow/specs/001-x --task-id T1 2>/dev/null)
   eq scope-own-only-scoped "$(tail -n 1 "$M")" scoped
