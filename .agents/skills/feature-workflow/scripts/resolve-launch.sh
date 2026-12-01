@@ -84,7 +84,7 @@ D31_TABLE=$(cat <<'JSON'
     "d31_fields": ["spec_dir"],
     "shapes": [
       {"when": "Phase 4 lens", "required": ["spec_dir"], "optional": []},
-      {"when": "target preflight at verification setup (1.1)", "required": ["spec_dir", "mode"], "optional": [], "values": {"mode": "preflight"}}
+      {"when": "target preflight at verification setup (1.1) or when a wave merges (3.16)", "required": ["spec_dir", "mode"], "optional": [], "values": {"mode": "preflight"}}
     ],
     "header_optional": false, "profile": "none"
   },

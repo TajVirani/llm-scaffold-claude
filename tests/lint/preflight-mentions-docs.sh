@@ -5,7 +5,9 @@
 # Covers: Spec 00025: JRN-009 rules-setting.sh names review-targets as a direct caller of `services_up` and names 3.16 for
 #   the preflight; the `mode: preflight` launch shape of resolve-launch.sh names 3.16 in its `when`; check-review-findings.sh
 #   names 3.16; launching.md names 3.16 beside 1.1 in the `--mode preflight` note and in the preflight task-name row; the
-#   run-toolchain.sh note on `serve` and `serve_ready` names the preflight. Reads the repo only.
+#   run-toolchain.sh note on `serve` and `serve_ready` names the preflight. Negative and edge cases: rules-setting.sh no longer
+#   credits run-toolchain.sh with the review-targets use of `services_up`, and each place that gains 3.16 keeps naming 1.1
+#   (and the services_up row 4.3). Reads the repo only.
 # shellcheck disable=SC2016,SC2034  # check expressions are single-quoted and eval'd on purpose, and read variables shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -48,6 +50,21 @@ echo "== JRN-009 run-toolchain.sh says the preflight uses serve"
 check "JRN-009 the run-toolchain.sh note on serve and serve_ready names the preflight" \
   'has_line "$RUN_TOOLCHAIN_HEADER" "serve_ready" "review-targets" "preflight"' \
   "$(grep -F "serve_ready" <<<"$RUN_TOOLCHAIN_HEADER" | cut -c1-200)"
+
+echo "== JRN-009 negative and edge cases: run-toolchain.sh is not credited with review-targets, and 1.1 stays beside 3.16"
+RUN_TOOLCHAIN_CALLER=$(grep -oE 'scripts/run-toolchain\.sh[ #]*\([^)]*\)' <<<"$CALLED_BY_ENTRY")
+check "JRN-009 rules-setting.sh credits run-toolchain.sh with services_up for the toolchain run only, not for review-targets" \
+  '[[ -n "$RUN_TOOLCHAIN_CALLER" ]] && ! grep -q "review-targets" <<<"$RUN_TOOLCHAIN_CALLER"' "$RUN_TOOLCHAIN_CALLER"
+check "JRN-009 rules-setting.sh services_up row still names the lens at 4.3 and the preflight at 1.1 beside 3.16" \
+  'grep -q "4\.3" <<<"$SERVICES_UP_ENTRY" && grep -q "1\.1" <<<"$SERVICES_UP_ENTRY" && grep -q "3\.16" <<<"$SERVICES_UP_ENTRY"' "$SERVICES_UP_ENTRY"
+check "JRN-009 the mode: preflight when of resolve-launch.sh keeps 1.1 beside 3.16" \
+  'has_line "$RESOLVE_LAUNCH_TEXT" "\"when\": \"[^\"]*1\.1[^\"]*3\.16[^\"]*\", \"required\": \[\"spec_dir\", \"mode\"\]"'
+check "JRN-009 the check-review-findings.sh Called by line names the preflight at 1.1 and 3.16" \
+  'has_line "$FINDINGS_HEADER" "^# Called by:" "1\.1" "3\.16"' "$(grep -F "# Called by:" <<<"$FINDINGS_HEADER")"
+check "JRN-009 launching.md keeps 1.1 beside 3.16 in the --mode preflight note" \
+  'has_line "$LAUNCHING_TEXT" "--mode preflight" "1\.1" "3\.16"'
+check "JRN-009 launching.md keeps 1.1 beside 3.16 in the preflight task-name row" \
+  'has_line "$LAUNCHING_TEXT" "s<NNN>_review_targets_preflight" "1\.1" "3\.16"'
 
 shellcheck_files "shellcheck: this suite" "${BASH_SOURCE[0]}"
 finish

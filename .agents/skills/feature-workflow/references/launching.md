@@ -37,7 +37,7 @@ The Agent tool has no working-directory option (a sub-agent starts in the main s
 
 On Codex you build each launch yourself (advisory): the spawn message is encrypted, so no hook can read the header or insert the profile.
 
-1. Build the launch. `--task-type` keeps the hyphenated `<type>`; pass `--task-id`, `--work-type` and `--mode` when the header carries them (`--mode preflight` for the `review-targets` target preflight at 1.1). Exit 2 is a deny.
+1. Build the launch. `--task-type` keeps the hyphenated `<type>`; pass `--task-id`, `--work-type` and `--mode` when the header carries them (`--mode preflight` for the `review-targets` target preflight at 1.1 and 3.16). Exit 2 is a deny.
 
    ```bash
    printf '%s' "$TASK_BODY" | .agents/skills/feature-workflow/scripts/resolve-launch.sh --host codex --task-type <type> --spec-dir .workflow/specs/NNN-slug [--task-id T<n>] [--work-type <wt>] [--mode <mode>]
@@ -65,6 +65,6 @@ Codex accepts only `[a-z0-9_]` in a `task_name`, with no `/`. `enc` lowercases a
 | `integration` batch (3.2) | `s<NNN>_integration_<enc(work_type)>` | `s007_integration_web` |
 | Phase 1 build (1.2, 1.3) | `s<NNN>_phase_1_<enc(work_type)>` | `s007_phase_1_test_harness` |
 | `review-combined` on the light path (4.10) | `s<NNN>_review_combined` | `s007_review_combined` |
-| `review-targets` target preflight at verification setup (1.1), `mode: preflight` | `s<NNN>_review_targets_preflight` | `s007_review_targets_preflight` |
+| `review-targets` target preflight at verification setup (1.1) or when a wave merges (3.16), `mode: preflight` | `s<NNN>_review_targets_preflight` | `s007_review_targets_preflight` |
 | Every other type in a spec: `retrieval` (0.2.4), `library-evaluation` (0.2.5), `fact-lookup` (0.3.10), `module-audit` (0.4.6), the three review lenses (4.1–4.3) | `s<NNN>_<enc(task type)>` | `s007_retrieval`, `s007_library_evaluation`, `s007_fact_lookup`, `s007_module_audit`, `s007_review_standards`, `s007_review_end_state`, `s007_review_targets` |
 | Any launch from an initiative, with `--spec-dir .workflow/initiatives/NNN-slug` | `i<NNN>_<enc(task type)>` | `i004_research`, `i004_fact_lookup` |
