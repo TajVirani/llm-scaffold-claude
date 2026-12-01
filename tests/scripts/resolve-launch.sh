@@ -4,7 +4,8 @@
 #   (<type>.<host>; a missing row, host value or <...> placeholder is 00.14; the old folder, overrides file and a definition's
 #   models: key are not read; an unparseable table is denied), per-task-type launch-header
 #   requirements, header parsing and malformed headers, --parse-header, flag (orchestrator) mode, worktree and
-#   CLAUDE_PROJECT_DIR project-root resolution, usage errors.
+#   CLAUDE_PROJECT_DIR project-root resolution, usage errors; JRN-002 (spec 00025): review-targets accepts `mode: preflight`
+#   and implementation refuses it.
 # shellcheck disable=SC2016,SC2015  # jq programs use single quotes on purpose; A && B || C is deliberate in ok/ko lines
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -191,6 +192,12 @@ IN=$(hdr task_type=standards-discovery spec_dir=.workflow/specs/007-checkout)
 run "standards-discovery: spec_dir denied (runs outside a feature)" 2 "" "do not match task type" -- --host claude --task-type standards-discovery "${P[@]}"
 IN=$'Scan src/ for conventions.\n'
 run "header-less prompt for retrieval denied" 2 "" "no launch header: task type 'retrieval' requires" -- --host claude --task-type retrieval "${P[@]}"
+
+# ── The target preflight at verification setup: mode is a review-targets field only ──
+IN=$(hdr task_type=review-targets spec_dir=.workflow/specs/007-checkout mode=preflight)
+run "JRN-002 review-targets: mode preflight accepted" 0 '.task_type=="review-targets" and .header.mode=="preflight" and .header.spec_dir==".workflow/specs/007-checkout"' "" -- --host claude --task-type review-targets "${P[@]}"
+IN=$(hdr task_type=implementation spec_dir=.workflow/specs/007-checkout task_id=T1 mode=preflight)
+run "JRN-002 implementation: mode preflight denied" 2 "" "do not match task type 'implementation'" -- --host claude --task-type implementation "${P[@]}"
 
 # ── Mismatch and malformed headers ──
 IN=$(hdr task_type=retrieval spec_dir=.workflow/specs/007-checkout)
