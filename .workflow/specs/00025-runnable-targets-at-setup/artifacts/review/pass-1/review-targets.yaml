@@ -1,0 +1,52 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "de87e5ca5af6fa2decf2f5ae71c07550c0cae7f8"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files ... | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh (the lint key of .workflow/profiles/shell-scripts.md)"
+    measured: "0 shellcheck findings; 0 comment-lint findings"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: "The row names the command by reference (the lint key); run as the lint key's value. Both steps were run as separate commands, each exit 0, and their output is in the raw file."
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh (the lint key of .workflow/profiles/test-harness.md)"
+    measured: "0 shellcheck findings; 0 comment-lint findings"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: "The row names the command by reference (the lint key); run as the lint key's value. Both steps exit 0."
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "4 suites PASS: frontmatter 39, step-list 36, symlinks 41, upstream-lineage 13 passed; 0 failed"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Load budget kept"
+    kind: performance
+    threshold: "exit 0: new-feature start at most 45,000 bytes, implementation resume at most 55,000"
+    command: "tests/run-all.sh --suite lint/workflow-load-size"
+    measured: "new-feature start: 41366 bytes (limit 45000); implementation resume: 54904 bytes (limit 55000)"
+    result: pass
+    exit_code: 0
+    raw_output: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/load-budget-kept-verbose.txt"
+    reason: "The default run hides the byte lines, so the same command was rerun with -v to print them (as-written output in load-budget-kept.txt, exit 0, 14 passed). Totals read from the suite's printed lines."
+findings: []
+checked:
+  - "Script lint clean"
+  - "Test lint clean"
+  - "Doc lints clean"
+  - "Load budget kept"
+  - "serve: none started; profiles shell-scripts and agent-docs set no serve or serve_ready"
+not_checked:
+  - "serve: no serve/serve_ready pair in .workflow/profiles/shell-scripts.md or .workflow/profiles/agent-docs.md; no build started, so no target was measured against a running build"
+  - "Load budget kept: the as-written run printed no byte totals; totals come from the -v rerun of the same suite"

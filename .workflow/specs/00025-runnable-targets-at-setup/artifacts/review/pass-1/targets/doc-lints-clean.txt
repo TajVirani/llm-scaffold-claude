@@ -1,0 +1,12 @@
+== lint/frontmatter
+== lint/step-list
+== lint/symlinks
+== lint/upstream-lineage
+
+== summary
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   4s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   9s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   3s
+TOTAL passed=129 failed=0 skipped=0 xfail=0 (4 suites)
+exit: 0

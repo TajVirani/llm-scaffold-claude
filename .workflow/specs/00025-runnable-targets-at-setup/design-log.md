@@ -436,3 +436,16 @@ No data-model change. No second module audit: the part is one sentence in a file
 
 - 3.9 after wave 3: 5248 passed, 0 failed (101 suites), artifacts/gate-3.9-w3.
 - Cycle 2's pass files moved to artifacts/review/cycle-2/pass-1/.
+
+## 2026-12-01 Triage, review pass 1 (cycle 3)
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F5 | RE-1 | Lines that name the target preflight still give 1.1 only, or no step, against End state "names 3.16 beside 1.1"; the cycle-2 patch missed them. | `.agents/skills/project-setup/modules/files.md:44`; `scripts/run-toolchain.sh:127`; `README.md:121` | low | The lines as merged; wording only, no reader acts differently. | patch (applied directly: low wording-only) |
+| F6 | RE-2 | The cycle-2 patch set the 3.16 rerun beside "before any feature code exists", but 3.16 runs after feature code merges. | `project-setup/modules/profiles.md:25`, `assets/profiles/TEMPLATE.md:34`, `assets/profiles/examples/e2e-browser.md:103`, `assets/docs/rules.md:82`, `README.md:39` | low | The lines as merged; the timing is wrong in the text only. | patch (applied directly: low wording-only) |
+| F7 | RS-1 | The comment above `SERVICES_STRAIGHT_TO_P6` restates the grep below it. | `tests/lint/preflight-services-route-docs.sh:27` | low | readable-code.md R3 (quoted in the pass file). | patch (applied directly: readable-code breach) |
+
+Failed lenses: none
+Gaps: no live target preflight has run yet (end-state; settled by the first real 1.1 preflight on a later spec); the targets lens ran its lint rows without sourcing isolation.env (the rows read no isolation value).
+Outcome: clean, to sign-off
+- Patched directly: F5, F6, F7 (efa1b74)
