@@ -360,6 +360,11 @@ tasks:
 ---
 EOF
 git_commit_all "$Q" init
+# A done task's tests run only where its recorded head commit is in the checkout's history, so each task records the fixture's commit.
+for id in T1 T2 T3 T4; do
+  mkdir -p "$Q/.workflow/specs/002-q/artifacts/$id"
+  printf 'head_commit: "%s"\n' "$(git -C "$Q" rev-parse HEAD)" > "$Q/.workflow/specs/002-q/artifacts/$id/implementation.yaml"
+done
 RT() { bash "$S/run-toolchain.sh" "$@"; }
 EVQ=$Q/.workflow/specs/002-q/artifacts
 out=$(RT --spec-dir .workflow/specs/002-q --task-id T2 --cwd "$Q" 2>/dev/null); rc=$?

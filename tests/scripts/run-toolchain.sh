@@ -28,6 +28,9 @@
 #   passes as baseline, naming them in the digest. A task's own red Phase 1 test and a done task's red Phase 1 test fail
 #   the run even when the baseline list names them.
 #   A run stopped by TERM exits non-zero and leaves no passing toolchain.json beside its partial toolchain.txt.
+#   Done tasks: a done task's Phase 1 tests stay excluded (a failure there is expected) in a sibling task worktree cut before
+#   its merge, and run and fail once the sibling branch merges the spec branch; a done task with no result file, a head commit
+#   the repository does not hold or none recorded stays excluded everywhere; the spec checkout's gate runs a merged done task's tests.
 #   Edge cases: sign-off's --reuse-check hits when every task is done; an exit of 0 with no report, a report of skipped tests
 #   only and a nonzero exit with no failing test fail the run; a baseline run without test_report writes one `#` line; a
 #   TODO: placeholder in test_report or reuse_inert is refused with exit 2, but not when the test key is skipped.
@@ -489,6 +492,10 @@ tasks:
 ---
 TASKS
   setup_step "commit the reuse fixture" git_commit_all "$REUSE_REPO" init
+  # A done task's tests run only where its recorded head commit is in the checkout's history, so each task records the fixture's commit.
+  setup_step "record each task's head commit in its result file" bash -c 'for id in T1 T2 T3; do
+      mkdir -p "$1/artifacts/$id" && printf "head_commit: \"%s\"\n" "$2" > "$1/artifacts/$id/implementation.yaml" || exit 1
+    done' _ "$REUSE_REPO/.workflow/specs/010-sel" "$(git -C "$REUSE_REPO" rev-parse HEAD)"
   # runs_of WORD : how many times a toolchain command has appended WORD to the selection marker.
   runs_of() { if [ -f "$SEL_MARK" ]; then grep -c "^$1\$" "$SEL_MARK"; else echo 0; fi; }
   # edit_tasks YQ_EXPR : change spec 010-sel's task records the way status-transition.sh would. tasks.md is workflow data,
@@ -676,6 +683,9 @@ P
   PHASE1_LIST=$JUNIT_REPO/$PHASE1_SPEC_DIR/artifacts/baseline/test-failures.txt
   setup_step "create the task records of spec 016-phase1" bash -c 'mkdir -p "$1" && printf -- "---\ntasks:\n  - {id: T1, status: done, work_type: junit, tests: [suite.done_test]}\n  - {id: T2, status: pending, work_type: junit, tests: [suite.own_test]}\n  - {id: T3, status: pending, work_type: junit, tests: [suite.other_test]}\n---\n" > "$1/tasks.md"' \
     _ "$JUNIT_REPO/$PHASE1_SPEC_DIR"
+  setup_step "record the done task's head commit in its result file" \
+    bash -c 'mkdir -p "$1/artifacts/T1" && printf "head_commit: \"%s\"\n" "$2" > "$1/artifacts/T1/implementation.yaml"' \
+    _ "$JUNIT_REPO/$PHASE1_SPEC_DIR" "$(git -C "$JUNIT_REPO" rev-parse HEAD)"
   junit_stub 1 "$(junit_report done_test:fail own_test:fail other_test:fail base_test:fail)"
   "$RT" --cwd "$JUNIT_REPO" --work-type junit --spec-dir "$PHASE1_SPEC_DIR" --task-id baseline >/dev/null 2>&1
   eq "JRN-006 the baseline capture leaves out failing tests that a task's tests selector names" "$(cat "$PHASE1_LIST" 2>/dev/null)" suite.base_test
@@ -763,8 +773,101 @@ STUB
     '[ ! -f "$SIG_JSON" ] || [ "$(jq -r .status "$SIG_JSON" 2>/dev/null)" != pass ]' "$(cat "$SIG_JSON" 2>/dev/null)"
   [ ! -s "$SLOW_PID" ] || kill "$(cat "$SLOW_PID")" 2>/dev/null
 }
+done_task_merge() {
+  echo "== a done task's Phase 1 tests stay excluded until the tested checkout holds its head commit"
+  DM=$T/done-merge
+  DM_STUB=$T/done-merge-stub.sh
+  DM_SPEC=.workflow/specs/017-dm
+  setup_step "create the done-task fixture repository $DM" git_init_repo "$DM"
+  setup_step "create the done-task fixture folders" mkdir -p "$DM/.workflow/profiles" "$DM/$DM_SPEC"
+  cat > "$DM/.workflow/profiles/dm.md" <<P
+## Toolchain
+\`\`\`yaml
+test: "bash '$DM_STUB'"
+test_report: "out/report.xml"
+\`\`\`
+P
+  printf 'out/\n' > "$DM/.gitignore"
+  cat > "$DM/$DM_SPEC/tasks.md" <<'TASKS'
+---
+tasks:
+  - {id: T1, status: done, work_type: dm, tests: [suite.t1_test]}
+  - {id: T2, status: in-progress, work_type: dm, tests: [suite.t2_test]}
+  - {id: T3, status: done, work_type: dm, tests: [suite.t3_test]}
+  - {id: T4, status: done, work_type: dm, tests: [suite.t4_test]}
+  - {id: T5, status: done, work_type: dm, tests: [suite.t5_test]}
+---
+TASKS
+  setup_step "commit the done-task fixture" git_commit_all "$DM" init
+  setup_step "keep the agent worktree folder out of git in $DM" exclude_from_git "$DM" '.workflow/.worktrees/'
+  setup_step "check out the spec branch spec/017-dm" git -C "$DM" checkout -q -b spec/017-dm
+  DM_T2=$DM/.workflow/.worktrees/s017_t2
+  setup_step "cut T2's worktree before T1 is merged" git -C "$DM" worktree add -q "$DM_T2" -b task/017-dm/T2 spec/017-dm
+  setup_step "branch T1 off the spec branch" git -C "$DM" branch -q task/017-dm/T1 spec/017-dm
+  DM_T1=$DM/.workflow/.worktrees/s017_t1
+  setup_step "add T1's worktree" git -C "$DM" worktree add -q "$DM_T1" task/017-dm/T1
+  printf 'T1 work\n' > "$DM_T1/t1.txt"
+  setup_step "commit T1's work" git_commit_all "$DM_T1" "T1 work"
+  T1_HEAD=$(git -C "$DM_T1" rev-parse HEAD)
+  setup_step "remove T1's worktree" git -C "$DM" worktree remove "$DM_T1"
+  setup_step "merge T1 into the spec branch" git -C "$DM" merge -q --no-ff -m "Merge T1" task/017-dm/T1
+  # write_result_file TASK_ID BODY : write BODY as TASK_ID's result file in the spec checkout, where the implementer leaves it.
+  write_result_file() { mkdir -p "$DM/$DM_SPEC/artifacts/$1" && printf '%s\n' "$2" > "$DM/$DM_SPEC/artifacts/$1/implementation.yaml"; }
+  setup_step "record T1's head commit in its result file" write_result_file T1 "status: done
+head_commit: \"$T1_HEAD\""
+  setup_step "record a head commit the repository does not hold for T4" write_result_file T4 'status: done
+head_commit: "0123456789abcdef0123456789abcdef01234567"'
+  setup_step "write a result file with no head commit for T5" write_result_file T5 'status: done'
 
-sections_run main_repo nocode_reuse changed_files services selection_reuse junit_outcomes
+  # dm_stub FAILING_TEST... : make the test command write a JUnit report in which every suite.t<n>_test runs and each
+  # FAILING_TEST fails, and exit 1 when any test fails.
+  dm_stub() {
+    local name testcases="" failing=" $* "
+    for name in t1_test t2_test t3_test t4_test t5_test; do
+      case "$failing" in
+        *" $name "*) testcases+="<testcase classname=\"suite\" name=\"$name\"><failure message=\"boom\">boom</failure></testcase>" ;;
+        *) testcases+="<testcase classname=\"suite\" name=\"$name\"/>" ;;
+      esac
+    done
+    {
+      printf '#!/usr/bin/env bash\nmkdir -p out\ncat > out/report.xml <<'"'"'XML'"'"'\n'
+      printf '<testsuites><testsuite name="suite">%s</testsuite></testsuites>\nXML\n' "$testcases"
+      printf 'exit %s\n' "$(( $# > 0 ))"
+    } > "$DM_STUB"
+  }
+  # run_dm ARGS... : run the toolchain on spec 017-dm under the dm profile; sets DM_JSON and DM_OUTCOME ("exit:test status").
+  run_dm() {
+    DM_JSON=$("$RT" --spec-dir "$DM_SPEC" --work-type dm "$@" 2>/dev/null)
+    DM_OUTCOME="$?:$(jq -r '.results[] | select(.key == "test") | .status' <<<"$DM_JSON" 2>/dev/null)"
+  }
+  # dm_detail JQ_PATH : JQ_PATH read from the test result of the last run_dm run, as compact JSON.
+  dm_detail() { jq -c ".results[] | select(.key == \"test\") | $1" <<<"$DM_JSON" 2>/dev/null; }
+
+  dm_stub t1_test
+  run_dm --task-id T2 --cwd "$DM_T2"
+  eq "a done task's failing test is expected in a sibling worktree cut before its merge" "$DM_OUTCOME" 0:expected
+  eq "the sibling worktree's run lists the done task's failing test as expected" "$(dm_detail .tests.expected)" '["suite.t1_test"]'
+  eq "the sibling worktree's selection excludes the unmerged done task's selector" \
+    "$(jq -c '.selection.excluded | index("suite.t1_test") != null' <<<"$DM_JSON")" true
+
+  setup_step "merge the spec branch into T2's branch" git -C "$DM_T2" merge -q --no-edit spec/017-dm
+  run_dm --task-id T2 --cwd "$DM_T2"
+  eq "once the sibling branch holds the done task's merge, its failing test fails the run" "$DM_OUTCOME" 1:fail
+  eq "the merged sibling's run counts the done task's failing test as failed" "$(dm_detail .tests.failed)" '["suite.t1_test"]'
+
+  dm_stub t3_test t4_test t5_test
+  run_dm --task-id T2 --cwd "$DM_T2"
+  eq "done tasks with no result file, an unknown head commit or no head commit keep their failing tests expected" \
+    "$DM_OUTCOME:$(dm_detail .tests.expected)" '0:expected:["suite.t3_test","suite.t4_test","suite.t5_test"]'
+
+  dm_stub t1_test
+  run_dm --task-id gate-3.9-w1 --cwd "$DM" --exclude-unfinished
+  eq "the spec checkout's gate runs a merged done task's tests, so its failing test fails the gate" "$DM_OUTCOME" 1:fail
+  eq "the gate excludes the unfinished task and the done tasks with no usable head commit, not the merged one" \
+    "$(jq -c '.selection.excluded' <<<"$DM_JSON")" '["suite.t2_test","suite.t3_test","suite.t4_test","suite.t5_test"]'
+}
+
+sections_run main_repo nocode_reuse changed_files services selection_reuse junit_outcomes done_task_merge
 
 # The modules that read `tree` describe it as the script builds it: rules.md and the profiles count, so a 5.3 edit to them re-runs.
 # shellcheck disable=SC2034  # read inside the eval'd check strings below

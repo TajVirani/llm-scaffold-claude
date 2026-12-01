@@ -33,7 +33,7 @@
 #     unreadable (either host), or no .agents/skills/feature-workflow in the spec checkout: exit 0, no output, no evidence file.
 #   - Task launch header (spec_dir, task_id[, work_type]): run-toolchain.sh --spec-dir --task-id --cwd <worktree> --reuse [--work-type] (Claude:
 #     .workflow/.worktrees/s<NNN>_t<N>, else the isolation-worktree payload cwd; Codex: .workflow/.worktrees/<task_name>). run-toolchain.sh
-#     scopes `test` to the task (other unfinished tasks' Phase 1 tests excluded, the suites covering the worktree's changed files only,
+#     scopes `test` to the task (the Phase 1 tests of other tasks whose change the worktree does not hold excluded, the suites covering the worktree's changed files only,
 #     and, under --reuse, not run again when every path changed since the agent's passing run matches the profile's `reuse_inert`
 #     globs; without `reuse_inert` a new tree always runs `test`). Without a
 #     header work_type, run-toolchain.sh reads it from tasks.md (pre-launch.sh already denied a disagreeing header value).
