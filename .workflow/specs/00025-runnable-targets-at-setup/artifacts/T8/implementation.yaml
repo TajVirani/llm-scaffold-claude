@@ -1,0 +1,39 @@
+status: done
+summary: "The serve lines in project-setup modules/profiles.md, the profile TEMPLATE.md and the e2e-browser example now say review-targets also uses serve in the target preflight at verification setup (1.1). The services_up lines in files.md, the rules.md template and the README now name review-targets as a runner, and the README agent index says review-targets also runs the target preflight. For gate 3.4, setup-preflight-docs gained three checks: every line of the rules.md template's services_up entry stays a comment, and the template and README still name the toolchain run as a runner. The edits only add to those lines and do not replace them."
+task_id: "T8"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t8"
+branch: "task/00025-runnable-targets-at-setup/T08-preflight-named-in-setup-docs"
+base_commit: "c9e3efe328c8d5abeb0fb0f1b8fe974c9a4ae629"
+head_commit: "ada613344b22965c0a53398478b3f7faab63617a"
+files_changed:
+  - ".agents/skills/project-setup/modules/profiles.md"
+  - ".agents/skills/project-setup/assets/profiles/TEMPLATE.md"
+  - ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md"
+  - ".agents/skills/project-setup/modules/files.md"
+  - ".agents/skills/project-setup/assets/docs/rules.md"
+  - "README.md"
+  - "tests/lint/setup-preflight-docs.sh"
+tests_added:
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 every line of the rules.md template's services_up entry stays a comment", kind: negative, purpose: preserved}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 the rules.md template still says the toolchain run starts services_up", kind: edge, purpose: preserved}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 README still names the toolchain run as a services_up runner", kind: edge, purpose: preserved}
+evidence:
+  red: "tests/run-all.sh --suite lint/setup-preflight-docs at base c9e3efe; FAIL lint/setup-preflight-docs passed=1 failed=7 (all seven JRN-009 Phase 1 checks failed on assertions, e.g. 'FAIL JRN-009 project-setup profiles.md says the preflight uses serve too'). Preserved checks: same greps run against the base files (git show c9e3efe:...) printed base-rules-pass, base-readme-pass and 0 uncommented lines. The comment check failed when one entry line had its '#' removed ('FAIL JRN-009 every line of the rules.md template's services_up entry stays a comment'), and the file was then restored."
+  green: "tests/run-all.sh --suite lint/setup-preflight-docs; PASS passed=11 failed=0"
+  suite: "bash <spec>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T8 --cwd $PWD; exit 0, lint pass, test (scoped) pass: 62 ran, 0 failed"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T8/toolchain.txt (pass)"
+considered_not_built:
+  - "Naming 3.16 beside 1.1 in the setup docs: the task asks for the preflight at verification setup; 'target preflight' already covers the 3.16 rerun without adding step numbers a project author does not need."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description (frontmatter) changed; only body lines of project-setup modules and assets"}
+  - {item: 2, verdict: not-applicable, note: "no agent added or changed"}
+  - {item: R1, verdict: pass, note: "tests/lint/setup-preflight-docs.sh: SERVICES_UP_UNCOMMENTED names what it holds; check names say what each proves"}
+  - {item: R2, verdict: pass, note: "tests/lint/setup-preflight-docs.sh: the one new comment gives why the entry must stay commented (a live setting in new projects)"}
+  - {item: R3, verdict: pass, note: "the new comment gives a reason and does not restate the awk/grep"}
+  - {item: R4, verdict: fixed, note: "the new suite comment named rules.md; reworded to 'settings template' and 'rules file'"}
+  - {item: R5, verdict: pass, note: "plain wording in the comment and the README lines"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over all seven changed files exits 0"}

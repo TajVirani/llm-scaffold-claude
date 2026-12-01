@@ -1,0 +1,3 @@
+tests/lint/review-targets-preflight-steps-docs.sh
+tests/lint/preflight-mentions-docs.sh
+tests/lint/setup-preflight-docs.sh

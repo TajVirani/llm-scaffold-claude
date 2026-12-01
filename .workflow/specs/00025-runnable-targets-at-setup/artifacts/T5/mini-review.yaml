@@ -1,0 +1,39 @@
+verdict: pass
+task_id: T5
+work_type: agent-docs
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t5@c9e3efe328c8d5abeb0fb0f1b8fe974c9a4ae629..HEAD
+tool_output: .workflow/specs/00025-runnable-targets-at-setup/artifacts/T5/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: no skill frontmatter in the diff; changed files are .agents/skills/feature-workflow/assets/report.md, assets/verification-plan.md, modules/implementation-waves.md, modules/sign-off.md, modules/task-breakdown.md, modules/verification-setup.md
+  - n: 2
+    verdict: not-applicable
+    location: no agent file added or changed under .agents/agents/ (diff stat and grep of added lines for description and agents paths are empty)
+  - n: R1
+    verdict: pass
+    location: tests/lint/preflight-depends-docs.sh:27, tests/lint/preflight-depends-docs.sh:39
+    note: RESULT_BULLETS holds the 1.1 result bullets and WRITES_DEPENDS_ON holds the pattern for a Depends on write; both sit beside the existing DEPENDS_BULLET name and say what they hold.
+  - n: R2
+    verdict: pass
+    location: no code in the diff, outside the suite, that carries a workaround or trade-off; the added template comments at assets/verification-plan.md:44 and assets/report.md:43 state a rule, not a trade-off
+  - n: R3
+    verdict: pass
+    location: assets/verification-plan.md:44, assets/report.md:43, assets/verification-plan.md:11
+    note: each added comment says which step fills which column or what the filler must do; none says what the next line or block does. The suite adds no body comment.
+  - n: R4
+    verdict: pass
+    location: tests/lint/preflight-depends-docs.sh:9-13, assets/verification-plan.md:44, assets/report.md:43
+    note: the added suite header lines name steps (1.1, 1.2, 3.16, 5.4, 2.5) and no decision, journey or task id; the Covers line with spec and journey ids (line 5) is unchanged by the diff. The template comments name report.md and verification-plan.md, files in the same spec folder the filler works in, not doc paths outside it; read as a pass.
+  - n: R5
+    verdict: pass
+    location: tests/lint/preflight-depends-docs.sh:10-13, assets/verification-plan.md:11, assets/verification-plan.md:44
+    note: the added wording is short and uses the workflow's own step names and the terms Baseline and Depends on, which the same templates define.
+read_outside_diff:
+  - references/readable-code.md: the R1 to R5 rules and the 3.7 checking lines
+  - .workflow/specs/00025-runnable-targets-at-setup/tasks/T05-depends-on-and-report-baseline.md: the acceptance criteria, for context only; not used as a judgement basis
+  - tests/lint/preflight-depends-docs.sh (whole file, in the task worktree): to see the header and the names beside the added lines
+  - .workflow/specs/00025-runnable-targets-at-setup/artifacts/T5/toolchain.json: which keys ran and passed
+not_checked:
+  - whether R4 is meant to reach bare step and file names inside markdown template comments; read as not a breach here, and it would settle only with the project's standard for template comments
+out_of_scope_noticed: []

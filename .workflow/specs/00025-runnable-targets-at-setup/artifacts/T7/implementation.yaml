@@ -1,0 +1,48 @@
+status: "done"
+summary: "The feature-workflow scripts and launching.md now name the target preflight rerun at 3.16 beside 1.1: the rules-setting.sh services_up row and Called by entry (review-targets is named as a direct services_up caller via agents/review-targets.md, and run-toolchain.sh is credited only with the toolchain run), the resolve-launch.sh preflight shape's when, the check-review-findings.sh header and Called by line, and launching.md's --mode note and task-name row; the run-toolchain.sh serve note names the preflight. Comment and text edits only. Six negative and edge cases were added to tests/lint/preflight-mentions-docs.sh: run-toolchain.sh is not credited with review-targets, and every place that gains 3.16 keeps 1.1 (and the services_up row keeps 4.3). The when text avoids an apostrophe so the printed deny message carries no quote character."
+task_id: "T7"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t7"
+branch: "task/00025-runnable-targets-at-setup/T07-preflight-named-in-scripts"
+base_commit: "c9e3efe328c8d5abeb0fb0f1b8fe974c9a4ae629"
+head_commit: "21b822f10e9f95ccfcf305c2109bd2001909a1c5"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/rules-setting.sh"
+  - ".agents/skills/feature-workflow/scripts/resolve-launch.sh"
+  - ".agents/skills/feature-workflow/scripts/check-review-findings.sh"
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+  - ".agents/skills/feature-workflow/references/launching.md"
+  - "tests/lint/preflight-mentions-docs.sh"
+tests_added:
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 rules-setting.sh credits run-toolchain.sh with services_up for the toolchain run only, not for review-targets", kind: "negative", purpose: "changed"}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 rules-setting.sh services_up row still names the lens at 4.3 and the preflight at 1.1 beside 3.16", kind: "edge", purpose: "changed"}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 the mode: preflight when of resolve-launch.sh keeps 1.1 beside 3.16", kind: "edge", purpose: "changed"}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 the check-review-findings.sh Called by line names the preflight at 1.1 and 3.16", kind: "edge", purpose: "changed"}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 launching.md keeps 1.1 beside 3.16 in the --mode preflight note", kind: "edge", purpose: "changed"}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 launching.md keeps 1.1 beside 3.16 in the preflight task-name row", kind: "edge", purpose: "changed"}
+evidence:
+  red: "tests/run-all.sh --suite lint/preflight-mentions-docs at base c9e3efe: 'FAIL lint/preflight-mentions-docs passed=1 failed=7' (all 7 Phase 1 checks, e.g. 'FAIL JRN-009 the mode: preflight shape of resolve-launch.sh names 3.16 in its when'). The 6 added cases, run against a scratch extract of the base .agents tree (git archive c9e3efe): 'RESULT passed=1 failed=13', each new case FAIL, e.g. 'FAIL JRN-009 rules-setting.sh credits run-toolchain.sh with services_up for the toolchain run only, not for review-targets'."
+  green: "tests/run-all.sh --suite lint/preflight-mentions-docs: 'PASS lint/preflight-mentions-docs passed=14 failed=0'; tests/run-all.sh --suite scripts/resolve-launch --suite scripts/check-review-findings: 'TOTAL passed=246 failed=0'."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T7 --cwd <worktree>: status pass; lint pass; test pass, 53 suites ran, 0 failed."
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T7/toolchain.txt (pass)"
+considered_not_built:
+  - "Outside-module mentions (project-setup profiles, TEMPLATE, e2e-browser example, files.md, rules.md asset, README): listed in the codebase map as outside the feature-workflow module; not part of this task."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "No new .workflow/ path in script code; header path mentions are unchanged."}
+  - {item: 2, verdict: "not-applicable", note: "No hook changed."}
+  - {item: 3, verdict: "not-applicable", note: "Comment and data-text edits only; no error path changed."}
+  - {item: 4, verdict: "not-applicable", note: "No write or check added in a loop, function or substitution."}
+  - {item: 5, verdict: "not-applicable", note: "No exit code changed."}
+  - {item: 6, verdict: "not-applicable", note: "No sibling path resolution changed."}
+  - {item: 7, verdict: "pass", note: "Edited header blocks keep their helper shape (rules-setting.sh:41-46, check-review-findings.sh:10-12,43); no decision or task id added; comment lint exit 0."}
+  - {item: 8, verdict: "pass", note: "No new files; edited files keep their test syntax (suite uses [[ ]] as before)."}
+  - {item: 9, verdict: "not-applicable", note: "No new function or shellcheck directive."}
+  - {item: "R1", verdict: "pass", note: "New suite variable RUN_TOOLCHAIN_CALLER (preflight-mentions-docs.sh) names what it holds."}
+  - {item: "R2", verdict: "not-applicable", note: "No workaround or trade-off added."}
+  - {item: "R3", verdict: "pass", note: "Header text describes callers and uses, not the next line; no body comments added."}
+  - {item: "R4", verdict: "pass", note: "tool-covered by check-comments.sh (exit 0); no changed comment points at another document beyond header caller names the header block may carry."}
+  - {item: "R5", verdict: "pass", note: "Step numbers 1.1, 3.16, 4.3 are the scripts' existing convention, each given a plain description (verification setup, when a wave merges, the lens)."}
+  - {item: "comment-lint", verdict: "pass", note: "check-comments.sh over the six changed files: exit 0, no lines listed."}

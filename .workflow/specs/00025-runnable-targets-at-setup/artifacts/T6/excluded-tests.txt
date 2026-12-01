@@ -1,0 +1,3 @@
+tests/lint/preflight-depends-docs.sh
+tests/lint/preflight-mentions-docs.sh
+tests/lint/setup-preflight-docs.sh

@@ -74,7 +74,7 @@ tasks:
     issue: null
   - id: T5
     title: "Depends on with the row, Baseline in the report, 3.16 header and 2.5 wording"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: [T4]
     touches_core: false
@@ -92,7 +92,7 @@ tasks:
     issue: null
   - id: T6
     title: "review-targets Preflight steps"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: [T3]
     touches_core: false
@@ -110,7 +110,7 @@ tasks:
     issue: null
   - id: T7
     title: "Preflight named in scripts and references"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: [T1, T2]
     touches_core: false
@@ -128,7 +128,7 @@ tasks:
     issue: null
   - id: T8
     title: "Preflight named in project-setup docs and README"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false

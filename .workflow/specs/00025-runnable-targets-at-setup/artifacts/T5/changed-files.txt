@@ -1,0 +1,7 @@
+.agents/skills/feature-workflow/assets/report.md
+.agents/skills/feature-workflow/assets/verification-plan.md
+.agents/skills/feature-workflow/modules/implementation-waves.md
+.agents/skills/feature-workflow/modules/sign-off.md
+.agents/skills/feature-workflow/modules/task-breakdown.md
+.agents/skills/feature-workflow/modules/verification-setup.md
+tests/lint/preflight-depends-docs.sh
