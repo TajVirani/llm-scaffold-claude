@@ -36,7 +36,7 @@ Agents (`.agents/agents/`, one line each):
 - `implementation` — test-first coding for one task in a worktree
 - `integration` — single owner of shared-core changes
 - `profile-mini-review` — reviews one task's diff against the profile checklist
-- `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets); `review-targets` also runs the target preflight at verification setup, which checks each target's command can run before any feature code exists
+- `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets); `review-targets` also runs the target preflight at verification setup and again when a task merges (3.16), which checks each target's command can run before any feature code exists
 - `review-combined` — one review lens for the light path, covering standards, spec conformance and review lessons
 - `standards-discovery` — read-only brownfield standards scan for `project-standards`
 
