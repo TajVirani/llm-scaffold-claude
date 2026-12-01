@@ -1,0 +1,6 @@
+== lint/workflow-load-size
+
+== summary
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=14 failed=0 skipped=0 xfail=0 (1 suites)
+exit: 0

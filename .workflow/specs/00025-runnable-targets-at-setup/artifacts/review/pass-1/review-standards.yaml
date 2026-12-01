@@ -1,0 +1,45 @@
+lens: review-standards
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "181eb64d4bf3d988b6fdb3fe2c2f5532b40e0e1c"
+findings:
+  - id: RS-1
+    category: standard
+    severity: low
+    confidence: 80
+    location: ".agents/skills/feature-workflow/scripts/check-review-findings.sh:170"
+    claim: "The comment above reason_given restates the line below it (preflight: has_words, else filled) and gives no reason for the asymmetry"
+    consequence: "A maintainer learns only what the branch already says, not why a preflight reason must hold words while pass files stay lenient, so the next edit may merge the two rules and either loosen the preflight check or change the accepted pass-file shape."
+    evidence:
+      basis: "readable-code.md R3: \"Never restate the code. ... A comment that tells the reader what the next line does is noise.\" Checking: \"A comment that says what the next line or block does is a breach (R3), even when it is accurate. A comment earns its place only by explaining a process or a reason a reader could not infer from the code.\""
+      diff: "+# A preflight reason of spaces only counts as missing; review pass files keep accepting any non-empty reason.\n+def reason_given: if $preflight then has_words else filled end;"
+    suggested_fix: "Rewrite the comment as the reason, e.g. \"# Verification setup copies a preflight reason into the Targets table, in place of the command or as the Depends on cell, so blank text would leave that cell empty; review pass files keep the older non-empty test so files they accepted before still pass.\" Or delete it."
+checked:
+  - "AGENTS.md (root; governs every changed file) and CLAUDE.md (one-line @AGENTS.md import)"
+  - "CODING_STANDARDS.md and CONTRIBUTING.md: not present in the repo, so not applicable"
+  - ".workflow/rules.md: Ownership, Shared core, Size budget, Workflow settings, Cross-cutting policy (comments, PROVENANCE, manifest, lineage, Conventional Commits, no AI attribution), Required versions (bash 3.2: no bash 4 constructs in the diff)"
+  - ".workflow/profiles/shell-scripts.md (T1, T2): file locations, function usage comments, [[ ]] vs [ ] per file, shellcheck directive reasons, die(), exit codes, no .workflow/ spelled in code"
+  - ".workflow/profiles/agent-docs.md (T3, T4): agent frontmatter, description leads with role and step, writing-for-agents"
+  - ".workflow/profiles/test-harness.md (tests/ changes in all four tasks): Suite/Covers headers, preflight/finish, shellcheck_files, README suite rows for both new lint suites"
+  - ".agents/skills/writing-for-agents/SKILL.md (the agent-docs approved guide)"
+  - ".agents/skills/feature-workflow/references/readable-code.md (R1-R5 over every added comment and name)"
+  - "tests/README.md Conventions"
+  - "Placement: no ADR; design-log.md '2026-11-29 Assumed: placement' (feature-workflow plus the review-targets agent definition) is the record, and every changed file sits in feature-workflow, agents or tests"
+  - ".workflow/GLOSSARY.md (terms, _Avoid_ aliases, Flagged ambiguities)"
+  - ".workflow/review-lessons.md: parsed with yq; live lessons RL-001 to RL-006 and RL-008 to RL-010 compared with the hunks in their paths; RL-007 retired and skipped; no repeat found"
+  - ".workflow/decisions/pitfalls.md: every pitfall read against the whole diff; none repeated"
+  - ".workflow/decisions/retrospectives/*.md: every Process lessons table read against the whole diff; none repeated"
+  - "spec.md Non-goals and Assumptions (no Known gaps section): no lesson repeat needed setting aside"
+  - "Tool output read for T1, T2, T3 and T4: artifacts/<task>/toolchain.json, lint and test pass"
+  - "Commit log baseline..HEAD: no Co-Authored-By trailer or assistant mention; task commits use Conventional Commits, the workflow-data and merge commits use the workflow's own fixed subjects"
+not_checked:
+  - ".workflow/GLOSSARY-MAP.md: no such file in the repo (path tried)"
+  - "T1, T2, T3, T4 toolchain keys typecheck, format and boundary: skipped (no command) in every task's toolchain.json"
+  - ".agents/hooks/pre-launch.sh:9 still lists review-targets as needing spec_dir only, while it documents the Phase 1 variant for implementation; the new {spec_dir, mode: preflight} shape is not named. The line is unchanged and outside RL-003's paths; settled by deciding whether the hook header must list every accepted shape"
+  - "README.md:121, .agents/skills/project-setup/assets/docs/rules.md:80-82 and modules/files.md:44 describe services_up as run only by the toolchain before test or e2e; review-targets now runs it at 1.1, 3.16 and 4.3. Unchanged lines, and no lesson covers an added caller; settled by a ruling on whether those descriptions must name every caller"
+  - "rules-setting.sh Called by now lists scripts/run-toolchain.sh '(services_up, for the toolchain run, the review-targets lens and its target preflight)', but the review-targets agent definition calls rules-setting.sh itself; no harm shown beyond a misleading caller list"
+  - "review-targets.md Return section's status comment still lists only two blocked causes, while the 4.3 path can now block on a services_up failure; cosmetic, no rule quoted"
+  - "The same services wording check (rules-setting.sh services_up present, 'Start no service yourself' absent) is in both tests/lint/review-escalation-docs.sh and tests/lint/review-targets-preflight-docs.sh; possible Duplicated Code, but no harm beyond editing two suites when the wording changes"
+  - "The preflight output is called a 'result file', a glossary term defined for implementation, integration and profile-mini-review; not an _Avoid_ alias, and the glossary has no target-preflight term. Settled if the glossary entry is extended at the next Tier A write"
+  - "Preflight step 6 says 'one Bash heredoc' without showing the quoted delimiter that the Return section uses (pitfall 'Quote heredocs that write markdown'); not proven that an agent would write it unquoted"

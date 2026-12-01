@@ -1,0 +1,54 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "181eb64d4bf3d988b6fdb3fe2c2f5532b40e0e1c"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 shellcheck findings, 0 comment findings (exit 0)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: "Shellcheck and check-comments each ran as separate commands and both exited 0; the combined exit is 0. The isolation values were not loaded for this command (see not_checked); the lint reads no port."
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh"
+    measured: "0 shellcheck findings, 0 comment findings (exit 0)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: "Shellcheck and check-comments each exited 0. The isolation values were not loaded for this command (see not_checked); the lint reads no port."
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "129 passed, 0 failed, 0 skipped across 4 suites (exit 0)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Load budget kept"
+    kind: performance
+    threshold: "exit 0: new-feature start at most 45,000 bytes, implementation resume at most 55,000"
+    command: "tests/run-all.sh --suite lint/workflow-load-size"
+    measured: "exit 0; 14 passed, 0 failed (byte totals not printed without -v)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/load-budget-kept.txt"
+    reason: "The threshold as written is exit 0, which the suite gave. The per-load-point byte totals are printed only with -v, which the row's command does not use, so the byte figures are not recorded here."
+findings: []
+checked:
+  - "Script lint clean"
+  - "Test lint clean"
+  - "Doc lints clean"
+  - "Load budget kept"
+  - "serve: no pair in the profiles for shell-scripts or agent-docs; none started"
+not_checked:
+  - "serve: no serve/serve_ready pair in the profiles for shell-scripts, agent-docs; no build started. None of the four targets needs a running build."
+  - "isolation values: the lint commands ran without loading isolation.env (sourcing it was refused by the worktree guard). They read no port or serve value, so the numbers are unaffected."
+  - "load budget byte totals: not printed by the row's command without -v; only the exit code was read."
+  - "build stop: not applicable, no build was started."

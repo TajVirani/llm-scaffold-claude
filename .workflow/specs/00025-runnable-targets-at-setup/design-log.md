@@ -186,3 +186,16 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 ## 2026-12-01 Merge route
 
 task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T1; task PRs are skipped and tasks merge locally into the spec branch, as in 00022.
+
+## 2026-12-01 Triage, review pass 1
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 | RE-1 | Before a preflight rerun (1.1 or 3.16) the main session renames `review-targets.yaml` to `review-targets-r<k>.yaml`, but a preflight that names rows copies every other row's entry "from the existing result file", which the rename has just removed; a 3.16 rerun cannot keep the rows it does not check. | `.agents/skills/feature-workflow/modules/verification-setup.md:63`; `.agents/agents/review-targets.md:235` | medium | verification-setup.md:63 "Before every rerun, here or at 3.16, rename the earlier file to `review-targets-r<k>.yaml`"; review-targets.md:235 "copy every other row's entry from the existing result file unchanged". Developer harm: the first 3.16 rerun on a spec with a dependent target. | patch (rework, T4): copy the earlier file to `review-targets-r<k>.yaml` instead of renaming it, so the plain file stays for the agent to copy unnamed rows from |
+| F2 | RS-1 | The comment above `reason_given` restates the line under it and gives no reason for treating preflight and pass files differently. | `.agents/skills/feature-workflow/scripts/check-review-findings.sh:170` | low | readable-code.md R3 (quoted in the pass file): a comment that says what the next line does is a breach. | patch (applied directly: readable-code breach) |
+| F3 | (gap) | Load budget as a number | lint/workflow-load-size | settled | `tests/run-all.sh -v --suite lint/workflow-load-size`: implementation resume 54,884 bytes (limit 55,000); new-feature start 41,366 (limit 45,000). | none |
+
+Failed lenses: none
+Gaps: whether a live review-targets agent follows the Preflight section (end-state, not_verifiable; settled by the first real 1.1 preflight on a later spec); review-targets ran its lint rows without sourcing isolation.env because this session's worktree isolation refused it (targets, not_checked; the same sourcing exists at the baseline, review-targets.md:91; the rows read no isolation value).
+- Patched directly: F2 (7649485)
+Outcome: rework 1 of 5
