@@ -8,7 +8,7 @@ Rules:
   - Purpose: changed (new or fixed behaviour), preserved (behaviour a refactor must keep) or fault (handling of a failing dependency). A fault row names the dependency it breaks in Steps and what should happen in Expected outcome.
   - Surface: harness (unit or integration test), cli, api, browser or existing, the cheapest that crosses the boundary the journey is about; browser only when the browser itself matters. Existing means a check already proves the journey: Check names it and no new test is written.
   - Fixtures and oracles: say where test data comes from and how a correct result is known (expected values, a reference system, a recorded baseline). An oracle that is "looks right" is not an oracle.
-  - Targets: filled at 1.1. Each has a threshold and the exact command that measures it, so review-targets can measure without judgement. A target that cannot be measured says why.
+  - Targets: filled at 1.1. Each has a threshold and the exact command that measures it, so review-targets can measure without judgement, and a Depends on written with the row (what the feature supplies that the command needs, or none). Baseline is the only cell the preflight fills. A target that cannot be measured says why.
   - Suites: commands are never written here from memory. The unit/integration suite is the profile Toolchain `test` key and the browser suite is the `e2e` key; this section points to them, and gates 3.9 and 3.10 run them.
   - Delete this comment in the finished file.
 -->
@@ -41,11 +41,11 @@ Spec: [spec.md](spec.md)
 
 ## Targets
 
-<!-- 1.1. Baseline and Depends on come from the 1.1 preflight. Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
+<!-- 1.1. Each row is written with its Depends on; only Baseline comes from the preflight (at 1.1, or its rerun after 1.2 or at 3.16). Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
 
 | Target | Kind | Threshold | How measured (exact command) | Source of the threshold | Baseline | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
-| <e.g. checkout page interactive> | performance / error / coverage | <e.g. p95 < 2 s> | `<command>` | <spec constraint, rule, or stakeholder decision D<n>> | <value the preflight read at 1.1, or n/a (<why>)> | <the command, script or service the feature supplies that the command needs, or none> |
+| <e.g. checkout page interactive> | performance / error / coverage | <e.g. p95 < 2 s> | `<command>` | <spec constraint, rule, or stakeholder decision D<n>> | <value the preflight read, with its step when not 1.1, e.g. 12 s (3.16); or n/a (<why>)> | <what the feature supplies that the command needs: a command, script, file or service; or none> |
 
 ## Suites
 
