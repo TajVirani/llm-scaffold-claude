@@ -24,7 +24,7 @@ P6_MAPPING_WITHOUT_EXCEPTION=$(awk '
   /P6 instead of (Method )?step 6/ { if ($0 ~ /services_up/) next; previous = $0; pending = 1 }
   END { if (pending) print previous }' <<<"$PREFLIGHT_SENTENCES")
 
-# A sentence that names a `services_up` failure and sends it to P6 directly, unless it says that does not happen.
+# The rule itself says the failure does not go straight to P6, so a sentence that denies the jump is not a breach.
 SERVICES_STRAIGHT_TO_P6=$(grep -E 'services_up' <<<"$PREFLIGHT_SENTENCES" |
   grep -iE '(go(es)?|jumps?|skips?|straight|directly) (straight |directly )?to P6' |
   grep -viE "(not|never|n't) (go|jump|skip|straight|directly)")

@@ -124,7 +124,7 @@
 # Commands: keys lint, typecheck, format, boundary, test (then e2e) from the profile's Toolchain yaml block, run in that order with `bash -c` in --cwd.
 #   `test` is the harness command that 3.5 runs and the 3.9 gate reuses.
 #   Empty or absent keys are skipped. All commands run even after a failure so one block reply lists every failure. Other keys are ignored,
-#   (test_scoped only replaces test, see Test scoping), including the non-command keys `serve` and `serve_ready` (review-targets uses them at 4.3 and in its target preflight) and `config` / `rule_set`: never run.
+#   (test_scoped only replaces test, see Test scoping), including the non-command keys `serve` and `serve_ready` (review-targets uses them at 4.3 and in its target preflight at 1.1 and 3.16) and `config` / `rule_set`: never run.
 #   The descriptive keys `test_report` (see Test outcomes) and `reuse_inert` (see Reuse across trees) are read, never run.
 # Evidence (spec checkout, never the agent worktree, so it survives worktree removal): <spec-dir>/artifacts/<task-id>/toolchain.txt (combined output, one section per key),
 #   toolchain.json (the summary below) and toolchain-digest.txt (failure digest; present only on failure).
