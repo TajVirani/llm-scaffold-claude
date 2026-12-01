@@ -1,0 +1,58 @@
+status: done
+summary: "Phase 1 checks for spec 00025 are built and red on the baseline on assertions. New suite lint/target-preflight-docs (JRN-001, JRN-004, JRN-005; run with tests/run-all.sh --suite lint/target-preflight-docs) and new cases in scripts/resolve-launch (JRN-002; tests/run-all.sh --suite scripts/resolve-launch) and scripts/check-review-findings (JRN-003; tests/run-all.sh --suite scripts/check-review-findings). CI check: none (no CI in this repo). Doc strings checked: verification-setup.md section '1.1 ' contains 'review-targets' and 'mode: preflight', one line matching 'preflight' + 'fix' + 'again|re-?run|relaunch', and one line matching '(cannot|can't|does not|doesn't|will not|won't) (yet )?run|not_runnable' + 'reason' (all case-insensitive); review-targets.md has a heading containing 'preflight', the text 'mode: preflight', a line with 'prerequisite', a line with 'format', 'Depends on', each of runnable, baseline, depends, not_runnable as a backticked value or after 'result: ', the path 'artifacts/targets-preflight/review-targets.yaml', 'rules-setting.sh services_up', no line matching '(3\\.9|wave gate)\\)? (has|have) (already )?(run|started)' and no 'Start no service yourself'; assets/verification-plan.md first '| Target' row under '## Targets' has a '| Baseline...|' cell and a '| Depends on...|' cell; implementation-waves.md section '3.16 ' has one line with 'depend' and 'target|preflight'. Existing tests the feature will break: tests/lint/review-escalation-docs.sh:62-63 (check 'review-targets takes its services from services_up and starts none itself' greps '**Services come from `services_up`.**' and 'Start no service yourself'; its header line 10 and the README row describe the same rule); at risk only if 1.1 threshold wording is rewritten: tests/lint/stakeholder-asks-docs.sh:165-166 (a 1.1 line with 'threshold' must say 'assume and log')."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness"
+branch: "wf/00025-runnable-targets-at-setup/s00025_phase_1_test_harness"
+base_commit: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head_commit: "e7c47e57abe5517dac502c8bf710c75b0f7b87b6"
+files_changed:
+  - "tests/lint/target-preflight-docs.sh"
+  - "tests/scripts/resolve-launch.sh"
+  - "tests/scripts/check-review-findings.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-001 1.1 launches review-targets with mode: preflight", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-001 1.1 fixes a failing target command and runs the preflight again", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-001 1.1 gives a target that still cannot run its reason", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets has a preflight section", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets takes a launch with mode: preflight", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets checks a target's prerequisites and output format", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets reads the Depends on column", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets names the preflight result runnable|baseline|depends|not_runnable (four checks)", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets writes artifacts/targets-preflight/review-targets.yaml", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets starts services itself through rules-setting.sh services_up", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets no longer says the 3.9 gate has run services_up", kind: negative, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-004 review-targets no longer tells the lens to start no service", kind: negative, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-005 the Targets table header has a Baseline column", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-005 the Targets table header has a Depends on column", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "JRN-005 3.16 runs the first check of a target whose dependency now exists", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/resolve-launch.sh", test: "JRN-002 review-targets: mode preflight accepted", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/resolve-launch.sh", test: "JRN-002 implementation: mode preflight denied", kind: negative, purpose: preserved}
+  - {file: "tests/scripts/check-review-findings.sh", test: "JRN-003 preflight: a valid file, exit 0", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "JRN-003 preflight: a depends row without a reason, exit 1 with one line naming measurements[2].reason", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "JRN-003 preflight: a not_runnable row without a reason, exit 1 with one line naming measurements[3].reason", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "JRN-003 preflight: an unknown result, exit 1 with one line naming measurements[0].result and the value", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "JRN-003 preflight: a review pass file still refuses a preflight result", kind: edge, purpose: preserved}
+evidence:
+  red: "bash tests/lint/target-preflight-docs.sh: RESULT passed=1 failed=18 (every JRN check FAIL on its grep; only the shellcheck assertion passes). bash tests/scripts/resolve-launch.sh: FAIL JRN-002 review-targets: mode preflight accepted (exit 2 want 0: header fields {mode, spec_dir} do not match task type 'review-targets'); ok JRN-002 implementation: mode preflight denied (preserved, passes at base); RESULT passed=97 failed=1. bash tests/scripts/check-review-findings.sh: FAIL on the four changed JRN-003 preflight checks (valid file got=1 want=0; the three refusals print 'pass: no pass field ...' plus result errors instead of one line naming the field); ok JRN-003 preflight: a review pass file still refuses a preflight result (preserved); RESULT passed=135 failed=4."
+  green: "Phase 1: no feature code; the changed checks stay red until the tasks land. Preserved checks pass on the base: JRN-002 implementation denial and JRN-003 pass-file refusal."
+  suite: "bash .agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id phase-1-test-harness --work-type test-harness --skip test --cwd <worktree>: status pass (lint pass; test skipped by caller)"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built:
+  - "a resolve-launch test that a mode value other than preflight is refused: the spec names no such rule and the message would depend on how the implementer validates the value"
+  - "a pre-launch hook case for mode: preflight: resolve-launch.sh owns the header table and pre-launch reuses it, so the resolve-launch cases cover the shape"
+  - "a Codex orchestrator-mode flag for mode: the design log settles Codex through a task name, not a header flag"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: pass, note: "no network or external tool beyond shellcheck, jq and yq; the doc lint reads repo files, the script suites run copies of the scripts in new_workdir"}
+  - {item: 2, verdict: pass, note: "no script changed; the new suite ends with shellcheck_files over itself; both changed script suites keep their shellcheck_files assertions"}
+  - {item: 3, verdict: pass, note: "preflight fixtures are written under $WORK/preflight and $WORK/bad (check-review-findings.sh:264-305); nothing committed, no absolute or home path"}
+  - {item: R1, verdict: pass, note: "names say their job: preflight_file, refused_in_one_line, SETUP_11, MERGE_316, TARGETS_HEADER, CANNOT_RUN"}
+  - {item: R2, verdict: pass, note: "helper comments state what they print or test; the section comment says why the preflight file has no pass number"}
+  - {item: R3, verdict: pass, note: "each check is one assertion over one documented behaviour; no duplicated logic beyond the existing suite patterns"}
+  - {item: R4, verdict: pass, note: "tool-covered: check-comments.sh exit 0 over all four changed files; no changed comment points at another document"}
+  - {item: R5, verdict: pass, note: "no shorthand beyond the suites' established JRN labels and step numbers"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over tests/README.md, tests/scripts/check-review-findings.sh, tests/scripts/resolve-launch.sh, tests/lint/target-preflight-docs.sh: exit 0"}

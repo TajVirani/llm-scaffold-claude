@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="2" failures="2">
+  <testsuite name="run-all" tests="2" failures="2">
+    <testcase name="tests/lint/review-targets-preflight-docs.sh" time="0">
+      <failure message="suite exited 1">FAIL JRN-004 review-targets has a preflight section
+FAIL JRN-004 review-targets takes a launch with mode: preflight
+FAIL JRN-004 review-targets checks a target's prerequisites and output format
+FAIL JRN-004 review-targets reads the Depends on column
+FAIL JRN-004 review-targets names the preflight result runnable
+FAIL JRN-004 review-targets names the preflight result baseline
+FAIL JRN-004 review-targets names the preflight result depends
+FAIL JRN-004 review-targets names the preflight result not_runnable
+FAIL JRN-004 review-targets writes artifacts/targets-preflight/review-targets.yaml
+FAIL JRN-004 review-targets starts services itself through rules-setting.sh services_up
+FAIL JRN-004 review-targets no longer says the 3.9 gate has run services_up
+       40:**Services come from `services_up`.** The database, cache or other services the build needs are started by the project's `services_up` setting, which the toolchain run starts before its `test` key 
+FAIL JRN-004 review-targets no longer tells the lens to start no service
+</failure>
+    </testcase>
+    <testcase name="tests/lint/target-preflight-docs.sh" time="0">
+      <failure message="suite exited 1">FAIL JRN-001 1.1 launches review-targets with mode: preflight
+FAIL JRN-001 1.1 fixes a failing target command and runs the preflight again
+FAIL JRN-001 1.1 gives a target that still cannot run its reason
+FAIL JRN-005 the Targets table header has a Baseline column
+       | Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+FAIL JRN-005 the Targets table header has a Depends on column
+       | Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+FAIL JRN-005 3.16 runs the first check of a target whose dependency now exists
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

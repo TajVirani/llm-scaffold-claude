@@ -160,3 +160,11 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 
 - 1.2 merged (phase-1-test-harness, e7c47e5): new suite lint/target-preflight-docs (JRN-001, 004, 005); new cases in scripts/resolve-launch (JRN-002) and scripts/check-review-findings (JRN-003). The build reports `tests/lint/review-escalation-docs.sh:62-63` and its `tests/README.md` row pin the old review-targets services wording (T3 updates them), and `tests/lint/stakeholder-asks-docs.sh:165-166` needs the 1.1 threshold line to keep "assume and log" (T4).
 - 1.3 skipped: no journey with a browser surface
+
+## 2026-12-01 Assumed: one doc-lint suite per task
+
+- Step: 2.5 (back to 1.2)
+- Question: lint/target-preflight-docs holds JRN-004 (T3, agents module) and JRN-001 and JRN-005 (T4, feature-workflow), but a task's `tests` selector is a whole suite and each Phase 1 test belongs to one task. How is it assigned?
+- Answer taken: Split JRN-004 into its own suite, tests/lint/review-targets-preflight-docs.sh, in a second round of the 1.2 build; 1.4 is re-run for the two doc suites.
+- Why safe to assume: Same checks, moved between files; S3 split JRN-004 the same way for the same reason.
+- 1.2 round 2 merged (b9725f1): JRN-004 moved into lint/review-targets-preflight-docs; 1.4 re-run on both doc suites passes (record.md).

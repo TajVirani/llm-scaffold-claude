@@ -11,3 +11,12 @@
 - No other suite failed.
 - Browser suite: none (no e2e-browser profile; no journey has a browser surface). StrykerJS: not applicable (bash harness).
 - Pass.
+
+## Doc suites after the 1.2 round-2 split (1.4 re-run)
+
+- Build: spec branch at 5df1e43 (round 2 moved the JRN-004 checks into their own suite), in scratch worktree s00025_known_bad.
+- Command: `tests/run-all.sh -v --suite lint/target-preflight-docs --suite lint/review-targets-preflight-docs --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness-r2.xml`, exit 1. Output: `harness-r2.txt`, `harness-r2.xml`.
+- lint/target-preflight-docs: 6 failed (JRN-001: 3, JRN-005: 3), each a missing string; 1 passed (shellcheck).
+- lint/review-targets-preflight-docs: 12 failed (JRN-004), each a missing or still-present string; 1 passed (shellcheck).
+- Only the doc suites changed in round 2; the scripts/resolve-launch and scripts/check-review-findings results above stand.
+- Pass.
