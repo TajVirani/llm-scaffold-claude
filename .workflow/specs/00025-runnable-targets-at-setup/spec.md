@@ -1,0 +1,48 @@
+---
+status: ready-for-dev
+baseline_revision: ""
+spec_branch: ""
+impl_base_revision: ""
+light_path: false
+followup_review_recommended: false
+deferred: []
+tracker_issue: ""
+initiative: 001-workflow-audit-fixes
+---
+# Runnable targets at verification setup
+
+## Why
+
+Origin: initiative 001-workflow-audit-fixes, slice S4 (Runnable targets at verification setup). Target commands written into the verification plan are first executed at review: in Athena 00657 four of nine target commands failed on their inputs there, and in 00648 the targets reviewer ran four times, three of them blocked (audit item 5). Verification setup asks for an exact command or a reason, but a plausible command survives untested until the final phase. The goal: while writing the verification plan, each target command's prerequisites, inputs, service readiness and output format are exercised cheaply in the spec worktree and a baseline value is captured when possible; a target that needs something the feature supplies records that dependency and gets its first check as soon as it exists; the independent final measurement stays.
+
+## Capabilities
+
+- **CAP-NEW-target-preflight** Target commands proven at verification setup
+  - **intent:** Every Targets command is exercised in the spec worktree while the verification plan is written, so an unusable measurement is found before any build.
+  - **success:** 1.1 launches review-targets in preflight mode, which checks each row's prerequisites, inputs, services and output format, records a baseline value or the dependency on a task, and writes artifacts/targets-preflight/; a dependent row gets its first check after its task merges; the lens and preflight start services themselves; doc lints and the launch checks prove it.
+
+## Constraints
+
+- The 4.3 final measurement stays independent of the preflight.
+- A preflight never blocks the spec: a row that cannot run gets its reason at 1.1.
+
+## Non-goals
+
+- Changing which targets a spec needs, or the harness-run lint target rule.
+
+## Success signal
+
+Every target command has run once in the spec worktree before any feature code is written, with a baseline or a named dependency, so the final targets lens measures instead of debugging. Objectives and journeys are in verification-plan.md.
+
+## Assumptions
+
+- Failing preflight is fixed or marked unmeasurable at 1.1 (Assumed: failing preflight).
+- Baseline column in Targets (Assumed: baseline column).
+
+## Links
+
+- Codebase map: [codebase-map.md](codebase-map.md)
+- Design log: [design-log.md](design-log.md)
+- Data model: [data-model.md](data-model.md)
+- Verification plan: [verification-plan.md](verification-plan.md)
+- Initiative: [001-workflow-audit-fixes](../../initiatives/001-workflow-audit-fixes/initiative.md)
