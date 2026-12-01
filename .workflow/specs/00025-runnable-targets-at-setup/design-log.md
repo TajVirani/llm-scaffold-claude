@@ -363,3 +363,4 @@ Facts looked up instead of asked: none.
 - Waves: wave 2: T5, T6, T7, T8. No predicted-file overlap with each other; `tests/README.md` is not predicted by any task (Phase 1 adds the rows).
 - hitl tasks: none
 - Size: within the project defaults: 8 tasks, about 18 non-test files predicted
+- Breakdown written (2.5-2.6, 5.6 change request): T5-T8 added; task-waves exit 0, every overlap ordered by depends_on, no warnings; validator true; budget-check --predicted 8 of 10 tasks, 27 of 30 predicted files (summed per task); tracker skipped.

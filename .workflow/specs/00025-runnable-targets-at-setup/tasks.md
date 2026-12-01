@@ -72,6 +72,78 @@ tasks:
     tests: ["tests/lint/target-preflight-docs.sh"]
     pr: null
     issue: null
+  - id: T5
+    title: "Depends on with the row, Baseline in the report, 3.16 header and 2.5 wording"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: [T4]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "doc lint over the step files and templates"
+    file: tasks/T05-depends-on-and-report-baseline.md
+    branch: task/00025-runnable-targets-at-setup/T05-depends-on-and-report-baseline
+    predicted_files: [".agents/skills/feature-workflow/modules/verification-setup.md", ".agents/skills/feature-workflow/assets/verification-plan.md", ".agents/skills/feature-workflow/modules/implementation-waves.md", ".agents/skills/feature-workflow/modules/task-breakdown.md", ".agents/skills/feature-workflow/modules/sign-off.md", ".agents/skills/feature-workflow/assets/report.md"]
+    size: {files: 6, est_lines: 80, points: M}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/preflight-depends-docs.sh"]
+    pr: null
+    issue: null
+  - id: T6
+    title: "review-targets Preflight steps"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: [T3]
+    touches_core: false
+    work_type: null
+    module: "agents"
+    seam: "doc lint over .agents/agents/review-targets.md"
+    file: tasks/T06-review-targets-preflight-steps.md
+    branch: task/00025-runnable-targets-at-setup/T06-review-targets-preflight-steps
+    predicted_files: [".agents/agents/review-targets.md"]
+    size: {files: 1, est_lines: 30, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/review-targets-preflight-steps-docs.sh"]
+    pr: null
+    issue: null
+  - id: T7
+    title: "Preflight named in scripts and references"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: [T1, T2]
+    touches_core: false
+    work_type: null
+    module: "feature-workflow"
+    seam: "doc lint over the script headers and launching.md"
+    file: tasks/T07-preflight-named-in-scripts.md
+    branch: task/00025-runnable-targets-at-setup/T07-preflight-named-in-scripts
+    predicted_files: [".agents/skills/feature-workflow/scripts/rules-setting.sh", ".agents/skills/feature-workflow/scripts/resolve-launch.sh", ".agents/skills/feature-workflow/scripts/check-review-findings.sh", ".agents/skills/feature-workflow/scripts/run-toolchain.sh", ".agents/skills/feature-workflow/references/launching.md"]
+    size: {files: 5, est_lines: 20, points: S}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/preflight-mentions-docs.sh"]
+    pr: null
+    issue: null
+  - id: T8
+    title: "Preflight named in project-setup docs and README"
+    status: pending
+    capability: CAP-NEW-target-preflight
+    depends_on: []
+    touches_core: false
+    work_type: null
+    module: "project-setup"
+    seam: "doc lint over the project-setup serve and services_up lines and README"
+    file: tasks/T08-preflight-named-in-setup-docs.md
+    branch: task/00025-runnable-targets-at-setup/T08-preflight-named-in-setup-docs
+    predicted_files: [".agents/skills/project-setup/modules/profiles.md", ".agents/skills/project-setup/assets/profiles/TEMPLATE.md", ".agents/skills/project-setup/assets/profiles/examples/e2e-browser.md", ".agents/skills/project-setup/modules/files.md", ".agents/skills/project-setup/assets/docs/rules.md", "README.md"]
+    size: {files: 6, est_lines: 15, points: M}
+    mode: afk
+    parallel_with: []
+    tests: ["tests/lint/setup-preflight-docs.sh"]
+    pr: null
+    issue: null
 ---
 
 # Tasks: Runnable targets at verification setup
@@ -80,21 +152,26 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 
 ## Waves
 
-All four tasks start at once: no edges, and no predicted-file overlap.
+T1-T4 are the first build (done). T5-T8 come from the 5.6 change request; each of T5-T7 changes files a done task changed, so it depends on that task, and all four start together because those tasks are done.
 
 | Wave | Task | Title | Size | Mode | Overlaps |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [T1](tasks/T01-preflight-launch-header.md) | Preflight launch header | S (2 files, ~60 lines) | afk | none |
-| 1 | [T2](tasks/T02-preflight-result-checked.md) | Preflight result file checked | S (2 files, ~70 lines) | afk | none |
-| 1 | [T3](tasks/T03-review-targets-knows-preflight.md) | review-targets knows preflight | S (3 files, ~80 lines) | afk | none |
-| 1 | [T4](tasks/T04-preflight-step-template-and-wave-check.md) | 1.1 preflight step, Targets columns and 3.16 check | S (4 files, ~100 lines) | afk | none |
+| 1 | [T1](tasks/T01-preflight-launch-header.md) | Preflight launch header | S (2 files, ~60 lines) | afk | T7: resolve-launch.sh, launching.md, edge |
+| 1 | [T2](tasks/T02-preflight-result-checked.md) | Preflight result file checked | S (2 files, ~70 lines) | afk | T7: check-review-findings.sh, rules-setting.sh, edge |
+| 1 | [T3](tasks/T03-review-targets-knows-preflight.md) | review-targets knows preflight | S (3 files, ~80 lines) | afk | T6: review-targets.md, edge |
+| 1 | [T4](tasks/T04-preflight-step-template-and-wave-check.md) | 1.1 preflight step, Targets columns and 3.16 check | S (4 files, ~100 lines) | afk | T5: four step files, edge |
+| 1 | [T8](tasks/T08-preflight-named-in-setup-docs.md) | Preflight named in project-setup docs and README | M (6 files, ~15 lines) | afk | none |
+| 2 | [T5](tasks/T05-depends-on-and-report-baseline.md) | Depends on with the row, Baseline in the report, 3.16 header and 2.5 wording | M (6 files, ~80 lines) | afk | T4, edge |
+| 2 | [T6](tasks/T06-review-targets-preflight-steps.md) | review-targets Preflight steps | S (1 file, ~30 lines) | afk | T3, edge |
+| 2 | [T7](tasks/T07-preflight-named-in-scripts.md) | Preflight named in scripts and references | S (5 files, ~20 lines) | afk | T1, T2, edges |
 
 ## Dependency graph
 
 ```mermaid
 graph LR
-  T1
-  T2
-  T3
-  T4
+  T4 --> T5
+  T3 --> T6
+  T1 --> T7
+  T2 --> T7
+  T8
 ```
