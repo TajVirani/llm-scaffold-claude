@@ -16,7 +16,7 @@ Before loading this module, the caller holds:
 | Found by | the agent and its return, or the reviewer finding `F<n>` |
 | Problem | one or two sentences |
 | Evidence | the proof: a command and its output, a failing test, or a quoted rule, spec or checklist line with the `path:line` that breaks it |
-| Kind | `bug` \| `requirement` \| `refactor` \| `scope-expansion` \| `decision`; `budget-split` only for a piece split off in the breakdown quiz (00.26) |
+| Kind | `bug` \| `requirement` \| `refactor` \| `scope-expansion` \| `decision`; `budget-split` only for a piece split off at the over-budget split question (00.26) |
 | Agent's assessment | the return's `blocker_assessment` (`blocks-this-task` or `can-wait`) and `reason`, or the caller's own assessment |
 
 Keep these in the session until the report is routed or, for a blocker, until 00.28: the `--step` calls below overwrite the step marker, so the origin node lives here and, once decided, in the design-log entry.
@@ -75,7 +75,7 @@ Then ask one question per report whose options are the routes, recommended optio
 | --- | --- |
 | `discovered work:` | Blocker, go to discovery (00.24 Yes) · Blocker, keep the spec blocked until I resolve it (00.24 No) · Not a blocker, keep it for later (00.26) · Not a blocker, drop it (00.25 drop) |
 
-This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting, and opens with the assumptions not yet offered for veto ([conventions](../references/conventions.md#asking-the-stakeholder)).
+This is a blocking ask, so it also carries the [batched ask](#0025-batched-ask) for every item waiting.
 
 - **Claude Code:** AskUserQuestion, one question per report plus the batched question, all in one call (a second call straight after when past four).
 - **Codex, or chat:** one message per round, then wait:
@@ -104,7 +104,7 @@ Tasks still running in Phase 3 finish their gates first; record their results th
 
 ## 00.25 Batched ask
 
-Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, the 2.1 breakdown quiz, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
+Every `to ask` item waits for one question. Ask it at the next blocking ask the session makes (a 00.22 presentation, a questioning round, a `hitl` pause at 3.3), or at the sign-off ask (5.5) at the latest. Never stop the work only to ask it. An item found after 5.5 is a late line: no later ask carries it, so the stakeholder rules on it in chat at 5.8, and a kept one goes through the [done spec variant](#0026-add-the-backlog-line).
 
 1. **List the waiting items:** every **Discovered work** entry in `design-log.md` whose ruling reads `to ask` and that no later `Ruling:` line names.
 
@@ -125,7 +125,7 @@ Done when every waiting item has a `Ruling:` line and its outcome is carried out
 
 ## 00.26 Add the backlog line
 
-Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings), for a piece split off in the breakdown quiz (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)), and for a leftover of a `done` spec the stakeholder kept in chat (the done spec variant below). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
+Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 from the 5.5 rulings), for a piece split off at the over-budget split question (kind `budget-split`, [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices)), and for a leftover of a `done` spec the stakeholder kept in chat (the done spec variant below). The list is `.workflow/specs/work-backlog/NNN-slug.md`, one per spec, from [../assets/work-backlog.md](../assets/work-backlog.md).
 
 1. **Set the step.** The work-backlog write guard admits a write only while the origin spec's `.step` is 00.26 or 5.9, or through its done-spec rule below; while the spec is `blocked`, step mode keeps `blocked_from`. At 5.9 the step is already set.
 
@@ -152,7 +152,7 @@ Used for an item the stakeholder kept (at 00.22, at a batched ask, or at 5.9 fro
    ```
 
    On Codex, run `.agents/skills/feature-workflow/scripts/check-write.sh --cwd "$PWD" --path .workflow/specs/work-backlog/NNN-slug.md` before the write and write only on exit 0. Then run the line check from the template's comment; it must print nothing.
-4. **Log it:** the item's `Ruling:` line names the line (`kept for later (B<n>)`); a split piece is named in the **Breakdown quiz** entry.
+4. **Log it:** the item's `Ruling:` line names the line (`kept for later (B<n>)`); a split piece is named in the **Breakdown** entry's `Size:` line.
 5. **Leave.** Set the caller's step back (`ST step .workflow/specs/NNN-slug <origin node>`; for a spec that is `blocked`, go to 00.28 instead) and return with what was written or appended.
 
 **A done spec.** Once the spec's status is `done` (at 5.8, or later with the spec in the Done folder), `ST` refuses every step call on it, so the done spec variant skips steps 1 and 5 and adds the line only after the stakeholder has ruled keep in chat. Before the Done folder move, step 2 runs as written. After it, a match writes nothing to `design-log.md`, which the guard denies like every write into the Done folder, and makes no shelf or list edit the guard would deny; tell the stakeholder which shelf file or open line already holds the item. In step 3 the origin node is `5.8`, and the guard's done-spec rule admits one write that appends exactly one well-formed `- [open]` line with the next `B<n>` and changes nothing else, or creates the list as the template's first line, one blank line and that line as `B1` (deleting the comment and example line as written leaves two blank lines, which the rule denies); on Codex add `--proposed <file holding the whole new list>` to the `check-write.sh` call, since the rule compares the old list with the new one. Step 4: before the Done folder move, append the item's **Discovered work** entry to `design-log.md` with its `Ruling:` line naming the line (`kept for later (B<n>)`, asked at 5.8); after the move nothing writes into the Done folder, so the line is the record: end its Evidence with `kept by the stakeholder at 5.8, <date>` instead.

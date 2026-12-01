@@ -1,6 +1,6 @@
 <!--
 File: Template for .workflow/specs/NNN-slug/design-log.md: the append-only decision log for one feature. No frontmatter. An initiative keeps the same log at .workflow/initiatives/NNN-slug/design-log.md: conversion moves the spec's log there and replaces its `Spec:` line with `Initiative: [initiative.md](initiative.md)`.
-Created by modules/discovery.md (0.3.21); appended by questioning-loop (every round and deep dive), discovery (0.3.4), discovery-impact (0.4.4), questioning-loop (0.3.17), review-triage (4.4, triage entries), the discovered-work protocol (00.21-00.28 rulings), implementation-waves (3.15, a Size budget overrun entry), discovery 0.1.4 (Origin entry, for specs seeded from a work item), the deeper-prompt skill (0.3.22, Deeper prompt entry), sign-off (5.5 Sign-off entry, 5.6, 5.9) / retrospective (5.7), any step that assumes an answer (an Assumed entry, references/conventions.md "Asking the stakeholder"), verification-setup (1.2, a Breakdown quiz asked while Phase 1 builds), the handoff skill on resume (a `Main moved since handoff` entry; its shape is in that skill's Resume step 4) and the large path (Conversion at 0.3.23; Initiative round at 6.8, with the deep dives held at 6.5, and Emission at 6.9, both in an initiative's log; the Origin entry of an emitted spec at its 0.1.4).
+Created by modules/discovery.md (0.3.21); appended by questioning-loop (every round and deep dive), discovery (0.3.4), discovery-impact (0.4.4), questioning-loop (0.3.17), review-triage (4.4, triage entries), the discovered-work protocol (00.21-00.28 rulings), implementation-waves (3.15, a Size budget overrun entry), discovery 0.1.4 (Origin entry, for specs seeded from a work item), the deeper-prompt skill (0.3.22, Deeper prompt entry), sign-off (5.5 Sign-off entry, 5.6, 5.9) / retrospective (5.7), any step that assumes an answer (an Assumed entry, references/conventions.md "Asking the stakeholder") and the update that shows it (a Shown entry), task-breakdown (2.1, a Breakdown entry) or verification-setup (1.2, the same entry drafted while Phase 1 builds), the handoff skill on resume (a `Main moved since handoff` entry; its shape is in that skill's Resume step 4) and the large path (Conversion at 0.3.23; Initiative round at 6.8, with the deep dives held at 6.5, and Emission at 6.9, both in an initiative's log; the Origin entry of an emitted spec at its 0.1.4).
 
 Rules:
   - Append only. Never edit or delete an earlier entry. A reversal is a new entry that names what it supersedes; the old entry stays.
@@ -85,12 +85,19 @@ Facts looked up instead of asked (0.3.10): <fact>: <answer> (source `<path:line>
 
 ## YYYY-MM-DD Assumed: <the question, in a phrase>
 
-<!-- Any step. A question that changes neither scope nor intent and gates nothing hard to reverse: its recommended answer was taken without asking (references/conventions.md, "Asking the stakeholder"). The next blocking ask offers it for veto and logs the `Offered for veto:` line in its own entry. -->
+<!-- Any step. A question whose answer changes no observable behaviour, acceptance criteria, scope or publication and gates nothing hard to reverse: its recommended answer was taken without asking. Nothing is added to this entry later: the next stakeholder update shows the assumption with its reason, and a Shown entry records that; it stands unless the stakeholder objects. An objection is a change, logged in a new entry that names this one as superseded. -->
 
 - Step: <node>
 - Question: <the question as it would have been asked, with the options>
 - Answer taken: <the recommended answer>
-- Why safe to assume: <why the answer changes neither scope nor intent, and how it is undone if vetoed>
+- Why safe to assume: <why the answer changes nothing that blocks, and how it is undone if the stakeholder objects>
+
+## YYYY-MM-DD Shown: assumptions in <the update>
+
+<!-- Any step. Appended once an update to the stakeholder has shown new assumptions, each with its reason. An Assumed entry that no Shown entry names is new and goes in the next update. -->
+
+- Shown in: <the update or blocking ask that showed them, e.g. the 1.2 phase update>
+- Assumptions: <the headings of the Assumed entries it showed>
 
 ## YYYY-MM-DD Initiative round <n>
 
@@ -174,16 +181,15 @@ Still researching: <IQ<n> (<task_type>)>, or "none".
 | --- | --- | --- |
 | <entity, field, interface or migration> | create / extend / refactor / unchanged | <one line; see data-model.md § <heading>> |
 
-## YYYY-MM-DD Breakdown quiz
+## YYYY-MM-DD Breakdown
 
-<!-- 2.1, asked while the Phase 1 builds run (verification-setup 1.2) or at 2.1 itself. Task breakdown takes the answers from here and asks again only about what Phase 1 changed. -->
+<!-- 2.1, drafted while the Phase 1 builds run (verification-setup 1.2) or at 2.1 itself. The breakdown is shown with its reasons and stands unless the stakeholder objects. An objection, or a split or hitl answer that comes after the entry is written, goes in a new Breakdown entry with every line restated; task breakdown and 2.5 read the newest. Task breakdown shows again only what Phase 1 changed. The seams are an Assumed entry of their own. -->
 
-- Asked at: <1.2, beside the harness build | 2.1>
-- Slices: <approved as shown | changed: "<stakeholder's words, verbatim>">
-- Edges, parallel_with and hitl modes: <approved | changed: "<verbatim>">
-- Offered for veto: <Assumed entry titles, the 2.3 seams among them; vetoed: <titles> | none>
+- Shown in: <the 1.2 update, beside the harness build | the 2.1 update>
+- Slices: <one line per slice: T<n> <title>, blocked by <T<n> | none>; why it is cut there, why each edge gates it, and why an L slice stays whole>
+- Waves: <one line per wave: wave <n>: T<n>, T<n>; each predicted-file overlap and why it is an edge or a parallel_with>
+- hitl tasks: <T<n>: asked whether it needs a human, answer "<stakeholder's words, verbatim>" | none>
 - Size: <within the project defaults: <t> tasks, <f> predicted files | over (<t> tasks, <f> predicted files against <max_tasks> / <max_changed_files>): split as proposed (B<n>, ...) | kept as one spec, budget raised to max_tasks <n>, max_changed_files <n>>
-- Decision: **D<n>** <the breakdown as approved, one line>
 
 ## YYYY-MM-DD Triage, review pass <n>
 
@@ -228,9 +234,8 @@ Duplicate discovered work (00.26, matched a shelf file or an open backlog line b
 
 ## YYYY-MM-DD Sign-off: stakeholder approval (5.5)
 
-<!-- 5.5. One entry for the one sign-off ask: the assumptions offered for veto, the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per open backlog line) and the retrospective's drafted lessons, all answered in one call. 5.3, 5.9 and the retrospective (5.7) apply these lines without asking again. A change request (5.6) appends its own entry after this one. -->
+<!-- 5.5. One entry for the one sign-off ask: the work and the PR description, the proposals, the one list question (a ruling per waiting discovered-work item and per open backlog line) and the retrospective's drafted lessons, all answered in one call. 5.3, 5.9 and the retrospective (5.7) apply these lines without asking again. A change request (5.6) appends its own entry after this one. -->
 
-- Offered for veto: <Assumed entry titles; vetoed: <titles> | none> (or "no assumptions")
 - Approval: yes / change requested: "<stakeholder's words, verbatim>"
 - PR description: approved as shown / changed: "<stakeholder's words, verbatim>"; confirmed in the follow-up | not asked (change requested)
 - Proposals: all approved | exceptions: <P<n>: modify <text> / P<n>: reject <reason>, verbatim> | no proposals

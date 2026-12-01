@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Suite: lint over the feature-workflow text that decides when the stakeholder is asked: the "Asking the stakeholder"
 #   rules in references/conventions.md, the one sign-off ask in modules/sign-off.md, the retrospective's draft and finish
-#   modes, the Assumed, Breakdown quiz and Sign-off shapes in assets/design-log.md, and the step files that assume and log
-#   or launch before asking.
-# Covers: conventions holds the blocking test (scope or intent, or hard to reverse), the assume-and-log rule (a question with no one
-#   answer to recommend blocks) with its
-#   veto at the next blocking ask, and launch before asking; every link to that rule names an anchor the file has.
+#   modes, the Assumed, Breakdown and Sign-off shapes in assets/design-log.md, and the step files that assume and log
+#   or launch before asking. The rule that assumptions are shown and stand, and the breakdown shown rather than asked, are
+#   linted by the assumptions-rule-docs and breakdown-shown-docs suites.
+# Covers: conventions holds the hard-to-reverse part of the blocking test, the assume-and-log rule (a question with no one
+#   answer to recommend blocks), and launch before asking; every link to that rule names an anchor the file has.
 #   Sign-off asks one AskUserQuestion call before 5.8, inside 5.5, covering the work and the PR description, the
 #   proposals, the backlog list and the retrospective's lessons; 5.5 sets its step and a resume after the answered ask
 #   does not ask again; 5.3, 5.9 and 5.7 ask nothing; 5.8 asks nothing and
@@ -13,10 +13,10 @@
 #   older backlog item file or Done-folder sweep is left in sign-off.md or the retrospective, and the one-task report keeps
 #   its five lines. The retrospective drafts into retrospective-draft.md and reads at finish the lines the Sign-off shape
 #   writes. The term gate, shelf match, Targets thresholds and agent decisions assume and log; the first questioning round
-#   carries the deeper prompt's questions and may launch module-audit; Phase 1 asks the breakdown quiz while its build runs;
-#   the hitl pause launches the rest of the wave first. The step files' tracker calls on the spec's own issues are not asked
-#   (labels still are); a finished step or phase is not a stop; 2.3 assumes the test seams and the breakdown quiz offers them
-#   for veto; 1.4 runs the browser suite through run-toolchain.sh, which starts the services, and never asks who starts the
+#   carries the deeper prompt's questions and may launch module-audit; the hitl pause launches the rest of the wave first.
+#   The step files' tracker calls on the spec's own issues are not asked (labels still are); a finished step or phase is
+#   not a stop; 2.3 asks nothing about the test seams and the Breakdown shape has no seam line; 1.4 runs the browser suite
+#   through run-toolchain.sh, which starts the services, and never asks who starts the
 #   build. Spec 00019, the deep dive held at once: JRN-001 the questioning loop's deep dive step sits between Log the round
 #   and the 0.3.14 term gate, starts straight after the round is logged, says back the question, asks where that is
 #   wrong, ends on an explicit yes to an agreed statement and re-asks only the answers it contradicts, the rest still
@@ -65,7 +65,6 @@ phrase_count() { grep -oiF -- "$2" "$1" | wc -l | tr -d ' '; }
 echo "== conventions: asking the stakeholder"
 ASKING=$(md_section "$CONVENTIONS" "Asking the stakeholder")
 check "conventions has an Asking the stakeholder section" '[ -n "$ASKING" ]'
-check "a question blocks when its answer changes scope or intent" 'grep -q "changes the scope or intent" <<<"$ASKING"'
 check "a question blocks when the action it gates is hard to reverse, naming merge, publish, delete, migration and outside the repo" \
   'grep "hard to reverse" <<<"$ASKING" | grep "merge" | grep "publish" | grep "delete" | grep "migration" | grep -q "outside the repo"'
 check "any other question takes the recommended answer at once and is logged as Assumed" \
@@ -74,7 +73,6 @@ check "the Assumed entry records the question, the answer taken and why it was s
   'grep "Assumed" <<<"$ASKING" | grep "question" | grep "answer taken" | grep -q "safe to assume"'
 check "a question with no one answer to recommend blocks instead of being assumed" \
   'grep "Assume and log the rest" <<<"$ASKING" | grep -q "If you cannot recommend one answer, it blocks"'
-check "the next blocking ask offers every assumption for veto" 'grep "next blocking ask" <<<"$ASKING" | grep -q "veto"'
 check "launch before asking: every sub-agent whose input does not depend on the answer" \
   'grep "Launch before asking" <<<"$ASKING" | grep -q "does not depend on its answer"'
 check "launch before asking launches nothing an answer could invalidate" 'grep -q "Launch nothing an answer could invalidate" <<<"$ASKING"'
@@ -96,12 +94,9 @@ check "the conventions heading gives the linked anchor" 'grep -qx "## Asking the
 echo "== design-log shapes"
 check "the Assumed shape has its step, question, answer taken and why safe" \
   'md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Question:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Answer taken:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Why safe to assume:" && md_section "$DESIGN_LOG" "YYYY-MM-DD Assumed:" | grep -q "^- Step:"'
-check "the Breakdown quiz shape exists" 'md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Asked at:"'
-check "the Breakdown quiz shape offers the assumed seams for veto" \
-  'md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep "^- Offered for veto:" | grep -q "2.3 seams"'
-check "the Breakdown quiz shape asks no seam question of its own" '! md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown quiz" | grep -q "^- Seams"'
+check "the Breakdown shape asks no seam question of its own" '! md_section "$DESIGN_LOG" "YYYY-MM-DD Breakdown" | grep -q "^- Seams"'
 SIGN_SHAPE=$(md_section "$DESIGN_LOG" "YYYY-MM-DD Sign-off")
-for line in "Offered for veto" Approval "PR description" Proposals Ruling "Retrospective lessons" "Concerns for the retrospective"; do
+for line in Approval "PR description" Proposals Ruling "Retrospective lessons" "Concerns for the retrospective"; do
   check "the Sign-off shape has a $line line" 'grep -q "^- $line:" <<<"$SIGN_SHAPE"'
 done
 check "the Sign-off shape has no Going-in concerns line" '! grep -q "Going-in concerns" "$DESIGN_LOG"'
@@ -118,7 +113,6 @@ check "5.5 asks the proposals with P<n> exceptions" 'grep -q "Approve every prop
 check "5.5 asks one question over the backlog list" 'grep -q "One question over the whole list" <<<"$S55"'
 check "5.5 asks the retrospective lessons with L<n> exceptions" 'grep -q "Record these lessons as drafted" <<<"$S55" && grep -q "L<n>: reject" <<<"$S55"'
 check "5.5 drafts the retrospective before asking" 'grep -q "Draft the retrospective" <<<"$S55" && grep -q "retrospective-draft.md" <<<"$S55"'
-check "5.5 opens with the assumptions for veto" 'grep "assumptions" <<<"$S55" | grep -q "conventions.md#asking-the-stakeholder"'
 check "a No applies nothing else" 'grep -q "Nothing else is applied" <<<"$S55"'
 check "5.5 sets its own step, so a resume after the ask does not go back to 5.1" \
   'grep -q "status-transition.sh step .workflow/specs/NNN-slug 5.5" <<<"$S55"'
@@ -160,16 +154,10 @@ echo "== assume and log in the step files"
 check "the term gate assumes a clear term and asks an open one" \
   'md_section "$DOMAIN" "Term gates" | grep "Clear:" | grep -q "assume and log"'
 check "the shelf match at 0.2.6 assumes a clear match" 'grep "Shelf match" "$MODULES/discovery.md" | grep -q "assume and log"'
-check "2.1 logs the seams as one Assumed entry before the quiz is sent" \
-  'md_section "$MODULES/task-breakdown.md" "2.1 " | grep "Before you send it, pick each slice.s seam by the \[2.3\]" | grep -q "one \*\*Assumed\*\* entry"'
 check "2.3 asks nothing and logs again only for a seam Phase 1 changed" \
   'md_section "$MODULES/task-breakdown.md" "2.3 " | grep "Do not ask: 2.1 picked the seams" | grep -q "only for a seam Phase 1 changed"'
-check "verification-setup 1.2 logs the seams before its quiz is sent" \
-  'md_section "$MODULES/verification-setup.md" "1.2 " | grep -q "the 2.3 seams logged as assumptions before it is sent"'
 check "a seam that needs an interface change still loops back at 2.3" \
   'md_section "$MODULES/task-breakdown.md" "2.3 " | grep -q "draft --step 2.3"'
-check "the 2.1 quiz carries the seams as assumptions, not a question" \
-  'md_section "$MODULES/task-breakdown.md" "2.1 " | grep -q "the 2.3 seams come only as those assumptions"'
 check "1.4 runs the browser suite through the toolchain, which starts the services, and never asks who starts the build" \
   'md_section "$MODULES/verification-setup.md" "1.4 " | grep "run-toolchain\.sh" | grep -- "--e2e" | grep "services_up" | grep -q "never ask who starts the build"'
 check "1.4 starts no serve command by hand" \
@@ -187,9 +175,6 @@ check "deeper-prompt leaves its questions to the first questioning ask inside th
 check "the first questioning round may launch module-audit before it is sent" \
   'grep "0.3.11" "$MODULES/questioning-loop.md" | grep "Before you send the round" | grep -q "module-audit"'
 check "0.4.6 reuses an early module-audit return" 'grep "0.4.6 Launch" "$MODULES/discovery-impact.md" | grep -q "first questioning round"'
-check "Phase 1 asks the breakdown quiz while the build runs" \
-  'md_section "$MODULES/verification-setup.md" "1.2 " | grep -q "Ask the breakdown quiz while the build runs"'
-check "task breakdown takes the quiz answers logged during Phase 1" 'grep -q "Breakdown quiz" "$MODULES/task-breakdown.md"'
 check "the hitl pause launches the rest of the wave first" \
   'grep "Pause before a .hitl. task" "$MODULES/implementation-waves.md" | grep -q "Launch the wave.s other tasks first"'
 

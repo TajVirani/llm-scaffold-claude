@@ -1,0 +1,1 @@
+tests/lint/assumptions-rule-docs.sh

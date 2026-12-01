@@ -2,7 +2,7 @@
 # File: Helper script (not a hook): derive the implementation waves of one spec from tasks.md, with predicted-file overlaps (2.5).
 # Purpose: Read the tasks.md frontmatter `tasks:` array, find every pair of tasks whose `predicted_files` overlap, turn each overlap into an
 #   implied depends_on edge (later id depends on earlier id) unless the pair is already ordered by depends_on or both tasks list each other
-#   in `parallel_with`, reject cycles and unknown ids, and print the waves, the overlap table and the 2.1 quiz table. Read-only: it never
+#   in `parallel_with`, reject cycles and unknown ids, and print the waves, the overlap table and the 2.1 breakdown table. Read-only: it never
 #   writes tasks.md; the caller copies the implied edges into depends_on (2.5 is the only step that may write tasks.md).
 # Usage:
 #   task-waves.sh --spec-dir .workflow/specs/NNN-slug [--cwd <dir>] [--json]
@@ -33,14 +33,14 @@
 #                      Listed by only one side: warning, and the edge is still added.
 #       implied        otherwise B gets an implied depends_on A. Pairs are processed in id order, so later pairs see earlier implied edges.
 #   - Waves: depends_on [] -> wave 1; otherwise 1 + the highest wave among its dependencies (declared plus implied edges).
-# Text output: "Wave N: T1, T3" lines, a Mermaid graph (implied edges dashed), the overlap table and the 2.1 quiz table
+# Text output: "Wave N: T1, T3" lines, a Mermaid graph (implied edges dashed), the overlap table and the 2.1 breakdown table
 #   (Wave | Task | Size | Mode | Overlaps), then warnings.
 # JSON output: {waves: [{wave, tasks: [ids]}], tasks: [{id, wave, points, mode, depends_on, implied_depends_on, overlaps: [ids]}],
 #   overlaps: [{a, b, matches: [{a_pattern, b_pattern, rule}], resolution: "implied"|"ordered"|"parallel_with"}],
 #   implied_edges: [{task, depends_on}], warnings: [..]}
 # Exit codes: 0 waves derived; 2 invalid graph (cycle, unknown id in depends_on or parallel_with, duplicate id; reason on stderr);
 #   1 usage or environment error (missing jq/yq, not a git repo, missing or unreadable tasks.md).
-# Called by: modules/task-breakdown.md (2.5: derive waves and implied edges; 2.1 quiz table); modules/implementation-waves.md
+# Called by: modules/task-breakdown.md (2.5: derive waves and implied edges; 2.1 breakdown table); modules/implementation-waves.md
 #   (wave loop) then launches those waves, picking each frontier from tasks.md itself rather than calling this script.
 # Notes: Requires jq and mikefarah yq v4. bash 3.2 compatible.
 # Sources: first-party; wave computation (longest path over depends_on) adapted from open-gsd/gsd-core agents/gsd-planner.md "assign_waves"
@@ -197,7 +197,7 @@ jq -r '
     ("| Tasks | Shared predicted files | Rule | Resolution |", "| --- | --- | --- | --- |",
      (.overlaps[] | "| \(.a), \(.b) | \([.matches[] | if .a_pattern == .b_pattern then "`\(.a_pattern)`" else "`\(.a_pattern)` ~ `\(.b_pattern)`" end] | join(", ")) | \([.matches[].rule] | unique | join(", ")) | \(
         if .resolution == "implied" then "implied: \(.b) depends_on \(.a)"
-        elif .resolution == "parallel_with" then "parallel_with (approved; same wave allowed, merged in id order)"
+        elif .resolution == "parallel_with" then "parallel_with (agent-decided; same wave allowed, merged in id order)"
         else "already ordered by depends_on" end) |"))
    end), "",
   "## Tasks by wave", "",

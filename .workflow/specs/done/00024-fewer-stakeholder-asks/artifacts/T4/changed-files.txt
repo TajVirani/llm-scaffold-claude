@@ -1,0 +1,3 @@
+.agents/skills/deeper-prompt/SKILL.md
+tests/README.md
+tests/lint/deeper-prompt-goal-docs.sh

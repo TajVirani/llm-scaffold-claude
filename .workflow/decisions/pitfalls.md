@@ -14,6 +14,12 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Leave files triage gave another rework out of a rework's done check
+- What happened: triage gave the design-log Breakdown shape to T1's rework (F1), but T2's rework was told to clear every `breakdown quiz` match under `.agents/`; `assets/design-log.md` matched, so both parallel reworks renamed the same shape, and the merge of T2 had to keep T1's version (`692bc27`).
+- Where: Phase 4 rework briefs from review triage; `.agents/skills/feature-workflow/assets/design-log.md`
+- Spec: .workflow/specs/done/00024-fewer-stakeholder-asks
+- Prevented by: none yet (retrospective 00024 action item L3)
+
 ## Limit how many task toolchain runs go at once on a loaded machine
 - What happened: four parallel wave-1 tasks each ran a scoped stop-audit toolchain (26 to 32 suites for the three doc tasks, since `--covering-file` pulls in every lint suite that reads a changed step file) while other sessions' harness runs held the load average at 12 to 17; the 600 s stall watchdog stopped T1, T3 and T4 five times, each stop leaving uncommitted edits and an `interrupted` run that needed a resume or an orchestrator rerun, and running in the background and polling did not prevent it.
 - Where: Phase 3 wave 1 (3.3-3.5) stop audits; `.agents/skills/feature-workflow/scripts/run-toolchain.sh` scoped selection

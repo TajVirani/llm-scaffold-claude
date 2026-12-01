@@ -1145,25 +1145,6 @@ module.exports = {
       }
     },
     {
-      "name": "feature-workflow-not-to-standalone-skills",
-      "comment": "Generated from .workflow/rules.md: module feature-workflow may not depend on module standalone-skills",
-      "severity": "error",
-      "from": {
-        "path": "^\\.agents/skills/feature-workflow/.*$"
-      },
-      "to": {
-        "path": [
-          "^\\.agents/skills/deps-update/.*$",
-          "^\\.agents/skills/design-pattern-doc/.*$",
-          "^\\.agents/skills/glab/.*$",
-          "^\\.agents/skills/handoff/.*$",
-          "^\\.agents/skills/pr-quality/.*$",
-          "^\\.agents/skills/visual-change-report/.*$",
-          "^\\.agents/skills/writing-for-agents/.*$"
-        ]
-      }
-    },
-    {
       "name": "feature-workflow-not-to-tests",
       "comment": "Generated from .workflow/rules.md: module feature-workflow may not depend on module tests",
       "severity": "error",

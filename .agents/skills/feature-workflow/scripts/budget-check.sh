@@ -40,7 +40,7 @@
 #   plus `note` when changed files were not counted or the merge-base was missing. A count is over when it is greater than its maximum.
 #   excluded figures not computed in a mode are null (spec_backlog, harness_only and merge_base with --predicted; merge_base on the
 #   fallback). With --predicted, test_files lists the test entries of predicted_files and files is null.
-# Exit codes: 0 within budget; 2 over budget (2.6 returns to the breakdown quiz; 3.15 logs the overrun and carries on);
+# Exit codes: 0 within budget; 2 over budget (2.6 returns to the 2.1 split question; 3.15 logs the overrun and carries on);
 #   1 usage or environment error (missing yq/jq, not a git repo, missing file, malformed budget or test_patterns, unknown
 #   impl_base_revision commit, invalid main_branch).
 # Called by: step files task-breakdown (2.6, --predicted), implementation-waves (3.15) and sign-off (5.4).

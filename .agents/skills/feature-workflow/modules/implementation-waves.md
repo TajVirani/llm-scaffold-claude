@@ -96,7 +96,7 @@ When the first implementation agent of a wave returns, load `modules/implementat
 
 ### 3.16 Merge the wave
 
-When every task of the wave has passed 3.8 (or is blocked), take the passing tasks **in task-id order** (T2 before T3, also for approved `parallel_with` pairs). For each, in the spec checkout on the spec branch:
+When every task of the wave has passed 3.8 (or is blocked), take the passing tasks **in task-id order** (T2 before T3, also for `parallel_with` pairs). For each, in the spec checkout on the spec branch:
 
 1. **Task review.** Read the setting from `.workflow/rules.md` (`pr` when the section or key is absent):
 

@@ -1,0 +1,48 @@
+verdict: fail
+task_id: T5
+work_type: agent-docs
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t5@4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc..HEAD"
+tool_output: .workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T5/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/modules/sign-off.md, .agents/skills/feature-workflow/modules/discovered-work.md, .agents/skills/feature-workflow/assets/report.md"
+    note: "No SKILL.md frontmatter description is added or changed; the diff edits module bodies and a template only."
+  - n: 2
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/modules/sign-off.md"
+    note: "No agent is added or changed by the diff."
+  - n: R1
+    verdict: pass
+    location: ".agents/skills/feature-workflow/assets/report.md:73, .agents/skills/feature-workflow/modules/sign-off.md:55"
+    note: "The only new names are the section heading Assumptions and the grep pattern in sign-off.md, and both say what they hold."
+  - n: R2
+    verdict: pass
+    location: ".agents/skills/feature-workflow/assets/report.md:75"
+    note: "The diff adds no workaround or trade-off; the one new comment gives its reason (the stakeholder reads the section, no question asks them to keep the assumptions)."
+  - n: R3
+    verdict: pass
+    location: ".agents/skills/feature-workflow/assets/report.md:75"
+    note: "The comment explains where the section's lines come from and why no question is asked; it does not restate the bullet template below it."
+  - n: R4
+    verdict: fail
+    location: ".agents/skills/feature-workflow/assets/report.md:75"
+    note: "The new body comment points at the workflow document design-log.md by file name and cites step 5.5; a reader of the template cannot follow either to the thing it means. Fix by naming the log in words and dropping the step number. The header block at lines 1-12 is an interface block and stays as it is."
+    fixes:
+      - location: ".agents/skills/feature-workflow/assets/report.md:75"
+        fix: "replace: <!-- One line per Assumed entry in the spec's design log, in log order. The stakeholder reads this section at sign-off; no question asks them to keep the assumptions. -->"
+  - n: R5
+    verdict: pass
+    location: ".agents/skills/feature-workflow/assets/report.md:75"
+    note: "Plain sentences; Assumed entry is the heading form defined at .agents/skills/feature-workflow/assets/design-log.md:86 (## YYYY-MM-DD Assumed: <question>)."
+read_outside_diff:
+  - ".agents/skills/feature-workflow/assets/design-log.md: confirmed the Assumed entry heading form (line 86) and the stale Sign-off shape (line 233)"
+  - ".agents/skills/feature-workflow/assets/report.md: read the header block (lines 1-12) and the Assumptions section in context"
+not_checked: []
+out_of_scope_noticed:
+  - kind: bug
+    summary: "The Sign-off log shape in assets/design-log.md still asks for an Offered for veto line, and the Assumed entry template still says the next blocking ask offers the assumption for veto; step 6 of sign-off.md no longer logs any offered assumptions."
+    evidence: "design-log.md:233 Offered for veto line in the Sign-off shape, and design-log.md:86 comment The next blocking ask offers it for veto; sign-off.md step 6 lists the logged answers without any assumptions line."
+    blocker_assessment: can-wait
+    reason: "Neither file is changed by this diff; the implementer recorded the file as owned by another task, whose assumptions-rule-docs suite still checks it."
+patched: e4654ccc0144f3ecde5c147d511b5749955aafe6

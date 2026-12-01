@@ -1,0 +1,4 @@
+.agents/skills/feature-workflow/assets/design-log.md
+.agents/skills/feature-workflow/references/conventions.md
+tests/README.md
+tests/lint/assumptions-rule-docs.sh

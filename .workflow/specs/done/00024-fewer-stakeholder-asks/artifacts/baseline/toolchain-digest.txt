@@ -1,0 +1,44 @@
+Toolchain failed for task baseline (1 of 1 commands). Fix these in the same context, then stop again.
+Full output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/baseline/toolchain.txt
+
+[test] tests/run-all.sh --junit test-results/harness.xml exited 1 (failing tests: tests/lint/assumptions-rule-docs.sh tests/lint/breakdown-shown-docs.sh tests/lint/deeper-prompt-goal-docs.sh tests/lint/one-goal-docs.sh tests/lint/signoff-assumptions-docs.sh). Last 40 lines:
+PASS hooks/initiative-write-guards          passed=21   failed=0   skipped=0   xfail=0   19s
+PASS hooks/pre-launch                       passed=21   failed=0   skipped=0   xfail=0   32s
+PASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   31s
+PASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   117s
+PASS hooks/write-guards                     passed=66   failed=0   skipped=0   xfail=0   85s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   7s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   3s
+FAIL lint/assumptions-rule-docs             passed=4    failed=9   skipped=0   xfail=0   1s
+FAIL lint/breakdown-shown-docs              passed=3    failed=10  skipped=0   xfail=0   1s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   3s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   2s
+FAIL lint/deeper-prompt-goal-docs           passed=1    failed=2   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   1s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   8s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   15s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   1s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   7s
+FAIL lint/one-goal-docs                     passed=2    failed=5   skipped=0   xfail=0   1s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   4s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   11s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   21s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   11s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   14s
+FAIL lint/signoff-assumptions-docs          passed=2    failed=6   skipped=0   xfail=0   1s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   3s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   48s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   28s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   0s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   7s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s
+TOTAL passed=5104 failed=32 skipped=0 xfail=0 (94 suites)
+FAILED suites: lint/assumptions-rule-docs lint/breakdown-shown-docs lint/deeper-prompt-goal-docs lint/one-goal-docs lint/signoff-assumptions-docs

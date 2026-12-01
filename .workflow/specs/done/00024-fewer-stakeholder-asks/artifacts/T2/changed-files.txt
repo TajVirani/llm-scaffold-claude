@@ -1,0 +1,7 @@
+.agents/skills/feature-workflow/assets/design-log.md
+.agents/skills/feature-workflow/assets/spec.md
+.agents/skills/feature-workflow/assets/tasks.md
+.agents/skills/feature-workflow/assets/work-backlog.md
+.agents/skills/feature-workflow/modules/discovered-work.md
+.agents/skills/feature-workflow/modules/implementation-waves.md
+.agents/skills/project-setup/assets/docs/rules.md

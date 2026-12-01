@@ -14,7 +14,7 @@ tasks:
     predicted_files: []      # paths or globs the task will create or change, tests included (2.1)
     size: {files: 0, est_lines: 0, points: S}  # predicted; points S | M | L, L is a split signal
     mode: afk                # afk | hitl (needs a human mid-task; the orchestrator pauses before launching it, 3.3)
-    parallel_with: []        # stakeholder-approved overlaps: ids that may share a wave despite overlapping predicted_files
+    parallel_with: []        # ids that may share a wave despite overlapping predicted_files, decided at 2.1 from the overlap and shown with the breakdown
     tests: []                # optional: selectors of the Phase 1 tests this task turns green (2.5); every Phase 1 test belongs to exactly one task
     pr: null                 # task PR/MR URL, set by the orchestrator at 3.16 through set-task; null until then or with task_review local
     issue: null              # the task's tracker issue URL (https), set through set-task at 2.6 / 0.3.20; null with no tracker
@@ -83,12 +83,12 @@ Spec: [spec.md](spec.md) · Data model: [data-model.md](data-model.md) · Task f
 
 ## Waves
 
-<Derived from `depends_on` at 2.5 and shown in the 2.1 quiz. Overlaps: the other tasks whose `predicted_files` intersect this one's, and how each was settled (an edge, or `parallel_with`).>
+<Derived from `depends_on` at 2.5 and shown with the 2.1 breakdown. Overlaps: the other tasks whose `predicted_files` intersect this one's, and how each was settled (an edge, or `parallel_with`).>
 
 | Wave | Task | Title | Size | Mode | Overlaps |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [T1](tasks/T01-<slug>.md) | <title> | S (3 files, ~80 lines) | afk | none |
-| 2 | [T2](tasks/T02-<slug>.md) | <title> | M (8 files, ~250 lines) | hitl | T3: `src/<module>/index.ts`, approved `parallel_with` (merged in id order) |
+| 2 | [T2](tasks/T02-<slug>.md) | <title> | M (8 files, ~250 lines) | hitl | T3: `src/<module>/index.ts`, `parallel_with`, each changes it in separate places (merged in id order) |
 
 ## Dependency graph
 

@@ -1,0 +1,37 @@
+verdict: "pass"
+task_id: "T1"
+work_type: "agent-docs"
+diff: "task worktree s00024_t1, 2d94bdb7e1a26828963b53a864ad9f9495f6049d..HEAD (rework 1, commit 4ba5251)"
+tool_output: ".workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T1/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/assets/design-log.md (changed file; the diff touches no SKILL.md, so no skill description changes)"
+  - n: 2
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/assets/design-log.md (changed file; the diff adds no agent file)"
+  - n: R1
+    verdict: "pass"
+    location: "tests/lint/assumptions-rule-docs.sh:23 (SHOWN_SHAPE), .agents/skills/feature-workflow/assets/design-log.md:95 and :99-100 (Shown heading and fields 'Shown in:' and 'Assumptions:'), .agents/skills/feature-workflow/assets/design-log.md:184 (Breakdown heading)"
+  - n: R2
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/assets/design-log.md:88 (the Assumed comment gives the reason an entry is never edited later: the log is append only and an objection is a new superseding entry)"
+  - n: R3
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/assets/design-log.md:88, :97, :186 (each new comment gives a process rule or reason; none says what the next line does)"
+  - n: R4
+    verdict: "pass"
+    location: "tests/lint/assumptions-rule-docs.sh:1-12 (Suite header block, exempt under R4); tests/lint/assumptions-rule-docs.sh:13-14 (tool directives, exempt); no added body comment in the shell file; .agents/skills/feature-workflow/assets/design-log.md:186 (template comment names step numbers and skill names only, none of the listed R4 classes: no decision ID, no path, no spec or task ID, no URL)"
+  - n: R5
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/assets/design-log.md:88, :97, :186 (plain sentences; 'seam' at :186 is a standard technical term, see not_checked)"
+read_outside_diff:
+  - "tests/lint/assumptions-rule-docs.sh (full file at HEAD): to confirm no body comment was added and the header block is the Suite header"
+  - ".agents/skills/feature-workflow/assets/design-log.md (full file, lines 1-12 and 84-100, 184-190): to read each new comment in its template context"
+  - ".agents/skills/feature-workflow/references/readable-code.md (full): the R1-R5 rules, the Checking breach table, and the header-block exemption under R4"
+  - ".workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T1/toolchain.json and toolchain.txt: to confirm the lint and test keys ran and passed"
+  - "grep of .agents/ for 'seam': to judge whether the term at design-log.md:186 is project shorthand or a standard technical term (used across the workflow as the interface under test; not defined in .workflow/GLOSSARY.md)"
+not_checked:
+  - "design-log.md:186 names step numbers (2.1, 1.2, 2.5) and skill names in a template comment. R4's listed classes (decision or ADR ID, doc or workflow path, spec or task ID, internal URL) do not match them literally, and the pre-diff comment already used the same style, so not failed. Settling it needs a project ruling on whether step numbers count as workflow references under R4."
+  - "design-log.md:186 'The seams are an Assumed entry of their own' is ambiguous about which seams are meant. Not failed as R5 jargon because 'seam' is a standard technical term used across the workflow. A reviewer who wants it plainer could replace it with: 'Where each slice is cut is an Assumed entry of its own.'"
+out_of_scope_noticed: []
