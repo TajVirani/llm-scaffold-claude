@@ -15,3 +15,9 @@ Status values: `proposed` · `approved` · `modified` · `rejected`
 | Id | Target | Proposed text | Why removing it would change agent behaviour | Origin | Status | Decision |
 | --- | --- | --- | --- | --- | --- | --- |
 | P2 | `.workflow/GLOSSARY.md` § Size budget (lines 210 and 218) | replace: "a breakdown predicted over it is offered a split in the breakdown quiz" -> "a breakdown predicted over it is asked about a split when the breakdown is shown"; and "A **Size budget** split agreed in the breakdown quiz" -> "A **Size budget** split agreed when the breakdown is shown" | Without it, the glossary tells agents a breakdown quiz still exists, the ask this spec removed. | F6 (review pass 1) | proposed | |
+
+## Rules
+
+| Id | Target | Proposed text | Why removing it would change agent behaviour | Origin | Status | Decision |
+| --- | --- | --- | --- | --- | --- | --- |
+| P3 | `.workflow/rules.md` § Size budget (line 114) | replace: "offered a split in the breakdown quiz" -> "asked about a split when the breakdown is shown" | Without it, this repo's rules still describe a breakdown quiz, the ask this spec removed. | review-standards RS-4 (F3 family), found again at 5.4 | proposed | |
