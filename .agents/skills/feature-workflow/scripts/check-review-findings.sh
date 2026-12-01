@@ -27,7 +27,7 @@
 #     (a run) or evidence.basis (a quoted rule, spec or lesson line).
 #   - checked, not_checked and not_verifiable, when present, are lists.
 #   - review-targets only: measurements is a list; each row has a non-empty target, a result of pass, fail or not_measurable,
-#     a non-empty measured unless not_measurable, and a non-empty reason when not_measurable.
+#     a non-empty measured unless not_measurable, and a reason that is not empty or blank when not_measurable.
 #     In a preflight file the result is runnable, baseline, depends or not_runnable, measured is needed for runnable and
 #     baseline, and reason for depends and not_runnable.
 # stdout on exit 0, the header line then tab-separated rows:
@@ -94,6 +94,7 @@ def lenses: {
 };
 def text: if . == null then "" else tostring end;
 def filled: (text | length) > 0;
+def has_words: text | test("\\S");
 def one_line: text | gsub("[\t\r\n]+"; " ");
 def cut: one_line | .[0:120];
 def file_lens: (.lens // "") | text;
@@ -174,7 +175,7 @@ def check_measurement($i; $rules):
       (if (.result | one_of($rules.results)) then empty
        else "\($at).result: '\(.result | text)' is not \($rules.results | or_list)" end),
       (if (.result | one_of($rules.needs_reason)) then
-         (if (.reason | filled) then empty else "\($at).reason: missing or empty, required when \(.result)" end)
+         (if (.reason | has_words) then empty else "\($at).reason: missing or empty, required when \(.result)" end)
        elif (.measured | filled) then empty
        else "\($at).measured: missing or empty" end)
     end;
