@@ -24,8 +24,8 @@ tests_added:
 evidence:
   red: "bash <scratchpad>/dm-only.sh (tests/scripts/run-toolchain.sh with only the done_task_merge section) before the change: 'FAIL a done task's failing test is expected in a sibling worktree cut before its merge got=1:fail want=0:expected'; 'FAIL done tasks with no result file, ... got=1:fail:[] want=0:expected:[...]'; 'FAIL the gate excludes ... got=[\"suite.t2_test\"] want=[...t2,t3,t4,t5]'; RESULT passed=6 failed=5. The three preserved cases passed before the change. Fix round: 'FAIL a done task's unreadable result file stops the gate with exit 2, naming the file, instead of excluding its tests'; RESULT passed=11 failed=1."
   green: "same section after the change: RESULT passed=11 failed=0, and 12/12 after the fix round; tests/run-all.sh --suite scripts/run-toolchain: passed=186 failed=0"
-  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00028-done-task-exclusion --task-id T1 --cwd <worktree>: exit 0; test scoped to 46 suites, TOTAL passed=2186 failed=0"
-  toolchain: ".workflow/specs/00028-done-task-exclusion/artifacts/T1/toolchain.txt (pass)"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00028-done-task-exclusion --task-id T1 --cwd <worktree>: exit 0; test scoped to 46 suites, TOTAL passed=2186 failed=0"
+  toolchain: ".workflow/specs/done/00028-done-task-exclusion/artifacts/T1/toolchain.txt (pass)"
 considered_not_built:
   - "Rewording the excluded-set description in implementation-waves.md 3.9, task-breakdown.md, assets/tasks.md and project-setup profiles.md: the task names only the script header, implementation-gates.md and the audit hook header; those other lines stay true on the spec branch, where every done task's head commit is present."
   - "A distinct outcome for a done-but-unmerged task's failures: the design keeps the existing expected outcome."

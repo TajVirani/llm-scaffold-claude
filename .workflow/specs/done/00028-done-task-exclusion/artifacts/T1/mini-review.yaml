@@ -2,7 +2,7 @@ verdict: pass
 task_id: T1
 work_type: shell-scripts
 diff: "worktree .workflow/.worktrees/s00028_t1 at base ab694973ff2c45852c3c09738cb3d48d6feb146e, head 6e05bb4106771153bf5b12193d50165f7470f3e7 (fix round 1, full review)"
-tool_output: ".workflow/specs/00028-done-task-exclusion/artifacts/T1/toolchain.json"
+tool_output: ".workflow/specs/done/00028-done-task-exclusion/artifacts/T1/toolchain.json"
 items:
   - n: 1
     verdict: pass

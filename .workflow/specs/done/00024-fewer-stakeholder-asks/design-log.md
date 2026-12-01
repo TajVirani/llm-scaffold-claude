@@ -166,4 +166,4 @@ Patched directly: F5 (c0ad447)
 - Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
 - Concerns for the retrospective: none
 - Follow-up: none
-Backlog item B1 of 00023-test-purpose-and-surface started as .workflow/specs/00028-done-task-exclusion (5.9)
+Backlog item B1 of 00023-test-purpose-and-surface started as .workflow/specs/done/00028-done-task-exclusion (5.9)

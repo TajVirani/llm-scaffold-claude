@@ -2,6 +2,6 @@
 == lint exit 0
 
 == test: tests/run-all.sh --junit test-results/harness.xml
-(not run: passed on this tree in /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/00028-done-task-exclusion/artifacts/wording-p1/toolchain.txt)
+(not run: passed on this tree in /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/done/00028-done-task-exclusion/artifacts/wording-p1/toolchain.txt)
 == test exit 0
 

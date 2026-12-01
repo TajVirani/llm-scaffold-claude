@@ -4,7 +4,7 @@
   "work_type": "test-harness",
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion",
-  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/00028-done-task-exclusion/artifacts/baseline",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/done/00028-done-task-exclusion/artifacts/baseline",
   "tree": "bec5019d9fed1a18a6735afc3e4f7448d2a4dae1",
   "ran_at": "2026-12-01T02:12:47Z",
   "ran": 1,

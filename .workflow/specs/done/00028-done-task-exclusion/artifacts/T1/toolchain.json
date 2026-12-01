@@ -4,7 +4,7 @@
   "work_type": "shell-scripts",
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/.worktrees/s00028_t1/.workflow/profiles/shell-scripts.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/.worktrees/s00028_t1",
-  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/00028-done-task-exclusion/artifacts/T1",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/specs/done/00028-done-task-exclusion/artifacts/T1",
   "tree": "734d3811c40aa53d499ff02cee6a5b0fca1e417b",
   "ran_at": "2026-12-01T02:33:17Z",
   "ran": 2,

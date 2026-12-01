@@ -17,8 +17,8 @@ findings:
       diff: "+  eq \"a done task's failing test is expected in a sibling worktree cut before its merge\" \"$DM_OUTCOME\" 0:expected   (tests/scripts/run-toolchain.sh:274); +#     expected     every failing test belongs to an excluded task: its id or its classname equals an excluded selector (run-toolchain.sh:73)"
     suggested_fix: "In profiles.md:24 and :27, say 'tasks whose change the tested checkout does not hold' (unfinished, or done but not merged into it) instead of 'unfinished tasks'. Make the same change in the same sweep: project-setup/assets/profiles/TEMPLATE.md:31,37, feature-workflow/assets/tasks.md:41, agents/integration.md:69, and the jq def name `owned_by_unfinished_task` at run-toolchain.sh:676."
 checked:
-  - ".workflow/specs/00028-done-task-exclusion/spec.md (Why, CAP-018, Constraints, Non-goals, Success signal, Assumptions; deferred: [])"
-  - ".workflow/specs/00028-done-task-exclusion/tasks.md (T1, work_type shell-scripts, CAP-018)"
+  - ".workflow/specs/done/00028-done-task-exclusion/spec.md (Why, CAP-018, Constraints, Non-goals, Success signal, Assumptions; deferred: [])"
+  - ".workflow/specs/done/00028-done-task-exclusion/tasks.md (T1, work_type shell-scripts, CAP-018)"
   - "verification-plan.md: none (light path)"
   - "artifacts/T1/implementation.yaml, toolchain.json (pass; lint pass, test scoped 46 suites), mini-review.yaml (pass); artifacts/gate-3.9-w1/toolchain.json (test-harness profile: lint pass over tests/*.sh, full harness 94 suites pass)"
   - "Diff ab69497...52340e3 excluding the spec dir: 5 files (run-toolchain.sh, its suite, task-breakdown suite, implementation-gates.md, post-implementation-audit.sh header); 6 commits"
