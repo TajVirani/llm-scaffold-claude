@@ -1,0 +1,71 @@
+verdict: fail
+task_id: T1
+work_type: shell-scripts
+diff: "worktree .workflow/.worktrees/s00028_t1 at base ab694973ff2c45852c3c09738cb3d48d6feb146e, head adb80bcb0a2213dc6cc40a6d1d43b1d3b9294ddb"
+tool_output: ".workflow/specs/00028-done-task-exclusion/artifacts/T1/toolchain.json"
+items:
+  - n: 1
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:285"
+    note: "cwd_holds_task_head builds the result-file path from $spec_abs/artifacts, with no .workflow/ path spelled in code; the fixture paths in tests/scripts/run-toolchain.sh are allowed by the item."
+  - n: 2
+    verdict: pass
+    location: ".agents/hooks/post-implementation-audit.sh:36"
+    note: "the hook change is header wording only; no hook logic added."
+  - n: 3
+    verdict: fail
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:288"
+    note: "The yq read of a done task's result file is swallowed by a 2>/dev/null then true fallback and turned into exclusion, so a malformed result file silently drops that done task's tests from the spec gate. Probe: a gate run with --exclude-unfinished on a spec checkout fixture (done T1 with a failing suite.t1_test and a malformed head_commit) exits 0 with that test status expected; the same fixture with a valid head_commit exits 1 with status fail. Fix: replace line 288 with a line that dies on a yq failure instead of falling back, then delete the comment on line 287 (the unreadable-file fallback), which describes the swallowing being removed. The missing-file return 1 stays."
+  - n: 4
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:314,288"
+    note: "cwd_holds_task_head runs left of the and-operator in the loop, so set -e is suspended inside it; every command in it handles its own failure, and its only die exits 2 regardless."
+  - n: 5
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:151"
+    note: "no new exit code: die exits 2, which the Exit block already documents as the config or environment error code."
+  - n: 6
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+    note: "no new sibling path is added; the diff only reads the existing result file under the spec folder."
+  - n: 7
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:1-10"
+    note: "the header keeps its helper shape; Triggers/inputs now names the result file read, which the item allows."
+  - n: 8
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:285,tests/scripts/run-toolchain.sh:780"
+    note: "no new file; both edited files keep the [ ] test syntax their existing lines use, and the new lines match it."
+  - n: 9
+    verdict: fail
+    location: "tests/scripts/run-toolchain.sh:780"
+    note: "The new function done_task_merge has no usage line. Insert above it: # done_task_merge : run the done-task scenarios in a fixture repository and check which of their failing tests the toolchain expects or fails. (The older section functions carry no such line, but they are not new, so they are not part of this item.)"
+  - n: R1
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:285,tests/scripts/run-toolchain.sh:780"
+    note: "names say what they hold: result_file, head, rc, done_with_tests, done_id, done_tests, write_result_file, dm_stub, run_dm, dm_detail, T1_HEAD. DM and its DM_ prefix abbreviate the section name done_task_merge; not generic, so not a breach."
+  - n: R2
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:287,tests/scripts/run-toolchain.sh:781"
+    note: "the reasons are given: the fixture commit (done tasks' tests run only where their head commit is in history) and the unreadable-file fallback, which item 3 removes."
+  - n: R3
+    verdict: pass
+    location: "tests/scripts/run-toolchain.sh:781,tests/scripts/run-toolchain.sh:496"
+    note: "no added comment restates the next line; the usage lines name the function and its arguments and the rest give reasons."
+  - n: R4
+    verdict: tool-covered
+    location: ".agents/skills/feature-workflow/scripts/check-comments.sh"
+    note: "covered by the lint key's comment lint over the changed shell files; no added comment points at a docs path or an internal URL."
+  - n: R5
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:282"
+    note: "comments use plain words; Phase 1 is defined in the same file's header (Test scoping), so it is not undefined shorthand."
+read_outside_diff:
+  - ".workflow/profiles/shell-scripts.md: checklist items, test syntax and the usage-line rule"
+  - ".agents/skills/feature-workflow/references/readable-code.md: R1 to R5 and the Checking section"
+  - ".agents/lib/workflow-paths.sh: the header rule that scripts build .workflow/ paths from WF_* variables"
+  - "tests/scripts/run-toolchain.sh: existing section functions such as junit_outcomes carry no usage line, so item 9 is judged on new functions only"
+  - "probe: scratch worktree at adb80bcb0a2213dc6cc40a6d1d43b1d3b9294ddb with a two-task fixture repo, removed before return; the malformed-result-file run exited 0 with the test expected, the valid-result-file control exited 1 with the test failed"
+not_checked:
+  - "whether an unresolvable head_commit in the spec checkout (a commit the repository does not hold) silently excludes a done task's tests in the gate; the header documents this as intended, so it is not judged here. Settling it needs a gate run with such a head_commit."
+out_of_scope_noticed: []

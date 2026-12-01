@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Done-task exclusion follows the branch"
-    status: in-progress
+    status: done
     capability: CAP-018
     depends_on: []
     touches_core: false
