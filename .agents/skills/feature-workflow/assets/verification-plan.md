@@ -41,7 +41,7 @@ Spec: [spec.md](spec.md)
 
 ## Targets
 
-<!-- 1.1. Baseline and Depends on come from the 1.1 preflight (artifacts/targets-preflight/review-targets.yaml). Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
+<!-- 1.1. Baseline and Depends on come from the 1.1 preflight. Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
 
 | Target | Kind | Threshold | How measured (exact command) | Source of the threshold | Baseline | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
