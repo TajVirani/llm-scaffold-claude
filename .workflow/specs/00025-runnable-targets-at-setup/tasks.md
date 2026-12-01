@@ -6,7 +6,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "resolve-launch.sh: --requirements output and the Agent-tool payload check"
     file: tasks/T01-preflight-launch-header.md
@@ -24,7 +24,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "check-review-findings.sh <file> on inline YAML fixtures"
     file: tasks/T02-preflight-result-checked.md
@@ -42,7 +42,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "agents"
     seam: "doc lint over .agents/agents/review-targets.md"
     file: tasks/T03-review-targets-knows-preflight.md
@@ -60,7 +60,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "doc lint over the step files and the Targets template"
     file: tasks/T04-preflight-step-template-and-wave-check.md

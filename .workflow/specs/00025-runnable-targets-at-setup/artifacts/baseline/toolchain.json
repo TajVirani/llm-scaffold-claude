@@ -1,0 +1,68 @@
+{
+  "status": "fail",
+  "task_id": "baseline",
+  "work_type": "test-harness",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/profiles/test-harness.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/baseline",
+  "tree": "0e8b119e6d4244b90831b9dda93d78fd8d17cfcf",
+  "ran_at": "2026-12-01T12:56:11Z",
+  "ran": 1,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "skipped by caller"
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "skipped by caller"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "skipped by caller"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "skipped by caller"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
+      "status": "fail",
+      "exit_code": 1,
+      "reason": "failing tests: tests/scripts/check-review-findings.sh tests/scripts/resolve-launch.sh tests/lint/review-targets-preflight-docs.sh tests/lint/target-preflight-docs.sh",
+      "tests": {
+        "ran": 96,
+        "failed": [
+          "tests/scripts/check-review-findings.sh",
+          "tests/scripts/resolve-launch.sh",
+          "tests/lint/review-targets-preflight-docs.sh",
+          "tests/lint/target-preflight-docs.sh"
+        ],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": "Toolchain failed for task baseline (1 of 1 commands). Fix these in the same context, then stop again.\nFull output: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/baseline/toolchain.txt\n\n[test] tests/run-all.sh --junit test-results/harness.xml exited 1 (failing tests: tests/scripts/check-review-findings.sh tests/scripts/resolve-launch.sh tests/lint/review-targets-preflight-docs.sh tests/lint/target-preflight-docs.sh). Last 40 lines:\nPASS hooks/session-start-initiatives        passed=30   failed=0   skipped=0   xfail=0   35s\nPASS hooks/worktree-guard                   passed=250  failed=0   skipped=0   xfail=0   114s\nPASS hooks/write-guards                     passed=66   failed=0   skipped=0   xfail=0   92s\nPASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   7s\nPASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   2s\nPASS lint/assumptions-rule-docs             passed=16   failed=0   skipped=0   xfail=0   1s\nPASS lint/breakdown-shown-docs              passed=13   failed=0   skipped=0   xfail=0   1s\nPASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   2s\nPASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s\nPASS lint/deeper-prompt-goal-docs           passed=5    failed=0   skipped=0   xfail=0   0s\nPASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   2s\nPASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   8s\nPASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s\nPASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s\nPASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   12s\nPASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   2s\nPASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   8s\nPASS lint/one-goal-docs                     passed=7    failed=0   skipped=0   xfail=0   1s\nPASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   5s\nPASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   11s\nPASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   27s\nFAIL lint/review-targets-preflight-docs     passed=1    failed=12  skipped=0   xfail=0   1s\nPASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   11s\nPASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   18s\nPASS lint/signoff-assumptions-docs          passed=8    failed=0   skipped=0   xfail=0   1s\nPASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   3s\nPASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   3s\nPASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   0s\nPASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   51s\nPASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   26s\nPASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s\nFAIL lint/target-preflight-docs             passed=1    failed=6   skipped=0   xfail=0   0s\nPASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   0s\nPASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   0s\nPASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   1s\nPASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   10s\nPASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   6s\nPASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   1s\nTOTAL passed=5154 failed=23 skipped=0 xfail=0 (96 suites)\nFAILED suites: scripts/check-review-findings scripts/resolve-launch lint/review-targets-preflight-docs lint/target-preflight-docs\n"
+}
