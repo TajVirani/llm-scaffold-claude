@@ -369,3 +369,14 @@ Facts looked up instead of asked: none.
 
 - 3.9 after wave 2: 5245 passed, 0 failed (100 suites), artifacts/gate-3.9-w2.
 - The 5.6 loop back starts a new review cycle at pass 1; the first cycle's pass files moved to artifacts/review/cycle-1/pass-1/ so the new pass-1 does not overwrite them (the triage rows above still name the old paths).
+
+## 2026-12-01 Triage, review pass 1 (cycle 2)
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F4 | RE-1 | The project-setup docs and the README name the target preflight at 1.1 only, not its 3.16 rerun, against End state "names 3.16 beside 1.1". | `.agents/skills/project-setup/modules/profiles.md:25`, `assets/docs/rules.md:82`, `assets/profiles/TEMPLATE.md:34`, `assets/profiles/examples/e2e-browser.md:103`, `README.md:39` | low | The lines as merged (grep shows no 3.16); a project author still learns the one thing to act on (`serve` must work before feature code exists), so wording only. | patch (applied directly: low wording-only) |
+
+Failed lenses: none
+Gaps: no live target preflight has run yet (end-state, not_verifiable; settled by the first real 1.1 preflight on a later spec); load budget as a number is the targets lens's row (Load budget kept: pass); the targets lens ran its lint rows without sourcing isolation.env (as in cycle 1; the rows read no isolation value).
+Outcome: clean, to sign-off
+- Patched directly: F4 (15b54c3)
