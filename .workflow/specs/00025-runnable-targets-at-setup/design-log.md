@@ -174,3 +174,15 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 - Phase 1 changed the breakdown: T3 also updates tests/README.md; T4 needs no review-triage.md change, so it is S (4 files, about 100 lines). Each task owns one Phase 1 suite: T1 scripts/resolve-launch, T2 scripts/check-review-findings, T3 lint/review-targets-preflight-docs, T4 lint/target-preflight-docs.
 - task-waves.sh: one wave, no overlaps, no warnings. budget-check.sh --predicted: 4 of 10 tasks, 9 of 30 files; within. Tracker: skipped, no tracker.
 - Proposal for 5.3: a glossary term "Target preflight" (review-targets run at 1.1 with mode: preflight).
+
+## 2026-12-01 Discovered work: blank reason in review pass files
+
+- Found by: profile-mini-review of T2 (artifacts/T2/mini-review-r1.yaml, out_of_scope_noticed), origin node 3.7.
+- Problem: T2 made check-review-findings.sh refuse a whitespace-only `reason` on every measurement row, review pass files included; T2's task file says a review pass file keeps its current rules.
+- Evidence: a pass-1 review-targets.yaml with one not_measurable row whose reason is three spaces gives rc=0 at c61e04b and rc=1 ("measurements[0].reason: missing or empty, required when not_measurable") at c750b10; check-review-findings.sh:178.
+- Ruling: current work. T2 limits the whitespace check to the preflight file in a 3.8 fix round.
+- The underlying gap (a review pass file accepts a whitespace-only reason on a not_measurable row, at the baseline too) is out of scope: to ask (out of scope). Recommendation: keep for later, as a work-backlog item; it predates this spec and changes how review pass files are judged.
+
+## 2026-12-01 Merge route
+
+task_review is pr, but open-task-pr.sh printed `skipped: gh not installed` for T1; task PRs are skipped and tasks merge locally into the spec branch, as in 00022.

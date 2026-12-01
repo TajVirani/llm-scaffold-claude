@@ -1,0 +1,41 @@
+status: done
+summary: "review-targets.md now has a Preflight section: launched with mode: preflight at 1.1 (and again at 3.16) it checks each Targets row's prerequisites, inputs and output format, reads a baseline, marks rows whose Depends on is not built yet, and writes artifacts/targets-preflight/review-targets.yaml with results runnable, baseline, depends or not_runnable, writing no findings and fixing nothing. In both modes the lens starts services itself through rules-setting.sh services_up before serving; the stale claim that the 3.9 gate already started them, and the rule to start no service, are gone. tests/lint/review-escalation-docs.sh (check, header) and its tests/README.md row describe the new rule, and lint/review-targets-preflight-docs gains five negative and edge checks on the preflight's limits (Phase 1 JRN-004 cases unchanged)."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t3"
+branch: "task/00025-runnable-targets-at-setup/T03-review-targets-knows-preflight"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "53a58bc3c151d77cabdec7a0bc85ae596ba08182"
+files_changed:
+  - ".agents/agents/review-targets.md"
+  - "tests/lint/review-escalation-docs.sh"
+  - "tests/lint/review-targets-preflight-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/review-escalation-docs.sh", test: "review-targets starts its services itself through rules-setting.sh services_up", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-docs.sh", test: "the preflight writes no findings", kind: negative, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-docs.sh", test: "the preflight gives no pass or fail result and compares nothing with a threshold", kind: negative, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-docs.sh", test: "a services_up failure or a build that is not ready makes the remaining rows not_runnable with the reason", kind: negative, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-docs.sh", test: "the preflight never fails the spec and grades nothing", kind: negative, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-docs.sh", test: "a task line that names targets checks only those rows and copies the others unchanged", kind: edge, purpose: changed}
+evidence:
+  red: "tests/run-all.sh --suite lint/review-targets-preflight-docs at base c61e04b: passed=1 failed=12 (every JRN-004 check FAIL, e.g. 'FAIL JRN-004 review-targets has a preflight section'). The rewritten escalation check needs '**Start the services yourself.**', absent from the base file (grep -c printed 0); the old check went red once the agent text changed: 'FAIL review-targets takes its services from services_up and starts none itself'. The five new preflight checks, run in a scratch script against the base review-targets.md (git show c61e04b:...): all five FAIL; against a copy of head with result: fail, findings: [x], 'only those rows' removed and the not_runnable outcome replaced: four FAIL (the never-fails-the-spec check is unaffected by those edits, as expected)."
+  green: "tests/run-all.sh --suite lint/review-targets-preflight-docs: passed=18 failed=0. tests/run-all.sh --suite lint/review-escalation-docs: passed=88 failed=0. The services_up snippet in the agent text was run as written in a scratch folder: exit 0 with this repo's empty setting, and with a set command it ran with WF_PORT_OFFSET loaded ('up on 100')."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T3 --cwd <worktree>: exit 0, status pass; lint pass, test (scoped) pass, 41 ran, 0 failed"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "a second launch-header example block with mode: preflight: one sentence under the existing example names the added line, keeping a single header example"
+  - "re-checking only the existing file's depends rows at 3.16 without being told: the 1.1 fix loop also relaunches with a file present, so the rows to re-check come from the task line; with no names every row is checked"
+  - "stopping services after the run: services_down runs only when the spec worktree is removed, and services_up is required to be safe to run again"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "the diff adds or changes no skill description; only the review-targets agent description changed"}
+  - {item: 2, verdict: not-applicable, note: "no new agent; review-targets keeps its shape, and its changed description still leads with 'Phase 4 review lens (workflow step 4.3)'"}
+  - {item: R1, verdict: pass, note: "names say their job: PREFLIGHT holds the Preflight section (review-targets-preflight-docs.sh), the snippet's 'up' holds the services_up command, services-up.log"}
+  - {item: R2, verdict: pass, note: "the doc says why services are started every time (a reused toolchain run starts none) and why they are left running (stopped at worktree removal)"}
+  - {item: R3, verdict: pass, note: "changed comments are the suite headers of review-escalation-docs.sh:10-11 and review-targets-preflight-docs.sh:6-9, which state what each suite covers, as the header convention asks"}
+  - {item: R4, verdict: pass, note: "no body comment names a decision, task or workflow path; check-comments.sh exit 0"}
+  - {item: R5, verdict: pass, note: "plain wording; step numbers are the workflow's own, used across the existing file"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over .agents/agents/review-targets.md, tests/lint/review-escalation-docs.sh, tests/lint/review-targets-preflight-docs.sh, tests/README.md: exit 0, no lines listed"}

@@ -1,0 +1,43 @@
+status: done
+summary: "check-review-findings.sh now recognises review-targets.yaml in a targets-preflight directory as the target preflight file: it needs no pass number, accepts runnable, baseline, depends and not_runnable, needs a reason for depends and not_runnable (a reason made only of spaces counts as missing, for pass files too), and prints 'pass: preflight' in its header. Review pass files keep their rules and their exact message, and a file in targets-preflight under another name still needs a pass number. The services_up description in rules-setting.sh names the review-targets lens and its 1.1 preflight; three new cases in tests/scripts/check-review-findings.sh cover a blank reason, a missing status and another file name."
+task_id: "T2"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t2"
+branch: "task/00025-runnable-targets-at-setup/T02-preflight-result-checked"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "c750b10a0713d7f26f55ea836a5ca73b1d4d1496"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/check-review-findings.sh"
+  - ".agents/skills/feature-workflow/scripts/rules-setting.sh"
+  - "tests/scripts/check-review-findings.sh"
+tests_added:
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: a depends row whose reason is only spaces, exit 1 with one line naming measurements[2].reason", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: a file with no status is refused on status alone", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: only review-targets.yaml in targets-preflight is the preflight file; another name still needs a pass number", kind: edge, purpose: preserved}
+evidence:
+  red: "tests/run-all.sh --suite scripts/check-review-findings at base: 'FAIL JRN-003 preflight: a valid file, exit 0 (got=1 want=0)' and the depends, not_runnable and unknown-result cases failed with 'rc=1: pass: no pass field and the file is not in a pass-<n> directory' (passed=135 failed=4). Blank reason, before the fix: 'FAIL preflight: a depends row whose reason is only spaces ... rc=0: lens: review-targets  pass: preflight ...'. No status, base checker on the fixture: 8 lines starting 'pass: no pass field ...' then 'status: '' is not done or blocked', not the single status line. Other name (preserved): base checker prints 'pass: no pass field and the file is not in a pass-<n> directory', rc=1, same as after."
+  green: "tests/run-all.sh --suite scripts/check-review-findings: PASS passed=142 failed=0"
+  suite: "bash <spec>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T2 --cwd <worktree>: status pass; lint exit 0; scoped test 7 suites, TOTAL passed=549 failed=0"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T2/toolchain.txt (pass)"
+considered_not_built:
+  - "Treating blank values as empty in every field (location, claim, measured): only the measurements reason was changed, because it is the field this task adds rules for; widening the shared filled helper changes pass-file findings outside the task."
+  - "Refusing a pass field inside a preflight file: no contract asks for it; a pass field there is still validated as a positive integer."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "No new .workflow/ path built in code; the preflight check matches the directory name targets-preflight only (check-review-findings.sh path_preflight); the test fixture builds its own paths."}
+  - {item: 2, verdict: not-applicable, note: "No hook changed."}
+  - {item: 3, verdict: pass, note: "Both jq calls keep their || die (check-review-findings.sh end of file); path_preflight has no failing path."}
+  - {item: 4, verdict: pass, note: "path_preflight runs in a command substitution with no || caller; jq calls carry their own || die."}
+  - {item: 5, verdict: not-applicable, note: "No exit code added or changed."}
+  - {item: 6, verdict: not-applicable, note: "No sibling path resolution changed."}
+  - {item: 7, verdict: pass, note: "Helper header keeps Purpose/Usage/Exit/Sources shape; Preflight paragraph, blank-reason rule and Called by line added in check-review-findings.sh header; Suite header Covers line extended."}
+  - {item: 8, verdict: pass, note: "Edited files keep [[ ]] as before; no new files."}
+  - {item: 9, verdict: pass, note: "path_preflight has its '# path_preflight FILE : ...' line; no shellcheck directive added."}
+  - {item: R1, verdict: pass, note: "Names say their purpose: path_preflight, measurement_rules, needs_reason, or_list, has_words; test names state the behaviour."}
+  - {item: R2, verdict: pass, note: "No workaround added."}
+  - {item: R3, verdict: pass, note: "The one body comment above measurement_rules defines its two fields rather than restating code."}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key; no doc path or URL added in a comment."}
+  - {item: R5, verdict: pass, note: "Comments use plain words; step numbers follow the existing header style."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh on all three changed files exits 0."}

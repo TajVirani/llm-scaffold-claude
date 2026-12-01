@@ -1,0 +1,43 @@
+verdict: "fail"
+task_id: "T3"
+work_type: "agent-docs"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t3@c61e04b0474f7cba342765e83c75f06fc56717fd..HEAD"
+tool_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T3/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: ".agents/agents/review-targets.md"
+    note: "The diff changes an agent description, not a skill description; no skill file is added or changed."
+  - n: 2
+    verdict: "not-applicable"
+    location: ".agents/agents/review-targets.md:3"
+    note: "No new agent; review-targets already exists and is changed in place."
+  - n: "R1"
+    verdict: "fail"
+    location: ".agents/agents/review-targets.md:46"
+    note: "The snippet variable 'up' holds the services_up command text, but the name reads as a word ('up'), so the reader must trace the line to learn what it holds."
+    fixes:
+      - location: ".agents/agents/review-targets.md:46"
+        fix: "rename up to services_cmd"
+  - n: "R2"
+    verdict: "pass"
+    location: ".agents/agents/review-targets.md:43,49"
+    note: ""
+  - n: "R3"
+    verdict: "pass"
+    location: "tests/lint/review-escalation-docs.sh:10-11, tests/lint/review-targets-preflight-docs.sh:6-9"
+    note: "The only added comments are suite header lines describing coverage; no body comment restates the next line."
+  - n: "R4"
+    verdict: "pass"
+    location: "tests/lint/review-targets-preflight-docs.sh:6-9, tests/lint/review-escalation-docs.sh:10-11"
+    note: "No body comment names a decision, task id or workflow path; the header names JRN-004, which the suite header convention allows."
+  - n: "R5"
+    verdict: "pass"
+    location: ".agents/agents/review-targets.md:43,49"
+    note: "Added prose is plain; services_up is the project setting named in the Services row at line 33."
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: the R1 to R5 rules and the Checking section"
+  - ".agents/agents/review-targets.md: full file, to read the Preflight section and the services snippet in context"
+not_checked: []
+out_of_scope_noticed: []
+patched: 53a58bc3c151d77cabdec7a0bc85ae596ba08182

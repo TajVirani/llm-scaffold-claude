@@ -2,7 +2,7 @@
 tasks:
   - id: T1
     title: "Preflight launch header"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
@@ -20,7 +20,7 @@ tasks:
     issue: null
   - id: T2
     title: "Preflight result file checked"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
@@ -38,7 +38,7 @@ tasks:
     issue: null
   - id: T3
     title: "review-targets knows preflight"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
@@ -56,7 +56,7 @@ tasks:
     issue: null
   - id: T4
     title: "1.1 preflight step, Targets columns and 3.16 check"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false

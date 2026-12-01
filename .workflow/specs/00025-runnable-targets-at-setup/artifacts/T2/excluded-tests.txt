@@ -1,0 +1,3 @@
+tests/scripts/resolve-launch.sh
+tests/lint/review-targets-preflight-docs.sh
+tests/lint/target-preflight-docs.sh

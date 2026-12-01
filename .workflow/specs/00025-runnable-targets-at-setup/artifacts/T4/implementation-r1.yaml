@@ -1,0 +1,42 @@
+status: done
+summary: "Verification setup 1.1 step 3 now launches review-targets with mode: preflight and checks the result file with check-review-findings.sh. It fills Baseline (a numeric threshold's measured value, or n/a for a pass condition) and Depends on from each row's result. A not_runnable row or a status: blocked file gets one fix and rerun, then the row's reason. It never blocks the spec. The Targets template has Baseline and Depends on columns, 2.5 adds 'run the preflight for target <row>' to the supplying task, and 3.16 relaunches the preflight naming the rows whose Depends on now exists. lint/target-preflight-docs gained four own checks (never blocks, blocks nowhere, no reuse at 4.3, 2.5 names the row by Depends on). implementation-waves.md is 28,938 bytes, below its 28,987 baseline."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4"
+branch: "task/00025-runnable-targets-at-setup/T04-preflight-step-template-and-wave-check"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "c8af9cbbc8821ff61d4f2677b35f99c990e127b0"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/assets/verification-plan.md"
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/modules/task-breakdown.md"
+  - "tests/lint/target-preflight-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 says a preflight never blocks the spec", kind: negative, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 blocks the spec nowhere", kind: negative, purpose: preserved}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 and 3.16 never let review reuse the preflight result", kind: negative, purpose: preserved}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "2.5 names the target row by its Depends on, never by a task id", kind: edge, purpose: changed}
+evidence:
+  red: "Phase 1 suite at base c61e04b: tests/run-all.sh --suite lint/target-preflight-docs passed=1 failed=6 (all JRN-001 and JRN-005 checks FAIL). New checks run on the base step files (taken with git show c61e04b into the scratchpad and run through the same has_line expressions): never-blocks exit 1 and 2.5-row exit 1 (red, changed); blocks-nowhere exit 0 and no-reuse exit 0 (pass at base, preserved)."
+  green: "tests/run-all.sh --suite lint/target-preflight-docs: passed=11 failed=0; lint/workflow-load-size: passed=14 failed=0; lint/stakeholder-asks-docs: passed=89 failed=0 (run in the foreground at 909f45f's tree)"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T4 --cwd <worktree>: the first round passed (lint pass; scoped test, 36 suites, passed=1260 failed=0). This round's run was in the background and was killed by SIGTERM before it finished. It was not run again here: the stop audit re-runs it."
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T4/toolchain.txt (fail: the last run was stopped by SIGTERM, not a test failure; the stop audit re-runs it)"
+considered_not_built:
+  - "a 3.16 stop when a dependent target fails its first check: the spec says a preflight never blocks the spec, so 3.16 fills rows the same way 1.1 does"
+  - "editing review-targets.md's Inputs line to list the new columns: that file belongs to the agents module and T3"
+  - "a launching.md task-name row for the preflight: T1 owns it"
+  - "a check that review-triage.md never reads targets-preflight: the gate asked for 1.1 and 3.16 only"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed; only module, asset and test bodies"}
+  - {item: 2, verdict: not-applicable, note: "no new agent definition"}
+  - {item: R1, verdict: pass, note: "tests/lint/target-preflight-docs.sh: BREAKDOWN_25 names the 2.5 section, like SETUP_11 and MERGE_316"}
+  - {item: R2, verdict: not-applicable, note: "no workaround or trade-off added in code"}
+  - {item: R3, verdict: pass, note: "the only comment change is the suite's Covers header, which names what the suite checks"}
+  - {item: R4, verdict: pass, note: "the Covers header names step numbers and no decision id or workflow path; check-comments.sh exit 0"}
+  - {item: R5, verdict: pass, note: "check names and step text use plain words and existing workflow terms; no new glossary term"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over tests/lint/target-preflight-docs.sh and tests/README.md: exit 0; the markdown step files are skipped by it"}

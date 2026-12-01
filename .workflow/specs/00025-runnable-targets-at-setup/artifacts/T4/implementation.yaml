@@ -1,0 +1,42 @@
+status: done
+summary: "Merged spec/00025-runnable-targets-at-setup (T1, T2, T3) into the T4 branch. The tests/README.md conflict is resolved so T3's rows and the T4 lint/target-preflight-docs row both survive; the resolved file differs from the spec branch only in the T4 row. The coordinator's R4 patch on assets/verification-plan.md is kept. 1.1 step 3, the Targets columns, the 2.5 criterion and the 3.16 relaunch naming dependent rows are unchanged from the previous round and agree with T3's merged review-targets.md (task line, baseline and runnable meaning, status: blocked)."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4"
+branch: "task/00025-runnable-targets-at-setup/T04-preflight-step-template-and-wave-check"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "d8384857bceff86031a6cd7c64a4318786d02a8f"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/assets/verification-plan.md"
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/modules/task-breakdown.md"
+  - "tests/lint/target-preflight-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 says a preflight never blocks the spec", kind: negative, purpose: changed}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 blocks the spec nowhere", kind: negative, purpose: preserved}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 and 3.16 never let review reuse the preflight result", kind: negative, purpose: preserved}
+  - {file: "tests/lint/target-preflight-docs.sh", test: "2.5 names the target row by its Depends on, never by a task id", kind: edge, purpose: changed}
+evidence:
+  red: "Phase 1 suite at base c61e04b: tests/run-all.sh --suite lint/target-preflight-docs passed=1 failed=6 (all JRN-001 and JRN-005 checks FAIL). New checks run on the base step files (taken with git show c61e04b into the scratchpad and run through the same has_line expressions): never-blocks exit 1 and 2.5-row exit 1 (red, changed); blocks-nowhere exit 0 and no-reuse exit 0 (pass at base, preserved)."
+  green: "After the merge, at d838485, run in the foreground: tests/run-all.sh --suite lint/target-preflight-docs passed=11 failed=0; lint/workflow-load-size passed=14 failed=0; lint/stakeholder-asks-docs passed=89 failed=0"
+  suite: "run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T4 --cwd <worktree>: passed in round 1 (lint pass; scoped test, 36 suites, passed=1260 failed=0). Not run in this round: the coordinator asked for the three suites above, in the foreground only, and the stop audit re-runs the toolchain."
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T4/toolchain.txt (fail: from the earlier background run stopped by SIGTERM; the stop audit re-runs it)"
+considered_not_built:
+  - "a 3.16 stop when a dependent target fails its first check: the spec says a preflight never blocks the spec, so 3.16 fills rows the same way 1.1 does"
+  - "editing review-targets.md's Inputs line to list the new columns: that file belongs to the agents module and T3"
+  - "a launching.md task-name row for the preflight: T1 owns it"
+  - "a check that review-triage.md never reads targets-preflight: the gate asked for 1.1 and 3.16 only"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed; only module, asset and test bodies"}
+  - {item: 2, verdict: not-applicable, note: "no new agent definition"}
+  - {item: R1, verdict: pass, note: "tests/lint/target-preflight-docs.sh: BREAKDOWN_25 names the 2.5 section, like SETUP_11 and MERGE_316"}
+  - {item: R2, verdict: not-applicable, note: "no workaround or trade-off added in code"}
+  - {item: R3, verdict: pass, note: "the only comment change is the suite's Covers header, which names what the suite checks"}
+  - {item: R4, verdict: fixed, note: "the coordinator removed the file path from the Targets template comment in assets/verification-plan.md (c8af9cb); kept through the merge"}
+  - {item: R5, verdict: pass, note: "check names and step text use plain words and existing workflow terms; no new glossary term"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over tests/lint/target-preflight-docs.sh and tests/README.md: exit 0; the markdown step files are skipped by it"}

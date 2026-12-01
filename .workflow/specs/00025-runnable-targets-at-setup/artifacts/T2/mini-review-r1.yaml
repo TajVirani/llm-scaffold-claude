@@ -1,0 +1,59 @@
+verdict: pass
+task_id: T2
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t2@c61e04b0474f7cba342765e83c75f06fc56717fd..HEAD
+tool_output: .workflow/specs/00025-runnable-targets-at-setup/artifacts/T2/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77-84 (no code in the diff the item applies to; path_preflight builds no .workflow path and matches only the basename targets-preflight and review-targets.yaml)
+  - n: 2
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (a helper script; the diff touches no hook)
+  - n: 3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:78-84 (path_preflight has no failing command), :229 and :235 (both jq calls keep their die)
+  - n: 4
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:227 (preflight is assigned from path_preflight, which cannot fail; no caller adds a || to it)
+  - n: 5
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (no exit code added or changed; the Exit line in the header is unchanged)
+  - n: 6
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (the diff adds no sibling path resolution)
+  - n: 7
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:1-45 (header keeps the File, Purpose, Usage, Exit, Called by, Notes and Sources shape; the added Preflight paragraph names no decision ID)
+  - n: 8
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:78-84 (path_preflight uses [[ ]]), tests/scripts/check-review-findings.sh:292 and :317 (the test file keeps its existing mixed [ ] and [[ ]] syntax); no new file
+  - n: 9
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77 (path_preflight has its function line; no shellcheck directive added)
+  - n: R1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:78 path_preflight, :97 has_words, :105 or_list, :166 measurement_rules, :170 check_measurement with $rules (the rule set for the row, named for what it holds)
+  - n: R2
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:166-168 (no workaround added; the preflight rules are a plain branch on $preflight)
+  - n: R3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:165 (the one body comment above measurement_rules names the two keys and says why needs_reason rows must give a reason; it does not restate the if-branch below it)
+  - n: R4
+    verdict: tool-covered
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77 and :9-11 (body comment and header)
+    note: covered by the lint key, check-comments.sh (lint passed in toolchain.json); no docs/ path or URL is added in a changed comment, and the .workflow/ paths added are in the header block, which R4 allows
+  - n: R5
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:10-11 (the verification setup (1.1) pointer uses the same step-number style as rules-setting.sh:31 modules/verification-setup.md (1.1); no undefined project shorthand)
+read_outside_diff:
+  - '.workflow/specs/00025-runnable-targets-at-setup/tasks/T02-preflight-result-checked.md: the acceptance text that a review pass file keeps its current rules'
+  - '.agents/skills/feature-workflow/scripts/check-review-findings.sh at c61e04b via git show: the base checker, to run the blank-reason probe'
+not_checked: []
+out_of_scope_noticed:
+  - kind: scope-expansion
+    summary: The blank-reason rule now applies to review pass files too. A not_measurable row with a reason of only spaces, which passed before, is now refused, although the task file says a review pass file keeps its current rules.
+    evidence: 'Probe with a pass-1 review-targets.yaml whose one measurement has result not_measurable and reason of three spaces. At c61e04b, check-review-findings.sh prints the header line lens review-targets pass 1 and the table, rc=0. At c750b10, it prints measurements[0].reason: missing or empty, required when not_measurable, rc=1. The changed rule is at check-review-findings.sh:178, which uses has_words; the base used filled. Fixture at scratchpad probe/pass-1/review-targets.yaml.'
+    blocker_assessment: blocks-this-task
+    reason: The line is one this diff changes, and it changes a rule the task says pass files keep. The orchestrator should either keep the blank check for preflight files only, or accept the change and reword the task's preserved-rules line; it is not a checklist failure, so the verdict stays pass.

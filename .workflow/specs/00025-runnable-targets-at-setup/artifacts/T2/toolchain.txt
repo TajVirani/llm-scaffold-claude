@@ -1,0 +1,43 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/check-review-findings
+== scripts/initiative-conversion
+== scripts/initiative-merge
+== scripts/task-breakdown
+== scripts/worktree-setup
+== lint/review-escalation-docs
+== lint/shared-tracker-logic
+
+== summary
+PASS scripts/check-review-findings          passed=143  failed=0   skipped=0   xfail=0   61s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   22s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   63s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   104s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   88s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   38s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   34s
+TOTAL passed=550 failed=0 skipped=0 xfail=0 (7 suites)
+== test exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/check-review-findings
+== scripts/initiative-conversion
+== scripts/initiative-merge
+== scripts/task-breakdown
+== scripts/worktree-setup
+== lint/review-escalation-docs
+== lint/shared-tracker-logic
+
+== summary
+PASS scripts/check-review-findings          passed=143  failed=0   skipped=0   xfail=0   22s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   12s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   44s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   184s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   108s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   10s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   8s
+TOTAL passed=550 failed=0 skipped=0 xfail=0 (7 suites)
+== test exit 0
+
