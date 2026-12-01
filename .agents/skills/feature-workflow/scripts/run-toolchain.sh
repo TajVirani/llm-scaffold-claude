@@ -673,12 +673,12 @@ classify_test_run() {
   test_detail=$(jq -c --arg excluded "$excl_list" --arg phase1 "$phase1_list" --arg baseline "$(read_baseline_ids)" "$named_by_def"'
     def listed: split("\n") | map(select(. != ""));
     ($excluded | listed) as $owned | ($phase1 | listed) as $phase1_selectors | ($baseline | listed) as $known
-    | def owned_by_unfinished_task: named_by($owned);
+    | def owned_by_excluded_task: named_by($owned);
       def failing_at_base: .id as $id | (named_by($phase1_selectors) | not) and any($known[]; . == $id);
       {ran,
-       failed: [.failing[] | select((owned_by_unfinished_task | not) and (failing_at_base | not)) | .id],
-       expected: [.failing[] | select(owned_by_unfinished_task) | .id],
-       baseline: [.failing[] | select((owned_by_unfinished_task | not) and failing_at_base) | .id]}' <<<"$report_json") \
+       failed: [.failing[] | select((owned_by_excluded_task | not) and (failing_at_base | not)) | .id],
+       expected: [.failing[] | select(owned_by_excluded_task) | .id],
+       baseline: [.failing[] | select((owned_by_excluded_task | not) and failing_at_base) | .id]}' <<<"$report_json") \
     || die "cannot classify the test report $report_path"
   test_status=$(jq -r --argjson rc "$rc" '
     if .ran == 0 then "empty"
