@@ -150,7 +150,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: [T6]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "agents"
     seam: "doc lint over the review-targets Preflight section"
     file: tasks/T09-preflight-services-failure-route.md
