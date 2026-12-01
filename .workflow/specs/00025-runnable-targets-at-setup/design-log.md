@@ -431,3 +431,8 @@ No data-model change. No second module audit: the part is one sentence in a file
 - Data changes: none.
 - Testable objectives: one new End state line and JRN-010.
 - Phase 1 and breakdown (second 5.6 change request): lint/preflight-services-route-docs merged (05eb41c), 1.4 red on assertions; T9 added, blocked by T6; task-waves exit 0, no warnings; validator true; tracker skipped.
+
+## 2026-12-01 Review cycle 3
+
+- 3.9 after wave 3: 5248 passed, 0 failed (101 suites), artifacts/gate-3.9-w3.
+- Cycle 2's pass files moved to artifacts/review/cycle-2/pass-1/.
