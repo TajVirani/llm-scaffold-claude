@@ -43,7 +43,7 @@ The project turns these values into its ports, so `serve`, `serve_ready` and the
 **Start the services yourself.** The services the build and the measurement commands need come from the project's `services_up` setting. A toolchain run that reuses an earlier result starts none, so never count on them being up: start them now, before step 1, with the isolation values loaded so they use this spec's ports and names:
 
 ```bash
-bash -c 'up=$(bash .agents/skills/feature-workflow/scripts/rules-setting.sh services_up --cwd "$PWD") || exit 1; [ -z "$up" ] && exit 0; . "$1"; bash -c "$up"' _ "$OUT/isolation.env" > "$OUT/services-up.log" 2>&1; echo "exit: $?" >> "$OUT/services-up.log"
+bash -c 'services_cmd=$(bash .agents/skills/feature-workflow/scripts/rules-setting.sh services_up --cwd "$PWD") || exit 1; [ -z "$services_cmd" ] && exit 0; . "$1"; bash -c "$services_cmd"' _ "$OUT/isolation.env" > "$OUT/services-up.log" 2>&1; echo "exit: $?" >> "$OUT/services-up.log"
 ```
 
 An empty setting starts nothing. The command is safe to run when the services are already up. Leave them running: they stop when the spec worktree is removed at sign-off. A non-zero exit: start no build, set `status: blocked` with `blocked_reason: "services_up failed; see <OUT>/services-up.log"`, and go to step 6. A build that starts but cannot reach a service is a `blocked` result with what `serve-<k>.log` shows.
