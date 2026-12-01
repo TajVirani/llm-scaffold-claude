@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness/.workflow/profiles/test-harness.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-test-harness",
-  "tree": "0e8b119e6d4244b90831b9dda93d78fd8d17cfcf",
-  "ran_at": "2026-12-01T12:52:59Z",
+  "tree": "44064e9d5eb3ff407cfeec142583e3f2b08dc8a5",
+  "ran_at": "2026-12-01T20:36:45Z",
   "ran": 1,
   "results": [
     {
@@ -46,6 +46,6 @@
   ],
   "digest": "",
   "reused_from": "phase-1-test-harness",
-  "reused_tree": "0e8b119e6d4244b90831b9dda93d78fd8d17cfcf",
-  "reused_at": "2026-12-01T12:52:59Z"
+  "reused_tree": "44064e9d5eb3ff407cfeec142583e3f2b08dc8a5",
+  "reused_at": "2026-12-01T20:36:45Z"
 }

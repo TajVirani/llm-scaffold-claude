@@ -20,3 +20,14 @@
 - lint/review-targets-preflight-docs: 12 failed (JRN-004), each a missing or still-present string; 1 passed (shellcheck).
 - Only the doc suites changed in round 2; the scripts/resolve-launch and scripts/check-review-findings results above stand.
 - Pass.
+
+## Fold-in suites after the 5.6 change request (1.4, third run)
+
+- Build: spec branch after the 1.2 merge of be03e27 (the fold-in suites only), in scratch worktree s00025_known_bad.
+- Command: `tests/run-all.sh -v --suite lint/preflight-depends-docs --suite lint/review-targets-preflight-steps-docs --suite lint/preflight-mentions-docs --suite lint/setup-preflight-docs --suite lint/target-preflight-docs --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness-r3.xml`, exit 1. Output: `harness-r3.txt`, `harness-r3.xml`.
+- lint/preflight-depends-docs: 11 failed (JRN-006, JRN-007, JRN-008 3.16 and 2.5 parts), each a missing or still-present phrase; 1 passed (shellcheck).
+- lint/review-targets-preflight-steps-docs: 4 failed (JRN-006, JRN-008 agent parts); 1 passed (shellcheck).
+- lint/preflight-mentions-docs: 7 failed (JRN-009 feature-workflow part); 1 passed (shellcheck).
+- lint/setup-preflight-docs: 7 failed (JRN-009 project-setup and README part); 1 passed (shellcheck).
+- lint/target-preflight-docs (its old 2.5 check removed): 11 passed, as a preserved suite must.
+- No failure is a setup error. Pass.

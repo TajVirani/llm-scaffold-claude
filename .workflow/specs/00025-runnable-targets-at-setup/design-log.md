@@ -338,3 +338,28 @@ Facts looked up instead of asked: none.
 - System impact: codebase-map.md has the 5.6 module audit; the five stale extracts are replaced by what the code says.
 - Data changes: data-model.md classifies the Targets row (Baseline, Depends on) and the report row.
 - Testable objectives: four new End state lines, each with a journey (JRN-006 to JRN-009).
+
+## 2026-12-01 Phase 1 re-entry (5.6 change request)
+
+- 1.1: baseline_revision and the four Targets rows kept; no new target (the load-budget row covers the 3.16 edit).
+- 1.2: one new suite per new task, because a suite owned by a done task cannot hold red tests without failing the 3.9 gate: lint/preflight-depends-docs (feature-workflow step files and assets), lint/review-targets-preflight-steps-docs (agent), lint/preflight-mentions-docs (feature-workflow scripts and references), lint/setup-preflight-docs (project-setup and README). The 2.5 pin in lint/target-preflight-docs (the old "run the preflight for target" wording) is dropped there and re-expressed in lint/preflight-depends-docs.
+
+## 2026-12-01 Assumed: interfaces under test (5.6 change request)
+
+- Step: 2.3 (drafted at 1.2)
+- Question: Which seam does each new slice's tests drive?
+- Answer taken: a doc lint over the files each slice changes (lint/preflight-depends-docs for T5, lint/review-targets-preflight-steps-docs for T6, lint/preflight-mentions-docs for T7, lint/setup-preflight-docs for T8). Each catches the required phrases and the removed wording; it misses whether an agent follows the text, as the first pass's doc lints did.
+- Why safe to assume: every fix in the change request is a doc or comment edit; the existing seams already prove the code paths.
+
+## 2026-12-01 Breakdown (5.6 change request)
+
+- Shown in: the 1.2 update, beside the harness build
+- Slices:
+  - T5 Depends on, Baseline in the report, 3.16 header and 2.5 wording (feature-workflow, agent-docs): `modules/verification-setup.md` 1.1 step 2, the `depends` bullet and the 1.2 rerun; `assets/verification-plan.md` comment, rule line and Depends on list; `modules/sign-off.md` 5.4 and `assets/report.md` Baseline column (and Command in the copy list); `modules/implementation-waves.md` 3.16 header within the load budget; `modules/task-breakdown.md` 2.5 criterion. JRN-006, JRN-007, JRN-008. Blocked by none. M: 6 files, about 80 lines; one slice because D4 and D5 and the 3.16 and 2.5 fixes are one path through the step files the main session reads.
+  - T6 review-targets Preflight steps (agents, agent-docs): Preflight steps told apart from Method steps, no Baseline read, `depends` keeps the command, inputs table. JRN-006, JRN-008 (agent parts). Blocked by none. S: 1 file, about 30 lines; the agents module is its own owner.
+  - T7 Preflight named in scripts and references (feature-workflow, shell-scripts): `scripts/rules-setting.sh`, `scripts/resolve-launch.sh` `when`, `scripts/check-review-findings.sh`, `scripts/run-toolchain.sh:127`, `references/launching.md`. JRN-009 (feature-workflow part). Blocked by none. S: 5 files, about 20 lines; shell-scripts work type apart from T5's step files.
+  - T8 Preflight named in project-setup and README (project-setup, agent-docs): `project-setup/modules/profiles.md`, `assets/profiles/TEMPLATE.md`, `assets/profiles/examples/e2e-browser.md`, `modules/files.md`, `assets/docs/rules.md`, `README.md`. JRN-009 (rest). Blocked by none. M by file count (6 files, about 15 mechanical lines); README has no owning module and goes with the other setup docs.
+  - No edges: the four touch different files; the phrases each must carry are fixed by the change request and the Phase 1 suites.
+- Waves: wave 2: T5, T6, T7, T8. No predicted-file overlap with each other; `tests/README.md` is not predicted by any task (Phase 1 adds the rows).
+- hitl tasks: none
+- Size: within the project defaults: 8 tasks, about 18 non-test files predicted
