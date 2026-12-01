@@ -1,0 +1,52 @@
+status: done
+summary: "run-toolchain.sh now adds a done task's Phase 1 tests to the excluded set when its result file's head_commit is not an ancestor of the --cwd HEAD, or no head commit is recorded or resolvable, so a sibling worktree cut before the merge reports those failures as expected and counts them once it merges the spec branch. The spec checkout's gate still runs every merged done task's tests. Wording in the script header, implementation-gates.md 3.5 and the post-implementation-audit.sh header follows; existing fixtures with done tasks (tests/scripts/run-toolchain.sh, tests/scripts/task-breakdown.sh, outside the predicted files) now give those tasks a result file holding the fixture's commit, with their assertions unchanged. Fix round: a done task's result file yq cannot read now stops the run with exit 2 instead of silently excluding its tests."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00028-done-task-exclusion/.workflow/.worktrees/s00028_t1"
+branch: "task/00028-done-task-exclusion/T01-done-task-exclusion"
+base_commit: "ab694973ff2c45852c3c09738cb3d48d6feb146e"
+head_commit: "6e05bb4106771153bf5b12193d50165f7470f3e7"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+  - ".agents/skills/feature-workflow/modules/implementation-gates.md"
+  - ".agents/hooks/post-implementation-audit.sh"
+  - "tests/scripts/run-toolchain.sh"
+  - "tests/scripts/task-breakdown.sh"
+tests_added:
+  - {file: "tests/scripts/run-toolchain.sh", test: "a done task's failing test is expected in a sibling worktree cut before its merge", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/run-toolchain.sh", test: "the sibling worktree's run lists the done task's failing test as expected", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/run-toolchain.sh", test: "the sibling worktree's selection excludes the unmerged done task's selector", kind: behaviour, purpose: changed}
+  - {file: "tests/scripts/run-toolchain.sh", test: "once the sibling branch holds the done task's merge, its failing test fails the run", kind: behaviour, purpose: preserved}
+  - {file: "tests/scripts/run-toolchain.sh", test: "the merged sibling's run counts the done task's failing test as failed", kind: behaviour, purpose: preserved}
+  - {file: "tests/scripts/run-toolchain.sh", test: "done tasks with no result file, an unknown head commit or no head commit keep their failing tests expected", kind: edge, purpose: changed}
+  - {file: "tests/scripts/run-toolchain.sh", test: "the spec checkout's gate runs a merged done task's tests, so its failing test fails the gate", kind: behaviour, purpose: preserved}
+  - {file: "tests/scripts/run-toolchain.sh", test: "the gate excludes the unfinished task and the done tasks with no usable head commit, not the merged one", kind: edge, purpose: changed}
+  - {file: "tests/scripts/run-toolchain.sh", test: "a done task's unreadable result file stops the gate with exit 2, naming the file, instead of excluding its tests", kind: negative, purpose: changed}
+evidence:
+  red: "bash <scratchpad>/dm-only.sh (tests/scripts/run-toolchain.sh with only the done_task_merge section) before the change: 'FAIL a done task's failing test is expected in a sibling worktree cut before its merge got=1:fail want=0:expected'; 'FAIL done tasks with no result file, ... got=1:fail:[] want=0:expected:[...]'; 'FAIL the gate excludes ... got=[\"suite.t2_test\"] want=[...t2,t3,t4,t5]'; RESULT passed=6 failed=5. The three preserved cases passed before the change. Fix round: 'FAIL a done task's unreadable result file stops the gate with exit 2, naming the file, instead of excluding its tests'; RESULT passed=11 failed=1."
+  green: "same section after the change: RESULT passed=11 failed=0, and 12/12 after the fix round; tests/run-all.sh --suite scripts/run-toolchain: passed=186 failed=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00028-done-task-exclusion --task-id T1 --cwd <worktree>: exit 0; test scoped to 46 suites, TOTAL passed=2186 failed=0"
+  toolchain: ".workflow/specs/done/00028-done-task-exclusion/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "Rewording the excluded-set description in implementation-waves.md 3.9, task-breakdown.md, assets/tasks.md and project-setup profiles.md: the task names only the script header, implementation-gates.md and the audit hook header; those other lines stay true on the spec branch, where every done task's head commit is present."
+  - "A distinct outcome for a done-but-unmerged task's failures: the design keeps the existing expected outcome."
+  - "A shared result-file fixture helper in tests/lib/common.sh: a change there would make every suite cover this task; each fixture writes its two-line result file inline."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: pass, note: "run-toolchain.sh cwd_holds_task_head builds the result-file path from $spec_abs/artifacts, as evidence_dir does; no .workflow/ path spelled in code"}
+  - {item: 2, verdict: pass, note: "post-implementation-audit.sh changes only its header wording"}
+  - {item: 3, verdict: fixed, note: "run-toolchain.sh cwd_holds_task_head: a yq failure on an existing result file now reaches die (exit 2, documented in # Exit:) instead of falling back to exclusion; the fallback comment is gone; a missing file still returns 1"}
+  - {item: 4, verdict: pass, note: "cwd_holds_task_head is called left of && in the loop; every command in it handles its own failure (return 1, rc capture, die)"}
+  - {item: 5, verdict: pass, note: "no new exit code; the new die paths use the documented 2 for config and environment errors"}
+  - {item: 6, verdict: not-applicable, note: "no new sibling path"}
+  - {item: 7, verdict: pass, note: "run-toolchain.sh header keeps its helper shape; Triggers/inputs now names the result file read"}
+  - {item: 8, verdict: pass, note: "no new file; edited files keep their [ ] test syntax"}
+  - {item: 9, verdict: fixed, note: "added the usage line above done_task_merge in tests/scripts/run-toolchain.sh; cwd_holds_task_head, write_result_file, dm_stub, run_dm and dm_detail already had one"}
+  - {item: R1, verdict: pass, note: "names say what they hold: cwd_holds_task_head, done_with_tests, done_tests, result_file, DM_T1/DM_T2 worktrees"}
+  - {item: R2, verdict: pass, note: "the fixture result files carry their reason"}
+  - {item: R3, verdict: pass, note: "no added comment restates the next line"}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh (clean over all changed files); no comment points at another document"}
+  - {item: R5, verdict: pass, note: "comments use plain words (head commit, result file, sibling task branch)"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the five changed files exits 0"}

@@ -34,6 +34,7 @@ implementation:
     - '2026-11-30 (claude opus, spec 00020-backlog-after-sign-off): T10 ran its toolchain in the background, said it would wait, and stalled until the 600 s watchdog stopped it, killing the run; resumed with an instruction to run its suites in the foreground, it finished. T8 and T9 ran their checks in the foreground and finished. No alias change.'
     - '2026-11-30 (claude opus, spec 00023-test-purpose-and-surface): six launches (Phase 1 build, T1 to T4, T3 rework), all finishing; the 600 s stall watchdog stopped T1 once and T3 and T4 twice each under load averages of 12 to 17, and 3 resumes finished them; T3 reported the stale e2e-browser example and evidence-hook header as discovered work (F2, F5) and its rework found the stale settings-template line; T3 and T4 returned blocked with an exact diagnosis of the done-task exclusion gap instead of changing the T2 suite; T1 labelled one preserved test `changed` (F7). No alias change.'
     - '2026-11-30 (claude opus, spec 00024-fewer-stakeholder-asks): ten launches (Phase 1 build, T1 to T5, T1 to T4 rework), all finishing, with no profile-wrong or blocked return; T2 returned done with its scoped run failing only on T4''s and T5''s suites and named the exclusion gap as the cause; T1 and T2 listed the stale quiz wording they left for other owners in considered_not_built (later F1 and F3); T2''s rework went past its patch list and renamed T1''s design-log shape, saying so (L3); the T1 and T2 rework agents backgrounded their toolchains and were stopped by the stall watchdog twice each (L2); three self_review R4 passes were mini-review R4 fails (L6). No alias change.'
+    - '2026-12-01 (claude opus, spec 00028-done-task-exclusion): one launch plus one fix round, no profile-wrong or blocked; round 1 swallowed a yq failure behind a fallback and missed a usage line, and the fix round added an exit-2 test; it updated done-task fixtures outside the predicted files and said so, and listed the stale wording it left in considered_not_built, which became F1. No alias change.'
 integration:
   tier: strong
   claude: opus
@@ -66,6 +67,7 @@ profile-mini-review:
     - '2026-11-30 (claude haiku, spec 00020-backlog-after-sign-off): six result files failed check-task-result.sh across the spec (missing `location`: T1, T2 rework, T6, T9; unquoted `: ` breaking the YAML: T7 rework, T8); one resume fixed each; the T10 brief named both rules and its file passed first time; three reviews marked every item not applicable (T2 rework, T7, T10). No alias change.'
     - '2026-11-30 (claude haiku, spec 00023-test-purpose-and-surface): five reviews (T1, T2, T3, T3 rework, T4), all pass, and every file passed check-task-result.sh the first time, after shape faults in 009, 00015, 00018 and 00022 and once the 00018 location rule had landed (`6fe8b8f`); none of the review findings F1 to F5 sat in a reviewed diff. No alias change.'
     - '2026-11-30 (claude haiku, spec 00024-fewer-stakeholder-asks): nine reviews, three fails, all R4 on comments that point at a file or path, each with replacement text the orchestrator applied without a fix round (e44fde5, e4654cc, 8037872); the T2 rework review spotted the stale task-waves.sh and budget-check.sh headers outside its diff and why the implementer''s check missed them (F5); four reviews ran before the task''s toolchain.json existed, read toolchain.txt instead and said so in not_checked. No alias change.'
+    - '2026-12-01 (claude haiku, spec 00028-done-task-exclusion): two reviews; round 1 failed two items with a scratch-worktree probe reproducing the swallowed yq failure and exact fix text, round 2 passed; one not_checked line wrongly said the toolchain record predated the fix round. No alias change.'
 research:
   tier: strong
   claude: opus
@@ -81,6 +83,8 @@ review-combined:
   claude: opus
   codex: gpt-6-sol
   why: Does the end-state, standards and lessons reviews in one launch and runs probes to prove each finding, where a wrong call costs a rework loop; uses the strongest model, like review-end-state and review-standards.
+  observations:
+    - '2026-12-01 (claude opus, spec 00028-done-task-exclusion): first use in this repo; one finding (RC-1, matched to RL-003, graded high and set low at triage) whose fix sweep named the jq def that became F2; it proved the bash 3.2 constraint with a /bin/bash 3.2.57 run. No alias change.'
 review-end-state:
   tier: strong
   claude: opus

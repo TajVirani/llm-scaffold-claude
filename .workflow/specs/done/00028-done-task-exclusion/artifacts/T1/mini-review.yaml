@@ -1,0 +1,71 @@
+verdict: pass
+task_id: T1
+work_type: shell-scripts
+diff: "worktree .workflow/.worktrees/s00028_t1 at base ab694973ff2c45852c3c09738cb3d48d6feb146e, head 6e05bb4106771153bf5b12193d50165f7470f3e7 (fix round 1, full review)"
+tool_output: ".workflow/specs/done/00028-done-task-exclusion/artifacts/T1/toolchain.json"
+items:
+  - n: 1
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:287"
+    note: "The done task's result path is built from $spec_abs/artifacts/<id>/implementation.yaml; no .workflow/ path is spelled in code. The only .workflow/ path added is in the header block (line 6), and the fixture paths in tests/scripts/run-toolchain.sh:781-790 are allowed."
+  - n: 2
+    verdict: pass
+    location: ".agents/hooks/post-implementation-audit.sh:36"
+    note: "The hook change is header wording only; no hook logic is added."
+  - n: 3
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:287,282-283"
+    note: "Fix round 1 applied: line 287 ends with '|| die' on the yq read, and the 2>/dev/null fallback that swallowed the failure is gone. The remaining 'return 1' branches are the documented no-result-file, no-head_commit and unknown-commit cases, not error swallowing. Probe: bash tests/scripts/run-toolchain.sh at 6e05bb4 printed 'ok a done task's unreadable result file stops the gate with exit 2, naming the file' and RESULT passed=186 failed=0."
+  - n: 4
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:313,309-310,314-315"
+    note: "cwd_holds_task_head is called left of '&&', so set -e is suspended inside it; its own commands carry '|| return 1' or '|| die' (lines 285-287, 290-297). The command substitutions on lines 309 and 314 carry their own '|| die'."
+  - n: 5
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:151,141-142"
+    note: "No new exit code: die exits 2, and the Exit block (lines 141-142) already lists the new unreadable-result-file case under 2."
+  - n: 6
+    verdict: not-applicable
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh"
+    note: "No new sibling path is added; the diff only reads the existing result file under the spec folder."
+  - n: 7
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:1-12"
+    note: "The header keeps the helper shape; Triggers/inputs (line 6) names the result file read, which the item allows."
+  - n: 8
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:287,tests/scripts/run-toolchain.sh:781"
+    note: "No new file. The edited files keep their existing syntax: [ ] tests in run-toolchain.sh and in the test file, and the new lines match it."
+  - n: 9
+    verdict: pass
+    location: "tests/scripts/run-toolchain.sh:780,.agents/skills/feature-workflow/scripts/run-toolchain.sh:282"
+    note: "Fix round 1 applied: line 780 is now the usage line '# done_task_merge : run the done-task scenarios ...' above the new function. The nested new functions (write_result_file, dm_stub, run_dm, dm_detail) and cwd_holds_task_head (run-toolchain.sh:282) carry their usage lines too."
+  - n: R1
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:285-293,tests/scripts/run-toolchain.sh:780-800"
+    note: "Names say what they hold: result_file, rc, done_with_tests, done_id, done_tests, write_result_file, dm_stub, run_dm, dm_detail, DM_SPEC. 'head' (run-toolchain.sh:285) holds a head commit SHA and sits next to HEAD on line 292; it is short but is not in the generic list, and the function name and the head_commit key carry its meaning, so it is not a breach."
+  - n: R2
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:282-283,308,tests/scripts/run-toolchain.sh:496-497"
+    note: "The new comments give reasons: a sibling branch cut before a merge must not judge the merged sibling's tests, and a fixture needs a recorded head commit to count as done."
+  - n: R3
+    verdict: pass
+    location: "tests/scripts/run-toolchain.sh:496-497,tests/scripts/run-toolchain.sh:780,.agents/skills/feature-workflow/scripts/run-toolchain.sh:282-283"
+    note: "No added comment restates the next line; the usage lines name the function and its arguments, and the rest give reasons."
+  - n: R4
+    verdict: tool-covered
+    location: ".agents/skills/feature-workflow/scripts/check-comments.sh"
+    note: "Covered by the lint key's comment lint (check-comments.sh over the changed shell files). No added comment points at a docs/ path or an internal URL; the header-block path on run-toolchain.sh:6 is a header, which R4 allows."
+  - n: R5
+    verdict: pass
+    location: ".agents/skills/feature-workflow/scripts/run-toolchain.sh:282-283,tests/scripts/run-toolchain.sh:28-31"
+    note: "Plain words. 'Phase 1' is defined in run-toolchain.sh's header (Test scoping), and the test file already uses it, so it is not undefined shorthand."
+read_outside_diff:
+  - ".workflow/profiles/shell-scripts.md: checklist items and test syntax (via the launch prompt; not re-read)"
+  - ".agents/skills/feature-workflow/references/readable-code.md: R1 to R5 and the Checking section"
+  - ".agents/skills/feature-workflow/scripts/run-toolchain.sh:151: die definition, exit 2"
+  - "scratch worktree at 6e05bb4106771153bf5b12193d50165f7470f3e7 (s00028_scratch_mini_review_t1): ran tests/scripts/run-toolchain.sh once, 186 passed, 0 failed; removed before return"
+not_checked:
+  - "toolchain.json records tree 734d3811 and ran before this fix round, so its test key does not cover HEAD 6e05bb4; the scratch run above does. Settling it needs the orchestrator's re-run of the task's test key at HEAD."
+  - "cwd_holds_task_head reads head_commit with select(tag == '!!str'), so a non-string value (for example a bare number) counts as no head_commit and excludes the done task's tests. Settling it needs a gate run with head_commit: 123 in a result file."
+out_of_scope_noticed: []
