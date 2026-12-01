@@ -3,6 +3,7 @@
 # Purpose: Execute the commands in the profile's Toolchain YAML block (command keys lint, typecheck, format, boundary, test, e2e, plus the optional test_scoped) against the task diff in the task's worktree, and save the output as evidence.
 #   The test result says exactly what ran: which tests were selected, and (with a JUnit report) how many ran and which failed.
 # Triggers/inputs: Args = --spec-dir .workflow/specs/NNN-slug, --task-id <id>, --cwd <task worktree>. Reads work_type from tasks.md, .workflow/profiles/<work-type>.md Toolchain block (via mikefarah yq v4), boundary config under .workflow/tools/boundaries/,
+#   each done task's result file .workflow/specs/NNN-slug/artifacts/<id>/implementation.yaml (its head_commit, see Test scoping),
 #   with --reuse the earlier records at .workflow/specs/NNN-slug/artifacts/*/toolchain.json, and the baseline list at
 #   .workflow/specs/NNN-slug/artifacts/baseline/test-failures.txt when it exists.
 # Outputs/handoff: Tool output saved to .workflow/specs/NNN-slug/artifacts/<task-id>/toolchain.txt; exit 0 = clean (orchestrator launches profile-mini-review), non-zero = failures printed for the implementer, so the stop is blocked until they are fixed.
@@ -23,7 +24,8 @@
 #   --skip       skip one command key (repeatable; valid: lint, typecheck, format, boundary, test, e2e; anything else exits 2). The key appears in
 #                results as status skipped, reason "skipped by caller". Used for Phase 1 stop audits, which skip `test` because new tests are red by design.
 #   --exclude-unfinished  scope `test` for a gate run whose --task-id is not a task record (e.g. the 3.9 harness gate, `--task-id gate-3.9-w2`):
-#                exclude the Phase 1 tests of every task whose status is not done (see Test scoping). A task-record --task-id scopes automatically.
+#                exclude the Phase 1 tests of every task not done, and of every done task whose change --cwd does not hold (see Test scoping).
+#                A task-record --task-id scopes automatically.
 #   --reuse      before running anything, look for an earlier passing record of the same checkout content and test selection (see Reuse); on a hit
 #                copy it and run nothing, otherwise run only the keys no earlier record passed with the same command. `test` and `e2e` are also
 #                not run when a passing record's tree differs from this one only in paths the profile declares inert (see Reuse across trees).
@@ -33,9 +35,13 @@
 #   --tail       lines of output kept per failing command in the digest (default 40).
 # Test scoping (Phase 1 tests are red by design until the task that owns them is merged):
 #   Each tasks.md record may list `tests: [<selector>...]`, the Phase 1 tests it turns green (paths, ids or name patterns the profile's runner
-#   understands; assigned at 2.5). When --task-id names a record, the excluded set is the `tests` of every OTHER record whose status is not
-#   done (pending, in-progress, blocked, split-out); with --exclude-unfinished it is the `tests` of every record not done. So the gate judges
-#   this task's own tests, the tests of merged (done) tasks and every pre-existing test (regressions since impl_base_revision) together.
+#   understands; assigned at 2.5). When --task-id names a record, the excluded set is the `tests` of every OTHER record whose change the
+#   checkout at --cwd does not hold; with --exclude-unfinished it is the same over every record. A record's change is missing when its status
+#   is not done (pending, in-progress, blocked, split-out), or when it is done but its head commit (`head_commit` in
+#   <spec-dir>/artifacts/<id>/implementation.yaml, the result file) is not an ancestor of --cwd's HEAD: no result file, no head_commit in it,
+#   or a commit the repository cannot resolve counts as not an ancestor; a result file yq cannot read exits 2. So a task branch cut before a sibling's merge does not judge that
+#   sibling's tests, and the gate judges this task's own tests, the tests of done tasks merged into --cwd and every pre-existing test
+#   (regressions since impl_base_revision) together. In the spec checkout, which holds every merge, every done task's tests run.
 #   Changed files: in an agent worktree (--cwd is not the spec checkout, its HEAD is not the spec branch spec/<NNN-slug> and that branch
 #   exists), the changed set is every file that differs from the merge-base of HEAD and the spec branch, uncommitted and untracked files
 #   included, so the profile's `test_scoped` can run only the suites that cover them. In the spec checkout (a gate, sign-off) the set is
@@ -49,7 +55,7 @@
 #       WF_TASK_ID, WF_IMPL_BASE (spec.md impl_base_revision, "" when unset)
 #     e.g. vitest: test_scoped: "npx vitest run --coverage $(for t in $WF_EXCLUDE_TESTS; do printf -- '--exclude %s ' \"$t\"; done)"
 #   - Any of them present and no `test_scoped` key: `test` runs unchanged on the whole suite. Without `test_report` a failing test then
-#     fails the run, red Phase 1 tests of unfinished tasks included; with `test_report` those failures are told apart (see Test outcomes).
+#     fails the run, red Phase 1 tests of excluded tasks included; with `test_report` those failures are told apart (see Test outcomes).
 #   toolchain.json results for test carry `scoped` (true when test_scoped ran), `own` and `excluded` (selector counts) when scoping applied,
 #   and `changed` (the changed-file count) when the changed set was computed.
 #   The record's `selection` holds what was selected: {own, excluded, changed: sorted selector and path lists, scoped: whether test_scoped
@@ -64,10 +70,10 @@
 #     fail         a failing test (a testcase with a failure or error element) that is neither expected nor baseline, or a
 #                  nonzero exit with no failing test in the report                                                            fails the run
 #     baseline     every failing test is expected or listed in the baseline list, and at least one is in the baseline list  passes
-#     expected     every failing test belongs to an unfinished task: its id or its classname equals an excluded selector     passes
+#     expected     every failing test belongs to an excluded task: its id or its classname equals an excluded selector       passes
 #     pass         exit 0 and no failing test                                                                                 passes
 #   A failing test that any task record's `tests` names (by id or classname; this task's own, a done task's or an unfinished one's)
-#   is never baseline, even when the baseline list holds it: it is expected when its task is unfinished and excluded, otherwise fail.
+#   is never baseline, even when the baseline list holds it: it is expected when its task is excluded, otherwise fail.
 #   A test id is classname.name, or name alone when the testcase has no classname. The result then carries `tests`: {ran, failed,
 #   expected, baseline}, the count of tests that ran and the failing ids in each group; `failed` holds only the ones that count. A result
 #   that fails the run without a readable report carries a `reason`. The tests that fail but are not counted are named in `digest`.
@@ -133,7 +139,7 @@
 #   empty or interrupted (services_up included), the run was stopped by INT or TERM, the link check refused --cwd (no JSON), or
 #   --reuse-check found no hit;
 #   2 usage or config error, including --cwd outside a git repository, --cwd with no isolation values, an unreadable services_up
-#   setting, and a key that would run (or the test_report or reuse_inert key of a planned test or e2e key) whose value still starts
+#   setting, a done task's result file yq cannot read, and a key that would run (or the test_report or reuse_inert key of a planned test or e2e key) whose value still starts
 #   with `TODO:` (the message names the profile file and the key; nothing runs) (message on stderr, no JSON).
 # Requires: bash, jq, mikefarah yq v4, git; worktree-setup.sh and rules-setting.sh beside this script.
 
@@ -273,7 +279,24 @@ block=$(awk '
 [ -n "$block" ] || die "no yaml block under '## Toolchain' in $profile"
 printf '%s\n' "$block" | yq '.' >/dev/null 2>&1 || die "Toolchain yaml block does not parse in $profile"
 
-# Test scoping: selectors of Phase 1 tests owned by unfinished tasks are excluded from `test`.
+# cwd_holds_task_head TASK_ID : true when TASK_ID's result file records a head commit that is in the history of --cwd's HEAD.
+#   No result file, no head_commit in it or a commit this repository does not hold is false; a result file yq cannot read dies.
+cwd_holds_task_head() {
+  local result_file=$spec_abs/artifacts/$1/implementation.yaml head rc=0
+  [ -f "$result_file" ] || return 1
+  head=$(yq '.head_commit // "" | select(tag == "!!str")' "$result_file" 2>/dev/null) || die "cannot read the result file of task $1: $result_file"
+  [ -n "$head" ] || return 1
+  git -C "$cwd" rev-parse -q --verify "$head^{commit}" >/dev/null 2>&1 || return 1
+  git -C "$cwd" merge-base --is-ancestor "$head" HEAD 2>/dev/null || rc=$?
+  case "$rc" in
+    0) return 0 ;;
+    1) return 1 ;;
+    *) die "cannot tell whether $cwd holds task $1's head commit $head (git merge-base exit $rc)" ;;
+  esac
+}
+
+# Test scoping: selectors of Phase 1 tests owned by tasks whose change the tested checkout does not hold are excluded from `test`:
+# unfinished tasks, and done tasks whose head commit is not in --cwd's history (a sibling task branch cut before their merge).
 excl_list="" own_list="" phase1_list="" impl_base=""
 scope_tasks=$spec_abs/tasks.md
 if [ -f "$scope_tasks" ]; then
@@ -283,6 +306,15 @@ if [ -f "$scope_tasks" ]; then
   if [ "$has_rec" = 1 ] || [ "$excl_unfinished" -eq 1 ]; then
     excl_list=$(TID=$task_id yq --front-matter=extract '.tasks[] | select(.id != strenv(TID) and .status != "done") | (.tests // [])[] | select(tag == "!!str")' "$scope_tasks" 2>/dev/null || true)
     own_list=$(TID=$task_id yq --front-matter=extract '.tasks[] | select(.id == strenv(TID)) | (.tests // [])[] | select(tag == "!!str")' "$scope_tasks" 2>/dev/null || true)
+    done_with_tests=$(TID=$task_id yq --front-matter=extract '.tasks[] | select(.id != strenv(TID) and .status == "done" and ((.tests // []) | length) > 0) | .id' "$scope_tasks" 2>/dev/null) \
+      || die "cannot read the done task records in $scope_tasks"
+    while IFS= read -r done_id; do
+      [ -n "$done_id" ] || continue
+      cwd_holds_task_head "$done_id" && continue
+      done_tests=$(ID=$done_id yq --front-matter=extract '.tasks[] | select(.id == strenv(ID)) | (.tests // [])[] | select(tag == "!!str")' "$scope_tasks" 2>/dev/null) \
+        || die "cannot read the tests of task $done_id in $scope_tasks"
+      [ -z "$done_tests" ] || excl_list=${excl_list:+$excl_list$'\n'}$done_tests
+    done <<<"$done_with_tests"
   fi
 fi
 [ ! -f "$spec_abs/spec.md" ] || impl_base=$(yq --front-matter=extract '.impl_base_revision // "" | select(tag == "!!str")' "$spec_abs/spec.md" 2>/dev/null || true)
@@ -661,7 +693,7 @@ classify_test_run() {
       else "exit \($rc) with no failing test in the report" end' <<<"$test_detail") || die "cannot read the test classification" ;;
     expected|baseline)
       uncounted_note+=$(jq -r '"[test] status \(if (.baseline | length) > 0 then "baseline" else "expected" end): these tests fail but do not fail the run."
-        + (if (.expected | length) > 0 then " Owned by unfinished tasks: \(.expected | join(" "))." else "" end)
+        + (if (.expected | length) > 0 then " Owned by tasks whose change this checkout does not hold: \(.expected | join(" "))." else "" end)
         + (if (.baseline | length) > 0 then " Already failing at the base revision: \(.baseline | join(" "))." else "" end)' <<<"$test_detail")$'\n' \
         || die "cannot read the test classification" ;;
   esac
