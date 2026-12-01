@@ -1,0 +1,32 @@
+status: done
+summary: "Rework 4.7: 1.1 now copies the earlier preflight file to review-targets-r<k>.yaml before a rerun instead of renaming it, so a rerun that names rows can still copy every other row from the plain review-targets.yaml. A new lint check in target-preflight-docs asserts the copy and the absence of the old rename instruction. implementation-waves.md never told the preflight to rename, so it is unchanged."
+task_id: "T4"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4"
+branch: "task/00025-runnable-targets-at-setup/T04-preflight-step-template-and-wave-check"
+base_commit: "ae1bb33f5afac8272e01c2f5b257b6e3870bd69c"
+head_commit: "0e3df6c152568d97c087aa8705870be408187063"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - "tests/lint/target-preflight-docs.sh"
+tests_added:
+  - {file: "tests/lint/target-preflight-docs.sh", test: "1.1 copies, never renames, the earlier preflight file before a rerun, so a rerun naming rows can copy the rest", kind: edge, purpose: changed}
+evidence:
+  red: "tests/run-all.sh --suite lint/target-preflight-docs; FAIL 1.1 copies, never renames, the earlier preflight file before a rerun, so a rerun naming rows can copy the rest (passed=11 failed=1); the base text also matches the negative pattern 'renam(e|es|ing) the earlier (preflight )?file' (grep count 1)"
+  green: "tests/run-all.sh --suite lint/target-preflight-docs; passed=12 failed=0. tests/run-all.sh --suite lint/workflow-load-size; passed=14 failed=0"
+  suite: "bash <spec>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T4 --cwd <worktree>; test pass, 35 ran, 0 failed"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T4/toolchain.txt (pass)"
+considered_not_built:
+  - "Changing implementation-waves.md: its keep-earlier-rounds rule renames result files in general, and 3.16 defers to 1.1 for the preflight, so the copy exception lives in 1.1 only and the load budget is untouched"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed"}
+  - {item: 2, verdict: not-applicable, note: "no agent added"}
+  - {item: R1, verdict: pass, note: "check name says what it proves: copies, never renames, and why"}
+  - {item: R2, verdict: pass, note: "verification-setup.md:63 gives the reason for copying in plain words"}
+  - {item: R3, verdict: pass, note: "suite header comment lists the new check in the same style as the others"}
+  - {item: R4, verdict: pass, note: "no comment cites a decision record or document"}
+  - {item: R5, verdict: pass, note: "smallest change: one sentence rewritten, one check added"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over both changed files exit 0"}

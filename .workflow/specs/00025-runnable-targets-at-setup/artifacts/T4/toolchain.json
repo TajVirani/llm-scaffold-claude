@@ -5,8 +5,8 @@
   "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4/.workflow/profiles/agent-docs.md",
   "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4",
   "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/T4",
-  "tree": "dc1a10b059cf9c46570c194849783a0963454a51",
-  "ran_at": "2026-12-01T16:14:03Z",
+  "tree": "0abc4c76625bb4564a62f9a07862dcd8b6e343ea",
+  "ran_at": "2026-12-01T19:50:46Z",
   "ran": 2,
   "selection": {
     "own": [
@@ -14,11 +14,7 @@
     ],
     "excluded": [],
     "changed": [
-      ".agents/skills/feature-workflow/assets/verification-plan.md",
-      ".agents/skills/feature-workflow/modules/implementation-waves.md",
-      ".agents/skills/feature-workflow/modules/task-breakdown.md",
       ".agents/skills/feature-workflow/modules/verification-setup.md",
-      "tests/README.md",
       "tests/lint/target-preflight-docs.sh"
     ],
     "scoped": true,
@@ -61,14 +57,17 @@
       "scoped": true,
       "own": 1,
       "excluded": 0,
-      "changed": 6,
+      "changed": 2,
       "tests": {
-        "ran": 44,
+        "ran": 35,
         "failed": [],
         "expected": [],
         "baseline": []
       }
     }
   ],
-  "digest": ""
+  "digest": "",
+  "reused_from": "T4",
+  "reused_tree": "0abc4c76625bb4564a62f9a07862dcd8b6e343ea",
+  "reused_at": "2026-12-01T19:50:46Z"
 }

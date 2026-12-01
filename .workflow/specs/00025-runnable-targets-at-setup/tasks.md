@@ -56,7 +56,7 @@ tasks:
     issue: null
   - id: T4
     title: "1.1 preflight step, Targets columns and 3.16 check"
-    status: in-progress
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false

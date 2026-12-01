@@ -1,6 +1,2 @@
-.agents/skills/feature-workflow/assets/verification-plan.md
-.agents/skills/feature-workflow/modules/implementation-waves.md
-.agents/skills/feature-workflow/modules/task-breakdown.md
 .agents/skills/feature-workflow/modules/verification-setup.md
-tests/README.md
 tests/lint/target-preflight-docs.sh
