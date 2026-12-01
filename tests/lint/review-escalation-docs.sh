@@ -7,7 +7,8 @@
 #   worktree named for the lens, made with `worktree-setup.sh scratch` and removed with `worktree-setup.sh remove --force`
 #   (no mktemp folder), keep no read-only-only rule, keep no plain 80 drop rule,
 #   and carry `reproduction` in their finding evidence; mini-review has the same scratch rule and a `not_checked` list;
-#   review-targets runs serve with the isolation values from `worktree-setup.sh env` and starts no service (services_up does);
+#   review-targets runs serve with the isolation values from `worktree-setup.sh env` and starts its services itself through
+#   `rules-setting.sh services_up`;
 #   review-standards reads the spec's Assumptions and Non-goals and scores a lesson repeat the spec accepts 0. Discovered work is assessed in
 #   the order unproven, current work, blocker, for the stakeholder (convoluted, scope-expanding, out of scope), with one
 #   batched ask and nothing filed without a ruling; triage has no defer route and no maybe-false verdict, and its 4.8 step
@@ -59,8 +60,8 @@ check "review-standards scores a lesson the spec accepted as a gap 0" \
 TARGETS=$AGENTS/review-targets.md
 check "review-targets saves the isolation values from worktree-setup.sh env and loads them before serve" \
   'grep -q "worktree-setup\.sh env \"\$PWD\" > \"\$OUT/isolation.env\"" "$TARGETS" && grep -q "bash -c '"'"'\. \"\$2/isolation.env\"; set -m; nohup" "$TARGETS"'
-check "review-targets takes its services from services_up and starts none itself" \
-  'grep -q "^\*\*Services come from \`services_up\`\.\*\*" "$TARGETS" && grep -q "Start no service yourself" "$TARGETS"'
+check "review-targets starts its services itself through rules-setting.sh services_up" \
+  'grep -q "^\*\*Start the services yourself\.\*\*" "$TARGETS" && grep -q "rules-setting\.sh services_up --cwd \"\$PWD\")" "$TARGETS" && ! grep -q "Start no service yourself" "$TARGETS"'
 MINI=$AGENTS/profile-mini-review.md
 check "profile-mini-review runs probes in a scratch worktree of the task's head made with worktree-setup.sh scratch" \
   'grep -q "worktree-setup\.sh scratch s<NNN>_scratch_mini_review_t<N> <head>" "$MINI" && grep -q "worktree-setup\.sh remove s<NNN>_scratch_mini_review_t<N> --force" "$MINI" && ! grep -q "mktemp" "$MINI"'
