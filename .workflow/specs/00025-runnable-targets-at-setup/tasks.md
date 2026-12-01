@@ -78,7 +78,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: [T4]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "feature-workflow"
     seam: "doc lint over the step files and templates"
     file: tasks/T05-depends-on-and-report-baseline.md
@@ -96,7 +96,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: [T3]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "agents"
     seam: "doc lint over .agents/agents/review-targets.md"
     file: tasks/T06-review-targets-preflight-steps.md
@@ -114,7 +114,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: [T1, T2]
     touches_core: false
-    work_type: null
+    work_type: shell-scripts
     module: "feature-workflow"
     seam: "doc lint over the script headers and launching.md"
     file: tasks/T07-preflight-named-in-scripts.md
@@ -132,7 +132,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: []
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "project-setup"
     seam: "doc lint over the project-setup serve and services_up lines and README"
     file: tasks/T08-preflight-named-in-setup-docs.md
