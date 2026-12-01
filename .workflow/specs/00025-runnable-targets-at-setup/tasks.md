@@ -146,7 +146,7 @@ tasks:
     issue: null
   - id: T9
     title: "Preflight services failure has one route"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: [T6]
     touches_core: false

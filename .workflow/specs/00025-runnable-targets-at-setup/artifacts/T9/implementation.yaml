@@ -1,0 +1,30 @@
+status: "done"
+summary: "The review-targets Preflight intro now says a setup services_up failure is the exception to the P6 mapping and does not go straight to P6: the agent still runs P1 and P2, handles the failure at P3, then P5 and P6. No new negative or edge case was added: tests/ belongs to the tests module, outside this task's agents module, and the Phase 1 suite already carries the negative case (no Preflight sentence naming services_up may send it straight to P6, and the P6 mapping must name the exception)."
+task_id: "T9"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t9"
+branch: "task/00025-runnable-targets-at-setup/T09-preflight-services-failure-route"
+base_commit: "beed68393a3b28bcf4104c8b29db67aff4d1e6b4"
+head_commit: "a0171b9075a743f27be3874f180bcc58c2bebc5a"
+files_changed: [".agents/agents/review-targets.md"]
+tests_added: []
+evidence:
+  red: "bash tests/lint/preflight-services-route-docs.sh at base; FAIL JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception (detail: 'The setup and the Method steps send a stopped run to Method step 5 or Method step 6; in a preflight, go to P5 instead of Method step 5 and to P6 instead of Method step 6, ...'); RESULT passed=1 failed=2"
+  green: "bash tests/lint/preflight-services-route-docs.sh: RESULT passed=3 failed=0; review-targets-preflight-docs passed=18 failed=0; review-targets-preflight-steps-docs passed=9 failed=0; review-escalation-docs passed=88 failed=0"
+  suite: "run-toolchain.sh --spec-dir .workflow/specs/00025-runnable-targets-at-setup --task-id T9 --cwd <worktree>; lint pass, test (scoped, 1 own suite, 1 changed file) pass, 41 tests ran, 0 failed"
+  toolchain: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/T9/toolchain.txt (pass)"
+considered_not_built:
+  - "A third case in tests/lint/preflight-services-route-docs.sh: tests/ is owned by the tests module, outside this task's module, and the suite's second check is already the negative case"
+  - "Rewording P3: it already keeps services_up, not ready and not_runnable on one line and sends the run to P5 then P6, which the decision keeps"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed; only the review-targets agent body"}
+  - {item: 2, verdict: not-applicable, note: "no new agent; review-targets.md frontmatter untouched"}
+  - {item: R1, verdict: not-applicable, note: "markdown prose only; no names added"}
+  - {item: R2, verdict: not-applicable, note: "no code or workaround added"}
+  - {item: R3, verdict: not-applicable, note: "no code comment added"}
+  - {item: R4, verdict: pass, note: "the added sentence at .agents/agents/review-targets.md:233 cites no decision id or workflow path"}
+  - {item: R5, verdict: pass, note: "plain sentence using the section's own step names P1 to P6 and the depends result"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over .agents/agents/review-targets.md: exit 0, nothing listed"}

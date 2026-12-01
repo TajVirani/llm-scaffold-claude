@@ -1,0 +1,31 @@
+verdict: pass
+task_id: T9
+work_type: agent-docs
+diff: worktree@beed68393a3b28bcf4104c8b29db67aff4d1e6b4..HEAD
+tool_output: .workflow/specs/00025-runnable-targets-at-setup/artifacts/T9/toolchain.json
+items:
+  - n: 1
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md (the only changed file; no skill description is added or changed)
+  - n: 2
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md (an existing agent is edited; no new agent is added, and the frontmatter is unchanged by the diff)
+  - n: R1
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md:233 (the added line is agent instruction prose; no name is added or changed)
+  - n: R2
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md:233 (no code, workaround or comment is added)
+  - n: R3
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md:233 (no code comment is added; the line is prose, not a comment)
+  - n: R4
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md:233 (no code comment is added; the line is prose, not a comment)
+  - n: R5
+    verdict: not-applicable
+    location: .agents/agents/review-targets.md:233 (no code comment is added; the line is prose, not a comment)
+read_outside_diff:
+  - .agents/agents/review-targets.md: read the Preflight intro at line 233 and the P3 step at line 238 to confirm the services_up exception it states is consistent with the P3 and P6 routing
+not_checked: []
+out_of_scope_noticed: []

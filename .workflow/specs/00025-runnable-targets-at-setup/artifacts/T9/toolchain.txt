@@ -1,0 +1,111 @@
+== lint: tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage
+== lint/frontmatter
+
+== summary
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   4s
+TOTAL passed=39 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/step-list
+
+== summary
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   10s
+TOTAL passed=36 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/symlinks
+
+== summary
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   0s
+TOTAL passed=41 failed=0 skipped=0 xfail=0 (1 suites)
+== lint/upstream-lineage
+
+== summary
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=13 failed=0 skipped=0 xfail=0 (1 suites)
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/resolve-launch
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/assumptions-rule-docs
+== lint/breakdown-shown-docs
+== lint/browser-suite-evidence-docs
+== lint/comments
+== lint/deeper-prompt-goal-docs
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/one-goal-docs
+== lint/pr-quality-docs
+== lint/preflight-depends-docs
+== lint/preflight-mentions-docs
+== lint/preflight-services-route-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/review-targets-preflight-docs
+== lint/review-targets-preflight-steps-docs
+== lint/setup-preflight-docs
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/signoff-assumptions-docs
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/target-preflight-docs
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/resolve-launch                 passed=103  failed=0   skipped=0   xfail=0   28s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   5s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   7s
+PASS lint/assumptions-rule-docs             passed=16   failed=0   skipped=0   xfail=0   3s
+PASS lint/breakdown-shown-docs              passed=13   failed=0   skipped=0   xfail=0   3s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/deeper-prompt-goal-docs           passed=5    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   3s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   10s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   2s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   14s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   4s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   17s
+PASS lint/one-goal-docs                     passed=7    failed=0   skipped=0   xfail=0   2s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   6s
+PASS lint/preflight-depends-docs            passed=16   failed=0   skipped=0   xfail=0   5s
+PASS lint/preflight-mentions-docs           passed=14   failed=0   skipped=0   xfail=0   4s
+PASS lint/preflight-services-route-docs     passed=3    failed=0   skipped=0   xfail=0   1s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   17s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   14s
+PASS lint/review-targets-preflight-docs     passed=18   failed=0   skipped=0   xfail=0   2s
+PASS lint/review-targets-preflight-steps-docs passed=9    failed=0   skipped=0   xfail=0   2s
+PASS lint/setup-preflight-docs              passed=11   failed=0   skipped=0   xfail=0   2s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   20s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   11s
+PASS lint/signoff-assumptions-docs          passed=8    failed=0   skipped=0   xfail=0   2s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   6s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   12s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   24s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   23s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   1s
+PASS lint/target-preflight-docs             passed=11   failed=0   skipped=0   xfail=0   3s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   0s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   0s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   17s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   5s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=1031 failed=0 skipped=0 xfail=0 (41 suites)
+== test exit 0
+
