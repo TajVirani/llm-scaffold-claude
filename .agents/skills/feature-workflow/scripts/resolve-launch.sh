@@ -106,11 +106,11 @@ FORMATS='{"spec_dir": "^'"$SPECS_RE"'/[0-9]+-[A-Za-z0-9._-]+/?$", "task_id": "^T
 INITIATIVE_DIR_FORMAT='^'"$INITIATIVES_RE"'/[0-9]+-[A-Za-z0-9._-]+/?$'
 FENCE_OPEN='```yaml launch-header'
 # jq definition shared by the shape check and the shape lookup in validate_header, so both pick the same shape.
-# shellcheck disable=SC2016 # $h, $k and $field are jq variables, not shell ones
-SHAPE_MATCHES_JQ='def shape_matches($h):
-  ($h | del(.task_type) | keys) as $k
-  | ((.required - $k) | length) == 0 and (($k - (.required + .optional)) | length) == 0
-    and ((.values // {}) | to_entries | all(.key as $field | $h[$field] == .value));'
+# shellcheck disable=SC2016 # $header, $given_keys and $field are jq variables, not shell ones
+SHAPE_MATCHES_JQ='def shape_matches($header):
+  ($header | del(.task_type) | keys) as $given_keys
+  | ((.required - $given_keys) | length) == 0 and (($given_keys - (.required + .optional)) | length) == 0
+    and ((.values // {}) | to_entries | all(.key as $field | $header[$field] == .value));'
 
 # ── Arguments ──
 mode=resolve host="" task_type="" project_dir="" prompt_file="-"
@@ -212,8 +212,8 @@ validate_header() {
     deny "no launch header: task type '$expected' requires a \`\`\`yaml launch-header block first in the prompt with $(jq -r --arg t "$expected" '.[$t].d31_fields | join(", ")' <<<"$D31_TABLE")"
   fi
   err=$(jq -r --argjson tbl "$D31_TABLE" --argjson base_fmt "$FORMATS" --arg ini_fmt "$INITIATIVE_DIR_FORMAT" --arg exp "$expected" "$SHAPE_MATCHES_JQ"'
-    def shape_text: (.values // {}) as $v
-      | "{" + ((.required | map(. as $field | if $v | has($field) then $field + ": " + $v[$field] else $field end)) + (.optional | map(. + "?")) | join(", ")) + "}";
+    def shape_text: (.values // {}) as $values
+      | "{" + ((.required | map(. as $field | if $values | has($field) then $field + ": " + $values[$field] else $field end)) + (.optional | map(. + "?")) | join(", ")) + "}";
     . as $h
     | (if ($h.task_type | type) == "string" and ($tbl[$h.task_type] // {}).initiative_launch then $base_fmt + {spec_dir: "(\($base_fmt.spec_dir))|(\($ini_fmt))"} else $base_fmt end) as $fmt
     | if ($h.task_type | type) != "string" or $h.task_type == "" then "header has no task_type"
@@ -235,7 +235,7 @@ validate_header() {
       end' <<<"$header_json")
   [ -z "$err" ] || deny "$err"
   jq -r --argjson tbl "$D31_TABLE" "$SHAPE_MATCHES_JQ"'
-    . as $h | $tbl[.task_type].shapes[] | select(shape_matches($h)) | .when' <<<"$header_json" | head -n1
+    . as $header | $tbl[.task_type].shapes[] | select(shape_matches($header)) | .when' <<<"$header_json" | head -n1
 }
 
 # ── Parse-header mode ──
