@@ -1,7 +1,0 @@
-{
-  "outcome": "warning",
-  "reason": "post-implementation-audit: T5: no worktree at .workflow/.worktrees/s00024_t5 and the agent ran in the spec checkout; the toolchain was not run (it would audit the spec checkout, not the agent's work)",
-  "task_id": "T5",
-  "spec_dir": ".workflow/specs/00024-fewer-stakeholder-asks",
-  "at": "2026-11-30T22:38:25Z"
-}

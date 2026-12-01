@@ -1,0 +1,36 @@
+verdict: "pass"
+task_id: "T4"
+work_type: "agent-docs"
+diff: "task worktree .workflow/.worktrees/s00024_t4, 2d94bdb7e1a26828963b53a864ad9f9495f6049d..4ade7cd997f9ef09612aab43945bee99b8eeb2f2 (rework 1, one commit; read via the session repository, the task worktree being outside this session)"
+tool_output: ".workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T4/toolchain.txt (toolchain.json is absent at the launch path; toolchain.txt read instead, lint exit 0)"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: ".agents/skills/deeper-prompt/SKILL.md:49 (only changed line in that file; frontmatter description untouched)"
+  - n: 2
+    verdict: "not-applicable"
+    location: "tests/lint/deeper-prompt-goal-docs.sh (no file under .agents/agents/ is added or changed)"
+  - n: "R1"
+    verdict: "pass"
+    location: "tests/lint/deeper-prompt-goal-docs.sh:14 (RESTATE_SECTION holds the step 3 'Restate and revise' section of SKILL.md, the section the standalone check reads)"
+  - n: "R2"
+    verdict: "pass"
+    location: "tests/lint/deeper-prompt-goal-docs.sh:2-6 (Suite header gives the reason: the skill keeps no copy of the merge rule, so the loop stays its one home); no body comment added"
+  - n: "R3"
+    verdict: "pass"
+    location: "tests/lint/deeper-prompt-goal-docs.sh:2-6 (header states what the suite covers, not what a line does); no body comment in the diff"
+  - n: "R4"
+    verdict: "pass"
+    location: "tests/lint/deeper-prompt-goal-docs.sh:2-6 (Suite header block, which R4 exempts from body rules); .agents/skills/deeper-prompt/SKILL.md:49 is skill instruction prose, not a code comment, and names a step with no decision ID or file path"
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/lint/deeper-prompt-goal-docs.sh:4-5 (plain sentences; the step number and JRN id are the suite-header convention, see not_checked)"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/modules/questioning-loop.md at 4ade7cd: 'Settle the goal' section, the 'One goal' bullet holds the merge rule the SKILL.md:49 pointer names; confirms the pointer is accurate"
+  - ".agents/skills/deeper-prompt/SKILL.md at 4ade7cd: heading 3 'Restate and revise' to check that RESTATE_SECTION names what it holds"
+  - "tests/lint/deeper-prompt-goal-docs.sh at 4ade7cd: grep for the changed lines to get their line numbers"
+  - "spec checkout artifacts/T4/toolchain.txt: lint exit 0 recorded; the test run is recorded in implementation.yaml evidence, not re-run"
+not_checked:
+  - "R5, '0.3.19' and 'JRN-004' in the Suite header: settled only if the 4.1 standards lens reads the header as shorthand a newcomer cannot follow; passed here because the header is the interface doc and the same shorthand is the convention of every suite header"
+  - "Pointer drift: nothing in the suite checks that questioning-loop.md still holds step 0.3.19 'Settle the goal'; a renumber would leave SKILL.md:49 pointing at the wrong step. Settled by a lint line checking the heading, which is outside this checklist"
+out_of_scope_noticed: []

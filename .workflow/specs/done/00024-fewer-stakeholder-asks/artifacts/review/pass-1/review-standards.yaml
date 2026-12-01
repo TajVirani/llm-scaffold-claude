@@ -1,0 +1,69 @@
+lens: review-standards
+status: done
+blocked_reason: ""
+baseline_revision: "fce72b6741a21209308fec5ad969992aa3215fa0"
+head: "707e71fde44cae7acb63103f16c38b605773af41"
+findings:
+  - id: RS-1
+    category: lesson
+    severity: high
+    lesson: "RL-008"
+    confidence: 82
+    location: ".agents/skills/feature-workflow/modules/questioning-loop.md:10, .agents/skills/deeper-prompt/SKILL.md:49, tests/lint/one-goal-docs.sh:24, tests/lint/deeper-prompt-goal-docs.sh:20"
+    claim: "The one-goal merge rule has its home in questioning-loop 0.3.19 (line 84), but a paraphrased copy sits beside the pointer in the loop's Entry step 2 and a third, pointer-less copy in the deeper-prompt skill. The two new doc lints require the rule text in Entry and in SKILL.md instead of a pointer, so the duplicates are what make the tests pass."
+    consequence: "When the merge condition or the merged question changes in 0.3.19, the Entry copy and the deeper-prompt copy are missed and the loop and the skill tell the orchestrator different things. The lints then fail on a correct single-home rewrite. The SKILL.md bullet also gives a branch the deeper-prompt step cannot evaluate yet (the first round's frontier is computed later, in the loop), and it names no action, unlike the Inside-the-workflow bullet beside it."
+    evidence:
+      basis: ".workflow/review-lessons.md RL-008: 'A rule moved into a shared reference file keeps a paraphrased copy in the step file it left, often beside the new pointer, so the rule has two homes and an edit to one misses the other. A doc lint can force the same copy: a check that requires the rule's text in both files, instead of the pointer in one, makes the duplicate a passing test.' Retrospective 00020 L3 records the same reading: 'A doc check should test for the pointer, not copy the rule text into a second file.' writing-for-agents SKILL.md: 'Single source of truth: each meaning lives in one place.'"
+      diff: "+... When the first round's frontier holds no decision question, the deeper prompt and the settled-design summary are asked as one question, as [0.3.19](#settle-the-goal) says. // +- **One unambiguous goal inside the workflow** (the loop's first round would hold no decision question): the agreement rides in the one question the loop asks, merged with its settled-design summary ... // +  has_line ENTRY: no decision question, deeper prompt, summary, one or single question"
+    suggested_fix: "Keep the rule only in 0.3.19. In Entry, keep the condition as a pointer only ('When the first round's frontier holds no decision question, follow the One goal case of [0.3.19](#settle-the-goal) instead'). Fold the SKILL.md bullet into the Inside-the-workflow bullet as a pointer to the loop's 0.3.19. Change one-goal-docs.sh and deeper-prompt-goal-docs.sh to check for the condition plus the link, not for the rule text."
+  - id: RS-2
+    category: standard
+    severity: medium
+    confidence: 90
+    location: ".agents/skills/feature-workflow/assets/design-log.md:88-94, .agents/skills/feature-workflow/references/conventions.md:41"
+    claim: "The new Assumed-entry rule adds a 'Shown:' line to an Assumed entry written earlier, at the next stakeholder update. The same template's first rule forbids editing an earlier entry."
+    consequence: "The orchestrator gets two conflicting instructions in one template. If it keeps the log append-only, it never writes 'Shown:'. Conventions treats an entry with no 'Shown:' line as new, so every assumption is shown again in every later update, which is the noise this spec set out to remove. If it edits the old entry, the append-only audit trail breaks: an entry dated at the assumption gains a line written later. The project keeps every other late answer (Agreement, Ruling, the old Offered for veto) in a new entry so this conflict never comes up."
+    evidence:
+      basis: ".agents/skills/feature-workflow/assets/design-log.md:6 (template Rules): 'Append only. Never edit or delete an earlier entry. A reversal is a new entry that names what it supersedes; the old entry stays.'"
+      diff: "+... Add the 'Shown:' line when the next stakeholder update shows the assumption with its reason; it stands unless the stakeholder objects. ... // +- Shown: the update or ask that showed it with its reason, and its date; objected: none or what the stakeholder objected to, verbatim // +- **Show each assumption; it stands.** ... record where on its entry's 'Shown:' line; an **Assumed** entry with no 'Shown:' line is new."
+    suggested_fix: "Record the showing in the entry of the update that shows it, as the old 'Offered for veto:' line was: for example a 'Shown assumptions: (Assumed titles)' line in that update's entry. Then make 'new' mean 'no later Shown assumptions line names it' (the way 00.25 reads Ruling lines), and drop the in-place 'Shown:' line from the Assumed shape."
+  - id: RS-3
+    category: standard
+    severity: medium
+    confidence: 85
+    location: ".agents/skills/feature-workflow/modules/task-breakdown.md:29, .agents/skills/feature-workflow/modules/verification-setup.md:117, .agents/skills/feature-workflow/assets/design-log.md:178-186"
+    claim: "2.1 and 1.2 now say to log the shown breakdown as a 'Breakdown' entry, but the template still has only the 'Breakdown quiz' shape. That shape's lines record a quiz the change removed: 'Asked at', 'Slices: approved as shown or changed', 'Edges, parallel_with and hitl modes: approved or changed', 'Decision: the breakdown as approved'. Its comment still says task breakdown 'asks again only about what Phase 1 changed'."
+    consequence: "An orchestrator following 2.1 copies the only breakdown shape and logs a stakeholder approval that never happened, so the design log misstates what the stakeholder decided. The shape has no place for the reasons 2.1 now requires, or for the hitl answer. The data model says this entry was to be refactored ('Replaces the Breakdown quiz entry'). The new test comments in assumptions-rule-docs.sh:21 and size-budget-docs.sh:32 describe a 'new name' the template does not have."
+    evidence:
+      basis: "writing-for-agents SKILL.md, Pruning: 'Relevance: every line must still bear on what the document does. Without pruning, stale layers settle as sediment.' T1 edited this shape (it removed its Offered for veto line) and left the quiz lines."
+      diff: "+... Log it as a **Breakdown** entry in design-log.md and go on: the shown breakdown stands unless the stakeholder objects ... // ## YYYY-MM-DD Breakdown quiz (unchanged heading) // - Slices: approved as shown, or changed: verbatim (unchanged line)"
+    suggested_fix: "Rename the shape to '## YYYY-MM-DD Breakdown'. Replace Asked at, Slices and Edges with Shown at, the choices and their reasons, and any hitl question with its answer. Keep Size, and make Decision 'the breakdown as shown'. Fix the comment, and update the header line 3 mention ('a Breakdown quiz asked while Phase 1 builds')."
+  - id: RS-4
+    category: lesson
+    severity: medium
+    confidence: 85
+    location: ".agents/skills/project-setup/assets/docs/rules.md:54, .agents/skills/feature-workflow/assets/spec.md:12, .agents/skills/feature-workflow/assets/work-backlog.md:5,11, .agents/skills/feature-workflow/modules/discovered-work.md:19,128,155, .agents/skills/feature-workflow/scripts/task-waves.sh:5,36,43, .agents/skills/feature-workflow/scripts/budget-check.sh:43"
+    claim: "The change removes the breakdown quiz, but text describing the quiz stays in files no task predicted, although codebase-map.md listed them at Phase 0. Its constraint row reads: 'Breakdown quiz is named in task-waves.sh output, tasks.md, spec.md comments, work-backlog asset and 00.26.' Only assets/tasks.md was updated. The shipped project-setup rules text, the spec and work-backlog templates, discovered-work 00.26 (a split piece 'named in the Breakdown quiz entry'), and the budget-check.sh and task-waves.sh headers ('2.6 returns to the breakdown quiz', '2.1 quiz table') all still name it."
+    consequence: "Every target project installs a rules.md and templates that describe a breakdown quiz no step holds any more. An agent reading task-waves.sh, which says it prints the '2.1 quiz table', cannot match it to task-breakdown's new '2.1 waves table'. 00.26 sends split pieces to an entry name the step files no longer write. This repo's own .workflow/rules.md:114 and GLOSSARY.md:210,218 (Size budget) also still say 'offered a split in the breakdown quiz'."
+    evidence:
+      basis: "Retrospective 00023-test-purpose-and-surface.md, Process lessons L4: 'Prose about the removed blanket fault rule was left stale in files no task predicted ... the stale files were known at Phase 0 ... yet 2.5 put neither in any task's predicted_files ... At 2.5, each Relevant code row that states behaviour the spec removes should go into a task's predicted_files, or the breakdown quiz should rule it out.' Here no script changes behaviour, so RL-003, which covers prose left stale after a script change, is not the same mistake."
+      diff: "-**Quiz the stakeholder.** Verification setup asks this quiz while the Phase 1 builds run ... // +**Show the breakdown.** Verification setup drafts it while the Phase 1 builds run ... // +   It prints the waves, a Mermaid graph, the overlap table and the 2.1 waves table, ..."
+    suggested_fix: "Rewrite each listed line for the shown breakdown and the 2.1 split question: the task-waves.sh and budget-check.sh header comments, the spec.md and work-backlog.md template comments, discovered-work lines 19, 128 and 155, and project-setup's docs/rules.md. Route this repo's .workflow/rules.md and GLOSSARY.md wording through 5.3 proposals. Propose recording 'a change that removes a step or rule leaves prose naming it in files no task predicted' as a review lesson at the 5.7 retrospective."
+checked:
+  - "Diff fce72b6741a21209308fec5ad969992aa3215fa0...707e71fde44cae7acb63103f16c38b605773af41 excluding .workflow/specs/done/00024-fewer-stakeholder-asks (19 files, +316/-79) and its 22 log entries"
+  - "AGENTS.md (root; CLAUDE.md is its one-line import); no CODING_STANDARDS.md or CONTRIBUTING.md in the repo"
+  - ".workflow/rules.md, all sections (Ownership, Shared core, Size budget, Workflow settings, Cross-cutting policy, External systems, Required versions)"
+  - ".workflow/profiles/agent-docs.md (T1-T5 work type) and .workflow/profiles/test-harness.md (the tests/ files changed by Phase 1 and T2)"
+  - ".agents/skills/writing-for-agents/SKILL.md (the agent-docs profile's approved style guide)"
+  - "Placement: no ADR; the design-log 'Assumed: placement' entry (feature-workflow with the deeper-prompt skill's riding rule; no new module or boundary) is the record. The diff stays in feature-workflow, deeper-prompt and tests, as the Ownership block allows"
+  - ".workflow/GLOSSARY.md (no GLOSSARY-MAP.md in the repo): no _Avoid_ alias in the added lines"
+  - ".agents/skills/feature-workflow/references/readable-code.md: comments and names in tests/lib/common.sh has_line and the five new lint suites. No R1 or R3 breach: the comments give reasons, and the S21-style section names follow the existing size-budget-docs.sh convention"
+  - "Tool output read: artifacts/T1-T5/toolchain.json and toolchain.txt (lint pass on all five; typecheck, format and boundary skipped because the agent-docs profile leaves them empty); artifacts/gate-3.9-w1/toolchain.json (test-harness lint and full test pass)"
+  - ".workflow/review-lessons.md: RL-001 to RL-009 compared. RL-007 is retired and was skipped. RL-008 is repeated (RS-1). RL-003 does not apply: no script changed. RL-004 does not apply: the new sign-off grep names only the NNN-slug placeholder path. RL-006 and RL-009 do not apply: no placeholder-filling test and no frontmatter key"
+  - ".workflow/decisions/pitfalls.md, all 29 titles. 'Lint a task's tests with the test-harness profile too' is not repeated: T2's implementation.yaml records shellcheck and the comment lint on size-budget-docs.sh, and the 3.9 gate ran the test-harness lint. 'Leave no copy of a rule' is skipped as RL-008's mistake. 'Name no .workflow/ path in an installed asset' is skipped as RL-004's mistake"
+  - ".workflow/decisions/retrospectives/*.md Process lessons tables, all 21 files; 00023 L4 is repeated (RS-4)"
+  - "Spec accepted gaps: Non-goals (agent behaviour evals; what counts as hard to reverse) and Assumptions (blocking test wording; one-goal merge condition). None of them accepts RS-1 to RS-4"
+not_checked:
+  - "T5 toolchain: overall status fail, test key 'interrupted' (artifacts/T5/toolchain.json). The lint key passed and was not re-run. The 3.9 gate's later full pass covers the merged tree"
+  - "Retrospective 00019 L2 (wait for the module audit before the summary question when the footprint is plainly full path): the new One goal case asks the settled-design summary at the first ask with no audit wait. The old 'no round was needed' path did the same, so this is not a new repeat. A live run of a full-path spec with an empty first frontier would show whether 0.4.7 then loops back"
+  - "Possible Duplicated Code smell: VETO_ASK is defined four times with different regexes across the new lint suites. No harm shown, under 80"

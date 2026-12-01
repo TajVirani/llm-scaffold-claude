@@ -1,0 +1,30 @@
+status: "done"
+summary: "The questioning loop's Entry and 0.3.19 now say that when the first round's frontier holds no decision question, the deeper prompt and the settled-design summary are asked as one question. The round's assumptions are shown with their reasons and stand unless the stakeholder objects; a change or objection reopens the frontier. The assumption veto is gone from the 0.3.11 deep-dive exclusion, so questioning-loop.md no longer mentions a veto."
+task_id: "T3"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t3"
+branch: "task/00024-fewer-stakeholder-asks/T03-one-goal-one-question"
+base_commit: "4fbd4bb6a93d08ffe581baf6fc35eec75f34d5fc"
+head_commit: "fbd4ae174663975e3355156bf8460a6c7a899b56"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/questioning-loop.md"
+tests_added: []
+evidence:
+  red: "tests/run-all.sh --suite lint/one-goal-docs at base: FAIL lint/one-goal-docs passed=2 failed=5 (FAIL JRN-004 Entry states the merge condition: a first round with no decision question; FAIL JRN-001 questioning-loop.md offers nothing for veto, line 52 'assumption veto')"
+  green: "tests/run-all.sh --suite lint/one-goal-docs: PASS passed=7 failed=0; stakeholder-asks-docs 89/89, light-path-defaults 30/30, step-list 36/36, review-escalation-docs 88/88, workflow-load-size 14/14 (new-feature start 41390 of 45000 bytes, implementation resume 54966 of 55000)"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00024-fewer-stakeholder-asks --task-id T3 --cwd <worktree>: exit 0, lint pass, test pass (scoped, failed: [])"
+  toolchain: ".workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T3/toolchain.txt (pass)"
+considered_not_built:
+  - "Naming a log line (such as the new Shown line) for the shown assumptions: T1 owns that entry shape in conventions.md and assets/design-log.md, so the loop only says to show them with reasons."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "No skill description is added or changed; only modules/questioning-loop.md body text."}
+  - {item: 2, verdict: "not-applicable", note: "No agent is added."}
+  - {item: R1, verdict: "not-applicable", note: "Markdown only; no code names added."}
+  - {item: R2, verdict: "not-applicable", note: "No workaround or trade-off in code."}
+  - {item: R3, verdict: "not-applicable", note: "No code comments added."}
+  - {item: R4, verdict: "pass", note: "The new text cites no decision record or design-log entry; it links only to the 0.3.19 section of the same file."}
+  - {item: R5, verdict: "pass", note: "The One goal bullet and the Entry sentence use plain words."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over questioning-loop.md exits 0 (it skips non-shell files)."}

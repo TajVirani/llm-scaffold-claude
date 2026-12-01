@@ -1,0 +1,37 @@
+status: "done"
+summary: "Rework 1 (F1, F2). An Assumed entry no longer gets a Shown line added after it is written. Instead, the update that shows assumptions appends a new Shown entry naming them and where they were shown; conventions.md says this and stays smaller (8,616 bytes, was 8,621). The Breakdown quiz shape is now a Breakdown shape: where it was shown, the slices and waves with their reasons, the hitl answers, and the Size line. Any later objection or answer goes in a new Breakdown entry. T2's rework also renamed this shape; the orchestrator reconciles the two at merge and keeps this one."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00024-fewer-stakeholder-asks/.workflow/.worktrees/s00024_t1"
+branch: "task/00024-fewer-stakeholder-asks/T01-assumptions-shown-and-standing"
+base_commit: "2d94bdb7e1a26828963b53a864ad9f9495f6049d"
+head_commit: "4ba5251b857d5096282080f52853b4ed7cf5969f"
+files_changed:
+  - ".agents/skills/feature-workflow/assets/design-log.md"
+  - ".agents/skills/feature-workflow/references/conventions.md"
+  - "tests/lint/assumptions-rule-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 conventions: the update that shows assumptions appends a Shown entry naming them", kind: "behaviour", purpose: "changed"}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Shown shape records the update that showed the assumptions and which ones", kind: "behaviour", purpose: "changed"}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Assumed shape gains no Shown line after it is written, since the log is append only", kind: "negative", purpose: "changed"}
+  - {file: "tests/lint/assumptions-rule-docs.sh", test: "JRN-001 the Assumed shape logs an objection as a new entry that supersedes it", kind: "behaviour", purpose: "preserved"}
+evidence:
+  red: "bash tests/lint/assumptions-rule-docs.sh with the base 2d94bdb copies of design-log.md and conventions.md in place: RESULT passed=13 failed=3 (FAIL JRN-001 conventions: the update that shows assumptions appends a Shown entry naming them; FAIL JRN-001 the Shown shape records the update that showed the assumptions and which ones; FAIL JRN-001 the Assumed shape gains no Shown line after it is written, since the log is append only). The preserved objection check passed at base."
+  green: "tests/run-all.sh --suite lint/assumptions-rule-docs --suite lint/stakeholder-asks-docs --suite lint/size-budget-docs --suite lint/workflow-load-size --suite lint/breakdown-shown-docs: TOTAL passed=177 failed=0 (assumptions-rule-docs 16/16, breakdown-shown-docs 13/13, size-budget-docs 45/45, stakeholder-asks-docs 89/89, workflow-load-size 14/14)"
+  suite: "run-toolchain.sh --spec-dir .workflow/specs/done/00024-fewer-stakeholder-asks --task-id T1 was started after the commit, but the stall watchdog stopped it before it finished. By the coordinator's instruction it was not run again; the orchestrator runs it."
+  toolchain: ".workflow/specs/done/00024-fewer-stakeholder-asks/artifacts/T1/toolchain.txt (not completed by this agent; orchestrator runs it)"
+considered_not_built:
+  - "Rewording the remaining 'breakdown quiz' text in discovered-work.md, work-backlog.md, spec.md, project-setup rules.md and budget-check.sh, and the old-name comment in tests/lint/size-budget-docs.sh: triage routed these to T2 (F3, F5), not to this rework."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "The diff adds or changes no skill description."}
+  - {item: 2, verdict: "not-applicable", note: "The diff adds no agent."}
+  - {item: R1, verdict: "pass", note: "The new variable in assumptions-rule-docs.sh is SHOWN_SHAPE, named like ASSUMED_SHAPE and BREAKDOWN_SHAPE."}
+  - {item: R2, verdict: "not-applicable", note: "No workaround or trade-off added."}
+  - {item: R3, verdict: "pass", note: "Removed the stale comment about the old Breakdown quiz name. The new template comments in design-log.md say when an entry is written, not what its lines hold."}
+  - {item: R4, verdict: "pass", note: "The changed comments name no decision or task id. The suite header names the files it reads, which is allowed."}
+  - {item: R5, verdict: "pass", note: "Plain words: shown, append, objection, new entry."}
+  - {item: comment-lint, verdict: "pass", note: "check-comments.sh over the four changed files exited 0. shellcheck on the suite also exited 0."}
