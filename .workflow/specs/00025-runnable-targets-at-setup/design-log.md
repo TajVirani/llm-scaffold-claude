@@ -364,3 +364,8 @@ Facts looked up instead of asked: none.
 - hitl tasks: none
 - Size: within the project defaults: 8 tasks, about 18 non-test files predicted
 - Breakdown written (2.5-2.6, 5.6 change request): T5-T8 added; task-waves exit 0, every overlap ordered by depends_on, no warnings; validator true; budget-check --predicted 8 of 10 tasks, 27 of 30 predicted files (summed per task); tracker skipped.
+
+## 2026-12-01 Review cycle 2
+
+- 3.9 after wave 2: 5245 passed, 0 failed (100 suites), artifacts/gate-3.9-w2.
+- The 5.6 loop back starts a new review cycle at pass 1; the first cycle's pass files moved to artifacts/review/cycle-1/pass-1/ so the new pass-1 does not overwrite them (the triage rows above still name the old paths).
