@@ -88,3 +88,17 @@ Failed lenses: none
 Gaps: the success signal in a live parallel wave (this spec has one task; the done_task_merge fixture stands in; the next multi-task wave confirms it, combined lens); run-toolchain.sh:49 and implementation-waves.md:169 still say "not yet done", accurate on the spec branch except for a done task with no usable head commit (combined lens, below the floor).
 Outcome: clean, to sign-off
 Patched directly: F1, F2 (3e0c52c)
+
+## 2026-12-01 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: none
+- Approval: yes ("Approve both (Recommended)"); publication route shown: local merge into main, no push (gh not installed)
+- PR description: approved as shown
+- Proposals: all approved ("Approve all (Recommended)")
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-12-01 Retrospective notes
+
+- A test fixture that marks a task `done` must now also write that task's result file with a `head_commit` in the checkout's history, or the task's tests are excluded and their failures read `expected`; `tests/scripts/run-toolchain.sh` and `tests/scripts/task-breakdown.sh` show the two-line form, see .workflow/decisions/retrospectives/00028-done-task-exclusion.md
