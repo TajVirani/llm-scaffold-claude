@@ -13,13 +13,13 @@ Spec: [spec.md](spec.md)
 
 ## Journeys
 
-| Id | Journey | Proves | Steps | Expected outcome | Check |
-| --- | --- | --- | --- | --- | --- |
-| JRN-001 | 1.1 runs the preflight | CAP-NEW-target-preflight | 1. Read verification-setup 1.1. | Preflight launch, fix loop and reason rule present before 1.2. | MISSING |
-| JRN-002 | Launch header accepts preflight | CAP-NEW-target-preflight | 1. resolve-launch.sh with review-targets and mode preflight. 2. With implementation and mode preflight. | 1 allowed; 2 denied. | MISSING |
-| JRN-003 | Preflight result checked | CAP-NEW-target-preflight | 1. check-review-findings.sh on valid and invalid preflight files. | Valid exits 0; missing reason or unknown result exits 1. | MISSING |
-| JRN-004 | Agent knows preflight | CAP-NEW-target-preflight | 1. Read review-targets.md. | Preflight procedure, services_up start, output path; no stale 3.9 claim. | MISSING |
-| JRN-005 | Template and wave merge | CAP-NEW-target-preflight | 1. Read assets/verification-plan.md and implementation-waves 3.16. | Baseline and Depends on columns; dependent-target check at 3.16. | MISSING |
+| Id | Journey | Proves | Purpose | Surface | Steps | Expected outcome | Check |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| JRN-001 | 1.1 runs the preflight | CAP-NEW-target-preflight | changed | harness | 1. Read verification-setup 1.1. | Preflight launch, fix loop and reason rule present before 1.2. | `tests/lint/target-preflight-docs.sh`, cases titled JRN-001 |
+| JRN-002 | Launch header accepts preflight | CAP-NEW-target-preflight | changed | harness | 1. resolve-launch.sh with review-targets and mode preflight. 2. With implementation and mode preflight. | 1 allowed; 2 denied. | `tests/scripts/resolve-launch.sh`, cases titled JRN-002 |
+| JRN-003 | Preflight result checked | CAP-NEW-target-preflight | changed | harness | 1. check-review-findings.sh on valid and invalid preflight files. | Valid exits 0; missing reason or unknown result exits 1. | `tests/scripts/check-review-findings.sh`, cases titled JRN-003 |
+| JRN-004 | Agent knows preflight | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md. | Preflight procedure, services_up start, output path; no stale 3.9 claim. | `tests/lint/target-preflight-docs.sh`, cases titled JRN-004 |
+| JRN-005 | Template and wave merge | CAP-NEW-target-preflight | changed | harness | 1. Read assets/verification-plan.md and implementation-waves 3.16. | Baseline and Depends on columns; dependent-target check at 3.16. | `tests/lint/target-preflight-docs.sh`, cases titled JRN-005 |
 
 ## Fixtures and oracles
 
@@ -31,8 +31,18 @@ Spec: [spec.md](spec.md)
 
 ## Targets
 
-<Filled at 1.1.>
+Run every command in bash from the spec checkout root.
+
+| Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+| --- | --- | --- | --- | --- |
+| Script lint clean | errors | exit 0; 0 shellcheck and comment findings | the `lint` key of `.workflow/profiles/shell-scripts.md`, run as written there | `.workflow/profiles/shell-scripts.md` § Toolchain |
+| Test lint clean | errors | exit 0 | the `lint` key of `.workflow/profiles/test-harness.md`, run as written there | `.workflow/profiles/test-harness.md` § Toolchain |
+| Doc lints clean | errors | exit 0 | `tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage` | `.workflow/profiles/agent-docs.md` § Toolchain |
+| Load budget kept | performance | exit 0: new-feature start at most 45,000 bytes, implementation resume at most 55,000 | `tests/run-all.sh --suite lint/workflow-load-size` | `.workflow/decisions/adr/0004-workflow-load-budget.md` |
 
 ## Suites
 
-<Filled at 1.5.>
+| Suite | Profile key | Command (copied from the profile) | CI check | Known-bad-build evidence (1.4) |
+| --- | --- | --- | --- | --- |
+| Harness | `test` | `tests/run-all.sh --junit test-results/harness.xml` | none | `artifacts/phase-1-known-bad/harness.txt`, `harness.xml`, `record.md` |
+| Browser | `e2e` | none: no e2e-browser profile and no journey with a browser surface | none | none (1.3 skipped) |

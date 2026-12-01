@@ -1,0 +1,13 @@
+# Phase 1 known-bad record: 00025-runnable-targets-at-setup
+
+## Harness at the spec-branch tip (1.4, step 1)
+
+- Build: spec branch at a1cc164 (baseline cacc148 plus the Phase 1 harness only), in scratch worktree s00025_known_bad.
+- Command: `tests/run-all.sh -v --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness.xml`, exit 1. Output: `harness.txt`, `harness.xml`.
+- TOTAL passed=5153 failed=23 (95 suites). The only failing suites are the three new or extended ones, and only their new changed checks fail, each on an assertion:
+  - lint/target-preflight-docs: 18 failed (JRN-001: 3, JRN-004: 12, JRN-005: 3), each a missing or still-present string in the doc it reads; 1 passed (shellcheck).
+  - scripts/resolve-launch: 1 failed (JRN-002 review-targets: mode preflight accepted; exit 2, want 0: header fields {mode, spec_dir} do not match). The preserved check JRN-002 implementation: mode preflight denied passed.
+  - scripts/check-review-findings: 4 failed (JRN-003 valid file exits 1, want 0; three invalid files print the pass-field and result errors instead of the one named line). The preserved check JRN-003 a review pass file still refuses a preflight result passed.
+- No other suite failed.
+- Browser suite: none (no e2e-browser profile; no journey has a browser surface). StrykerJS: not applicable (bash harness).
+- Pass.

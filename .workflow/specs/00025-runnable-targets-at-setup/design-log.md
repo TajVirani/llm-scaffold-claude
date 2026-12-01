@@ -121,3 +121,42 @@ Asked in one combined chat round with the five other specs of initiative 001. St
 
 - 0.4.7: no conflict with the goal or the placement; the module audit's blocking notes are settled as Assumed entries above.
 - Scope, system impact, data changes and testable objectives are clear: spec.md Non-goals and Open Questions, codebase-map.md Module audit, data-model.md, verification-plan.md End state and Journeys.
+
+## 2026-12-01 Targets filled (1.1)
+
+- Spec worktree created on `spec/00025-runnable-targets-at-setup`; baseline_revision cacc148675df1e6d49412876a68ce5009f1dc1d8.
+- Four Targets rows: script lint, test lint, doc lints, load budget. No new threshold assumed: each comes from a profile or ADR-0004.
+- Every command was run once on the baseline from the spec checkout: script lint exit 0, test lint exit 0, doc lints exit 0 (129 passed), load budget exit 0 (new-feature start 41,366 of 45,000 bytes; implementation resume 54,933 of 55,000).
+- Finding: the implementation resume has 67 bytes of headroom, and this spec adds a 3.16 step to `modules/implementation-waves.md`, which that load counts. The task that edits 3.16 must offset its growth in that file (trim or move text to the step that uses it, as ADR-0004 says); raising the limit is not in scope.
+
+## 2026-12-01 Assumed: journey purpose and surface
+
+- Step: 1.1
+- Question: The Journeys table predates the Purpose and Surface columns spec 00023 added. What are they?
+- Answer taken: Every journey is Purpose `changed` (new behaviour) and Surface `harness` (doc lints and script tests); no browser journey, so 1.3 is skipped.
+- Why safe to assume: Each journey reads a doc or runs a script; none has a running application to drive.
+
+## 2026-12-01 Assumed: interfaces under test
+
+- Step: 2.3 (drafted at 1.2)
+- Question: Which seam does each slice's tests drive?
+- Answer taken: T1 `resolve-launch.sh` (its requirements output and payload check; catches the header shapes accepted and denied, misses nothing the pre-launch hook adds, since the hook calls it). T2 `check-review-findings.sh` on a file path (catches the preflight file's shape and reason rule; misses whether review-targets writes that shape). T3 and T4 a doc lint over the step files, the agent definition and the template (catches the required phrases and paths and the removed 3.9 claim; misses whether an agent follows them).
+- Why safe to assume: Each is an existing seam the neighbouring suites already drive; no new interface.
+
+## 2026-12-01 Breakdown
+
+- Shown in: the 1.2 update, beside the harness build
+- Slices:
+  - T1 Preflight launch header (resolve-launch.sh, references/launching.md task-name row s<NNN>_review_targets_preflight; JRN-002), blocked by none. Module feature-workflow, shell-scripts. Cut alone because it is the one launch-contract change and is verifiable by its own script test.
+  - T2 Preflight result file checked (check-review-findings.sh accepts artifacts/targets-preflight/review-targets.yaml with runnable, baseline, depends, not_runnable and a reason for the last two; rules-setting.sh services_up doc names the lens and preflight; JRN-003), blocked by none. Module feature-workflow, shell-scripts. Separate from T1: different script, different journey.
+  - T3 review-targets knows preflight (.agents/agents/review-targets.md: preflight procedure, starts services through services_up itself, output path, stale 3.9 claim removed; updates tests/lint/review-escalation-docs.sh, which pins the old services wording; JRN-004), blocked by none. Module agents, agent-docs. The agents module is its own owner, so it is its own slice.
+  - T4 1.1 preflight step, template columns and 3.16 check (modules/verification-setup.md 1.1 launch, fix loop and reason rule; assets/verification-plan.md Baseline and Depends on columns; modules/implementation-waves.md 3.16 first check of a dependent target, offset in the same file to hold the 55,000-byte implementation-resume budget; modules/task-breakdown.md 2.5 acceptance-criteria line; modules/review-triage.md line on starting services; tests/lint/stakeholder-asks-docs.sh if it pins the 1.1 wording; JRN-001, JRN-005), blocked by none. Module feature-workflow, agent-docs. M: about 6 files, 150 lines; one slice because the 1.1 rule, the template it fills and the 3.16 check that reads it are one path.
+  - No edges: the four touch different files and each journey passes on its own slice; the names they share (`mode: preflight`, the output path, the result values) are fixed in spec.md and data-model.md.
+- Waves: wave 1: T1, T2, T3, T4. No predicted-file overlap.
+- hitl tasks: none
+- Size: within the project defaults: 4 tasks, about 10 non-test files predicted
+
+## 2026-12-01 Phase 1 builds
+
+- 1.2 merged (phase-1-test-harness, e7c47e5): new suite lint/target-preflight-docs (JRN-001, 004, 005); new cases in scripts/resolve-launch (JRN-002) and scripts/check-review-findings (JRN-003). The build reports `tests/lint/review-escalation-docs.sh:62-63` and its `tests/README.md` row pin the old review-targets services wording (T3 updates them), and `tests/lint/stakeholder-asks-docs.sh:165-166` needs the 1.1 threshold line to keep "assume and log" (T4).
+- 1.3 skipped: no journey with a browser surface

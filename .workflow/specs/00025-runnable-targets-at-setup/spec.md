@@ -1,7 +1,7 @@
 ---
 status: ready-for-dev
-baseline_revision: ""
-spec_branch: ""
+baseline_revision: cacc148675df1e6d49412876a68ce5009f1dc1d8
+spec_branch: spec/00025-runnable-targets-at-setup
 impl_base_revision: ""
 light_path: false
 followup_review_recommended: false
