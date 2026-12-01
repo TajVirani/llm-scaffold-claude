@@ -3,7 +3,7 @@ tasks:
   - id: T1
     title: "Assumptions shown and standing"
     status: done
-    capability: CAP-NEW-standing-assumptions
+    capability: CAP-022
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -20,7 +20,7 @@ tasks:
   - id: T2
     title: "Breakdown shown, not quizzed"
     status: done
-    capability: CAP-NEW-standing-assumptions
+    capability: CAP-022
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -37,7 +37,7 @@ tasks:
   - id: T3
     title: "One goal, one question"
     status: done
-    capability: CAP-NEW-standing-assumptions
+    capability: CAP-022
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -54,7 +54,7 @@ tasks:
   - id: T4
     title: "Deeper prompt rides the one question"
     status: done
-    capability: CAP-NEW-standing-assumptions
+    capability: CAP-022
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -71,7 +71,7 @@ tasks:
   - id: T5
     title: "No veto at sign-off or discovered work"
     status: done
-    capability: CAP-NEW-standing-assumptions
+    capability: CAP-022
     depends_on: []
     touches_core: false
     work_type: agent-docs

@@ -10,7 +10,7 @@ The workflow no longer asks "Keep these assumptions?". A question now blocks onl
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| CAP-NEW-standing-assumptions Routine choices stand unless the stakeholder objects (id assigned when P1 is applied at 5.3) | PASS | [E1], [E3], [E5] |
+| CAP-022 Routine choices stand unless the stakeholder objects | PASS | [E1], [E3], [E5] |
 
 ## Tests and CI
 
@@ -19,6 +19,7 @@ The workflow no longer asks "Keep these assumptions?". A question now blocks onl
 | Unit and integration (5.4) | `tests/run-all.sh --junit test-results/harness.xml` | 5,141 passed / 0 failed / 5,141 total, 94 suites; exit 0. The test key was read from the JUnit report: 94 ran, 0 failed, 0 expected, 0 baseline. The 5.4 record reuses gate-3.9-r1 on the same tree (`reused_from: gate-3.9-r1`, tree `33f0aaa`); the commits since change only the spec folder | [E1] |
 | Unit and integration (3.9) | same command | gate-3.9-w1 (after wave 1): 5,136 passed / 0 failed, 94 suites. gate-3.9-r1 (after rework 1): 5,141 passed / 0 failed, 94 suites. Both exit 0 | [E2] |
 | 3.1 baseline at `impl_base_revision` | same command | 5,104 passed / 32 failed, 94 suites. The only failing suites were this spec's five Phase 1 suites, which never count as baseline, so `artifacts/baseline/test-failures.txt` is empty | [E7] |
+| After P3 (5.3) | `tests/run-all.sh --junit test-results/harness.xml` | 5,141 passed / 0 failed, 94 suites; exit 0 | artifacts/sign-off-5.3/toolchain.txt |
 | CI | none | no CI in this repo (ADR-0001) | - |
 
 Tool audit (3.5) per task:

@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 baseline_revision: fce72b6741a21209308fec5ad969992aa3215fa0
 spec_branch: spec/00024-fewer-stakeholder-asks
 impl_base_revision: 3af337612cd928681c45c423bc2f6c75fc1c1b23
@@ -18,7 +18,7 @@ Origin: initiative 001-workflow-audit-fixes, slice S3 (Fewer stakeholder asks). 
 
 ## Capabilities
 
-- **CAP-NEW-standing-assumptions** Routine choices stand unless the stakeholder objects
+- **CAP-022** Routine choices stand unless the stakeholder objects
   - **intent:** The stakeholder answers only questions that change observable behaviour, acceptance criteria, scope or publication; routine assumptions are shown with reasons and stand.
   - **success:** conventions, the questioning loop, task breakdown, verification setup, sign-off and discovered-work contain no "Keep these assumptions?" question and no breakdown quiz; assumptions appear with reasons in the next update and a 5.5 report list; one unambiguous goal is confirmed in one question; test-to-task assignment is stated as the agent's call; doc lints pin each rule and `lint/workflow-load-size` stays green.
 

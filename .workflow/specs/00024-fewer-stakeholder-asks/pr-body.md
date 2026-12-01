@@ -16,7 +16,7 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 
 - The stakeholder spent real time ratifying choices the agent could own. Across the Athena project, 175 question dialogs held 348 questions, with a median answer time of 3 minutes 26 seconds, and one asked the stakeholder to assign shared test files to tasks (initiative 001 audit item 1).
 - The workflow already told agents to assume reversible choices, then made the stakeholder answer "Keep these assumptions?" at the next checkpoint. It also asked deeper-prompt agreement and goal confirmation separately, even when discovery found one clear goal.
-- CAP-NEW-standing-assumptions: the stakeholder answers only questions that change what they will see. Routine assumptions are shown with their reasons and stand.
+- CAP-022: the stakeholder answers only questions that change what they will see. Routine assumptions are shown with their reasons and stand.
 
 ## Why this approach
 

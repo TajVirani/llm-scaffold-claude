@@ -154,3 +154,16 @@ Failed lenses: none
 Gaps: the lenses' not_checked and not_verifiable lines (whether agents follow the new asking rule in a live run, end-state lens; the review-lesson sweep beyond the changed files, standards lens).
 Outcome: rework 1 of 5
 Patched directly: F5 (c0ad447)
+
+## 2026-11-30 Sign-off: stakeholder approval (5.5)
+
+- Offered for veto: none (the breakdown quiz offered the 2.3 seams; no assumption since)
+- Approval: yes ("Approve both (Recommended)"); publication route shown: local merge into main, no push (gh not installed)
+- PR description: approved as shown
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: lineage-quiz-wording (`upstream-lineage.json:1316,1318,2673,2686,2688` and `PROVENANCE.md:161` still describe the quiz tables and an approved parallel_with, pr-quality 5.4): kept for later (B1) ("Keep (1); start B1 next (Recommended)")
+- Ruling: done-task-exclusion (work backlog 00023 B1, hit T1, T2 and T3 here): start it as the next feature, before S4 ("Keep (1); start B1 next (Recommended)")
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+Backlog item B1 of 00023-test-purpose-and-surface started as .workflow/specs/00028-done-task-exclusion (5.9)

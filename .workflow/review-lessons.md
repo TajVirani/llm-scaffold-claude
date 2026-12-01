@@ -67,4 +67,9 @@ lessons:
     paths: [".agents/skills/feature-workflow/modules/**", ".agents/skills/feature-workflow/assets/spec.md", ".agents/skills/feature-workflow/assets/tasks.md"]
     origin_spec: .workflow/specs/done/00014-tracker-issue-spec-ids
     date: 2026-11-03
+  - id: RL-010
+    symptom: "A change removes a step, question or rule, but templates, other step files, script header comments, project-setup assets, the glossary or the project rules still describe it."
+    paths: [".agents/**", ".workflow/GLOSSARY.md", ".workflow/rules.md"]
+    origin_spec: .workflow/specs/done/00024-fewer-stakeholder-asks
+    date: 2026-11-30
 ```
