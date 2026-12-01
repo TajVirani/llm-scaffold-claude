@@ -41,11 +41,11 @@ Spec: [spec.md](spec.md)
 
 ## Targets
 
-<!-- 1.1. Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
+<!-- 1.1. Baseline and Depends on come from the 1.1 preflight (artifacts/targets-preflight/review-targets.yaml). Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
 
-| Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
-| --- | --- | --- | --- | --- |
-| <e.g. checkout page interactive> | performance / error / coverage | <e.g. p95 < 2 s> | `<command>` | <spec constraint, rule, or stakeholder decision D<n>> |
+| Target | Kind | Threshold | How measured (exact command) | Source of the threshold | Baseline | Depends on |
+| --- | --- | --- | --- | --- | --- | --- |
+| <e.g. checkout page interactive> | performance / error / coverage | <e.g. p95 < 2 s> | `<command>` | <spec constraint, rule, or stakeholder decision D<n>> | <value the preflight read at 1.1, or n/a (<why>)> | <the command, script or service the feature supplies that the command needs, or none> |
 
 ## Suites
 
