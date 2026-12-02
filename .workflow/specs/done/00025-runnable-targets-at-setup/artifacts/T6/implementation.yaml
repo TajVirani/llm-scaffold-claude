@@ -1,0 +1,36 @@
+status: done
+summary: "The review-targets Preflight now numbers its own steps P1 to P6, names every reused Method step as 'Method step N', and sends the setup's and Method's jumps to step 5 or 6 to P5 and P6, so a blocked preflight writes its own result file. The preflight reads no Baseline (Receives Targets row and P1 updated), a depends row keeps its command, a Depends on naming a service stays depends until a rerun whose task line names the row runs its command, and the Depends on list reads 'a command, script, file or service'. Four edge-case checks were added to the Phase 1 suite beside its unchanged cases."
+task_id: "T6"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t6"
+branch: "task/00025-runnable-targets-at-setup/T06-review-targets-preflight-steps"
+base_commit: "c9e3efe328c8d5abeb0fb0f1b8fe974c9a4ae629"
+head_commit: "85c758a1a4aa395074637109c982d63a527d4b1f"
+files_changed:
+  - ".agents/agents/review-targets.md"
+  - "tests/lint/review-targets-preflight-steps-docs.sh"
+tests_added:
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "the Preflight numbers its own steps P1 to P6, in order, each once", kind: edge, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "a jump to Method step 6 from the setup or a reused Method step goes to the Preflight's own result-file step P6", kind: negative, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "a Depends on that names a service keeps the row depends until a rerun that names the row runs its command", kind: edge, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "the Preflight's Depends on list reads a command, script, file or service", kind: edge, purpose: preserved}
+evidence:
+  red: "tests/run-all.sh --suite lint/review-targets-preflight-steps-docs at base c9e3efe: 'FAIL JRN-008 no Preflight line names step 5 or step 6 without saying whose step it is', 'FAIL JRN-008 the Receives table no longer says the preflight reads Baseline', 'FAIL JRN-006 the Preflight section says a depends row keeps its command', 'FAIL the Preflight numbers its own steps P1 to P6, in order, each once', 'FAIL a Depends on that names a service keeps the row depends until a rerun that names the row runs its command' (passed=2 failed=7); the preserved Depends on list check passed at base"
+  green: "tests/run-all.sh --suite lint/review-targets-preflight-steps-docs --suite lint/review-targets-preflight-docs --suite lint/review-escalation-docs: 9/9, 18/18, 88/88 passed (115 total, 0 failed)"
+  suite: "bash run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id T6 --cwd <worktree>: lint pass, test (scoped) pass, 37 ran, 0 failed"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T6/toolchain.txt (pass)"
+considered_not_built:
+  - "a probe that checks a service directly (port or health check): the design takes running the row's command at a rerun as the service's check, so no new probe"
+  - "renumbering the Method's own step-5/6 jumps: the Method is the 4.3 procedure and stays as it is; the Preflight intro redirects those jumps instead"
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no skill description added or changed; the agent frontmatter is untouched"}
+  - {item: 2, verdict: not-applicable, note: "no new agent; review-targets.md keeps its existing shape, only the Receives row and the Preflight section changed"}
+  - {item: R1, verdict: pass, note: "new suite variable PREFLIGHT_STEP_NUMBERS says what it holds; check names read as specifications"}
+  - {item: R2, verdict: not-applicable, note: "no workaround or trade-off added"}
+  - {item: R3, verdict: pass, note: "no comments added to the suite; the echo heading names the case group"}
+  - {item: R4, verdict: pass, note: "no comment in the diff names a decision, task id or workflow path"}
+  - {item: R5, verdict: pass, note: "new doc lines use plain wording (P1 to P6, Method step N, item N)"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over both changed files exits 0"}

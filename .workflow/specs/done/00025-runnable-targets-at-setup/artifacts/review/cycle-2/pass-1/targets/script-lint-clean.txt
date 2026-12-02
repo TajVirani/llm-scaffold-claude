@@ -1,0 +1,2 @@
+(no output: shellcheck -x and check-comments.sh printed nothing)
+exit: 0

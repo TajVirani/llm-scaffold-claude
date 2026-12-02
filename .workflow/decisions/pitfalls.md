@@ -14,6 +14,12 @@ Entry shape (newest first):
 -->
 # Pitfalls
 
+## Predict tests/README.md for a task that adds or changes a suite
+- What happened: T3 and T4 each updated their suite's row in `tests/README.md`, which neither task predicted, so task breakdown saw no overlap, both ran in one wave, and T4's 3.16 merge conflicted and needed a merge round and a second mini-review.
+- Where: task breakdown 2.1, predicted files
+- Spec: .workflow/specs/done/00025-runnable-targets-at-setup
+- Prevented by: none yet
+
 ## Leave files triage gave another rework out of a rework's done check
 - What happened: triage gave the design-log Breakdown shape to T1's rework (F1), but T2's rework was told to clear every `breakdown quiz` match under `.agents/`; `assets/design-log.md` matched, so both parallel reworks renamed the same shape, and the merge of T2 had to keep T1's version (`692bc27`).
 - Where: Phase 4 rework briefs from review triage; `.agents/skills/feature-workflow/assets/design-log.md`

@@ -1,0 +1,6 @@
+.agents/skills/feature-workflow/references/launching.md
+.agents/skills/feature-workflow/scripts/check-review-findings.sh
+.agents/skills/feature-workflow/scripts/resolve-launch.sh
+.agents/skills/feature-workflow/scripts/rules-setting.sh
+.agents/skills/feature-workflow/scripts/run-toolchain.sh
+tests/lint/preflight-mentions-docs.sh

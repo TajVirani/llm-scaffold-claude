@@ -1,0 +1,115 @@
+== lint: git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh
+== lint exit 0
+
+== test: tests/run-all.sh --only-file "$WF_TASK_TESTS_FILE" --covering-file "$WF_CHANGED_FILES_FILE" --exclude-file "$WF_EXCLUDE_TESTS_FILE" --junit test-results/harness.xml
+== scripts/check-review-findings
+== scripts/check-task-result
+== scripts/check-write-tier-a
+== scripts/commit-workflow-data
+== scripts/initiative-conversion
+== scripts/initiative-merge
+== scripts/install-workflow-data
+== scripts/resolve-launch-initiative
+== scripts/resolve-launch
+== scripts/run-toolchain
+== scripts/spec-worktree
+== scripts/task-breakdown
+== scripts/worktree-setup
+== hooks/audit-agent-worktrees
+== hooks/audit-sync-resume
+== hooks/codex-pre-spawn-initiative
+== hooks/evidence-capture
+== lint/affected-area
+== lint/agent-worktree-docs
+== lint/assumptions-rule-docs
+== lint/breakdown-shown-docs
+== lint/browser-suite-evidence-docs
+== lint/comments
+== lint/deeper-prompt-goal-docs
+== lint/done-folder-docs
+== lint/frontmatter
+== lint/honest-results-docs
+== lint/install-matcher-docs
+== lint/issue-tracking-docs
+== lint/light-path-defaults
+== lint/md-links
+== lint/one-goal-docs
+== lint/pr-quality-docs
+== lint/preflight-mentions-docs
+== lint/review-escalation-docs
+== lint/review-lessons
+== lint/review-targets-preflight-docs
+== lint/shared-rule-homes
+== lint/shared-tracker-logic
+== lint/signoff-assumptions-docs
+== lint/size-budget-docs
+== lint/stakeholder-asks-docs
+== lint/standards-coverage-docs
+== lint/step-list
+== lint/step-routing
+== lint/symlinks
+== lint/target-preflight-docs
+== lint/test-purpose-agents-docs
+== lint/test-purpose-plan-docs
+== lint/test-purpose-rules-docs
+== lint/upstream-lineage
+== lint/workflow-load-size
+== lint/worktree-setup-docs
+
+== summary
+PASS scripts/check-review-findings          passed=143  failed=0   skipped=0   xfail=0   71s
+PASS scripts/check-task-result              passed=157  failed=0   skipped=0   xfail=0   135s
+PASS scripts/check-write-tier-a             passed=135  failed=0   skipped=0   xfail=0   132s
+PASS scripts/commit-workflow-data           passed=43   failed=0   skipped=0   xfail=0   57s
+PASS scripts/initiative-conversion          passed=28   failed=0   skipped=0   xfail=0   15s
+PASS scripts/initiative-merge               passed=63   failed=0   skipped=0   xfail=0   80s
+PASS scripts/install-workflow-data          passed=66   failed=0   skipped=0   xfail=0   110s
+PASS scripts/resolve-launch-initiative      passed=19   failed=0   skipped=0   xfail=0   10s
+PASS scripts/resolve-launch                 passed=103  failed=0   skipped=0   xfail=0   104s
+PASS scripts/run-toolchain                  passed=186  failed=0   skipped=0   xfail=0   149s
+PASS scripts/spec-worktree                  passed=81   failed=0   skipped=0   xfail=0   126s
+PASS scripts/task-breakdown                 passed=163  failed=0   skipped=0   xfail=0   133s
+PASS scripts/worktree-setup                 passed=60   failed=0   skipped=0   xfail=0   120s
+PASS hooks/audit-agent-worktrees            passed=24   failed=0   skipped=0   xfail=0   11s
+PASS hooks/audit-sync-resume                passed=70   failed=0   skipped=0   xfail=0   142s
+PASS hooks/codex-pre-spawn-initiative       passed=17   failed=0   skipped=0   xfail=0   15s
+PASS hooks/evidence-capture                 passed=60   failed=0   skipped=0   xfail=0   89s
+PASS lint/affected-area                     passed=6    failed=0   skipped=0   xfail=0   4s
+PASS lint/agent-worktree-docs               passed=67   failed=0   skipped=0   xfail=0   6s
+PASS lint/assumptions-rule-docs             passed=16   failed=0   skipped=0   xfail=0   3s
+PASS lint/breakdown-shown-docs              passed=13   failed=0   skipped=0   xfail=0   3s
+PASS lint/browser-suite-evidence-docs       passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/comments                          passed=2    failed=0   skipped=0   xfail=0   1s
+PASS lint/deeper-prompt-goal-docs           passed=5    failed=0   skipped=0   xfail=0   1s
+PASS lint/done-folder-docs                  passed=28   failed=0   skipped=0   xfail=0   2s
+PASS lint/frontmatter                       passed=39   failed=0   skipped=0   xfail=0   14s
+PASS lint/honest-results-docs               passed=16   failed=0   skipped=0   xfail=0   1s
+PASS lint/install-matcher-docs              passed=20   failed=0   skipped=0   xfail=0   1s
+PASS lint/issue-tracking-docs               passed=27   failed=0   skipped=0   xfail=0   12s
+PASS lint/light-path-defaults               passed=30   failed=0   skipped=0   xfail=0   1s
+PASS lint/md-links                          passed=6    failed=0   skipped=0   xfail=0   21s
+PASS lint/one-goal-docs                     passed=7    failed=0   skipped=0   xfail=0   1s
+PASS lint/pr-quality-docs                   passed=34   failed=0   skipped=0   xfail=0   5s
+PASS lint/preflight-mentions-docs           passed=14   failed=0   skipped=0   xfail=0   2s
+PASS lint/review-escalation-docs            passed=88   failed=0   skipped=0   xfail=0   19s
+PASS lint/review-lessons                    passed=31   failed=0   skipped=0   xfail=0   18s
+PASS lint/review-targets-preflight-docs     passed=18   failed=0   skipped=0   xfail=0   1s
+PASS lint/shared-rule-homes                 passed=24   failed=0   skipped=0   xfail=0   7s
+PASS lint/shared-tracker-logic              passed=5    failed=0   skipped=0   xfail=0   10s
+PASS lint/signoff-assumptions-docs          passed=8    failed=0   skipped=0   xfail=0   2s
+PASS lint/size-budget-docs                  passed=45   failed=0   skipped=0   xfail=0   2s
+PASS lint/stakeholder-asks-docs             passed=89   failed=0   skipped=0   xfail=0   11s
+PASS lint/standards-coverage-docs           passed=7    failed=0   skipped=0   xfail=0   0s
+PASS lint/step-list                         passed=36   failed=0   skipped=0   xfail=0   68s
+PASS lint/step-routing                      passed=26   failed=0   skipped=0   xfail=0   15s
+PASS lint/symlinks                          passed=41   failed=0   skipped=0   xfail=0   2s
+PASS lint/target-preflight-docs             passed=11   failed=0   skipped=0   xfail=0   2s
+PASS lint/test-purpose-agents-docs          passed=6    failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-plan-docs            passed=11   failed=0   skipped=0   xfail=0   1s
+PASS lint/test-purpose-rules-docs           passed=26   failed=0   skipped=0   xfail=0   1s
+PASS lint/upstream-lineage                  passed=13   failed=0   skipped=0   xfail=0   6s
+PASS lint/workflow-load-size                passed=14   failed=0   skipped=0   xfail=0   8s
+PASS lint/worktree-setup-docs               passed=40   failed=0   skipped=0   xfail=0   2s
+TOTAL passed=2307 failed=0 skipped=0 xfail=0 (53 suites)
+== test exit 0
+

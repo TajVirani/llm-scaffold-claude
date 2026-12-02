@@ -1,0 +1,55 @@
+lens: review-end-state
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "de87e5ca5af6fa2decf2f5ae71c07550c0cae7f8"
+findings:
+  - id: RE-1
+    category: missing
+    severity: medium
+    confidence: 90
+    location: ".agents/skills/project-setup/modules/files.md:44"
+    claim: "The cycle-2 patch F4 (15b54c3) added 3.16 to four project-setup lines and README:39 but skipped files.md:44, which still names the target preflight at 1.1 only. run-toolchain.sh:127 and README.md:121 name the preflight with no step at all. The 'names 3.16 beside 1.1' end-state objective is still only partly met, and the JRN-009 check cannot catch it."
+    consequence: "A project author answering the project-setup services_up question (files.md step 3) reads that review-targets runs services_up at 4.3 and at 1.1 only. They do not learn that it runs again at 3.16, against merged feature code. The JRN-009 gate passes anyway because tests/lint/setup-preflight-docs.sh never asserts 3.16, so the gap would reappear unseen in later edits."
+    evidence:
+      basis: "verification-plan.md End state, CAP-NEW-target-preflight: \"every doc that names the preflight or `services_up`'s callers names 3.16 beside 1.1 and review-targets as a direct `services_up` caller\"; JRN-009 Expected outcome: \"3.16 named beside 1.1\"."
+      diff: "files.md:44 \"+ `review-targets` runs it too, before it starts the build, at 4.3 and in the target preflight (1.1).\" Search: `grep -rn -i preflight .agents README.md | grep -v 3.16` (review-targets.md excluded) leaves, among the doc-prose hits, files.md:44 (1.1 only), run-toolchain.sh:127 (\"at 4.3 and in its target preflight\", no step) and README.md:121 (\"to run the target preflight\", no step). `git show --stat 15b54c3` lists rules.md, TEMPLATE.md, e2e-browser.md, profiles.md and README.md, but not files.md. tests/lint/setup-preflight-docs.sh checks files.md only for \"review-targets\" (has_line \"$SERVICES_UP_STEP\" \"review-targets\"), never 3.16."
+    suggested_fix: "Change files.md:44 to \"in the target preflight (1.1, rerun at 3.16)\" and give the run-toolchain.sh:127 and README.md:121 preflight mentions their steps. Pin 3.16 for the files.md step and the rules.md entry in setup-preflight-docs.sh, as preflight-mentions-docs.sh does for the feature-workflow files."
+  - id: RE-2
+    category: wrong
+    severity: low
+    confidence: 85
+    location: ".agents/skills/project-setup/modules/profiles.md:25"
+    claim: "The F4 patch put the 3.16 rerun next to the old \"before any feature code exists\" phrase, so four project-setup lines and README:39 now say the preflight's 3.16 rerun also runs before feature code exists. It runs after a task merges, against that task's code."
+    consequence: "The installed docs (profiles.md, the TEMPLATE.md and e2e-browser.md serve comments, the rules.md services_up comment) and README:39 tell a project author something false about the 3.16 rerun. A serve command or service setup written only for an empty app looks fine by these docs, yet the 3.16 rerun runs it against feature code."
+    evidence:
+      basis: "spec.md CAP-NEW-target-preflight success: \"3.16 reruns the preflight for exactly those rows once it merges\"; implementation-waves.md step 4: \"Once the wave's merges are done ... launch the preflight again\"; verification-setup.md: \"A Baseline it reads is the row's first value, measured with feature work merged\"."
+      diff: "profiles.md:25 \"in the target preflight at verification setup (1.1) and its rerun at the wave merge (3.16), before any feature code exists\"; e2e-browser.md:103 \"its preflight at 1.1 and 3.16, before any feature code exists\"; TEMPLATE.md:34 and rules.md:82 \"before any feature code exists (1.1, rerun at 3.16)\"."
+    suggested_fix: "Tie \"before any feature code exists\" to 1.1 only, e.g. \"at 1.1, before any feature code exists, and again at 3.16 once the task that supplies a target's dependency merges\", or drop the phrase."
+checked:
+  - "Diff pinned: baseline cacc148..de87e5c, 29 files outside the spec dir (+721/-70). `git diff --stat 04f6b53 HEAD` outside .workflow is empty, so the code under review is the T9 merge."
+  - "CAP-NEW-target-preflight success line, item by item: 1.1 preflight launch (verification-setup.md step 3); per-row prerequisites, inputs, services and output format (review-targets.md P4.1-P4.3); baseline (P4.4); `depends` with Depends on written at 1.1 and the command kept (step 2, P2); the result file path; Baseline beside Measured in report.md and sign-off 5.4; 2.5 criterion (task-breakdown.md step 3); 3.16 rerun for the named rows only (implementation-waves.md step 4, P1 row filter); services through services_up (review-targets.md setup block). All present."
+  - "End state 1 (1.1 launch, fix loop, reason rule, all before 1.2): met."
+  - "End state 2 (resolve-launch.sh accepts mode preflight for review-targets only): met. A second shape with values {mode: preflight} uses shape_matches, shared by the check and the when lookup; other types have no mode key and are denied as an unknown key; the --mode flag is added for Codex."
+  - "End state 3 (review-targets describes the preflight): met, ## Preflight P1-P6 and the result file shape."
+  - "End state 4 (check-review-findings.sh validates the preflight file): met. path_preflight, measurement_rules (runnable/baseline/depends/not_runnable) and reason_given (non-blank reason for depends and not_runnable)."
+  - "End state 5 (template columns and the 3.16 check): met."
+  - "End state 6 (review-targets starts services through services_up; the stale 3.9 claim is gone): met."
+  - "End state 7 (D4): met; one Depends on list (command, script, file or service) in verification-setup.md, assets/verification-plan.md and review-targets.md P1; the 1.2 rerun is present."
+  - "End state 8 (D5): met; the report.md table has 7 columns, and the 5.4 copy list names all of them."
+  - "End state 9: met (P-step and Method-step references, no Baseline read, the 3.16 mode: preflight header, the 2.5 wording)."
+  - "End state 10: feature-workflow part met; files.md, run-toolchain.sh:127 and README:121 not met, see RE-1; wording contradiction, see RE-2."
+  - "End state 11 (D7): met. The review-targets.md Preflight intro makes the services_up failure the exception to the P6 mapping and sends it through P1, P2, P3, P5 and P6; P3 handles it (\"nothing to stop after a services_up failure\"). The setup block's \"go to step 6\" is redirected by that intro."
+  - "Constraint 'the 4.3 final measurement stays independent': met; the Method is unchanged apart from the services start; the preflight OUT is artifacts/targets-preflight; the text says 4.3 never reads the file."
+  - "Constraint 'a preflight never blocks the spec': met (the n/a (preflight failed) path and the Done when line in verification-setup.md)."
+  - "Non-goal (which targets a spec needs; the harness-run lint target rule): untouched."
+  - "Deferred list: empty."
+  - "JRN-001..JRN-010 (all changed, harness): artifacts/gate-3.9-w3/toolchain.json status pass, 5248 passed and 0 failed across 101 suites. toolchain.txt shows PASS for scripts/check-review-findings (143), scripts/resolve-launch (103), lint/target-preflight-docs, review-targets-preflight-docs, preflight-depends-docs, review-targets-preflight-steps-docs, preflight-mentions-docs, setup-preflight-docs and preflight-services-route-docs."
+  - "Test purposes: artifacts/phase-1-known-bad/record.md. In the fourth run, the 2 changed JRN-010 checks failed on assertions before T9 and passed after it (T9 evidence.green); the shellcheck check is preserved. phase-1-test-harness/implementation.yaml tests_added purposes match. Earlier runs were covered in cycle 2, and the T1-T8 tests_added purposes were read."
+  - "Read: spec.md, verification-plan.md, tasks.md, design-log.md (cycle 2 triage F4, discovered work, the second 5.6 change request, review cycle 3), review/cycle-2/pass-1/review-end-state.yaml, the full diff, review-targets.md lines 40-140, tests/lint/setup-preflight-docs.sh, preflight-mentions-docs.sh, preflight-services-route-docs.sh, artifacts/T9/implementation.yaml, gate-3.9-w3/toolchain.json and toolchain.txt, phase-1-known-bad/record.md."
+not_verifiable:
+  - "Success signal 'every target command has run once in the spec worktree before any feature code is written': no live preflight has run (this spec's Targets table has no Baseline or Depends on columns, and artifacts/targets-preflight/ does not exist). Confirm on the first spec that runs 1.1 under this change that review-targets in mode preflight follows P1-P6 and writes a file that passes check-review-findings.sh."
+  - "Load budget after the 3.16 and 1.2 edits (implementation resume at most 55,000 bytes): a Targets row, settled by the targets lens."
+not_checked:
+  - ".agents/hooks/pre-launch.sh:9 (unchanged) still lists the review-targets header as spec_dir only, without the optional mode: preflight shape. This is below the floor as an untouched line, and resolve-launch.sh holds the real rule."
+  - "At 4.3, a services_up failure goes from the setup to Method step 6 without step 1, so it is unclear whether the blocked pass file lists one measurement per row or none. Not proven harmful (an empty list passes the checker); a 4.3 run with a failing services_up would settle it."

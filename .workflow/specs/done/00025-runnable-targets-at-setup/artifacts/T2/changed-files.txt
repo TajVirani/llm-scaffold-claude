@@ -1,0 +1,3 @@
+.agents/skills/feature-workflow/scripts/check-review-findings.sh
+.agents/skills/feature-workflow/scripts/rules-setting.sh
+tests/scripts/check-review-findings.sh

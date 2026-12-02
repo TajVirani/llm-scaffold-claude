@@ -1,0 +1,159 @@
+== lint/preflight-depends-docs
+== JRN-006 Depends on is written with the row, before the preflight
+FAIL JRN-006 1.1 step 2 asks for each row's Depends on, or none, when the row is written
+FAIL JRN-006 the depends bullet of 1.1 keeps the row's command
+          - `depends`: the command needs something the feature supplies; write what its reason names (a command, script or service, never a task id: tasks exist only from 2.5) in Depends on, and `n/a (depends)` as the Baseline. 2.5 puts the row into the acceptance criteria of the task that supplies it, and 3.16 runs the first check once that task merges.
+FAIL JRN-006 1.2 runs the preflight again for the rows whose Depends on its harness supplies
+FAIL JRN-006 the Targets template says Baseline comes from the preflight and no line says Depends on does
+       <!-- 1.1. Baseline and Depends on come from the 1.1 preflight. Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
+FAIL JRN-006 the template's Targets rule names Baseline and Depends on
+FAIL JRN-006 1.1 gives the Depends on list as a command, script, file or service
+FAIL JRN-006 the Targets template gives the Depends on list as a command, script, file or service
+== JRN-007 the report shows Baseline
+FAIL JRN-007 5.4 copies Baseline and Command into Targets vs measured
+FAIL JRN-007 the report's Targets vs measured table has a Baseline column
+       | Target | Threshold | Measured | Result | Command | Raw output |
+== JRN-008 the 3.16 relaunch and the 2.5 criterion
+FAIL JRN-008 3.16 names the mode: preflight launch header when it checks dependent targets
+FAIL JRN-008 2.5 asks the supplying task to run the row's command, never to run the preflight
+       3. **Write the task files**, one per slice, never one combined file: `.workflow/specs/NNN-slug/tasks/T<nn>-<slug>.md` from `assets/task.md`, numbered `T01`, `T02`, ... in dependency order (blockers fi
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=11 skipped=0 xfail=0
+== lint/preflight-mentions-docs
+== JRN-009 rules-setting.sh names review-targets and 3.16
+FAIL JRN-009 rules-setting.sh names review-targets as a direct caller of services_up
+       # Called by: modules/implementation-waves.md (3.16), modules/large-path.md (main_branch for the main ref; task_review for the #   initiative branch push and the 6.11 / 6.13 merge into main), modules/verification-setup.md (1.1), modules/discovery-impact.md (0.3.20), #   modules/sign-off.md (5.8; pr_template at 5.2 and 5.4), scripts/open-task-pr.sh, scripts/budget-check.sh, scripts/run-toolchain.sh #   (services_up, for the toolchain run, the review-targets lens and its target preflight). 
+FAIL JRN-009 rules-setting.sh names 3.16 where it names the preflight's use of services_up
+       #   services_up     a shell command         ""        the toolchain run: start the spec worktree's services before test or e2e; #                                                     the review-targets lens (4.3) and its target preflight at verification #                                                     setup (1.1), which measure against the services that command started 
+== JRN-009 the launch and the result check name 3.16
+FAIL JRN-009 the mode: preflight shape of resolve-launch.sh names 3.16 in its when
+             {"when": "target preflight at verification setup (1.1)", "required": ["spec_dir", "mode"], "optional": [], "values": {"mode": "preflight"}}
+FAIL JRN-009 the check-review-findings.sh header names 3.16 for the preflight file
+FAIL JRN-009 launching.md names 3.16 in the --mode preflight note
+       1. Build the launch. `--task-type` keeps the hyphenated `<type>`; pass `--task-id`, `--work-type` and `--mode` when the header carries them (`--mode preflight` for the `review-targets` target prefligh
+FAIL JRN-009 launching.md names 3.16 in the preflight task-name row
+       | `review-targets` target preflight at verification setup (1.1), `mode: preflight` | `s<NNN>_review_targets_preflight` | `s007_review_targets_preflight` |
+== JRN-009 run-toolchain.sh says the preflight uses serve
+FAIL JRN-009 the run-toolchain.sh note on serve and serve_ready names the preflight
+       #   (test_scoped only replaces test, see Test scoping), including the non-command keys `serve` and `serve_ready` (review-targets uses them at 4.3) and `config` / `rule_set`: never run.
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=7 skipped=0 xfail=0
+== lint/review-targets-preflight-steps-docs
+== JRN-008 the Preflight steps are told apart from the Method steps
+FAIL JRN-008 no Preflight line names step 5 or step 6 without saying whose step it is
+       8:3. **Start the build** as steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `
+14:5. **Stop the build** as step 5 says, always. Leave the services running.
+== JRN-008 the preflight reads no Baseline
+FAIL JRN-008 the Preflight section does not read Baseline as the value an earlier preflight read
+       1. **Read the targets** as step 1 says, plus two columns: Baseline (the value an earlier preflight read) and Depends on (what the feature must supply before the command can run: a command, script, fil
+FAIL JRN-008 the Receives table no longer says the preflight reads Baseline
+       | Targets | `<spec_dir>/verification-plan.md`, `## Targets` table: Target, Kind, Threshold, How measured (exact command), Source of the threshold; also Baseline and Depends on, which only the preflight reads |
+== JRN-006 a depends row keeps its command
+FAIL JRN-006 the Preflight section says a depends row keeps its command
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=4 skipped=0 xfail=0
+== lint/setup-preflight-docs
+== JRN-009 the serve descriptions name the preflight
+FAIL JRN-009 project-setup profiles.md says the preflight uses serve too
+       - **`serve` and `serve_ready`**: the start command for the built app and the URL polled until it answers. `review-targets` uses them at 4.3; `run-toolchain.sh` never runs them. `""` when the work type has no runnable build.
+FAIL JRN-009 the profile TEMPLATE.md serve comment says the preflight uses it too
+       serve: ""       # start command for the built app, used by review-targets (4.3), e.g. npm run start
+FAIL JRN-009 the e2e-browser example profile's serve comment says the preflight uses it too
+       serve: "npm run start"               # start command for the built app (review-targets, 4.3)
+== JRN-009 review-targets is named as a services_up runner
+FAIL JRN-009 project-setup files.md says review-targets runs services_up too
+       3. **`services_up`**: the command that starts what the `test` and `e2e` commands need (database, cache), using ports, container names and database names derived from `WF_PORT_OFFSET` and `WF_INSTANCE`, so the dev database is never touched. It must be safe to run when the services are already up. Recommend none when the tests need no services.
+FAIL JRN-009 the rules.md template says review-targets runs services_up too
+       # services_up: ""      # starts the services the test and e2e commands need, on ports, container names and database names derived                        # from the isolation values. Runs in the spec worktree before a test or e2e toolchain key that will run. Must be                        # safe to run when the services are already up. A non-zero exit fails the toolchain run. 
+== JRN-009 README names review-targets for the preflight and services_up
+FAIL JRN-009 README lists review-targets as also running the target preflight
+       - `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets)
+FAIL JRN-009 README names review-targets among the services_up runners
+       - `services_up`, in the same block: starts the services the test and e2e commands need. The toolchain run (`run-toolchain.sh`) runs it itself, once, in the spec worktree, just before the first test or e2e command it will really run. It must be safe to run when the services are already up. When it fails, the run fails and the tests are skipped.
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=7 skipped=0 xfail=0
+== lint/target-preflight-docs
+== JRN-001 1.1 runs the preflight
+ok   JRN-001 1.1 launches review-targets with mode: preflight
+ok   JRN-001 1.1 fixes a failing target command and runs the preflight again
+ok   JRN-001 1.1 gives a target that still cannot run its reason
+ok   1.1 copies, never renames, the earlier preflight file before a rerun, so a rerun naming rows can copy the rest
+== JRN-005 Targets template and the wave merge
+ok   JRN-005 the Targets table header has a Baseline column
+ok   JRN-005 the Targets table header has a Depends on column
+ok   JRN-005 3.16 runs the first check of a target whose dependency now exists
+== the preflight never blocks the spec and never stands in for the 4.3 measurement
+ok   1.1 says a preflight never blocks the spec
+ok   1.1 blocks the spec nowhere
+ok   1.1 and 3.16 never let review reuse the preflight result
+ok   shellcheck: this suite
+
+RESULT passed=11 failed=0 skipped=0 xfail=0
+
+== summary
+FAIL lint/preflight-depends-docs            passed=1    failed=11  skipped=0   xfail=0   0s
+FAIL lint/preflight-mentions-docs           passed=1    failed=7   skipped=0   xfail=0   0s
+FAIL lint/review-targets-preflight-steps-docs passed=1    failed=4   skipped=0   xfail=0   0s
+FAIL lint/setup-preflight-docs              passed=1    failed=7   skipped=0   xfail=0   0s
+PASS lint/target-preflight-docs             passed=11   failed=0   skipped=0   xfail=0   0s
+TOTAL passed=15 failed=29 skipped=0 xfail=0 (5 suites)
+FAILED suites: lint/preflight-depends-docs lint/preflight-mentions-docs lint/review-targets-preflight-steps-docs lint/setup-preflight-docs
+
+== failures
+-- lint/preflight-depends-docs
+FAIL JRN-006 1.1 step 2 asks for each row's Depends on, or none, when the row is written
+FAIL JRN-006 the depends bullet of 1.1 keeps the row's command
+          - `depends`: the command needs something the feature supplies; write what its reason names (a command, script or service, never a task id: tasks exist only from 2.5) in Depends on, and `n/a (depends)` as the Baseline. 2.5 puts the row into the acceptance criteria of the task that supplies it, and 3.16 runs the first check once that task merges.
+FAIL JRN-006 1.2 runs the preflight again for the rows whose Depends on its harness supplies
+FAIL JRN-006 the Targets template says Baseline comes from the preflight and no line says Depends on does
+       <!-- 1.1. Baseline and Depends on come from the 1.1 preflight. Measured by review-targets (4.3); reported in report.md "Targets vs measured". -->
+FAIL JRN-006 the template's Targets rule names Baseline and Depends on
+FAIL JRN-006 1.1 gives the Depends on list as a command, script, file or service
+FAIL JRN-006 the Targets template gives the Depends on list as a command, script, file or service
+FAIL JRN-007 5.4 copies Baseline and Command into Targets vs measured
+FAIL JRN-007 the report's Targets vs measured table has a Baseline column
+       | Target | Threshold | Measured | Result | Command | Raw output |
+FAIL JRN-008 3.16 names the mode: preflight launch header when it checks dependent targets
+FAIL JRN-008 2.5 asks the supplying task to run the row's command, never to run the preflight
+       3. **Write the task files**, one per slice, never one combined file: `.workflow/specs/NNN-slug/tasks/T<nn>-<slug>.md` from `assets/task.md`, numbered `T01`, `T02`, ... in dependency order (blockers fi
+-- lint/preflight-mentions-docs
+FAIL JRN-009 rules-setting.sh names review-targets as a direct caller of services_up
+       # Called by: modules/implementation-waves.md (3.16), modules/large-path.md (main_branch for the main ref; task_review for the #   initiative branch push and the 6.11 / 6.13 merge into main), modules/verification-setup.md (1.1), modules/discovery-impact.md (0.3.20), #   modules/sign-off.md (5.8; pr_template at 5.2 and 5.4), scripts/open-task-pr.sh, scripts/budget-check.sh, scripts/run-toolchain.sh #   (services_up, for the toolchain run, the review-targets lens and its target preflight). 
+FAIL JRN-009 rules-setting.sh names 3.16 where it names the preflight's use of services_up
+       #   services_up     a shell command         ""        the toolchain run: start the spec worktree's services before test or e2e; #                                                     the review-targets lens (4.3) and its target preflight at verification #                                                     setup (1.1), which measure against the services that command started 
+FAIL JRN-009 the mode: preflight shape of resolve-launch.sh names 3.16 in its when
+             {"when": "target preflight at verification setup (1.1)", "required": ["spec_dir", "mode"], "optional": [], "values": {"mode": "preflight"}}
+FAIL JRN-009 the check-review-findings.sh header names 3.16 for the preflight file
+FAIL JRN-009 launching.md names 3.16 in the --mode preflight note
+       1. Build the launch. `--task-type` keeps the hyphenated `<type>`; pass `--task-id`, `--work-type` and `--mode` when the header carries them (`--mode preflight` for the `review-targets` target prefligh
+FAIL JRN-009 launching.md names 3.16 in the preflight task-name row
+       | `review-targets` target preflight at verification setup (1.1), `mode: preflight` | `s<NNN>_review_targets_preflight` | `s007_review_targets_preflight` |
+FAIL JRN-009 the run-toolchain.sh note on serve and serve_ready names the preflight
+       #   (test_scoped only replaces test, see Test scoping), including the non-command keys `serve` and `serve_ready` (review-targets uses them at 4.3) and `config` / `rule_set`: never run.
+-- lint/review-targets-preflight-steps-docs
+FAIL JRN-008 no Preflight line names step 5 or step 6 without saying whose step it is
+       8:3. **Start the build** as steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `
+FAIL JRN-008 the Preflight section does not read Baseline as the value an earlier preflight read
+       1. **Read the targets** as step 1 says, plus two columns: Baseline (the value an earlier preflight read) and Depends on (what the feature must supply before the command can run: a command, script, fil
+FAIL JRN-008 the Receives table no longer says the preflight reads Baseline
+       | Targets | `<spec_dir>/verification-plan.md`, `## Targets` table: Target, Kind, Threshold, How measured (exact command), Source of the threshold; also Baseline and Depends on, which only the preflight reads |
+FAIL JRN-006 the Preflight section says a depends row keeps its command
+-- lint/setup-preflight-docs
+FAIL JRN-009 project-setup profiles.md says the preflight uses serve too
+       - **`serve` and `serve_ready`**: the start command for the built app and the URL polled until it answers. `review-targets` uses them at 4.3; `run-toolchain.sh` never runs them. `""` when the work type has no runnable build.
+FAIL JRN-009 the profile TEMPLATE.md serve comment says the preflight uses it too
+       serve: ""       # start command for the built app, used by review-targets (4.3), e.g. npm run start
+FAIL JRN-009 the e2e-browser example profile's serve comment says the preflight uses it too
+       serve: "npm run start"               # start command for the built app (review-targets, 4.3)
+FAIL JRN-009 project-setup files.md says review-targets runs services_up too
+       3. **`services_up`**: the command that starts what the `test` and `e2e` commands need (database, cache), using ports, container names and database names derived from `WF_PORT_OFFSET` and `WF_INSTANCE`, so the dev database is never touched. It must be safe to run when the services are already up. Recommend none when the tests need no services.
+FAIL JRN-009 the rules.md template says review-targets runs services_up too
+       # services_up: ""      # starts the services the test and e2e commands need, on ports, container names and database names derived                        # from the isolation values. Runs in the spec worktree before a test or e2e toolchain key that will run. Must be                        # safe to run when the services are already up. A non-zero exit fails the toolchain run. 
+FAIL JRN-009 README lists review-targets as also running the target preflight
+       - `review-standards`, `review-end-state`, `review-targets` — Phase 4 review lenses (standards and recorded review lessons, spec conformance, measured targets)
+FAIL JRN-009 README names review-targets among the services_up runners
+       - `services_up`, in the same block: starts the services the test and e2e commands need. The toolchain run (`run-toolchain.sh`) runs it itself, once, in the spec worktree, just before the first test or e2e command it will really run. It must be safe to run when the services are already up. When it fails, the run fails and the tests are skipped.

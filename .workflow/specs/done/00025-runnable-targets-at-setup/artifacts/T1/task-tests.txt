@@ -1,0 +1,1 @@
+tests/scripts/resolve-launch.sh

@@ -1,0 +1,3 @@
+# Work backlog: 00025-runnable-targets-at-setup
+
+- [open] B1 refactor (5.4): starting services through `services_up` now lives in three places that already differ: `.agents/agents/review-targets.md` (from `$PWD`, with the saved isolation.env), `.agents/skills/feature-workflow/scripts/run-toolchain.sh` (from the spec root) and `.agents/skills/feature-workflow/scripts/spec-worktree.sh` (`stop_services`, for `services_down`); one shared entry point, e.g. a `run-toolchain.sh --services-up` mode, would serve all three. Evidence: `.workflow/specs/done/00025-runnable-targets-at-setup/artifacts/sign-off-5.4-cycle-1/pr-quality.md`, Duplicate Code (`review-targets.md:46`; `run-toolchain.sh:399-402`, `:717-721`; `spec-worktree.sh:87`).

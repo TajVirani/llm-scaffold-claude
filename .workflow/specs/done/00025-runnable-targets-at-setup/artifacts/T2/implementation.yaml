@@ -1,0 +1,44 @@
+status: done
+summary: "Fix round: the whitespace-only reason check now applies only to the target preflight file (targets-preflight/review-targets.yaml) through a new reason_given helper; review pass files are back to the base rule, where any non-empty not_measurable reason passes. A preserved case in tests/scripts/check-review-findings.sh keeps a pass-1 review-targets.yaml with a reason of three spaces exiting 0, and the earlier blank-reason preflight case still exits 1. Earlier rounds' work (preflight recognition, preflight results, rules-setting.sh services_up wording) is unchanged."
+task_id: "T2"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t2"
+branch: "task/00025-runnable-targets-at-setup/T02-preflight-result-checked"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "3a909cb2722e71b6f9e71729bab0f94f4cbe13a4"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/check-review-findings.sh"
+  - ".agents/skills/feature-workflow/scripts/rules-setting.sh"
+  - "tests/scripts/check-review-findings.sh"
+tests_added:
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: a depends row whose reason is only spaces, exit 1 with one line naming measurements[2].reason", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: a file with no status is refused on status alone", kind: negative, purpose: changed}
+  - {file: "tests/scripts/check-review-findings.sh", test: "preflight: only review-targets.yaml in targets-preflight is the preflight file; another name still needs a pass number", kind: edge, purpose: preserved}
+  - {file: "tests/scripts/check-review-findings.sh", test: "a review pass file still accepts a not_measurable reason of spaces only, exit 0", kind: edge, purpose: preserved}
+evidence:
+  red: "Fix round, new preserved case: base checker (c61e04b, saved to the scratchpad) on a pass-1/review-targets.yaml whose not_measurable reason is three spaces gave 'base rc=0'; at c750b10 tests/run-all.sh --suite scripts/check-review-findings gave 'FAIL a review pass file still accepts a not_measurable reason of spaces only, exit 0' (passed=142 failed=1), the regression the fix list names. Earlier round: see implementation-r1.yaml (JRN-003 cases failing at base with 'pass: no pass field and the file is not in a pass-<n> directory')."
+  green: "tests/run-all.sh --suite scripts/check-review-findings: PASS passed=143 failed=0; fixed checker on the same pass-file fixture: rc=0"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id T2 --cwd <worktree>: lint exit 0; scoped test 7 suites, TOTAL passed=550 failed=0"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T2/toolchain.txt (pass)"
+considered_not_built:
+  - "Treating blank values as empty in other fields (location, claim, measured) or in pass files: the task keeps pass-file rules as they are, so only the preflight reason refuses spaces."
+  - "Refusing a pass field inside a preflight file: no contract asks for it; a pass field there is still validated as a positive integer."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "No new .workflow/ path built in code; path_preflight matches the directory name targets-preflight only; test fixtures build their own paths."}
+  - {item: 2, verdict: not-applicable, note: "No hook changed."}
+  - {item: 3, verdict: pass, note: "Both jq calls keep their || die at the end of check-review-findings.sh; reason_given is pure jq with no error path."}
+  - {item: 4, verdict: pass, note: "path_preflight runs in a command substitution with no || caller; jq calls carry their own || die."}
+  - {item: 5, verdict: not-applicable, note: "No exit code added or changed."}
+  - {item: 6, verdict: not-applicable, note: "No sibling path resolution changed."}
+  - {item: 7, verdict: fixed, note: "Header shape rule lines 29-32 of check-review-findings.sh: the pass-file line is back to 'a non-empty reason when not_measurable' and the spaces-only rule now sits on the preflight line."}
+  - {item: 8, verdict: pass, note: "Edited files keep [[ ]] as before; no new files."}
+  - {item: 9, verdict: pass, note: "No new bash function this round (reason_given is a jq def, with a comment above it at check-review-findings.sh:170); no shellcheck directive added."}
+  - {item: R1, verdict: pass, note: "reason_given says what it checks; the new test name states the behaviour it preserves."}
+  - {item: R2, verdict: pass, note: "No workaround added."}
+  - {item: R3, verdict: pass, note: "The comment above reason_given gives the why: preflight refuses spaces-only reasons while pass files keep their rule."}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key; no doc path or URL added in a comment."}
+  - {item: R5, verdict: pass, note: "Comments use plain words with no shorthand."}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh on all three changed files exits 0."}

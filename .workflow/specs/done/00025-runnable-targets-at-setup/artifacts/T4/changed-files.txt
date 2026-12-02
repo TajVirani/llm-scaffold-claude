@@ -1,0 +1,2 @@
+.agents/skills/feature-workflow/modules/verification-setup.md
+tests/lint/target-preflight-docs.sh

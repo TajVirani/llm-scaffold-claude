@@ -1,0 +1,40 @@
+lens: review-end-state
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "181eb64d4bf3d988b6fdb3fe2c2f5532b40e0e1c"
+findings:
+  - id: RE-1
+    category: wrong
+    severity: medium
+    confidence: 80
+    location: ".agents/skills/feature-workflow/modules/verification-setup.md:63"
+    claim: "At the 3.16 rerun, 1.1 tells the main session to rename review-targets.yaml to review-targets-r<k>.yaml before relaunching, but the preflight agent, when the task line names rows, is told to copy every other row from the existing review-targets.yaml, which the rename has just removed."
+    consequence: "The first check of a dependent target, the one 3.16 run the success criterion asks for, has no earlier file at the path the agent is told to read. The agent can write only the named rows. The file then fails the 1.1 row-count check, the relaunch hits the same gap, and 1.1's fallback writes 'n/a (preflight failed)' over every row's Baseline. The main session and the 4.3 report lose the baselines read at 1.1."
+    evidence:
+      basis: "spec.md CAP-NEW-target-preflight success: 'a dependent row gets its first check after its task merges'. verification-setup.md:63: 'Before every rerun, here or at 3.16, rename the earlier file to `review-targets-r<k>.yaml`'. review-targets.md:235: 'When the task line names targets, check only those rows and copy every other row's entry from the existing result file unchanged'. The result file is named in review-targets.md Preflight: '`<spec_dir>/artifacts/targets-preflight/review-targets.yaml`; it has no pass number'."
+      diff: "implementation-waves.md:127 (3.16 step 4): 'launch the target preflight again with the task line `Preflight targets <row>, <row> of ...`, naming those rows, and fill them as [1.1] says.' verification-setup.md:54: 'a `measurements` count ... that differs from the number of `## Targets` rows: relaunch once'. A search of review-targets.md for 'r<k>' and '-r1' finds no line telling the agent to read the renamed file."
+    suggested_fix: "Copy rather than rename before a named-row rerun (keep review-targets.yaml in place), or make review-targets read the newest review-targets-r<k>.yaml when the task line names rows."
+checked:
+  - "Diff pinned: baseline cacc1486..HEAD 181eb64, 15 files, +379/-52 outside the spec folder; log of 26 commits read; every hunk under .agents/ and tests/ read."
+  - "CAP-NEW-target-preflight success, part 1: verification-setup.md 1.1 step 3 launches review-targets with mode: preflight once Targets is filled and before 1.2, checks the file, runs a fix-and-rerun loop and gives a row that still cannot run its reason. Met."
+  - "CAP-NEW-target-preflight success, part 2: review-targets.md ## Preflight checks prerequisites, inputs, services (services_up), output format and baseline, marks depends, and writes artifacts/targets-preflight/review-targets.yaml. Met."
+  - "CAP-NEW-target-preflight success, part 3: dependent row gets its first check after its task merges: implementation-waves.md 3.16 step 4 plus task-breakdown.md 2.5 acceptance-criteria line. Present, but see RE-1 (rename vs copy at the rerun)."
+  - "CAP-NEW-target-preflight success, part 4: the lens and preflight start services themselves: review-targets.md 'Start the services yourself' block, and the old 'Start no service yourself' / 3.9 claim is removed. rg --hidden over .agents found no other claim that 3.9 started services for the lens."
+  - "End state 2: resolve-launch.sh review-targets shape {spec_dir, mode: preflight} with a values match. implementation and retrieval refuse mode. --mode flag for Codex. launching.md Codex task-name row s<NNN>_review_targets_preflight, accepted by codex-pre-spawn.sh's 'other workflow types' branch. Met."
+  - "End state 3: review-targets definition describes preflight (description, header note, Inputs Services row, OUT path, ## Preflight section). Met."
+  - "End state 4: check-review-findings.sh recognises targets-preflight/review-targets.yaml, needs no pass, takes runnable, baseline, depends and not_runnable, and requires a reason for depends and not_runnable. Pass files keep their rules. Met."
+  - "End state 5: assets/verification-plan.md Targets header has Baseline and Depends on, and 3.16 runs the first check. Met, see RE-1."
+  - "End state 6: services_up start in review-targets and the 3.9 claim gone. Met."
+  - "Constraint 'The 4.3 final measurement stays independent of the preflight': review-targets.md Preflight says 'The 4.3 measurement later runs on its own and never reads this file'. The Inputs row says Baseline and Depends on are read only by the preflight. The 4.3 Method steps are unchanged apart from the in-scope services start. Met."
+  - "Constraint 'A preflight never blocks the spec': verification-setup.md line 63 fallback and Done-when, and review-targets 'A preflight never fails the spec'. Lint 'blocks the spec nowhere'. Met."
+  - "Non-goal (targets a spec needs, harness-run lint rule): the preflight's 'running the harness is not_runnable' mirrors the unchanged 4.3 rule at review-targets.md:57. The 1.1 'never names the test harness' line is unchanged. Not breached."
+  - "Unasked check: implementation-waves.md 3.16 PR bullet trimmed. This is the load-budget offset the design log asks for (2026-12-01 Targets filled). open-task-pr.sh still does the push, PR and recording. Not counted as unasked."
+  - "JRN-001..005 evidence: artifacts/gate-3.9-w1/toolchain.txt (status pass, TOTAL passed=5195 failed=0, 96 suites): PASS lint/target-preflight-docs 11, lint/review-targets-preflight-docs 18, scripts/resolve-launch 103, scripts/check-review-findings 143, lint/review-escalation-docs 88, lint/workflow-load-size 14. No code change outside .workflow between d063453 and HEAD."
+  - "artifacts/T1..T4/toolchain.json all status pass. artifacts/phase-1-known-bad/record.md read: the new changed checks were red on the baseline, each on an assertion."
+  - "Test purposes: tests_added in artifacts/T1..T4 and phase-1-test-harness/implementation.yaml read. Probe in scratch worktree s00025_scratch_review_end_state: HEAD tests run with the baseline resolve-launch.sh and check-review-findings.sh, `tests/run-all.sh -v --suite scripts/resolve-launch --suite scripts/check-review-findings`, gave rc=1, TOTAL passed=235 failed=11. Every test declared changed FAILs on an assertion (e.g. 'flags: --mode final for review-targets denied: exit 1 (want 2)', 'preflight: a file with no status is refused on status alone'). Every test declared preserved passes ('retrieval: mode preflight denied', 'JRN-002 implementation: mode preflight denied', 'a review pass file still accepts a not_measurable reason of spaces only', 'another name still needs a pass number', 'a review pass file still refuses a preflight result')."
+not_verifiable:
+  - "Whether a live review-targets agent follows the Preflight section (writes the shape, starts services, copies unnamed rows). The journeys prove the docs only, by design (design-log 'Assumed: interfaces under test'). The orchestrator should check the first real 1.1 preflight run on a later spec."
+  - "Load budget (implementation resume <= 55,000 bytes) as a number: lint/workflow-load-size passes in the gate. The exact figure is the targets lens's measurement."
+not_checked:
+  - "Doc-lint tests in T3 and T4 declared preserved ('1.1 blocks the spec nowhere', '1.1 and 3.16 never let review reuse the preflight result') were not run against the baseline docs. They are negative greps that pass trivially on text with no preflight. Running lint/target-preflight-docs with baseline module files would settle it."

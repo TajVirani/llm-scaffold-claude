@@ -1,0 +1,68 @@
+verdict: "fail"
+task_id: "T1"
+work_type: "shell-scripts"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t1@c61e04b0474f7cba342765e83c75f06fc56717fd..HEAD"
+tool_output: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T1/toolchain.json"
+items:
+  - n: 1
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:110-113 (added jq text, no .workflow/ path; the test fixture spells its own paths, which the item allows)"
+  - n: 2
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh (no hook file is in the diff; the change is in the owning skill script)"
+  - n: 3
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:129 (--mode without a value goes to usage_err), .agents/skills/feature-workflow/scripts/resolve-launch.sh:236 (shape mismatch goes to deny)"
+  - n: 4
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:214 (err= command substitution in validate_header; its callers at :244 and :266 add no || die, so set -e applies), .agents/skills/feature-workflow/scripts/resolve-launch.sh:257 (top-level substitution, no loop)"
+  - n: 5
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:39-40 (Exit doc lists 0, 1 and 2; new --mode usage errors exit 1 at :129, deny exits 2 at :236)"
+  - n: 6
+    verdict: "not-applicable"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh (no sibling path added; the existing BASH_SOURCE cd -P resolution at :46 is unchanged)"
+  - n: 7
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:14 (CLI line gains [--mode <m>]; header block keeps the helper shape, :1-41)"
+  - n: 8
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:43 (set -euo pipefail kept), .agents/skills/feature-workflow/scripts/resolve-launch.sh:129,154 (added [ ] tests match the neighbouring lines)"
+  - n: 9
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:109 (SC2016 directive carries its reason); no new shell function (the jq def at :110 is program text, not a shell function)"
+  - n: "R1"
+    verdict: "fail"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:110-113 ($h, $k), .agents/skills/feature-workflow/scripts/resolve-launch.sh:215-216 ($v), .agents/skills/feature-workflow/scripts/resolve-launch.sh:238 ($h)"
+    note: "Single-letter jq variables added by this diff: a reader must trace the code to learn that $v holds the shape's values, $k the header's keys and $h the header; the names $values, $given_keys and $header say so. Lines 217-235 keep the file's existing $h and are not part of this fix."
+    fixes:
+      - location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:215 (declaration), .agents/skills/feature-workflow/scripts/resolve-launch.sh:216 (both uses)"
+        fix: "rename $v to $values"
+      - location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:111 (binding), .agents/skills/feature-workflow/scripts/resolve-launch.sh:112 (both uses)"
+        fix: "rename $k to $given_keys"
+      - location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:110 (parameter), .agents/skills/feature-workflow/scripts/resolve-launch.sh:111 (use), .agents/skills/feature-workflow/scripts/resolve-launch.sh:113 (use)"
+        fix: "rename $h to $header"
+      - location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:238 (binding and the shape_matches call)"
+        fix: "rename $h to $header"
+      - location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:109"
+        fix: "replace: # shellcheck disable=SC2016 # $header, $given_keys and $field are jq variables, not shell ones"
+  - n: "R2"
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:108 (the shared jq definition says why both checks use it)"
+  - n: "R3"
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:52-53, .agents/skills/feature-workflow/scripts/resolve-launch.sh:108-109 (no added comment restates the code)"
+  - n: "R4"
+    verdict: "tool-covered"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:108-109"
+    note: "Covered by the lint key's comment lint, check-comments.sh (toolchain.json, lint: pass); no changed comment points at another document."
+  - n: "R5"
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/scripts/resolve-launch.sh:52-53 (shape is defined in the table comment at :52), .agents/skills/feature-workflow/scripts/resolve-launch.sh:108 (plain words)"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/scripts/resolve-launch.sh: whole file, for the header block, the requirements table, validate_header, its two call sites (:244, :266) and the # Exit: doc"
+  - ".agents/skills/feature-workflow/references/readable-code.md: the rules and the Checking section, for R1 to R5"
+  - ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T1/implementation.yaml: implementer self-review, used as a starting point only"
+not_checked: []
+out_of_scope_noticed: []
+patched: a2e2f3178956bbc809de2210562efc4064c580ea

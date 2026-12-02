@@ -25,7 +25,10 @@
 #   pr_template   workflow | a path         workflow  sign-off 5.2 and 5.4: the body the feature's PR/MR is written from, the
 #                                                     workflow's own template or the project's (path below)
 #   worktree_setup  a shell command         ""        worktree setup: run in each new worktree after the gitignored files named in .worktreeinclude are copied in
-#   services_up     a shell command         ""        the toolchain run: start the spec worktree's services before test or e2e
+#   services_up     a shell command         ""        the toolchain run: start the spec worktree's services before test or e2e;
+#                                                     the review-targets lens (4.3) and its target preflight at verification
+#                                                     setup (1.1), after the Phase 1 harness merges (1.2) and when a wave merges (3.16), which run the command
+#                                                     themselves and measure against the services it started
 #   services_down   a shell command         ""        spec worktree removal: stop the spec worktree's services
 #   A shell command is any scalar, printed whole (spaces, quotes, &&); absent or empty prints an empty line.
 #   main_branch default: the branch `origin/HEAD` points at (`git symbolic-ref refs/remotes/origin/HEAD`, `origin/` dropped), else main.
@@ -38,7 +41,9 @@
 #   allowed set, a pr_template file missing from the checkout).
 # Called by: modules/implementation-waves.md (3.16), modules/large-path.md (main_branch for the main ref; task_review for the
 #   initiative branch push and the 6.11 / 6.13 merge into main), modules/verification-setup.md (1.1), modules/discovery-impact.md (0.3.20),
-#   modules/sign-off.md (5.8; pr_template at 5.2 and 5.4), scripts/open-task-pr.sh, scripts/budget-check.sh.
+#   modules/sign-off.md (5.8; pr_template at 5.2 and 5.4), scripts/open-task-pr.sh, scripts/budget-check.sh, scripts/run-toolchain.sh
+#   (services_up, for the toolchain run), agents/review-targets.md (services_up, for the review-targets lens at 4.3 and its target
+#   preflight at 1.1, 1.2 and 3.16).
 # Notes: Requires mikefarah yq v4. bash 3.2 compatible. Section parse pattern from budget-check.sh (Size budget block).
 # Sources: first-party.
 

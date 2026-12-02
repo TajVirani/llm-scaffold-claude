@@ -1,0 +1,32 @@
+status: "done"
+summary: "Added tests/lint/preflight-blocked-rerun-docs.sh with two JRN-011 checks (purpose changed) over the P3 line of the review-targets.md Preflight section, plus its tests/README.md row. Check 1 requires the P3 line to match \"not_runnable\" and the ERE 'this run check(s|ed)|checked rows|rows (it|this run) check(s|ed)'. Check 2 takes the P3 line and the line after it and requires one line matching both 'cop(y|ies|ied)' and 'keep|unchanged'. Both fail on an assertion on today's branch and pass on a copy with a plausible fix."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness"
+branch: "wf/00025-runnable-targets-at-setup/s00025_phase_1_test_harness"
+base_commit: "c07a321299f2f651161bd69b35aa49c1c2352fa6"
+head_commit: "88b902b731e74b1be0dd316c0a5a46e94ede0364"
+files_changed: ["tests/lint/preflight-blocked-rerun-docs.sh", "tests/README.md"]
+tests_added:
+  - {file: "tests/lint/preflight-blocked-rerun-docs.sh", test: "JRN-011 the P3 line marks not_runnable only the rows this run checks", kind: "behaviour", purpose: "changed"}
+  - {file: "tests/lint/preflight-blocked-rerun-docs.sh", test: "JRN-011 the P3 line or the line after it says the copied rows keep their entries", kind: "behaviour", purpose: "changed"}
+  - {file: "tests/lint/preflight-blocked-rerun-docs.sh", test: "shellcheck: this suite", kind: "edge", purpose: "changed"}
+evidence:
+  red: "tests/run-all.sh --suite lint/preflight-blocked-rerun-docs; FAIL JRN-011 the P3 line marks not_runnable only the rows this run checks; FAIL JRN-011 the P3 line or the line after it says the copied rows keep their entries; passed=1 failed=2 (shellcheck passes). Both failures are assertions: the P3 line exists and is printed as the detail."
+  green: "bash tests/lint/preflight-blocked-rerun-docs.sh on a scratchpad copy of tests/ and review-targets.md with P3 changed to 'every row this run checks that is not yet `depends` is then `not_runnable`' plus the next line 'Rows P1 copied from the existing result file keep their entries unchanged.': passed=3 failed=0. A second wording, all on the P3 line ('each of the rows it checks ... and the rows P1 copies stay unchanged'), also gave passed=3 failed=0. Scratch copy deleted."
+  suite: "bash ../../../.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id phase-1-test-harness --work-type test-harness --skip test --cwd $PWD; exit 0 (lint exit 0, test skipped as Phase 1)"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built: ["A negative check that the old wording 'every row not yet `depends` is then `not_runnable`' is gone: the brief asked for loose positive phrases, and check 1 already fails while that wording stays without the new limit."]
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: "not-applicable", note: "the suite only reads review-targets.md from the repo; it runs no external tool except shellcheck and makes no network call"}
+  - {item: 2, verdict: "pass", note: "tests/lint/preflight-blocked-rerun-docs.sh ends with shellcheck_files over itself, then finish"}
+  - {item: 3, verdict: "pass", note: "no fixtures; the suite reads $AGENTS_SRC/agents/review-targets.md and writes nothing"}
+  - {item: R1, verdict: "pass", note: "names say what they hold: P3_LINE, P3_AND_NEXT_LINE, ONLY_CHECKED_ROWS, COPIED_ROWS, KEEP_ENTRIES"}
+  - {item: R2, verdict: "pass", note: "the header comment says what is covered and why; there are no body comments beyond the shellcheck directive reason"}
+  - {item: R3, verdict: "pass", note: "same structure as its neighbour preflight-services-route-docs.sh; no dead code"}
+  - {item: R4, verdict: "pass", note: "tool-covered by check-comments.sh (exit 0); no comment points at another document"}
+  - {item: R5, verdict: "pass", note: "no shorthand beyond the JRN ids the lint covers and the P1/P3 step names the doc itself uses"}
+  - {item: "comment-lint", verdict: "pass", note: "check-comments.sh on both changed files exited 0"}

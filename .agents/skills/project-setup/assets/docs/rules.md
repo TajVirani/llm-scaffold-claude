@@ -78,8 +78,9 @@ task_review: pr   # pr (default): open a PR/MR into the spec branch as a non-blo
                        # after the gitignored files named in .worktreeinclude are copied in, with the isolation values set. A non-zero
                        # exit fails worktree setup. Read with rules-setting.sh worktree_setup.
 # services_up: ""      # starts the services the test and e2e commands need, on ports, container names and database names derived
-                       # from the isolation values. Runs in the spec worktree before a test or e2e toolchain key that will run. Must be
-                       # safe to run when the services are already up. A non-zero exit fails the toolchain run.
+                       # from the isolation values. Runs in the spec worktree before a test or e2e toolchain key that will run;
+                       # review-targets runs it too, before it starts the build: when it measures targets (4.3), and in its preflight, which checks each target's command at 1.1, before any feature code exists, and again at 1.2 and 3.16. Must be safe to run
+                       # when the services are already up. A non-zero exit fails the toolchain run.
 # services_down: ""    # stops what services_up started. Runs in the spec worktree, with the isolation values set, when the spec
                        # worktree is removed; a non-zero exit is reported and the removal goes on.
 ```

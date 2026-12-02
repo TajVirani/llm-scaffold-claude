@@ -31,9 +31,40 @@ If the stakeholder changes scope before 1.1 starts, do not start it: set `draft`
 
    In the spec worktree, Edit the frontmatter, these two keys only (the guard rejects a status change): `spec_branch: spec/NNN-slug` and `baseline_revision: <the printed sha>`. When they are already set, leave them, and check the session is in the spec checkout on the spec branch (`git branch --show-current`; `spec-worktree.sh create` again prints the worktree of a spec whose branch exists). Every Phase 1 build forks from and merges into this branch.
 
-2. **Fill the Targets table** of `verification-plan.md` (`## Targets`). First, when the handoff's resume or `design-log.md` records that the main branch moved since discovery (a "Main moved since handoff" entry), read the changes it lists in the affected area, and note in `design-log.md` any change to a contract the spec relies on. Cover performance, errors and coverage. Each row needs a threshold, the exact command that measures it, and the source of the threshold: a `spec.md` constraint, a `.workflow/rules.md` line, a stakeholder decision, or an assumption. A threshold the spec and rules do not give takes your recommended value: assume and log it as [conventions](../references/conventions.md#asking-the-stakeholder) says, with what the value rests on (a measurement of the baseline, a comparable target), and write `assumed (design-log.md)` as its source; it is shown with the breakdown, before any feature code is written, and stands unless the stakeholder objects. A threshold that would change what must be built is a scope question: ask it. A target that cannot be measured stays in the table with the reason in place of the command. A target never names the test harness or its pass count: the 3.9 gate proves the harness passes, so a Targets row measures something else.
+2. **Fill the Targets table** of `verification-plan.md` (`## Targets`). First, when the handoff's resume or `design-log.md` records that the main branch moved since discovery (a "Main moved since handoff" entry), read the changes it lists in the affected area, and note in `design-log.md` any change to a contract the spec relies on. Cover performance, errors and coverage. Each row needs a threshold, the exact command that measures it, the source of the threshold (a `spec.md` constraint, a `.workflow/rules.md` line, a stakeholder decision, or an assumption) and its Depends on: what the feature supplies that the command needs (a command, script, file or service, never a task id: tasks exist only from 2.5), or `none`. You write Depends on, because you know what the feature will supply; the preflight only reads it. A threshold the spec and rules do not give takes your recommended value: assume and log it as [conventions](../references/conventions.md#asking-the-stakeholder) says, with what the value rests on (a measurement of the baseline, a comparable target), and write `assumed (design-log.md)` as its source; it is shown with the breakdown, before any feature code is written, and stands unless the stakeholder objects. A threshold that would change what must be built is a scope question: ask it. A target that cannot be measured stays in the table with the reason in place of the command. A target never names the test harness or its pass count: the 3.9 gate proves the harness passes, so a Targets row measures something else.
 
-**Done when:** the session is in the spec worktree on `spec/NNN-slug`, `spec_branch` names it, `baseline_revision` is the full SHA of its first commit, and every row of `## Targets` has threshold, command (or the reason it cannot be measured) and source.
+3. **Preflight the targets.** Once the table is filled, and before 1.2, prove each command can run, so an unusable measurement is found now instead of at review (4.3). Launch `review-targets` in preflight mode, in the foreground, as [launching](../references/launching.md) says:
+
+   ````text
+   ```yaml launch-header
+   task_type: review-targets
+   spec_dir: .workflow/specs/NNN-slug
+   mode: preflight
+   ```
+
+   Preflight the Targets of .workflow/specs/NNN-slug. Write your result file and return the summary block.
+   ````
+
+   The task line names no rows, so every row is checked. It runs each row's command in the spec worktree, starting the services the command needs itself, and writes `artifacts/targets-preflight/review-targets.yaml`: one `measurements` row per `## Targets` row, in table order, each with a `result` of `runnable`, `baseline`, `depends` or `not_runnable`. Check it:
+
+   ```bash
+   .agents/skills/feature-workflow/scripts/check-review-findings.sh .workflow/specs/NNN-slug/artifacts/targets-preflight/review-targets.yaml
+   ```
+
+   Exit 1, a missing file, or a `measurements` count (`yq '.measurements | length' <file>`) that differs from the number of `## Targets` rows: relaunch once with the checker's lines or the two counts. Exit 2 for a usage or environment error: fix the cause and run it again. Then fill each row from its result:
+
+   - `baseline`: the threshold is a number; copy its `measured` value into the row's Baseline cell.
+   - `runnable`: the threshold is a pass condition, such as exit 0, and the command can run; Baseline `n/a (pass condition)`.
+   - `depends`: the row's Depends on names something the feature has not supplied yet, so nothing ran; keep the row's command as written, and write `n/a (depends)` as the Baseline. 2.5 puts the row into the acceptance criteria of the task that supplies it, and the first check runs once it exists: after the 1.2 merge for what the harness supplies, else at 3.16 once that task merges.
+   - `not_runnable`: fix the command (its path, its inputs, the service it needs, the output format it reads) and run the preflight again with the same task line, naming no rows; one rerun covers every fix. A row that still cannot run after the rerun gets its reason in place of the command, Baseline `n/a (cannot run)`; it stays in the table as a known gap.
+
+   A file with `status: blocked` (its services did not start, or the build was not ready) is handled like its `not_runnable` rows: fix the cause, rerun once, then give each row that still cannot run that reason.
+
+   A rerun that names rows (after 1.2, or at 3.16) fills them the same way. A Baseline it reads is the row's first value, measured with feature work merged, so the cell names the step that read it, such as `<value> (1.2)` or `<value> (3.16)`.
+
+   Before every rerun, here, after 1.2 or at 3.16, copy the earlier file to `review-targets-r<k>.yaml`, numbered as [keep earlier rounds](implementation-waves.md#evidence-and-the-ledger) says. Copy it, do not rename it: a rerun that names rows copies every other row from the plain file, then overwrites it. A preflight never blocks the spec: when the file still fails the check after the relaunch, write `n/a (preflight failed)` as each row's Baseline, add one line to `design-log.md` with the checker's first error, and go on to 1.2.
+
+**Done when:** the session is in the spec worktree on `spec/NNN-slug`, `spec_branch` names it, `baseline_revision` is the full SHA of its first commit, every row of `## Targets` has threshold, command (or the reason it cannot be measured or run), source, Baseline and Depends on, and `artifacts/targets-preflight/review-targets.yaml` passed `check-review-findings.sh` (or its failure is logged in `design-log.md`: a preflight never blocks the spec).
 
 ## Tests in tasks
 
@@ -116,9 +147,9 @@ Launch under `work_type: test-harness`. The brief names what to build: the unit 
 
 **Draft the breakdown while the build runs.** Once the 1.2 launch is out, draft the task breakdown and show it as [task-breakdown 2.1](task-breakdown.md#21-split-into-vertical-slices) says, with 2.2 settled and the 2.3 seams logged as an assumption first, without setting step 2.1. Nothing the breakdown decides changes what 1.2 and 1.3 build: the slices read the spec, the data model, the journeys and the codebase map. Log it as a **Breakdown** entry in `design-log.md`; task-breakdown takes it from there after 1.5. A finding that sends the spec back to discovery (2.2 or 2.3 No) launches no further Phase 1 build: let the running one return, then load task-breakdown at that step for the loop back.
 
-After the merge, set the Check column of those journeys from `MISSING` to the check's name.
+After the merge, set the Check column of those journeys from `MISSING` to the check's name. Then, when a `## Targets` row's Depends on names something the harness now supplies (a coverage command, a script it added), run the preflight again for those rows: the [1.1](#11-measurable-targets-and-the-baseline) launch with the task line `Preflight targets <row>, <row> of .workflow/specs/NNN-slug.`, then fill those rows as 1.1 says.
 
-**Done when:** the branch is merged and its worktree and branch removed, the stop audit is clean, no `harness`, `cli` or `api` journey says `MISSING`, and you can name the harness command; 1.4 is its first whole run.
+**Done when:** the branch is merged and its worktree and branch removed, the stop audit is clean, no `harness`, `cli` or `api` journey says `MISSING`, every row the harness supplies has had its preflight rerun, and you can name the harness command; 1.4 is its first whole run.
 
 ## 1.3 Browser suite from the journeys
 

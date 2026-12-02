@@ -1,0 +1,57 @@
+verdict: pass
+task_id: T2
+work_type: shell-scripts
+diff: /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t2@c61e04b0474f7cba342765e83c75f06fc56717fd..HEAD
+tool_output: .workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T2/toolchain.json
+items:
+  - n: 1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77-84 (no code the item applies to; path_preflight builds no .workflow path and only compares basenames)
+  - n: 2
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (a helper script, not a hook; the diff touches no hook)
+  - n: 3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77-84 (path_preflight has no failing command), :232-233 (jq check keeps die), :238-239 (jq print keeps die)
+  - n: 4
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:230 (preflight is assigned from path_preflight, which cannot fail and has no || caller; the two jq calls in command substitutions carry their own || die at :233 and :239)
+  - n: 5
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (no exit code added or changed; the Exit line at :41-42 is unchanged)
+  - n: 6
+    verdict: not-applicable
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh (the diff adds no sibling path resolution)
+  - n: 7
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:1-45 (header keeps File, Purpose, Usage, Exit, Called by, Notes and Sources; the added Preflight paragraph at :10-12 and the rule lines at :31-32 name no decision ID)
+  - n: 8
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77-84 (path_preflight uses [[ ]]); tests/scripts/check-review-findings.sh:293 (the file keeps its existing mixed [ ] and [[ ]] syntax); no new file
+  - n: 9
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77 (path_preflight has its name ARGS line; no shellcheck directive added; reason_given and measurement_rules are jq defs, which need no shell line)
+  - n: R1
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:78 path_preflight, :97 has_words, :105 or_list, :166 measurement_rules, :171 reason_given, :173 check_measurement($i; $rules), :230 preflight (a boolean flag named like the sibling plens and ppass; the jq side reads it as $preflight)
+  - n: R2
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:165-171 (no workaround added; the preflight rules are a plain branch on the flag)
+  - n: R3
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:165 (names the two fields and what each means, which the code does not say; it does not restate the branch), :170 (gives the reason spaces-only counts as missing only in preflight)
+  - n: R4
+    verdict: tool-covered
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:77 and :10-12 (body comment and header); tests/scripts/check-review-findings.sh header (added lines name no id or path)
+    note: covered by the lint key check-comments.sh (toolchain.json lint status pass); no docs/ path or URL added in a changed comment
+  - n: R5
+    verdict: pass
+    location: .agents/skills/feature-workflow/scripts/check-review-findings.sh:10-12 (the term preflight is defined in the same paragraph as the file it names); .agents/skills/feature-workflow/scripts/rules-setting.sh:28-29 (step numbers (4.3) and (1.1) in the same style as the existing Called by lines)
+read_outside_diff:
+  - '.agents/skills/feature-workflow/references/readable-code.md: the rules, the breach test and the Checking at 3.7 lines'
+  - '.workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T2/implementation.yaml: the implementer self-review, used as the starting point only'
+  - '.workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T2/mini-review-r1.yaml: the previous round, to confirm the blank-reason change it asked for'
+  - 'tests/scripts/check-review-findings.sh:268-293 in the worktree: preflight_file and refused_in_one_line already exist at the base, so the new cases reuse them'
+  - '.workflow/GLOSSARY.md: searched for preflight, no entry; the term is defined in the checker header instead, so R5 passes'
+not_checked: []
+out_of_scope_noticed: []

@@ -8,8 +8,14 @@
 #   the review-combined pass file (RC- ids, end-state, standards and lesson categories together; a target category or an RE- id
 #   refused), the proof rule (a medium or high finding without evidence.reproduction or evidence.basis refused naming evidence;
 #   a reproduction alone, or a low finding without evidence, accepted),
-#   and the exit-2 cases: no argument, two arguments, missing file, YAML that does not parse.
-# shellcheck disable=SC2016  # check expressions are single-quoted and eval'd on purpose
+#   the exit-2 cases: no argument, two arguments, missing file, YAML that does not parse,
+#   and JRN-003 (spec 00025): a preflight file under artifacts/targets-preflight/ with no pass number and the results runnable,
+#   baseline, depends and not_runnable is accepted; a depends or not_runnable row without a reason, or an unknown result, is
+#   refused in one line naming the field; a review pass file still refuses a preflight result;
+#   a preflight reason of spaces only and a preflight file with no status are refused in one line, while a review pass file
+#   still accepts a not_measurable reason of spaces only; a file in
+#   targets-preflight under another name than review-targets.yaml still needs a pass number.
+# shellcheck disable=SC2016,SC2329  # check expressions are single-quoted and eval'd on purpose, and call helpers shellcheck cannot see
 # shellcheck source=../lib/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 # shellcheck source=../fixtures/review-lessons.sh
@@ -257,6 +263,63 @@ run_crf "$WORK/bad/two-errors/pass-1/review-standards.yaml"
 eq "two errors: exit 1" "$RC" 1
 eq "two errors: both lines" "$OUT" "status: 'finished' is not done or blocked
 findings[0].severity: 'critical' is not high, medium or low"
+
+# --- The target preflight file, written at verification setup: no pass number, and its own four results
+PF_BASE="$WORK/preflight-base.yaml"
+cat >"$PF_BASE" <<'Y'
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "9f2c1d7e4b8a0c3f5d6e7a8b9c0d1e2f3a4b5c6d"
+head: "9f2c1d7e4b8a0c3f5d6e7a8b9c0d1e2f3a4b5c6d"
+measurements:
+  - {target: "Script lint clean", kind: errors, threshold: "0 shellcheck findings", command: "shellcheck x.sh", measured: "0 shellcheck findings", result: runnable, exit_code: 0, raw_output: "targets-preflight/script-lint-clean.txt", reason: ""}
+  - {target: "line coverage, billing module", kind: coverage, threshold: "lines >= 80%", command: "npx vitest run --coverage", measured: "71.0%", result: baseline, exit_code: 0, raw_output: "targets-preflight/coverage.txt", reason: ""}
+  - {target: "checkout API p95", kind: performance, threshold: "p95 < 200 ms", command: "k6 run load/checkout.js", measured: "", result: depends, exit_code: null, raw_output: "", reason: "load/checkout.js is added by the feature"}
+  - {target: "Session-start hook wall time", kind: performance, threshold: "none", command: "", measured: "", result: not_runnable, exit_code: null, raw_output: "", reason: "no timing tool in the profile"}
+findings: []
+checked: ["Script lint clean", "line coverage, billing module"]
+not_checked: ["checkout API p95: depends on load/checkout.js", "Session-start hook wall time: no timing tool in the profile"]
+Y
+# preflight_file NAME YQ_EXPR : write the preflight file changed by YQ_EXPR under its own spec's artifacts/targets-preflight/,
+#   and print its path.
+preflight_file() {
+  local dir="$WORK/preflight/$1/spec/artifacts/targets-preflight"
+  mkdir -p "$dir"
+  yq "$2" "$PF_BASE" >"$dir/review-targets.yaml"
+  printf '%s\n' "$dir/review-targets.yaml"
+}
+# refused_in_one_line FIELD : true when the last run exited 1 with exactly one line, and that line names FIELD.
+refused_in_one_line() { [ "$RC" = 1 ] && [ "$(wc -l <<<"$OUT" | tr -d " ")" = 1 ] && [[ $OUT == "$1:"* ]]; }
+run_crf "$(preflight_file valid '.')"
+eq "JRN-003 preflight: a valid file, exit 0" "$RC" 0
+run_crf "$(preflight_file depends-no-reason '.measurements[2].reason = ""')"
+check "JRN-003 preflight: a depends row without a reason, exit 1 with one line naming measurements[2].reason" \
+  'refused_in_one_line "measurements[2].reason"' "rc=$RC: $OUT"
+run_crf "$(preflight_file not-runnable-no-reason 'del(.measurements[3].reason)')"
+check "JRN-003 preflight: a not_runnable row without a reason, exit 1 with one line naming measurements[3].reason" \
+  'refused_in_one_line "measurements[3].reason"' "rc=$RC: $OUT"
+run_crf "$(preflight_file unknown-result '.measurements[0].result = "skipped"')"
+check "JRN-003 preflight: an unknown result, exit 1 with one line naming measurements[0].result and the value" \
+  'refused_in_one_line "measurements[0].result" && [[ $OUT == *skipped* ]]' "rc=$RC: $OUT"
+mkdir -p "$WORK/bad/pass-file-preflight-result/pass-1"
+yq '.measurements[0].result = "runnable"' "$P_BASE/review-targets.yaml" >"$WORK/bad/pass-file-preflight-result/pass-1/review-targets.yaml"
+run_crf "$WORK/bad/pass-file-preflight-result/pass-1/review-targets.yaml"
+eq "JRN-003 preflight: a review pass file still refuses a preflight result" "$OUT" "measurements[0].result: 'runnable' is not pass, fail or not_measurable"
+run_crf "$(preflight_file depends-blank-reason '.measurements[2].reason = "   "')"
+check "preflight: a depends row whose reason is only spaces, exit 1 with one line naming measurements[2].reason" \
+  'refused_in_one_line "measurements[2].reason"' "rc=$RC: $OUT"
+mkdir -p "$WORK/ok/pass-file-blank-reason/pass-1"
+yq '.measurements[2].reason = "   "' "$P_BASE/review-targets.yaml" >"$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+run_crf "$WORK/ok/pass-file-blank-reason/pass-1/review-targets.yaml"
+eq "a review pass file still accepts a not_measurable reason of spaces only, exit 0" "$RC" 0
+run_crf "$(preflight_file no-status 'del(.status)')"
+eq "preflight: a file with no status is refused on status alone" "$RC:$OUT" "1:status: '' is not done or blocked"
+mkdir -p "$WORK/preflight/other-name/spec/artifacts/targets-preflight"
+cp "$PF_BASE" "$WORK/preflight/other-name/spec/artifacts/targets-preflight/coverage.yaml"
+run_crf "$WORK/preflight/other-name/spec/artifacts/targets-preflight/coverage.yaml"
+check "preflight: only review-targets.yaml in targets-preflight is the preflight file; another name still needs a pass number" \
+  '[ "$RC" = 1 ] && [[ $OUT == *"pass: no pass field and the file is not in a pass-<n> directory"* ]]' "rc=$RC: $OUT"
 
 # --- The review-standards file the lens writes for a change that repeats lesson RL-001
 PL="$WORK/lessons-spec/artifacts/review/pass-1"

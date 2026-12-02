@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="95" failures="3">
+  <testsuite name="run-all" tests="95" failures="3">
+    <testcase name="tests/scripts/budget-check.sh" time="66"/>
+    <testcase name="tests/scripts/check-comments.sh" time="4"/>
+    <testcase name="tests/scripts/check-merge-artifacts.sh" time="11"/>
+    <testcase name="tests/scripts/check-pr-body.sh" time="22"/>
+    <testcase name="tests/scripts/check-review-findings.sh" time="28">
+      <failure message="suite exited 1">FAIL JRN-003 preflight: a valid file, exit 0
+       got=1 want=0
+FAIL JRN-003 preflight: a depends row without a reason, exit 1 with one line naming measurements[2].reason
+       rc=1: pass: no pass field and the file is not in a pass-&lt;n&gt; directory
+FAIL JRN-003 preflight: a not_runnable row without a reason, exit 1 with one line naming measurements[3].reason
+       rc=1: pass: no pass field and the file is not in a pass-&lt;n&gt; directory
+FAIL JRN-003 preflight: an unknown result, exit 1 with one line naming measurements[0].result and the value
+       rc=1: pass: no pass field and the file is not in a pass-&lt;n&gt; directory
+</failure>
+    </testcase>
+    <testcase name="tests/scripts/check-task-result.sh" time="85"/>
+    <testcase name="tests/scripts/check-write-paths.sh" time="69"/>
+    <testcase name="tests/scripts/check-write-tier-a.sh" time="82"/>
+    <testcase name="tests/scripts/commit-workflow-data.sh" time="21"/>
+    <testcase name="tests/scripts/generate-boundary-config.sh" time="18"/>
+    <testcase name="tests/scripts/generate-codex-agents.sh" time="36"/>
+    <testcase name="tests/scripts/handoff-skill.sh" time="3"/>
+    <testcase name="tests/scripts/initiative-conversion.sh" time="10"/>
+    <testcase name="tests/scripts/initiative-emission.sh" time="8"/>
+    <testcase name="tests/scripts/initiative-merge.sh" time="32"/>
+    <testcase name="tests/scripts/initiative-transition.sh" time="33"/>
+    <testcase name="tests/scripts/install-claude-settings.sh" time="143"/>
+    <testcase name="tests/scripts/install-codex-config.sh" time="90"/>
+    <testcase name="tests/scripts/install-codex-tui.sh" time="51"/>
+    <testcase name="tests/scripts/install-hosts.sh" time="85"/>
+    <testcase name="tests/scripts/install-old-format.sh" time="126"/>
+    <testcase name="tests/scripts/install-payload.sh" time="137"/>
+    <testcase name="tests/scripts/install-upgrade-groups.sh" time="152"/>
+    <testcase name="tests/scripts/install-upgrade-matchers.sh" time="165"/>
+    <testcase name="tests/scripts/install-upgrade.sh" time="107"/>
+    <testcase name="tests/scripts/install-workflow-data.sh" time="77"/>
+    <testcase name="tests/scripts/issue-tracking-setup.sh" time="22"/>
+    <testcase name="tests/scripts/issue-tracking.sh" time="52"/>
+    <testcase name="tests/scripts/lib-test-paths.sh" time="14"/>
+    <testcase name="tests/scripts/lib-workflow-paths.sh" time="40"/>
+    <testcase name="tests/scripts/move-to-done.sh" time="103"/>
+    <testcase name="tests/scripts/next-spec-number.sh" time="20"/>
+    <testcase name="tests/scripts/resolve-launch-initiative.sh" time="7"/>
+    <testcase name="tests/scripts/resolve-launch.sh" time="52">
+      <failure message="suite exited 1">FAIL JRN-002 review-targets: mode preflight accepted
+       exit 2 (want 0) stderr: resolve-launch.sh: header fields {mode, spec_dir} do not match task type 'review-targets'; accepted: {spec_dir} (Phase 4 lens)
+</failure>
+    </testcase>
+    <testcase name="tests/scripts/retrospective-evidence.sh" time="1"/>
+    <testcase name="tests/scripts/review-lessons.sh" time="22"/>
+    <testcase name="tests/scripts/run-all-selection.sh" time="113"/>
+    <testcase name="tests/scripts/run-toolchain.sh" time="136"/>
+    <testcase name="tests/scripts/sign-off-pr.sh" time="7"/>
+    <testcase name="tests/scripts/spec-worktree.sh" time="63"/>
+    <testcase name="tests/scripts/status-transition-specs.sh" time="100"/>
+    <testcase name="tests/scripts/status-transition-tasks.sh" time="104"/>
+    <testcase name="tests/scripts/step-progress.sh" time="17"/>
+    <testcase name="tests/scripts/task-breakdown.sh" time="87"/>
+    <testcase name="tests/scripts/term-list.sh" time="13"/>
+    <testcase name="tests/scripts/tracker-adoption.sh" time="132"/>
+    <testcase name="tests/scripts/upstream-diff.sh" time="9"/>
+    <testcase name="tests/scripts/worktree-setup.sh" time="62"/>
+    <testcase name="tests/hooks/audit-agent-worktrees.sh" time="13"/>
+    <testcase name="tests/hooks/audit-sync-resume.sh" time="98"/>
+    <testcase name="tests/hooks/block-destructive-git.sh" time="27"/>
+    <testcase name="tests/hooks/codex-adapters.sh" time="82"/>
+    <testcase name="tests/hooks/codex-pre-spawn-initiative.sh" time="15"/>
+    <testcase name="tests/hooks/codex-shim.sh" time="57"/>
+    <testcase name="tests/hooks/evidence-capture-fixture.sh" time="28"/>
+    <testcase name="tests/hooks/evidence-capture.sh" time="67"/>
+    <testcase name="tests/hooks/initiative-write-guards.sh" time="18"/>
+    <testcase name="tests/hooks/pre-launch.sh" time="35"/>
+    <testcase name="tests/hooks/session-start-initiatives.sh" time="33"/>
+    <testcase name="tests/hooks/worktree-guard.sh" time="107"/>
+    <testcase name="tests/hooks/write-guards.sh" time="79"/>
+    <testcase name="tests/lint/affected-area.sh" time="7"/>
+    <testcase name="tests/lint/agent-worktree-docs.sh" time="2"/>
+    <testcase name="tests/lint/assumptions-rule-docs.sh" time="2"/>
+    <testcase name="tests/lint/breakdown-shown-docs.sh" time="1"/>
+    <testcase name="tests/lint/browser-suite-evidence-docs.sh" time="2"/>
+    <testcase name="tests/lint/comments.sh" time="1"/>
+    <testcase name="tests/lint/deeper-prompt-goal-docs.sh" time="1"/>
+    <testcase name="tests/lint/done-folder-docs.sh" time="1"/>
+    <testcase name="tests/lint/frontmatter.sh" time="8"/>
+    <testcase name="tests/lint/honest-results-docs.sh" time="0"/>
+    <testcase name="tests/lint/install-matcher-docs.sh" time="1"/>
+    <testcase name="tests/lint/issue-tracking-docs.sh" time="11"/>
+    <testcase name="tests/lint/light-path-defaults.sh" time="1"/>
+    <testcase name="tests/lint/md-links.sh" time="7"/>
+    <testcase name="tests/lint/one-goal-docs.sh" time="1"/>
+    <testcase name="tests/lint/pr-quality-docs.sh" time="5"/>
+    <testcase name="tests/lint/review-escalation-docs.sh" time="10"/>
+    <testcase name="tests/lint/review-lessons.sh" time="23"/>
+    <testcase name="tests/lint/shared-rule-homes.sh" time="11"/>
+    <testcase name="tests/lint/shared-tracker-logic.sh" time="17"/>
+    <testcase name="tests/lint/signoff-assumptions-docs.sh" time="1"/>
+    <testcase name="tests/lint/size-budget-docs.sh" time="2"/>
+    <testcase name="tests/lint/stakeholder-asks-docs.sh" time="2"/>
+    <testcase name="tests/lint/standards-coverage-docs.sh" time="0"/>
+    <testcase name="tests/lint/step-list.sh" time="49"/>
+    <testcase name="tests/lint/step-routing.sh" time="30"/>
+    <testcase name="tests/lint/symlinks.sh" time="1"/>
+    <testcase name="tests/lint/target-preflight-docs.sh" time="2">
+      <failure message="suite exited 1">FAIL JRN-001 1.1 launches review-targets with mode: preflight
+FAIL JRN-001 1.1 fixes a failing target command and runs the preflight again
+FAIL JRN-001 1.1 gives a target that still cannot run its reason
+FAIL JRN-004 review-targets has a preflight section
+FAIL JRN-004 review-targets takes a launch with mode: preflight
+FAIL JRN-004 review-targets checks a target's prerequisites and output format
+FAIL JRN-004 review-targets reads the Depends on column
+FAIL JRN-004 review-targets names the preflight result runnable
+FAIL JRN-004 review-targets names the preflight result baseline
+FAIL JRN-004 review-targets names the preflight result depends
+FAIL JRN-004 review-targets names the preflight result not_runnable
+FAIL JRN-004 review-targets writes artifacts/targets-preflight/review-targets.yaml
+FAIL JRN-004 review-targets starts services itself through rules-setting.sh services_up
+FAIL JRN-004 review-targets no longer says the 3.9 gate has run services_up
+       40:**Services come from `services_up`.** The database, cache or other services the build needs are started by the project's `services_up` setting, which the toolchain run starts before its `test` key 
+FAIL JRN-004 review-targets no longer tells the lens to start no service
+FAIL JRN-005 the Targets table header has a Baseline column
+       | Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+FAIL JRN-005 the Targets table header has a Depends on column
+       | Target | Kind | Threshold | How measured (exact command) | Source of the threshold |
+FAIL JRN-005 3.16 runs the first check of a target whose dependency now exists
+</failure>
+    </testcase>
+    <testcase name="tests/lint/test-purpose-agents-docs.sh" time="1"/>
+    <testcase name="tests/lint/test-purpose-plan-docs.sh" time="1"/>
+    <testcase name="tests/lint/test-purpose-rules-docs.sh" time="2"/>
+    <testcase name="tests/lint/upstream-lineage.sh" time="9"/>
+    <testcase name="tests/lint/workflow-load-size.sh" time="5"/>
+    <testcase name="tests/lint/worktree-setup-docs.sh" time="1"/>
+  </testsuite>
+</testsuites>

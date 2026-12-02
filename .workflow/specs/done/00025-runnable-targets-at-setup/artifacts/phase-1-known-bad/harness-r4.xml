@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="1" failures="1">
+  <testsuite name="run-all" tests="1" failures="1">
+    <testcase name="tests/lint/preflight-services-route-docs.sh" time="0">
+      <failure message="suite exited 1">FAIL JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row n
+FAIL JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception
+       The setup and the Method steps send a stopped run to Method step 5 or Method step 6; in a preflight, go to P5 instead of Method step 5 and to P6 instead of Method step 6, so a blocked run still writes
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,32 @@
+status: done
+summary: "Added tests/lint/preflight-services-route-docs.sh (JRN-010) and its tests/README.md row. Check 1 'JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it' passes when one Preflight line (from ## Preflight to the next ## ) matches, case-insensitively, all of: services_up, P1([^0-9]|$), P2([^0-9]|$), P3([^0-9]|$), (still|first|before|then). Check 2 'JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception' splits the section into sentences on '. ' and passes when every sentence matching 'P6 instead of (Method )?step 6' names services_up itself or in the next sentence, and no sentence naming services_up matches '(go(es)?|jumps?|skips?|straight|directly) (straight |directly )?to P6' unless it also matches \"(not|never|n't) (go|jump|skip|straight|directly)\". Both checks fail on an assertion on today's branch; a scratch copy with the D7 clause added after 'so a blocked run still writes this result file.' passes both."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness"
+branch: "wf/00025-runnable-targets-at-setup/s00025_phase_1_test_harness"
+base_commit: "690486c78fa0b776738dea60041289dcb02da0f6"
+head_commit: "05eb41c778221fa94bc648a33816bccaeabbdcd5"
+files_changed: ["tests/lint/preflight-services-route-docs.sh", "tests/README.md"]
+tests_added:
+  - {file: "tests/lint/preflight-services-route-docs.sh", test: "JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-services-route-docs.sh", test: "JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-services-route-docs.sh", test: "shellcheck: this suite", kind: edge, purpose: preserved}
+evidence:
+  red: "bash tests/lint/preflight-services-route-docs.sh; FAIL JRN-010 a Preflight line says a services_up failure still runs P1 and P2 before P3 handles it (only the P3 line names services_up); FAIL JRN-010 no Preflight line maps a services_up failure straight to P6, and the P6 mapping names the services_up exception (detail: 'The setup and the Method steps send a stopped run to Method step 5 or Method step 6; in a preflight, go to P5 instead of Method step 5 and to P6 instead of Method step 6, so a blocked run still writes'); RESULT passed=1 failed=2"
+  green: "scratch copy of the suite and common.sh against a review-targets.md with 'A `services_up` failure in the setup is the exception: it does not go straight to P6; the preflight still runs P1 and P2, then handles the failure at P3.' added after the mapping sentence: RESULT passed=3 failed=0; a wrong fix ('... goes straight to P6.') still fails check 2. Scratch copy removed."
+  suite: "run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id phase-1-test-harness --work-type test-harness --skip test --cwd <worktree>; lint pass, test skipped (Phase 1)"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built: ["Checking that P3 itself names P5 then P6 after a services_up failure: P3 already says so today and the change request leaves it as is"]
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "the suite reads review-targets.md only; no external tool or network beyond shellcheck_files"}
+  - {item: 2, verdict: pass, note: "tests/lint/preflight-services-route-docs.sh ends with shellcheck_files over itself"}
+  - {item: 3, verdict: pass, note: "no fixture; reads the repo only, writes nothing"}
+  - {item: R1, verdict: pass, note: "names say what they hold: PREFLIGHT_SENTENCES, P6_MAPPING_WITHOUT_EXCEPTION, SERVICES_STRAIGHT_TO_P6"}
+  - {item: R2, verdict: pass, note: "comments give only why: sentence split for same-or-next-sentence rule, the exception rule"}
+  - {item: R3, verdict: pass, note: "two checks, each one logical assertion with a failing-line detail"}
+  - {item: R4, verdict: pass, note: "tool-covered by the lint key's check-comments.sh (exit 0); no comment points at another document"}
+  - {item: R5, verdict: pass, note: "no shorthand beyond the JRN ids the header and check titles carry like neighbour suites"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over tests/README.md and the new suite: exit 0, nothing listed"}

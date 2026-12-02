@@ -1,0 +1,7 @@
+.agents/skills/project-setup/assets/docs/rules.md
+.agents/skills/project-setup/assets/profiles/TEMPLATE.md
+.agents/skills/project-setup/assets/profiles/examples/e2e-browser.md
+.agents/skills/project-setup/modules/files.md
+.agents/skills/project-setup/modules/profiles.md
+README.md
+tests/lint/setup-preflight-docs.sh

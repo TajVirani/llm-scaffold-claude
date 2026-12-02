@@ -41,7 +41,7 @@ Only when `.workflow/rules.md` was created now; a kept rules.md changes through 
 
 1. **Copy list**: which gitignored files a worktree needs, as gitignore-style patterns (e.g. `.env`, `config/*.local.yaml`). Only files the project's `.gitignore` ignores are copied, and they are copied as regular files, never links; a tracked file is never copied. Recommend the gitignored config files the repo holds, or none.
 2. **`worktree_setup`**: the command that makes a new worktree ready, e.g. the dependency install for the lockfile found (`pnpm install --frozen-lockfile`). Recommend none when the project has nothing to install.
-3. **`services_up`**: the command that starts what the `test` and `e2e` commands need (database, cache), using ports, container names and database names derived from `WF_PORT_OFFSET` and `WF_INSTANCE`, so the dev database is never touched. It must be safe to run when the services are already up. Recommend none when the tests need no services.
+3. **`services_up`**: the command that starts what the `test` and `e2e` commands need (database, cache), using ports, container names and database names derived from `WF_PORT_OFFSET` and `WF_INSTANCE`, so the dev database is never touched. It must be safe to run when the services are already up. `review-targets` runs it too, before it starts the build, at 4.3 and in the target preflight (1.1, and again at 1.2 and 3.16 for targets that waited on a merged task). Recommend none when the tests need no services.
 4. **`services_down`**: the command that stops what `services_up` started. Recommend none when `services_up` is none.
 
 Write the answers:

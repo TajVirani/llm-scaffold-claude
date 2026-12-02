@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-all" tests="1" failures="1">
+  <testsuite name="run-all" tests="1" failures="1">
+    <testcase name="tests/lint/preflight-blocked-rerun-docs.sh" time="0">
+      <failure message="suite exited 1">FAIL JRN-011 the P3 line marks not_runnable only the rows this run checks
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai
+FAIL JRN-011 the P3 line or the line after it says the copied rows keep their entries
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

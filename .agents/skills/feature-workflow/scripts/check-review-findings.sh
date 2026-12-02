@@ -7,6 +7,9 @@
 #   and the allowed categories.
 #   Pass: the file's `pass` field when present, else the `pass-<n>` directory the file sits in
 #   (`.workflow/specs/NNN-slug/artifacts/review/pass-<n>/<lens>.yaml`); when both are present they must agree.
+#   Preflight: a file named review-targets.yaml in a `targets-preflight` directory
+#   (`.workflow/specs/NNN-slug/artifacts/targets-preflight/review-targets.yaml`) is the target preflight written at verification
+#   setup (1.1), after the Phase 1 harness merges (1.2) or when a wave merges (3.16). It needs no pass number, and its measurements take the preflight results below. It is never a review pass.
 # Usage:
 #   check-review-findings.sh <file>
 #     <file>   a review-findings YAML file; needs no spec dir.
@@ -25,8 +28,10 @@
 #   - checked, not_checked and not_verifiable, when present, are lists.
 #   - review-targets only: measurements is a list; each row has a non-empty target, a result of pass, fail or not_measurable,
 #     a non-empty measured unless not_measurable, and a non-empty reason when not_measurable.
+#     In a preflight file the result is runnable, baseline, depends or not_runnable, measured is needed for runnable and
+#     baseline, and a reason that is not empty or only spaces for depends and not_runnable.
 # stdout on exit 0, the header line then tab-separated rows:
-#   lens: <name>  pass: <n>  findings: <t> (high <h>, medium <m>, low <l>)  discovered_work: <k>  checked: <c>  not_checked: <nc>  not_verifiable: <nv>
+#   lens: <name>  pass: <n or preflight>  findings: <t> (high <h>, medium <m>, low <l>)  discovered_work: <k>  checked: <c>  not_checked: <nc>  not_verifiable: <nv>
 #   id  category  severity  confidence  location  claim          (column names, then one row per finding, in file order)
 #   findings counts only the graded findings (t = h + m + l); discovered-work findings are counted apart and their rows show
 #   severity, confidence and location as "-" and the claim as "<kind>, <blocker_assessment>: <summary>". The claim is cut to
@@ -35,7 +40,7 @@
 #   result; measured is cut to 120 characters).
 # Exit: 0 the shape is valid and the table was printed; 1 one or more shape errors (one line each on stdout, nothing else);
 #   2 usage error, missing or unreadable file, YAML that does not parse, or missing jq or mikefarah yq v4 (message on stderr).
-# Called by: modules/review-triage.md (step 3, after the lenses return).
+# Called by: modules/review-triage.md (step 3, after the lenses return); verification setup (1.1 and 1.2) and implementation-waves (3.16) on the target preflight file.
 # Notes: bash 3.2 compatible; needs jq and mikefarah yq v4.
 # Sources: first-party.
 
@@ -69,6 +74,15 @@ path_pass() {
   fi
 }
 
+# path_preflight FILE : print true when the file is review-targets.yaml in a targets-preflight directory, else false.
+path_preflight() {
+  if [[ $(basename "$(dirname "$1")") == targets-preflight && $(basename "$1") == review-targets.yaml ]]; then
+    printf 'true\n'
+  else
+    printf 'false\n'
+  fi
+}
+
 # The jq programs read the file as a one-element array (jq -s), so a multi-document file is caught as a shape error.
 # Definitions both programs share: the lens table and small value helpers.
 read -r -d '' JQ_DEFS <<'JQ' || true
@@ -80,6 +94,7 @@ def lenses: {
 };
 def text: if . == null then "" else tostring end;
 def filled: (text | length) > 0;
+def has_words: text | test("\\S");
 def one_line: text | gsub("[\t\r\n]+"; " ");
 def cut: one_line | .[0:120];
 def file_lens: (.lens // "") | text;
@@ -87,6 +102,7 @@ def is_list: type == "array";
 def list_len: if is_list then length else 0 end;
 def dw: .category == "discovered-work";
 def one_of($set): text as $v | any($set[]; . == $v);
+def or_list: if length == 1 then .[0] else (.[:-1] | join(", ")) + " or " + .[-1] end;
 JQ
 
 # Each rule emits zero or more "<field>: <problem>" lines.
@@ -101,7 +117,7 @@ def check_root($path_lens; $path_pass):
      (if ((.pass | type) == "number" and .pass == (.pass | floor) and .pass >= 1) | not then "pass: '\(.pass | text)' is not a positive integer"
       elif $path_pass != "" and (.pass | tostring) != $path_pass then "pass: \(.pass) does not match the directory pass-\($path_pass)"
       else empty end)
-   elif $path_pass == "" then "pass: no pass field and the file is not in a pass-<n> directory"
+   elif $path_pass == "" and ($preflight | not) then "pass: no pass field and the file is not in a pass-<n> directory"
    else empty end),
   (if (.status | one_of(["done", "blocked"])) then empty
    else "status: '\(.status | text)' is not done or blocked" end),
@@ -146,22 +162,30 @@ def check_findings($lens):
        | group_by(.)[] | select(length > 1) | "findings: id \(.[0]) appears \(length) times")
   end;
 
-def check_measurement($i):
+# results: the values a row may take; needs_reason: the results that measured nothing and must say why instead.
+def measurement_rules:
+  if $preflight then {results: ["runnable", "baseline", "depends", "not_runnable"], needs_reason: ["depends", "not_runnable"]}
+  else {results: ["pass", "fail", "not_measurable"], needs_reason: ["not_measurable"]} end;
+
+# 1.1 copies a preflight reason into the Targets table, so blank text would leave that cell empty; pass files keep the older test so files it accepted still pass.
+def reason_given: if $preflight then has_words else filled end;
+
+def check_measurement($i; $rules):
   "measurements[\($i)]" as $at
   | if type != "object" then "\($at): not a mapping"
     else
       (if (.target | filled) then empty else "\($at).target: missing or empty" end),
-      (if (.result | one_of(["pass", "fail", "not_measurable"])) then empty
-       else "\($at).result: '\(.result | text)' is not pass, fail or not_measurable" end),
-      (if .result == "not_measurable" then
-         (if (.reason | filled) then empty else "\($at).reason: missing or empty, required when not_measurable" end)
+      (if (.result | one_of($rules.results)) then empty
+       else "\($at).result: '\(.result | text)' is not \($rules.results | or_list)" end),
+      (if (.result | one_of($rules.needs_reason)) then
+         (if (.reason | reason_given) then empty else "\($at).reason: missing or empty, required when \(.result)" end)
        elif (.measured | filled) then empty
        else "\($at).measured: missing or empty" end)
     end;
 
 def check_measurements:
   if (.measurements | is_list) | not then "measurements: not a list"
-  else .measurements | to_entries[] | .key as $i | .value | check_measurement($i) end;
+  else measurement_rules as $rules | .measurements | to_entries[] | .key as $i | .value | check_measurement($i; $rules) end;
 
 if length != 1 then "root: expected one YAML document, found \(length)"
 else .[0]
@@ -179,7 +203,7 @@ read -r -d '' JQ_TABLE <<'JQ' || true
 .[0]
 | [.findings[] | select(dw | not)] as $graded
 | def count($sev): [$graded[] | select(.severity == $sev)] | length;
-  "lens: \(file_lens)  pass: \(if has("pass") then .pass else $path_pass end)  findings: \($graded | length) (high \(count("high")), medium \(count("medium")), low \(count("low")))  discovered_work: \([.findings[] | select(dw)] | length)  checked: \(.checked | list_len)  not_checked: \(.not_checked | list_len)  not_verifiable: \(.not_verifiable | list_len)",
+  "lens: \(file_lens)  pass: \(if has("pass") then .pass elif $preflight then "preflight" else $path_pass end)  findings: \($graded | length) (high \(count("high")), medium \(count("medium")), low \(count("low")))  discovered_work: \([.findings[] | select(dw)] | length)  checked: \(.checked | list_len)  not_checked: \(.not_checked | list_len)  not_verifiable: \(.not_verifiable | list_len)",
   (["id", "category", "severity", "confidence", "location", "claim"] | join("\t")),
   (.findings[]
      | if dw then [.id, .category, "-", "-", "-", ("\(.kind), \(.blocker_assessment): \(.summary | text)" | cut)]
@@ -203,11 +227,13 @@ yq --version 2>&1 | grep -q 'mikefarah' || die "yq is not mikefarah yq v4"
 json=$(yq -o=json '.' "$file" 2>&1) || die "cannot parse YAML in $file: $(printf '%s' "$json" | head -n 1)"
 plens=$(path_lens "$file")
 ppass=$(path_pass "$file")
+preflight=$(path_preflight "$file")
 
-errors=$(printf '%s\n' "$json" | jq -r -s --arg path_lens "$plens" --arg path_pass "$ppass" "$JQ_DEFS $JQ_CHECK") ||
+errors=$(printf '%s\n' "$json" | jq -r -s --arg path_lens "$plens" --arg path_pass "$ppass" --argjson preflight "$preflight" "$JQ_DEFS $JQ_CHECK") ||
   die "jq failed while checking $file"
 if [[ -n $errors ]]; then
   printf '%s\n' "$errors"
   exit 1
 fi
-printf '%s\n' "$json" | jq -r -s --arg path_pass "$ppass" "$JQ_DEFS $JQ_TABLE" || die "jq failed while printing $file"
+printf '%s\n' "$json" | jq -r -s --arg path_pass "$ppass" --argjson preflight "$preflight" "$JQ_DEFS $JQ_TABLE" ||
+  die "jq failed while printing $file"

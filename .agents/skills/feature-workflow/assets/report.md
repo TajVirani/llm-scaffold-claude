@@ -40,11 +40,11 @@ Tool audit (3.5) per task:
 
 ## Targets vs measured
 
-<!-- One row per target in verification-plan.md "Targets"; values from review-targets (4.3). -->
+<!-- One row per target in verification-plan.md "Targets". Baseline and Command from that row; the rest from review-targets (4.3). -->
 
-| Target | Threshold | Measured | Result | Command | Raw output |
-| --- | --- | --- | --- | --- | --- |
-| <target> | <threshold> | <number with unit, or "not measured: <reason>"> | PASS / FAIL / not measured | `<command>` | [E<n>] |
+| Target | Threshold | Baseline | Measured | Result | Command | Raw output |
+| --- | --- | --- | --- | --- | --- | --- |
+| <target> | <threshold> | <value, or n/a (<why>)> | <number with unit, or "not measured: <reason>"> | PASS / FAIL / not measured | `<command>` | [E<n>] |
 
 ## Journeys
 
