@@ -164,7 +164,7 @@ tasks:
     issue: null
   - id: T10
     title: "Blocked rerun keeps copied rows"
-    status: pending
+    status: done
     capability: CAP-NEW-target-preflight
     depends_on: [T9]
     touches_core: false

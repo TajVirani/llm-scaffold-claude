@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "task_id": "T10",
+  "work_type": "agent-docs",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t10/.workflow/profiles/agent-docs.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t10",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/T10",
+  "tree": "b5d24316453ebea82272801c63417a2e0d1acd9b",
+  "ran_at": "2026-12-02T01:18:33Z",
+  "ran": 2,
+  "selection": {
+    "own": [
+      "tests/lint/preflight-blocked-rerun-docs.sh"
+    ],
+    "excluded": [],
+    "changed": [
+      ".agents/agents/review-targets.md"
+    ],
+    "scoped": true,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "tests/run-all.sh --suite lint/frontmatter && tests/run-all.sh --suite lint/step-list && tests/run-all.sh --suite lint/symlinks && tests/run-all.sh --suite lint/upstream-lineage",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --only-file \"$WF_TASK_TESTS_FILE\" --covering-file \"$WF_CHANGED_FILES_FILE\" --exclude-file \"$WF_EXCLUDE_TESTS_FILE\" --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "scoped": true,
+      "own": 1,
+      "excluded": 0,
+      "changed": 1,
+      "tests": {
+        "ran": 42,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": "",
+  "reused_from": "T10",
+  "reused_tree": "b5d24316453ebea82272801c63417a2e0d1acd9b",
+  "reused_at": "2026-12-02T01:18:33Z"
+}
