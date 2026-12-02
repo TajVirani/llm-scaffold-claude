@@ -1,0 +1,22 @@
+== lint/preflight-blocked-rerun-docs
+== JRN-011 a blocked start in a rerun leaves the copied rows alone
+FAIL JRN-011 the P3 line marks not_runnable only the rows this run checks
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai
+FAIL JRN-011 the P3 line or the line after it says the copied rows keep their entries
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai
+- **P4. Check each remaining row**, in table order:
+ok   shellcheck: this suite
+
+RESULT passed=1 failed=2 skipped=0 xfail=0
+
+== summary
+FAIL lint/preflight-blocked-rerun-docs      passed=1    failed=2   skipped=0   xfail=0   0s
+TOTAL passed=1 failed=2 skipped=0 xfail=0 (1 suites)
+FAILED suites: lint/preflight-blocked-rerun-docs
+
+== failures
+-- lint/preflight-blocked-rerun-docs
+FAIL JRN-011 the P3 line marks not_runnable only the rows this run checks
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai
+FAIL JRN-011 the P3 line or the line after it says the copied rows keep their entries
+       - **P3. Start the build** as Method steps 2 and 3 say. A `services_up` failure, a URL that already answers, or a build not ready in 120 s sets `status: blocked` with that `blocked_reason`; every row not yet `depends` is then `not_runnable` with it; go to P5 (nothing to stop after a `services_up` fai

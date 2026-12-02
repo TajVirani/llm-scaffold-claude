@@ -493,3 +493,4 @@ No data-model change; no module audit (one phrase in a file the 5.6 audit covere
 ## 2026-12-01 Exit gate (0.6, third 5.6 change request)
 
 - Scope: Open Questions empty; nothing deferred. System impact: covered by the 5.6 module audit. Data changes: none. Testable objectives: one End state line and JRN-011.
+- Phase 1 and breakdown (third 5.6 change request): lint/preflight-blocked-rerun-docs merged (88b902b), 1.4 red on assertions; T10 added, blocked by T9; validator true; task-waves exit 0; budget-check --predicted 10 of 10 tasks, 29 of 30 predicted files (summed per task), within.

@@ -37,3 +37,9 @@
 - Build: spec branch after the 1.2 merge of 05eb41c, in scratch worktree s00025_known_bad.
 - Command: `tests/run-all.sh -v --suite lint/preflight-services-route-docs --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness-r4.xml`, exit 1. Output: `harness-r4.txt`, `harness-r4.xml`.
 - lint/preflight-services-route-docs: 2 failed (JRN-010), each on an assertion (the line and the exception are missing); 1 passed (shellcheck). Pass.
+
+## JRN-011 suite after the third 5.6 change request (1.4, fifth run)
+
+- Build: spec branch after the 1.2 merge of 88b902b, in scratch worktree s00025_known_bad.
+- Command: `tests/run-all.sh -v --suite lint/preflight-blocked-rerun-docs --junit <spec checkout>/.workflow/specs/00025-runnable-targets-at-setup/artifacts/phase-1-known-bad/harness-r5.xml`, exit 1. Output: `harness-r5.txt`, `harness-r5.xml`.
+- lint/preflight-blocked-rerun-docs: 2 failed (JRN-011), each on an assertion; 1 passed (shellcheck). Pass.

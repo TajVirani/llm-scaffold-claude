@@ -31,7 +31,7 @@ Spec: [spec.md](spec.md)
 | JRN-008 | Preflight doc gaps closed | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight, implementation-waves 3.16, task-breakdown 2.5. | Preflight steps are not confused with Method steps and read no Baseline; 3.16 names `mode: preflight`; 2.5 says to run the row's command, not the preflight. | `tests/lint/preflight-depends-docs.sh` and `tests/lint/review-targets-preflight-steps-docs.sh`, cases titled JRN-008 |
 | JRN-009 | Preflight named where it runs | CAP-NEW-target-preflight | changed | harness | 1. Read rules-setting.sh, resolve-launch.sh, check-review-findings.sh, launching.md, run-toolchain.sh, the project-setup serve and services_up lines, README. | 3.16 named beside 1.1; review-targets named as a direct services_up caller; serve described as used by the preflight too. | `tests/lint/preflight-mentions-docs.sh` and `tests/lint/setup-preflight-docs.sh`, cases titled JRN-009 |
 | JRN-010 | Preflight services failure has one route | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight intro and P3. | A setup `services_up` failure in a preflight runs P1 and P2, then P3; no line sends it straight to P6. | `tests/lint/preflight-services-route-docs.sh`, cases titled JRN-010 |
-| JRN-011 | Blocked rerun keeps copied rows | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight P1 and P3. | P3 marks only the rows this run checks `not_runnable`; copied rows keep their entries. | MISSING |
+| JRN-011 | Blocked rerun keeps copied rows | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight P1 and P3. | P3 marks only the rows this run checks `not_runnable`; copied rows keep their entries. | `tests/lint/preflight-blocked-rerun-docs.sh`, cases titled JRN-011 |
 
 ## Fixtures and oracles
 
@@ -56,5 +56,5 @@ Run every command in bash from the spec checkout root.
 
 | Suite | Profile key | Command (copied from the profile) | CI check | Known-bad-build evidence (1.4) |
 | --- | --- | --- | --- | --- |
-| Harness | `test` | `tests/run-all.sh --junit test-results/harness.xml` | none | `artifacts/phase-1-known-bad/harness.txt`, `harness.xml`, `harness-r2.txt`, `harness-r2.xml`, `harness-r3.txt`, `harness-r3.xml`, `harness-r4.txt`, `harness-r4.xml`, `record.md` |
+| Harness | `test` | `tests/run-all.sh --junit test-results/harness.xml` | none | `artifacts/phase-1-known-bad/harness.txt`, `harness.xml`, `harness-r2.txt`, `harness-r2.xml`, `harness-r3.txt`, `harness-r3.xml`, `harness-r4.txt`, `harness-r4.xml`, `harness-r5.txt`, `harness-r5.xml`, `record.md` |
 | Browser | `e2e` | none: no e2e-browser profile and no journey with a browser surface | none | none (1.3 skipped) |
