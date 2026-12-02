@@ -168,7 +168,7 @@ tasks:
     capability: CAP-NEW-target-preflight
     depends_on: [T9]
     touches_core: false
-    work_type: null
+    work_type: agent-docs
     module: "agents"
     seam: "doc lint over the review-targets Preflight section"
     file: tasks/T10-preflight-blocked-rerun-keeps-copied-rows.md
