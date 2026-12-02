@@ -1,0 +1,45 @@
+status: done
+summary: "resolve-launch.sh now accepts a second review-targets header shape, {spec_dir, mode: preflight}, matched on the exact value through a new per-shape values field, and denies mode on every other shape or task type with a message listing the accepted shapes. The Codex orchestrator build takes --mode, and references/launching.md documents it and adds the s<NNN>_review_targets_preflight task-name row. Five new cases in tests/scripts/resolve-launch.sh cover the denies and the --mode flag; the Phase 1 JRN-002 cases are unchanged and pass."
+task_id: "T1"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t1"
+branch: "task/00025-runnable-targets-at-setup/T01-preflight-launch-header"
+base_commit: "c61e04b0474f7cba342765e83c75f06fc56717fd"
+head_commit: "a2e2f3178956bbc809de2210562efc4064c580ea"
+files_changed:
+  - ".agents/skills/feature-workflow/scripts/resolve-launch.sh"
+  - ".agents/skills/feature-workflow/references/launching.md"
+  - "tests/scripts/resolve-launch.sh"
+tests_added:
+  - {file: "tests/scripts/resolve-launch.sh", test: "review-targets: a mode other than preflight is denied, naming both accepted shapes", kind: negative, purpose: changed}
+  - {file: "tests/scripts/resolve-launch.sh", test: "retrieval: mode preflight denied", kind: negative, purpose: preserved}
+  - {file: "tests/scripts/resolve-launch.sh", test: "flags: --mode preflight builds the review-targets preflight header", kind: edge, purpose: changed}
+  - {file: "tests/scripts/resolve-launch.sh", test: "flags: --mode final for review-targets denied", kind: edge, purpose: changed}
+  - {file: "tests/scripts/resolve-launch.sh", test: "flags: --mode with --no-header is a usage error", kind: edge, purpose: changed}
+evidence:
+  red: "JRN-002 via tests/run-all.sh --suite scripts/resolve-launch at base: FAIL JRN-002 review-targets: mode preflight accepted: exit 2 (want 0) stderr: header fields {mode, spec_dir} do not match task type 'review-targets'; accepted: {spec_dir} (Phase 4 lens). New cases run by hand against the base script (git show c61e04b copy in the scratchpad): mode: final gave exit 2 with 'accepted: {spec_dir} (Phase 4 lens)' only, so the 'mode: preflight' stderr pattern fails; --mode preflight and --mode final gave exit 1 'unknown argument: --mode' (want 0 and 2); --mode with --no-header gave 'unknown argument: --mode', not 'cannot be combined with header fields'. The preserved case (retrieval with mode: preflight) already exited 2 with 'do not match task type 'retrieval'' at base and still does."
+  green: "tests/run-all.sh --suite scripts/resolve-launch; PASS passed=103 failed=0. tests/run-all.sh --suite hooks/pre-launch; PASS passed=21 failed=0. shellcheck -x -P SCRIPTDIR and check-comments.sh on tests/scripts/resolve-launch.sh: clean."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id T1 --cwd <worktree>; exit 0, lint pass, test (scoped, 37 suites) passed=1051 failed=0, scripts/resolve-launch passed=103"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T1/toolchain.txt (pass)"
+considered_not_built:
+  - "A separate deny message for a mode value that is wrong (as opposed to a wrong set of keys): the generic 'header fields ... do not match' message already lists '{spec_dir, mode: preflight}' as an accepted shape, which meets the criterion."
+  - "A FORMATS regex for mode: the shape's exact-value match already rejects every value except preflight."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "no new .workflow/ path in the script; spec_dir format still comes from WF_SPECS; the test fixture spells its own paths"}
+  - {item: 2, verdict: not-applicable, note: "no hook changed; the logic is in the skill script resolve-launch.sh"}
+  - {item: 3, verdict: pass, note: "the new --mode flag reports a missing value with usage_err; a wrong mode value reaches deny through validate_header"}
+  - {item: 4, verdict: pass, note: "no new write or check inside a function whose caller adds || die; the jq shape check result still flows to deny via err"}
+  - {item: 5, verdict: pass, note: "no new exit codes; --mode usage errors use the existing exit 1, the deny uses the existing exit 2 documented in # Exit:"}
+  - {item: 6, verdict: not-applicable, note: "no new sibling path"}
+  - {item: 7, verdict: pass, note: "header block shape unchanged; CLI line for orchestrator mode now lists [--mode <m>] (resolve-launch.sh:14)"}
+  - {item: 8, verdict: pass, note: "edited files keep their existing [ ] test syntax; the new test cases use the file's run helper"}
+  - {item: 9, verdict: pass, note: "no new shell function; the new SC2016 directive carries its reason (resolve-launch.sh:109)"}
+  - {item: R1, verdict: pass, note: "names say what they hold: SHAPE_MATCHES_JQ, shape_matches, f_mode, $field; test names state the behaviour"}
+  - {item: R2, verdict: pass, note: "the shared jq definition says why it is shared (both checks must pick the same shape)"}
+  - {item: R3, verdict: pass, note: "no added comment restates the code"}
+  - {item: R4, verdict: pass, note: "covered by the check-comments.sh lint, which passes on all three files; no added comment points at another document"}
+  - {item: R5, verdict: pass, note: "comments use plain words"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over resolve-launch.sh, launching.md and tests/scripts/resolve-launch.sh exits 0"}

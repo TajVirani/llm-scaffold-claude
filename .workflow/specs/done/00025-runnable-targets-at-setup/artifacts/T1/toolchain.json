@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "task_id": "T1",
+  "work_type": "shell-scripts",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t1/.workflow/profiles/shell-scripts.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t1",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T1",
+  "tree": "ac0e6e2fb9e2a6fa83dce093ba4c617175c2c313",
+  "ran_at": "2026-12-01T13:16:57Z",
+  "ran": 2,
+  "selection": {
+    "own": [
+      "tests/scripts/resolve-launch.sh"
+    ],
+    "excluded": [
+      "tests/lint/review-targets-preflight-docs.sh",
+      "tests/lint/target-preflight-docs.sh",
+      "tests/scripts/check-review-findings.sh"
+    ],
+    "changed": [
+      ".agents/skills/feature-workflow/references/launching.md",
+      ".agents/skills/feature-workflow/scripts/resolve-launch.sh",
+      "tests/scripts/resolve-launch.sh"
+    ],
+    "scoped": true,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- '.agents/hooks/*.sh' '.agents/lib/*.sh' '.agents/skills/*/scripts/*.sh' install.sh 'scripts/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --only-file \"$WF_TASK_TESTS_FILE\" --covering-file \"$WF_CHANGED_FILES_FILE\" --exclude-file \"$WF_EXCLUDE_TESTS_FILE\" --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "scoped": true,
+      "own": 1,
+      "excluded": 3,
+      "changed": 3,
+      "tests": {
+        "ran": 37,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      }
+    }
+  ],
+  "digest": ""
+}

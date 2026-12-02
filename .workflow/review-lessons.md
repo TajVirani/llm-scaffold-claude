@@ -75,6 +75,6 @@ lessons:
   - id: RL-011
     symptom: "One step or agent reads a field, column or file (a table cell, a result value, a rerun's earlier output) that no earlier step writes, or that an earlier step removes or overwrites before it is read; the doc lints pass because each phrase exists, but the write and the read never meet."
     paths: [".agents/skills/feature-workflow/modules/**", ".agents/skills/feature-workflow/assets/**", ".agents/agents/**"]
-    origin_spec: .workflow/specs/00025-runnable-targets-at-setup
+    origin_spec: .workflow/specs/done/00025-runnable-targets-at-setup
     date: 2026-12-01
 ```

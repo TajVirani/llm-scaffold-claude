@@ -1,0 +1,66 @@
+status: done
+summary: "Four new doc-lint suites, one per future task, check JRN-006 to JRN-009; all 29 new checks (plus 4 shellcheck cases that pass) fail on an assertion on today's branch. Harness commands: tests/run-all.sh --suite lint/preflight-depends-docs, --suite lint/review-targets-preflight-steps-docs, --suite lint/preflight-mentions-docs, --suite lint/setup-preflight-docs; CI none. STRINGS (all case-insensitive extended regex unless noted, one line must hold every pattern). preflight-depends-docs: (1) 1.1 step 2 block (lines from '2. ' to '3. ' in section 1.1 of verification-setup.md) holds 'Depends on' and 'none'; (2) the 1.1 bullet starting '- `depends`' matches '(keep|keeps|kept)( its| the)?( row.s)? command|command (stays|is kept|remains|unchanged)'; (3) section 1.2 has one line with 'preflight', 'again|re-?run|relaunch' and 'Depends on|suppl'; (4) the template Targets section has a '<!--' line with 'Baseline' and 'preflight', and no line of assets/verification-plan.md matches 'Depends on (come|comes) from|Depends on[^.;,]* from the (1.1 )?preflight'; (5) a template line '^ *- Targets:' names 'Baseline' and 'Depends on'; (6, 7) section 1.1 and the template Targets section each match 'command, script, file,? or service' and none of their lines matches 'command, script,? or service'; (8) sign-off section 5.4 has one line with 'Targets vs measured', 'Baseline' and 'command'; (9) the first '| Target' row under 'Targets vs measured' in assets/report.md has a '| Baseline |' cell; (10) section 3.16 has one line with 'depend', 'preflight' and 'mode: preflight|launch header'; (11) section 2.5 has a line with 'Depends on' and 'row.s command|command (of|for) (target|the row|that row)|run (its|the|that) (row.s )?command', and no 2.5 line matches 'run the preflight' or 'target T[0-9]'. review-targets-preflight-steps-docs (agent Preflight section): (1) no match of '[?((method|preflight) )?steps? [56](.[0-9])?]?((#...))?' unless it starts with 'Method '/'Preflight ' or carries a '](#' link, so 'P5', 'Method step 5', 'Preflight step 5' and '[step 5](#5-...)' pass and bare 'step 5' / 'step 6' fail; (2) no Preflight line holds 'Baseline (the value an earlier preflight read)' and the 'Read the targets' line does not name 'Baseline'; (3) the Receives row '| Targets |' does not match 'Baseline[^;.]*preflight (reads|read|uses)'; (4) one Preflight line holds '`depends`' and the keeps-command pattern from depends (2). preflight-mentions-docs: (1) the joined 'Called by:' block of rules-setting.sh matches 'agents/review-targets.md|review-targets[^()]{0,40}(services_up'; (2) the joined services_up settings row of rules-setting.sh names '3.16', or the Called by block matches 'review-targets[^;]*3.16'; (3) resolve-launch.sh has a '\"when\": \"...\"' value holding both 'preflight' and '3.16'; (4) the check-review-findings.sh header block names '3.16'; (5) launching.md: a line with '--mode preflight' and '3.16'; (6) a line with 's<NNN>_review_targets_preflight' and '3.16'; (7) the run-toolchain.sh header line with 'serve_ready' also names 'review-targets' and 'preflight'. setup-preflight-docs: (1) project-setup modules/profiles.md line '- **`serve` and `serve_ready`**', (2) assets/profiles/TEMPLATE.md line '^serve:', (3) assets/profiles/examples/e2e-browser.md line '^serve:' each name 'review-targets' and 'preflight'; (4) files.md step '**`services_up`**' names 'review-targets'; (5) the joined '# services_up:' entry of assets/docs/rules.md names 'review-targets'; (6) the README agent-index bullet naming `review-targets` holds 'preflight'; (7) the README bullet '- `services_up`' names 'review-targets'. EXISTING TESTS the planned edits touch: target-preflight-docs drops its 2.5 pin here; it still needs, in section 1.1, a line with 'preflight', 'fix' and a rerun word, a line with a cannot-run phrase and 'reason', 'review-targets-r<k>' with a copy word, 'never blocks', and in 3.16 a line with 'depend' and 'target|preflight'. review-targets-preflight-docs needs the Preflight line with 'services_up', 'not ready' and 'not_runnable' (the line holding the step 5/6 jump) and the line with 'task line names targets', 'only those rows' and 'unchanged' (Preflight step 1) to survive the renumbering and the Baseline removal. workflow-load-size caps the implementation resume at 55,000 bytes with about 116 B left, so the 3.16 edit must stay short (linking the 1.1 launch block is cheaper than repeating it). A scratch copy with plausible fixes applied passed all four new suites plus target-preflight-docs and review-targets-preflight-docs (copy deleted)."
+task_id: "phase-1-test-harness"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_phase_1_test_harness"
+branch: "wf/00025-runnable-targets-at-setup/s00025_phase_1_test_harness"
+base_commit: "0993357deeb24142715550999d4793bfb6d29b9d"
+head_commit: "be03e277006dbb4326bd995e8a9c493f6f50f1cd"
+files_changed:
+  - "tests/lint/preflight-depends-docs.sh"
+  - "tests/lint/review-targets-preflight-steps-docs.sh"
+  - "tests/lint/preflight-mentions-docs.sh"
+  - "tests/lint/setup-preflight-docs.sh"
+  - "tests/lint/target-preflight-docs.sh"
+  - "tests/README.md"
+tests_added:
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 1.1 step 2 asks for each row's Depends on, or none, when the row is written", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 the depends bullet of 1.1 keeps the row's command", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 1.2 runs the preflight again for the rows whose Depends on its harness supplies", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 the Targets template says Baseline comes from the preflight and no line says Depends on does", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 the template's Targets rule names Baseline and Depends on", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 1.1 gives the Depends on list as a command, script, file or service", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-006 the Targets template gives the Depends on list as a command, script, file or service", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-007 5.4 copies Baseline and Command into Targets vs measured", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-007 the report's Targets vs measured table has a Baseline column", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-008 3.16 names the mode: preflight launch header when it checks dependent targets", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "JRN-008 2.5 asks the supplying task to run the row's command, never to run the preflight", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "JRN-008 no Preflight line names step 5 or step 6 without saying whose step it is", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "JRN-008 the Preflight section does not read Baseline as the value an earlier preflight read", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "JRN-008 the Receives table no longer says the preflight reads Baseline", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/review-targets-preflight-steps-docs.sh", test: "JRN-006 the Preflight section says a depends row keeps its command", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 rules-setting.sh names review-targets as a direct caller of services_up", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 rules-setting.sh names 3.16 where it names the preflight's use of services_up", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 the mode: preflight shape of resolve-launch.sh names 3.16 in its when", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 the check-review-findings.sh header names 3.16 for the preflight file", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 launching.md names 3.16 in the --mode preflight note", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 launching.md names 3.16 in the preflight task-name row", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/preflight-mentions-docs.sh", test: "JRN-009 the run-toolchain.sh note on serve and serve_ready names the preflight", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 project-setup profiles.md says the preflight uses serve too", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 the profile TEMPLATE.md serve comment says the preflight uses it too", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 the e2e-browser example profile's serve comment says the preflight uses it too", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 project-setup files.md says review-targets runs services_up too", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 the rules.md template says review-targets runs services_up too", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 README lists review-targets as also running the target preflight", kind: behaviour, purpose: changed}
+  - {file: "tests/lint/setup-preflight-docs.sh", test: "JRN-009 README names review-targets among the services_up runners", kind: behaviour, purpose: changed}
+evidence:
+  red: "tests/run-all.sh --suite lint/<suite>, one suite at a time: preflight-depends-docs passed=1 failed=11; review-targets-preflight-steps-docs passed=1 failed=4; preflight-mentions-docs passed=1 failed=7; setup-preflight-docs passed=1 failed=7. Every failure is an assertion on a doc phrase (each extracted section or line was non-empty and is printed under its FAIL line); the one pass per suite is its shellcheck case."
+  green: "tests/run-all.sh --suite lint/target-preflight-docs: passed=11 failed=0 after dropping the 2.5 pin. The new suites are red by design until the doc fixes land; a scratch copy with plausible fixes passed them all (12/12, 5/5, 8/8, 8/8)."
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id phase-1-test-harness --work-type test-harness --skip test --cwd $PWD: status pass (lint pass, test skipped by caller)"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/phase-1-test-harness/toolchain.txt (pass)"
+considered_not_built:
+  - "A check that the 1.1 `baseline` bullet no longer writes `none` into Depends on: the brief does not list it, and Depends on written at step 2 makes it a harmless repeat."
+  - "A Preflight check that a service named in Depends on is checked by running its command: an Assumed entry, not in the brief's check list."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "the suites only read repo docs; no external tool or network call beyond shellcheck_files"}
+  - {item: 2, verdict: pass, note: "each new suite ends in shellcheck_files over itself, e.g. tests/lint/setup-preflight-docs.sh:52"}
+  - {item: 3, verdict: pass, note: "lint suites read the repo only; no fixture, absolute or home path in any suite"}
+  - {item: R1, verdict: pass, note: "names say what they hold: FILL_TARGETS_STEP, DEPENDS_BULLET, BARE_STEP_5_OR_6_REFS, SERVICES_UP_ENTRY, README_AGENT_ENTRY"}
+  - {item: R2, verdict: pass, note: "the step-reference filter and the joined wrapped entries carry their reason, review-targets-preflight-steps-docs.sh:16-17, preflight-mentions-docs.sh:22"}
+  - {item: R3, verdict: pass, note: "no comment restates its line; header blocks describe what each suite covers"}
+  - {item: R4, verdict: pass, note: "tool-covered by check-comments.sh in the lint key, which exits 0 on all changed files; no comment points at another document"}
+  - {item: R5, verdict: pass, note: "comments use plain words; JRN ids sit only in check titles and Covers headers, as the neighbouring suites do"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over the six changed files exits 0"}

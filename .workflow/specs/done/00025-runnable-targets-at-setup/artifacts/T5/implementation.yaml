@@ -1,0 +1,41 @@
+status: done
+summary: "1.1 step 2 now writes each Targets row with its Depends on (a command, script, file or service, or none, never a task id); the result bullets fill only Baseline, `depends` keeps the row's command, 1.2 reruns the preflight for rows the harness supplies, and a Baseline read by a later rerun names its step, such as (3.16). The verification-plan template comment and Targets rule line say only Baseline comes from the preflight; 5.4 copies Baseline and Command from the plan into a new Baseline column of report.md 'Targets vs measured'; 3.16 names the `mode: preflight` header of the 1.1 launch (+20 B, resume load 54,904 of 55,000); 2.5 asks the supplying task to run the row's command, only for rows still `n/a (depends)`. Four edge and negative checks were added to tests/lint/preflight-depends-docs.sh beside the unchanged Phase 1 cases; files outside the predicted list: that suite only."
+task_id: "T5"
+worktree: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t5"
+branch: "task/00025-runnable-targets-at-setup/T05-depends-on-and-report-baseline"
+base_commit: "c9e3efe328c8d5abeb0fb0f1b8fe974c9a4ae629"
+head_commit: "7965aaf85f4ea771b771806a95db866ebc404b91"
+files_changed:
+  - ".agents/skills/feature-workflow/modules/verification-setup.md"
+  - ".agents/skills/feature-workflow/assets/verification-plan.md"
+  - ".agents/skills/feature-workflow/modules/implementation-waves.md"
+  - ".agents/skills/feature-workflow/modules/task-breakdown.md"
+  - ".agents/skills/feature-workflow/modules/sign-off.md"
+  - ".agents/skills/feature-workflow/assets/report.md"
+  - "tests/lint/preflight-depends-docs.sh"
+tests_added:
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "1.1 step 2 keeps task ids out of Depends on, since tasks exist only from 2.5", kind: edge, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "no 1.1 result bullet writes Depends on: only Baseline comes from the preflight", kind: negative, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "1.1 says a Baseline first read by a rerun names its step, such as (3.16)", kind: edge, purpose: changed}
+  - {file: "tests/lint/preflight-depends-docs.sh", test: "5.4 takes Baseline from the Targets rows of verification-plan.md, never from the preflight file", kind: negative, purpose: changed}
+evidence:
+  red: "tests/run-all.sh --suite lint/preflight-depends-docs at the base commit with the four new checks added: passed=1 failed=15 (all 11 Phase 1 checks and the 4 new ones fail on an assertion, e.g. 'FAIL no 1.1 result bullet writes Depends on: only Baseline comes from the preflight', matched by the old baseline bullet \"and `none` into Depends on\")"
+  green: "tests/run-all.sh --suite lint/preflight-depends-docs: passed=16 failed=0; lint/workflow-load-size passed=14 (implementation resume: 54904 bytes, limit 55000); lint/target-preflight-docs passed=11; lint/stakeholder-asks-docs passed=89; lint/test-purpose-plan-docs passed=11; lint/review-targets-preflight-docs passed=18"
+  suite: "bash <spec checkout>/.agents/skills/feature-workflow/scripts/run-toolchain.sh --spec-dir .workflow/specs/done/00025-runnable-targets-at-setup --task-id T5 --cwd $PWD: exit 0; lint 4 suites pass; test_scoped TOTAL passed=2035 failed=0 (44 suites)"
+  toolchain: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T5/toolchain.txt (pass)"
+considered_not_built:
+  - "A check in the suite that the 1.2 rerun is listed in the 1.2 Done when line: the Phase 1 check on the 1.2 section already pins the rerun, and a second pin on the same sentence adds nothing."
+  - "Rewording the review-targets agent's Preflight section to match (no Baseline read, Depends on list): that file belongs to T6 in the agents module."
+profile_wrong: null
+scope_expansion: null
+blocked: null
+discovered_work: []
+self_review:
+  - {item: 1, verdict: not-applicable, note: "the diff adds or changes no skill description"}
+  - {item: 2, verdict: not-applicable, note: "the diff adds no agent"}
+  - {item: R1, verdict: pass, note: "new suite variables RESULT_BULLETS and WRITES_DEPENDS_ON say what they hold (tests/lint/preflight-depends-docs.sh)"}
+  - {item: R2, verdict: pass, note: "the docs give reasons where a reader might undo them: the writer of the row knows what the feature supplies (verification-setup.md 1.1 step 2); a rerun Baseline is labelled because it was measured with feature work merged"}
+  - {item: R3, verdict: pass, note: "no comment restates code; the only comment change is the suite header's Covers text"}
+  - {item: R4, verdict: pass, note: "no decision, journey or task id added in a body comment; the suite header names only doc paths and steps, as its interface doc may"}
+  - {item: R5, verdict: pass, note: "plain wording; step numbers are the workflow's own step names used across these files"}
+  - {item: comment-lint, verdict: pass, note: "check-comments.sh over every changed file: exit 0, no lines listed"}

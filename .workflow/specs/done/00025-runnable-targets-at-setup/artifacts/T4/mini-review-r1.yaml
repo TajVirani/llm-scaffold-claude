@@ -1,0 +1,38 @@
+verdict: "fail"
+task_id: "T4"
+work_type: "agent-docs"
+diff: "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4@c61e04b0474f7cba342765e83c75f06fc56717fd..HEAD"
+tool_output: ".workflow/specs/done/00025-runnable-targets-at-setup/artifacts/T4/toolchain.json"
+items:
+  - n: 1
+    verdict: "not-applicable"
+    location: "no SKILL.md in the diff; changed files are assets/verification-plan.md, modules/implementation-waves.md, modules/task-breakdown.md, modules/verification-setup.md, tests/README.md, tests/lint/target-preflight-docs.sh"
+  - n: 2
+    verdict: "not-applicable"
+    location: "no file under .agents/agents/ in the diff"
+  - n: "R1"
+    verdict: "pass"
+    location: "tests/lint/target-preflight-docs.sh:22 BREAKDOWN_25 names the 2.5 section, same pattern as SETUP_11 and MERGE_316"
+  - n: "R2"
+    verdict: "pass"
+    location: "no code in the diff adds a workaround or trade-off; the only added comments are at .agents/skills/feature-workflow/assets/verification-plan.md:44 and tests/lint/target-preflight-docs.sh:7-8"
+  - n: "R3"
+    verdict: "pass"
+    location: ".agents/skills/feature-workflow/assets/verification-plan.md:44 explains where the Baseline and Depends on values come from (a process); tests/lint/target-preflight-docs.sh:4-9 Covers header describes what the suite checks"
+  - n: "R4"
+    verdict: "fail"
+    location: ".agents/skills/feature-workflow/assets/verification-plan.md:44"
+    note: "The added comment points at a workflow file path (artifacts/targets-preflight/review-targets.yaml), which R4 forbids: the template reader cannot follow it and the path goes stale. Fix: replace the comment, keeping the rest of the existing text. The suite header block at tests/lint/target-preflight-docs.sh:2-9 is an interface doc under R4's header exemption, so it passes."
+    fixes:
+      - location: ".agents/skills/feature-workflow/assets/verification-plan.md:44"
+        fix: "replace: <!-- 1.1. Baseline and Depends on come from the 1.1 preflight. Measured by review-targets (4.3); reported in report.md \"Targets vs measured\". -->"
+  - n: "R5"
+    verdict: "pass"
+    location: "tests/lint/target-preflight-docs.sh:7-8 and verification-plan.md:44 use plain words; JRN-001 and JRN-005 in the Covers header are pre-existing"
+read_outside_diff:
+  - ".agents/skills/feature-workflow/references/readable-code.md: the rules R1 to R5 and the 3.7 checking section"
+  - ".workflow/specs/done/00025-runnable-targets-at-setup/tasks/T04-preflight-step-template-and-wave-check.md: the task's acceptance criteria"
+  - "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/.worktrees/s00025_t4/tests/lint/target-preflight-docs.sh: the full suite, to read the header block and the check expressions"
+not_checked: []
+out_of_scope_noticed: []
+patched: c8af9cbbc8821ff61d4f2677b35f99c990e127b0

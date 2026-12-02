@@ -1,5 +1,5 @@
 ---
-spec: .workflow/specs/00025-runnable-targets-at-setup
+spec: .workflow/specs/done/00025-runnable-targets-at-setup
 date: 2026-12-01
 verdict: accepted-with-open-items
 ---
@@ -8,8 +8,8 @@ verdict: accepted-with-open-items
 
 ## Summary
 
-- Spec: `.workflow/specs/00025-runnable-targets-at-setup/spec.md` (capabilities: CAP-023, proposed as CAP-023)
-- Report: `.workflow/specs/00025-runnable-targets-at-setup/report.md`
+- Spec: `.workflow/specs/done/00025-runnable-targets-at-setup/spec.md` (capabilities: CAP-023, proposed as CAP-023)
+- Report: `.workflow/specs/done/00025-runnable-targets-at-setup/report.md`
 - Tasks: 10 done, 0 split out (T5-T10 from three 5.6 change requests)
 - Evidence available: report.md, verification-plan.md, tasks.md, design-log.md (triage pass 1, the 5.4 discovered-work entries), proposals.md, artifacts/ (T1-T4, phase-1-known-bad, gate-3.9-w1, gate-3.9-r1, review/pass-1, sign-off-5.4 including pr-quality.md), git `cacc148..HEAD`
 - Evidence missing: session logs (process lessons come from design-log.md and the orchestrator's record); no work-backlog list or deferred file for this spec yet (written at 5.9)
