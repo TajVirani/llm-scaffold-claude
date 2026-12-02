@@ -1,0 +1,53 @@
+lens: review-targets
+status: done
+blocked_reason: ""
+baseline_revision: "cacc148675df1e6d49412876a68ce5009f1dc1d8"
+head: "e459f66ae070b8f156d4774687f4c9559e42365c"
+measurements:
+  - target: "Script lint clean"
+    kind: errors
+    threshold: "exit 0; 0 shellcheck and comment findings"
+    command: "the lint key of .workflow/profiles/shell-scripts.md (resolved from the profile, the Targets cell names no backticked command)"
+    measured: "0 shellcheck findings; 0 comment findings"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/script-lint-clean.txt"
+    reason: ""
+  - target: "Test lint clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "the lint key of .workflow/profiles/test-harness.md (resolved from the profile, the Targets cell names no backticked command)"
+    measured: "0 shellcheck findings; 0 comment findings"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/test-lint-clean.txt"
+    reason: ""
+  - target: "Doc lints clean"
+    kind: errors
+    threshold: "exit 0"
+    command: "tests/run-all.sh --suite lint/frontmatter --suite lint/step-list --suite lint/symlinks --suite lint/upstream-lineage"
+    measured: "129 passed, 0 failed, 0 skipped across 4 suites"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/doc-lints-clean.txt"
+    reason: ""
+  - target: "Load budget kept"
+    kind: performance
+    threshold: "exit 0: new-feature start at most 45,000 bytes, implementation resume at most 55,000"
+    command: "tests/run-all.sh --suite lint/workflow-load-size"
+    measured: "exit 0; the suite passed 14 of 14 (byte totals are printed only with -v, which the command as written does not pass)"
+    result: pass
+    exit_code: 0
+    raw_output: ".workflow/specs/00025-runnable-targets-at-setup/artifacts/review/pass-1/targets/load-budget-kept.txt"
+    reason: ""
+findings: []
+checked:
+  - "Script lint clean: shell-scripts lint key, run from the worktree"
+  - "Test lint clean: test-harness lint key, run from the worktree"
+  - "Doc lints clean: four lint suites via tests/run-all.sh"
+  - "Load budget kept: lint/workflow-load-size suite via tests/run-all.sh"
+  - "serve: no profile sets serve or serve_ready (shell-scripts, agent-docs, test-harness all empty); no build started"
+not_checked:
+  - "Build start and serve readiness: no serve pair in the profiles for work types agent-docs, shell-scripts; nothing started, nothing to stop"
+  - "Load budget byte totals: the suite passes, but the per-point byte lines print only under -v; the threshold was judged on exit 0 as written"
+  - "Script lint and test lint ran from the worktree without loading isolation.env: the sandbox refused the source step; these lints use no ports"

@@ -499,3 +499,14 @@ No data-model change; no module audit (one phrase in a file the 5.6 audit covere
 
 - 3.9 after wave 4: 5251 passed, 0 failed (102 suites), artifacts/gate-3.9-w4.
 - Cycle 3's pass files moved to artifacts/review/cycle-3/pass-1/.
+
+## 2026-12-01 Triage, review pass 1 (cycle 4)
+
+| Id | Source lens | Finding | Location | Verdict | Evidence | Route |
+| --- | --- | --- | --- | --- | --- | --- |
+| F8 | RS-1 | About 15 lines list where the target preflight runs as "1.1 and 3.16" and leave out the 1.2 rerun the fold-in added (claimed as Shotgun Surgery). | review-targets.md:3; check-review-findings.sh:12,43; launching.md:40,68; rules-setting.sh:30,46; resolve-launch.sh:87; run-toolchain.sh:127; project-setup profiles.md:25, files.md:44, rules.md:82, TEMPLATE.md:34, e2e-browser.md:103; README.md:39,121 | low | The lines as merged; wording only: verification-setup 1.2, the one place that acts, has the rerun. The repetition itself is what JRN-009 required (the Phase 1 suites pin 3.16 in those lines), so the smell part is not routed. | patch (applied directly: low wording-only) |
+
+Failed lenses: none
+Gaps: no live target preflight has run yet (settled by the first real 1.1 preflight on a later spec); the targets lens ran its lint rows without sourcing isolation.env (the rows read no isolation value).
+Outcome: clean, to sign-off
+- Patched directly: F8 (89f7cd54)
