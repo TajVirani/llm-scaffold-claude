@@ -510,3 +510,18 @@ Failed lenses: none
 Gaps: no live target preflight has run yet (settled by the first real 1.1 preflight on a later spec); the targets lens ran its lint rows without sourcing isolation.env (the rows read no isolation value).
 Outcome: clean, to sign-off
 - Patched directly: F8 (89f7cd54)
+
+## 2026-12-01 Sign-off: stakeholder approval (5.5)
+
+- Approval: yes ("Approve both (Recommended)")
+- PR description: approved as shown ("Approve both (Recommended)")
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: services-start-entry-point: keep for later ("As recommended (Recommended)"). Asked at 5.5.
+- Ruling: resolve-launch-header-tidy: dropped. Asked at 5.5.
+- Ruling: review-targets-preflight-split: dropped. Asked at 5.5.
+- Ruling: stale-lineage-reason: dropped. Asked at 5.5.
+- Ruling: blank-reason-in-pass-files: dropped. Asked at 5.5.
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+- 5.9: services-start-entry-point kept for later (B1 in .workflow/specs/work-backlog/00025-runnable-targets-at-setup.md); the four dropped items get nothing beyond their rulings.

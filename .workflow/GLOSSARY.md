@@ -168,6 +168,10 @@ _Avoid_: Test results, e2e output, run artifacts
 The check `check-merge-artifacts.sh` runs before every merge into the spec branch (1.2, 1.3, 3.2, 3.16). It refuses a branch or commit that adds, changes or deletes anything under `<spec_dir>/artifacts/` since its merge-base with the spec branch.
 _Avoid_: Merge gate (too broad), artifacts check
 
+**Target preflight**:
+The review-targets agent launched with `mode: preflight` at verification setup (1.1), and again at the wave merge (3.16) for rows whose dependency a merged task supplied. It runs each Targets row's command once to prove it can run, reads a baseline value when it can, and writes `artifacts/targets-preflight/review-targets.yaml`; it never fails the spec and is not the 4.3 measurement.
+_Avoid_: target dry run, targets check, pre-review
+
 **Done folder**:
 The folder `.workflow/specs/done/` that a spec moves into once its sign-off PR has merged, with the spec and every task record marked complete. Keeps the top level of `.workflow/specs/` to specs still in flight; a spec in it is read as context only and its number is never reused.
 _Avoid_: Spec archive, closed specs, z_ prefix

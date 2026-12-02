@@ -10,7 +10,7 @@ Verification setup now proves every Targets command before any feature code exis
 
 | Capability | Result | Evidence |
 | --- | --- | --- |
-| CAP-NEW-target-preflight Target commands proven at verification setup | PASS (JRN-001 to JRN-011) | [E1] [E2] |
+| CAP-023 Target commands proven at verification setup | PASS (JRN-001 to JRN-011) | [E1] [E2] |
 
 ## Tests and CI
 

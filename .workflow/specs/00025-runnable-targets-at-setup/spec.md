@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: done
 baseline_revision: cacc148675df1e6d49412876a68ce5009f1dc1d8
 spec_branch: spec/00025-runnable-targets-at-setup
 impl_base_revision: 91589a4473f3063503d7a14d4245ee046e632f7a
@@ -18,7 +18,7 @@ Origin: initiative 001-workflow-audit-fixes, slice S4 (Runnable targets at verif
 
 ## Capabilities
 
-- **CAP-NEW-target-preflight** Target commands proven at verification setup
+- **CAP-023** Target commands proven at verification setup
   - **intent:** Every Targets command is exercised in the spec worktree while the verification plan is written, so an unusable measurement is found before any build.
   - **success:** 1.1 launches review-targets in preflight mode, which checks each row's prerequisites, inputs, services and output format, records a baseline value, or marks the row `depends` when its Depends on cell (written with the row at 1.1, or `none`) names something the feature has not built yet, keeping its command, and writes artifacts/targets-preflight/review-targets.yaml; the sign-off report shows each Baseline beside the measured value; 2.5 gives the task that supplies a row's dependency the criterion to run the preflight for it, and 3.16 reruns the preflight for exactly those rows once it merges; the lens and preflight start services themselves through services_up; doc lints and the launch and checker tests prove it.
 

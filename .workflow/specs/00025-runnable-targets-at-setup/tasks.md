@@ -3,7 +3,7 @@ tasks:
   - id: T1
     title: "Preflight launch header"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: []
     touches_core: false
     work_type: shell-scripts
@@ -21,7 +21,7 @@ tasks:
   - id: T2
     title: "Preflight result file checked"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: []
     touches_core: false
     work_type: shell-scripts
@@ -39,7 +39,7 @@ tasks:
   - id: T3
     title: "review-targets knows preflight"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -57,7 +57,7 @@ tasks:
   - id: T4
     title: "1.1 preflight step, Targets columns and 3.16 check"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -75,7 +75,7 @@ tasks:
   - id: T5
     title: "Depends on with the row, Baseline in the report, 3.16 header and 2.5 wording"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: [T4]
     touches_core: false
     work_type: agent-docs
@@ -93,7 +93,7 @@ tasks:
   - id: T6
     title: "review-targets Preflight steps"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: [T3]
     touches_core: false
     work_type: agent-docs
@@ -111,7 +111,7 @@ tasks:
   - id: T7
     title: "Preflight named in scripts and references"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: [T1, T2]
     touches_core: false
     work_type: shell-scripts
@@ -129,7 +129,7 @@ tasks:
   - id: T8
     title: "Preflight named in project-setup docs and README"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: []
     touches_core: false
     work_type: agent-docs
@@ -147,7 +147,7 @@ tasks:
   - id: T9
     title: "Preflight services failure has one route"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: [T6]
     touches_core: false
     work_type: agent-docs
@@ -165,7 +165,7 @@ tasks:
   - id: T10
     title: "Blocked rerun keeps copied rows"
     status: done
-    capability: CAP-NEW-target-preflight
+    capability: CAP-023
     depends_on: [T9]
     touches_core: false
     work_type: agent-docs
