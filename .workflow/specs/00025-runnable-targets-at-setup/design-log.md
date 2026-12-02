@@ -494,3 +494,8 @@ No data-model change; no module audit (one phrase in a file the 5.6 audit covere
 
 - Scope: Open Questions empty; nothing deferred. System impact: covered by the 5.6 module audit. Data changes: none. Testable objectives: one End state line and JRN-011.
 - Phase 1 and breakdown (third 5.6 change request): lint/preflight-blocked-rerun-docs merged (88b902b), 1.4 red on assertions; T10 added, blocked by T9; validator true; task-waves exit 0; budget-check --predicted 10 of 10 tasks, 29 of 30 predicted files (summed per task), within.
+
+## 2026-12-01 Review cycle 4
+
+- 3.9 after wave 4: 5251 passed, 0 failed (102 suites), artifacts/gate-3.9-w4.
+- Cycle 3's pass files moved to artifacts/review/cycle-3/pass-1/.
