@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "task_id": "sign-off-5.4",
+  "work_type": "test-harness",
+  "profile": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/profiles/test-harness.md",
+  "cwd": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup",
+  "evidence_dir": "/Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/sign-off-5.4",
+  "tree": "f6450610be2b92e2d4e85ea4ea904aa7528ab018",
+  "ran_at": "2026-12-01T22:11:32Z",
+  "ran": 1,
+  "selection": {
+    "own": [],
+    "excluded": [],
+    "changed": [],
+    "scoped": false,
+    "e2e": false,
+    "services_up": ""
+  },
+  "results": [
+    {
+      "key": "lint",
+      "command": "git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR && git ls-files -z -co --exclude-standard -- 'tests/*.sh' | xargs -0 .agents/skills/feature-workflow/scripts/check-comments.sh",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "key": "typecheck",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "format",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "boundary",
+      "command": "",
+      "status": "skipped",
+      "exit_code": null,
+      "reason": "no command"
+    },
+    {
+      "key": "test",
+      "command": "tests/run-all.sh --junit test-results/harness.xml",
+      "status": "pass",
+      "exit_code": 0,
+      "tests": {
+        "ran": 101,
+        "failed": [],
+        "expected": [],
+        "baseline": []
+      },
+      "reused_from": "wording-c3p1",
+      "reused_tree": "f6450610be2b92e2d4e85ea4ea904aa7528ab018",
+      "reused_at": "2026-12-01T22:04:25Z"
+    }
+  ],
+  "digest": ""
+}

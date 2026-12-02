@@ -2,6 +2,6 @@
 == lint exit 0
 
 == test: tests/run-all.sh --junit test-results/harness.xml
-(not run: passed on this tree in /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/wording-c3p1/toolchain.txt)
+(not run: passed on this tree in /Users/tvirani/Desktop/Projects/llm-scaffold-claude/.workflow/.spec-worktrees/00025-runnable-targets-at-setup/.workflow/specs/00025-runnable-targets-at-setup/artifacts/wording-c4p1/toolchain.txt)
 == test exit 0
 

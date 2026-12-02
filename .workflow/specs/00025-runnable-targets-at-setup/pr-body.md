@@ -29,15 +29,15 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 - Built twice: the first sign-off found that Depends on was never filled before the preflight read it; the stakeholder folded that and related doc fixes in (T5-T8).
 - One rework (F1: a preflight rerun renamed the file it copies rows from) and two direct wording patches (F2, F4).
 - Built three times: a second fold-in (T9) gave a preflight's `services_up` failure one route.
-- Open at sign-off: on a blocked rerun that names some rows, P3 in review-targets.md (`:238`) overwrites the copied rows' baselines; recommended to fold in.
+- A third fold-in (T10) made a blocked rerun keep the rows it only copied. Nothing is open at sign-off; the services_up start logic in three places is kept for later on the backlog.
 - Whether a live review-targets agent follows the Preflight section is proven only by doc lints; the first real preflight on a later spec settles it.
 
 ## How to test
 
-1. `tests/run-all.sh --suite lint/target-preflight-docs --suite lint/review-targets-preflight-docs --suite lint/preflight-depends-docs --suite lint/review-targets-preflight-steps-docs --suite lint/preflight-mentions-docs --suite lint/setup-preflight-docs --suite lint/preflight-services-route-docs` passes: the 1.1 and 3.16 steps, Depends on, the template columns, the report's Baseline column and the agent's preflight steps are in place.
+1. `tests/run-all.sh --suite lint/target-preflight-docs --suite lint/review-targets-preflight-docs --suite lint/preflight-depends-docs --suite lint/review-targets-preflight-steps-docs --suite lint/preflight-mentions-docs --suite lint/setup-preflight-docs --suite lint/preflight-services-route-docs --suite lint/preflight-blocked-rerun-docs` passes: the 1.1 and 3.16 steps, Depends on, the template columns, the report's Baseline column and the agent's preflight steps are in place.
 2. `tests/run-all.sh --suite scripts/resolve-launch --suite scripts/check-review-findings` passes: the preflight header is accepted only for review-targets, and the preflight file is validated.
 3. `tests/run-all.sh -v --suite lint/workflow-load-size` passes with the implementation resume at most 55,000 bytes (54,904 at sign-off).
-4. `tests/run-all.sh` passes in full (5248 passed, 0 failed at sign-off).
+4. `tests/run-all.sh` passes in full (5251 passed, 0 failed at sign-off).
 
 ## Blast radius
 
@@ -49,7 +49,7 @@ No tracker issue yet: the workflow does not create one when a spec starts.
 
 ## Risk and reversibility
 
-Risk: Low - every part is covered by the harness and passes; the one open item is a rerun edge case in the preflight's agent text (a blocked rerun overwrites copied rows), which a later preflight would show.
+Risk: Low - every part is covered by the harness and passes; the agent text is proven by doc lints, and the first live preflight on a later spec will exercise it.
 Reversibility: Easy - revert the merge commit; no data, settings or installed copies change.
 
 ## Areas, concepts and seams changed
