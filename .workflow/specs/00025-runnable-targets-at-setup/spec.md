@@ -1,5 +1,5 @@
 ---
-status: in-review
+status: ready-for-dev
 baseline_revision: cacc148675df1e6d49412876a68ce5009f1dc1d8
 spec_branch: spec/00025-runnable-targets-at-setup
 impl_base_revision: 91589a4473f3063503d7a14d4245ee046e632f7a

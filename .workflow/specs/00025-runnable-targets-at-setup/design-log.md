@@ -455,3 +455,41 @@ Outcome: clean, to sign-off
 - Found at: step 5.4 by pr-quality (complexity, cycle 3). Kind: bug
 - Problem and evidence: `.agents/agents/review-targets.md:238` (P3) marks "every row not yet `depends`" `not_runnable` on a blocked start; on a rerun whose task line names some rows, P1 has copied every other row unchanged, so a blocked rerun overwrites those rows' baselines and reasons, and the next rerun copies the overwritten entries forward. The P3 wording dates from the first build (T3); T9's single route makes it reachable for a `services_up` failure too.
 - Assessment and ruling: to ask (convoluted), recommended fold in because it is this change's own agent text and the fix is one phrase in P3 (only the rows this run checks become `not_runnable`; copied rows keep their entries).
+
+## 2026-12-01 Sign-off: stakeholder approval (5.5)
+
+- Approval: yes ("Approve both (Recommended)")
+- PR description: approved as shown ("Approve both (Recommended)")
+- Proposals: all approved ("Approve all (Recommended)")
+- Ruling: preflight-blocked-rerun-overwrites: fold in ("Fold in (Recommended)"). Asked at 5.5.
+- Ruling: services-start-entry-point: keep for later (standing ruling, restated in the ask). Asked at 5.5.
+- Ruling: resolve-launch-header-tidy, review-targets-preflight-split, stale-lineage-reason, blank-reason-in-pass-files: dropped (standing rulings, restated in the ask). Asked at 5.5.
+- Retrospective lessons: recorded as drafted ("Record as drafted (Recommended)")
+- Concerns for the retrospective: none
+- Follow-up: none
+
+## 2026-12-01 Change request (5.6)
+
+- Request: the stakeholder's 5.5 ruling "Fold in (Recommended)" folds in preflight-blocked-rerun-overwrites: on a blocked preflight rerun whose task line names some rows, P3 in `.agents/agents/review-targets.md:238` marks every row not yet `depends` as `not_runnable`, overwriting the rows P1 copied unchanged. Fix: one phrase in P3 so only the rows this run checks become `not_runnable` and copied rows keep their entries.
+- Kept from the ask: approval, P1-P3, the other rulings, L1-L4 as drafted.
+- Nothing was applied.
+
+Outcome: loop back (5.6 change request)
+
+## 2026-12-01 Questioning round 4 (5.6 change request)
+
+The frontier holds no decision: the stakeholder's ruling names the fix.
+
+- Decision: D8. On a blocked start (a `services_up` failure, a URL that already answers, a build not ready), P3 marks `not_runnable` only the rows this run checks that are not yet `depends`; rows P1 copied unchanged from the existing result file keep their entries. Confirmed by the stakeholder's 5.5 ruling "Fold in (Recommended)", which named this fix; not asked again.
+
+## 2026-12-01 Impact classification (third 5.6 change request)
+
+| Part | Classification | Note |
+| --- | --- | --- |
+| review-targets Preflight P3 (`.agents/agents/review-targets.md:238`) | extend | a blocked start marks only the rows this run checks (D8) |
+
+No data-model change; no module audit (one phrase in a file the 5.6 audit covered).
+
+## 2026-12-01 Exit gate (0.6, third 5.6 change request)
+
+- Scope: Open Questions empty; nothing deferred. System impact: covered by the 5.6 module audit. Data changes: none. Testable objectives: one End state line and JRN-011.

@@ -15,6 +15,7 @@ Spec: [spec.md](spec.md)
 - [ ] CAP-NEW-target-preflight: the Preflight section refers to its own steps and the Method steps unambiguously and reads no Baseline; the 3.16 relaunch names the `mode: preflight` header; the 2.5 criterion is to run the row's command against what the task builds.
 - [ ] CAP-NEW-target-preflight: every doc that names the preflight or `services_up`'s callers names 3.16 beside 1.1 and review-targets as a direct `services_up` caller, and the `serve` descriptions name the preflight.
 - [ ] CAP-NEW-target-preflight (D7): in a preflight, a `services_up` failure during the setup runs P1 and P2, then is handled at P3; it never jumps straight to P6.
+- [ ] CAP-NEW-target-preflight (D8): on a blocked start, P3 marks `not_runnable` only the rows this run checks; rows P1 copied from the existing result file keep their entries.
 
 ## Journeys
 
@@ -30,6 +31,7 @@ Spec: [spec.md](spec.md)
 | JRN-008 | Preflight doc gaps closed | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight, implementation-waves 3.16, task-breakdown 2.5. | Preflight steps are not confused with Method steps and read no Baseline; 3.16 names `mode: preflight`; 2.5 says to run the row's command, not the preflight. | `tests/lint/preflight-depends-docs.sh` and `tests/lint/review-targets-preflight-steps-docs.sh`, cases titled JRN-008 |
 | JRN-009 | Preflight named where it runs | CAP-NEW-target-preflight | changed | harness | 1. Read rules-setting.sh, resolve-launch.sh, check-review-findings.sh, launching.md, run-toolchain.sh, the project-setup serve and services_up lines, README. | 3.16 named beside 1.1; review-targets named as a direct services_up caller; serve described as used by the preflight too. | `tests/lint/preflight-mentions-docs.sh` and `tests/lint/setup-preflight-docs.sh`, cases titled JRN-009 |
 | JRN-010 | Preflight services failure has one route | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight intro and P3. | A setup `services_up` failure in a preflight runs P1 and P2, then P3; no line sends it straight to P6. | `tests/lint/preflight-services-route-docs.sh`, cases titled JRN-010 |
+| JRN-011 | Blocked rerun keeps copied rows | CAP-NEW-target-preflight | changed | harness | 1. Read review-targets.md Preflight P1 and P3. | P3 marks only the rows this run checks `not_runnable`; copied rows keep their entries. | MISSING |
 
 ## Fixtures and oracles
 
