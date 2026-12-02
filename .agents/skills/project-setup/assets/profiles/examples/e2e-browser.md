@@ -100,7 +100,7 @@ test: "npx playwright test --list"   # 3.5 for this work type: the suite compile
 test_scoped: 'npx playwright test --list --grep-invert "$(paste -sd "|" "$WF_EXCLUDE_TESTS_FILE")"'   # in place of test while other tasks' journeys are excluded; selectors are @JRN-### tags
 e2e: "npx playwright test"           # evidence-capture matches commands that start with this; append --grep @JRN-001, --project chromium or -x freely
 # Descriptive keys (not commands; run-toolchain.sh never runs them):
-serve: "npm run start"               # start command for the built app (review-targets at 4.3, and its preflight at 1.1, before any feature code exists, and at 3.16)
+serve: "npm run start"               # start command for the built app (review-targets at 4.3, and its preflight at 1.1, before any feature code exists, and at 1.2 and 3.16)
 serve_ready: "http://localhost:3000" # URL polled until the app answers
 e2e_report: "test-results/e2e-results.json"   # JSON reporter outputFile, relative to the run directory; read by evidence-capture
 config:

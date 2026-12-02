@@ -9,7 +9,7 @@
 #   (`.workflow/specs/NNN-slug/artifacts/review/pass-<n>/<lens>.yaml`); when both are present they must agree.
 #   Preflight: a file named review-targets.yaml in a `targets-preflight` directory
 #   (`.workflow/specs/NNN-slug/artifacts/targets-preflight/review-targets.yaml`) is the target preflight written at verification
-#   setup (1.1) or when a wave merges (3.16). It needs no pass number, and its measurements take the preflight results below. It is never a review pass.
+#   setup (1.1), after the Phase 1 harness merges (1.2) or when a wave merges (3.16). It needs no pass number, and its measurements take the preflight results below. It is never a review pass.
 # Usage:
 #   check-review-findings.sh <file>
 #     <file>   a review-findings YAML file; needs no spec dir.
@@ -40,7 +40,7 @@
 #   result; measured is cut to 120 characters).
 # Exit: 0 the shape is valid and the table was printed; 1 one or more shape errors (one line each on stdout, nothing else);
 #   2 usage error, missing or unreadable file, YAML that does not parse, or missing jq or mikefarah yq v4 (message on stderr).
-# Called by: modules/review-triage.md (step 3, after the lenses return); verification setup (1.1) and implementation-waves (3.16) on the target preflight file.
+# Called by: modules/review-triage.md (step 3, after the lenses return); verification setup (1.1 and 1.2) and implementation-waves (3.16) on the target preflight file.
 # Notes: bash 3.2 compatible; needs jq and mikefarah yq v4.
 # Sources: first-party.
 
